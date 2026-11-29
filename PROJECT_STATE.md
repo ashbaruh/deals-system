@@ -194,6 +194,8 @@
   - 27.11: נושאים 404912–404915.
   - 28.11: נושאים 404936–404945 (Corsair RX120, CK Bubble Lamb, CK Cali Mini, Levi's Low Slim Boot, Levi's 541, TH פשתן, TH רבע רוכסן, Columbia Arcadia II, Crocs LEGO, Skechers Glide-Step נשים).
   - 28.11 ערב (כותרות "בלאק פריידיי"): 404948, 404949, 404951–404953 (HyperX Origins 2 65, Razer DeathAdder V3, Razer Kraken Kitty V2, TH Regular Straight, TH צ׳ינו).
+  - 29.11 ערב (כותרות "| סייבר מאנדיי"): 404981–404990 (Columbia Ascender, Razer Huntsman V3 Pro TKL, TH Cable Knit, NB 608 V5, Columbia Voodoo Falls, Razer Basilisk V3 35K, Eddie Bauer CirrusLite, Reebok Nano Gym 1.0, Cardo 45mm, UA Charged Valsetz Zip).
+  - שיטה מהירה: fetch ל-`/s?k=...&rh=p_n_deal_type%3A23566065011` → פרסור; ובדף מוצר (fetch) הטבלה עם "Import Charges" נותנת Price/Shipping/Imp/Total לישראל.
 
 **HT Deals (f=110), העמלה של Ash:**
 - **מה מותר:** קישורי Admitad מלאים וגלויים, בשורה נפרדת: `https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=<aliexpress item url encoded>&subid=he_htmag_<niche>`.
@@ -236,6 +238,8 @@
 - **למדידה:** ב-Admitad ובאתר, ההגעה מהקמפיין נספרת לפי `ref=fb_tweety` (subid1).
 
 **28.11:** קבצי הסרטון נמחקו (סשן זמני). ההפצה נעשתה בשיתוף ה-reel הקיים (EN: /reel/1574146414756692, ES: /reel/1673378377533433) לקבוצות חדשות, עם טקסט אנושי בלי אימוג'ים, וקישור `?ref=fb_tweety` בתגובה. פורסם + תגובה: Ofertas Exclusivas de AliExpress Mexico, Aliexpress España (497067964646544). ממתין: Black Friday Steals & Hot Deals (221739400799965, 55K), Black Friday Deals, Coupons & Freebies (finds01, 35K), The Savvy Shopper (76K). הוסר אוטומטית: Online Shopping Deals & Coupons (112067756147507). הצטרפתי גם ל-Black Friday deals (675773572864856, 64K) — עוד לא פורסם שם. Krazy Deals ו-ALIEXPRESS MEXICO DUDAS דורשות שאלון השתתפות.
+
+**29.11 ערב, קמפיין "Cyber Monday" בקבוצות (ref=fb_cyber):** תמונה 1200x630 שנבנתה ב-PIL מתמונות ה-pins שבריפו (`public/pins/en/*.jpg`, חיתוך 100,180–900,980), EN/ES, הועלתה עם file_upload ל-input הקובץ בדיאלוג. ✅ פורסם + תגובה עם קישור: Telegram business (558171136243757), Best Aliexpress, Aliexpress España, AliExpress Coupons Promo Codes & Deals (aexpresscouponpromocodedeals). ⏳ ממתין (אין תגובה עם קישור — להוסיף אחרי אישור): Aliexpress Big Sale, Shopping Discounts Offers, fanpagemarketingchannel (קישורים בגוף), Ofertas Exclusivas Mexico, Aliexpress products 765449285621800, Ali Express Products 1103338497702224, Ali express products 154163604359086, Cupones Ofertas 851028722952212, Aliexpress Affiliate marketing 1454095598757208 (קישורים בגוף). דולג (פוסט ישן עדיין ממתין): Black Friday deals 675773572864856, quechollazos, telegramgroupslinks2, 1021616217165298, 1311441174474358, 1459024054371123, 2131451090662594, aexpresspromoandcouponcodeglobal, 896896249448143, alioutlet.sale. 1014586198597669 = קבוצת קנייה/מכירה בלי "Write something". **לקח:** ב-29.11 רוב קבוצות האליאקספרס באנגלית עברו לאישור ידני.
 
 ## 6ב. הארון של טליה (27.11)
 
