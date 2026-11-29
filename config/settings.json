@@ -566,6 +566,7 @@
   "site_per_niche_brands": 24,
   "max_price_usd_brands": 600,
   "max_posts_per_day": 10,
+  "telegram_talia_only": "2026-11-29",
   "audio_brands": [
     "FiiO",
     "Zidoo",

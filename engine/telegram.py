@@ -117,6 +117,33 @@ def post_deal(deal: Deal, click_url: str, site_url: str) -> bool:
     return bool(res.get("ok"))
 
 
+def post_talia(item: dict, lang: str, click_url: str, site_url: str, title: str) -> bool:
+    """One 'Talia's Closet' pick (config talia_picks) as a channel post."""
+    token = os.environ.get("TELEGRAM_BOT_TOKEN")
+    chat = os.environ.get(LANGS[lang]["channel_env"])
+    s = LANGS[lang]["strings"]
+    name = item.get(f"name_{lang}") or item.get("name", "")
+    pct = round((1 - item["price_usd"] / item["list_usd"]) * 100) if item.get("list_usd") else 0
+    lines = [f"👗 <b>{html.escape(title)}</b>", "", f"<b>{html.escape(name)}</b>", "",
+             f"{s['now']}: <b>{fmt_price(item['price_usd'], lang)}</b>"
+             + (f"  ({s['was']}: <s>{fmt_price(item['list_usd'], lang)}</s>)" if pct > 0 else "")]
+    if pct > 0:
+        lines.append(f"📉 <b>{pct}%</b> {s['off']}")
+    lines += ["", f"👉 {site_url}", "", f"<i>{html.escape(s['price_note'])}</i>"]
+    rows = [[{"text": f"🛒 {s['go']}", "url": click_url}]]
+    handle = SHARE.get(lang)
+    if handle:
+        from urllib.parse import quote
+        rows.append([{"text": SHARE_LABEL[lang],
+                      "url": f"https://t.me/share/url?url={quote('https://t.me/' + handle)}&text={quote(SHARE_TEXT[lang])}"}])
+    if not token or not chat:
+        print(f"[dry-run:{lang}] talia {name[:50]} -> {click_url}")
+        return True
+    res = _call(token, "sendPhoto", {"chat_id": chat, "photo": item["img"], "caption": "\n".join(lines),
+                                     "parse_mode": "HTML", "reply_markup": json.dumps({"inline_keyboard": rows})})
+    return bool(res.get("ok"))
+
+
 def notify_owner(text: str):
     """Private message to the owner (alerts + weekly report)."""
     token, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_OWNER_CHAT_ID")

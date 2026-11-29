@@ -351,6 +351,33 @@ def main() -> int:
             if not (8 <= hour < 23) and not os.environ.get("PUBLISH_ANYTIME"):
                 print(f"[{lang}] local hour {hour}: night, site only", flush=True)
                 SETTINGS["max_posts_per_run"] = 0
+            # One-off (Ash 29.11): the next run that posts to Telegram sends only "Talia's Closet" picks.
+            # settings.telegram_talia_only = token; a marker in data/ makes it run once per channel.
+            tok = SETTINGS.get("telegram_talia_only")
+            marker = DATA / f"talia_tg_{tok}_{lang}.done"
+            if tok and not marker.exists() and SETTINGS["max_posts_per_run"] > 0 and not only \
+                    and not SETTINGS.get("preview_only"):
+                import urllib.parse
+                from webgen.build import TALIA
+                from .telegram import post_talia
+                picks = [x for x in SETTINGS.get("talia_picks", []) if x.get("live", True)]
+                seen = {r[0] for r in hist.db.execute("SELECT pid FROM posted WHERE lang=? AND pid LIKE 'talia:%'", (lang,))}
+                picks = [x for x in picks if "talia:" + x["id"] not in seen] or picks
+                picks.sort(key=lambda x: x["price_usd"] / x["list_usd"] if x.get("list_usd") else 1)
+                aff = SETTINGS.get("affiliate_base", "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/")
+                n = 0
+                for x in picks[:SETTINGS["max_posts_per_run"]]:
+                    url = aff + "?ulp=" + urllib.parse.quote("https://www.aliexpress.com/item/" + x["id"] + ".html", safe="") \
+                        + f"&subid={lang}_tg_talia"
+                    if post_talia(x, lang, url, f"{base}/{lang}/talia", TALIA[lang]["t"]):
+                        hist.mark_posted("talia:" + x["id"], lang, today)
+                        n += 1
+                        posted_total += 1
+                        time.sleep(3)
+                marker.write_text(f"{today} {n}\n", encoding="utf-8")
+                print(f"[{lang}] Talia-only run: {n} posted, regular deals skipped", flush=True)
+                SETTINGS["max_posts_per_run"] = 0
+                SETTINGS["_daily_left"] = 0
             SETTINGS["_audio_extra_ok"] = SETTINGS["_daily_left"] > 0 \
                 and (8 <= hour < 23 or bool(os.environ.get("PUBLISH_ANYTIME"))) and not only and not SETTINGS.get("preview_only")
             deals, site_only = select_deals(products, lang, hist, today, posted_today, live_on_site)
