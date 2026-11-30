@@ -328,3 +328,9 @@
 ## HT Deals 30.11 (2) — coffee roundup
 - t=405005: "דילים לחובבי קפה מאליאקספרס – 5 דילים עד 69% הנחה, החל מ-5.71$ כולל משלוח". Items: Nespresso drawer 1005006153605935, tamping station 1005012066217487, Basic 2 scale 1005012304390068, mini scale 1005012822124315, Dolce Gusto capsules 1005005505115269. Ends with dealim.net/he/niche/coffee?ref=htmag.
 - Rejected (shipping ≈/> price): manual grinder 1005013478258500, forME2603 1005013055169132, retro espresso 1005013055057838. Not used: French press 1005013613957621, shot cups 1005012873278465, E61 portafilter 1005012845752283.
+
+## Telegram he — the 29.11 jump (checked 30.11 in Channel Statistics)
+- 67 followers (+55). Followers by source 29.11 (UTC): Search 47, URL 1, total 48. 30.11: 0. Earlier days 0–4 per day (URL).
+- Subscriber list (aggregate only): 49/60 Hebrew names, 35 last seen "yesterday", so these are real people, not bots.
+- Our only actions on 29.11 were the htmag posts and the FB EN/ES campaign. TGIL/TeleNavo submissions were 30.11 06:15, after the jump, so they are not the cause. Post 29.11 10:01 (top 5 deals) got 51 views and 52 shares.
+- Views per post on 30.11 are only 3–5 (vs ~50 on 29.11).
