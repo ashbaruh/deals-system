@@ -195,6 +195,7 @@
   - 28.11: נושאים 404936–404945 (Corsair RX120, CK Bubble Lamb, CK Cali Mini, Levi's Low Slim Boot, Levi's 541, TH פשתן, TH רבע רוכסן, Columbia Arcadia II, Crocs LEGO, Skechers Glide-Step נשים).
   - 28.11 ערב (כותרות "בלאק פריידיי"): 404948, 404949, 404951–404953 (HyperX Origins 2 65, Razer DeathAdder V3, Razer Kraken Kitty V2, TH Regular Straight, TH צ׳ינו).
   - 29.11 ערב (כותרות "| סייבר מאנדיי"): 404981–404990 (Columbia Ascender, Razer Huntsman V3 Pro TKL, TH Cable Knit, NB 608 V5, Columbia Voodoo Falls, Razer Basilisk V3 35K, Eddie Bauer CirrusLite, Reebok Nano Gym 1.0, Cardo 45mm, UA Charged Valsetz Zip).
+  - 30.11 (כותרות "| סייבר מאנדיי"): 404998–405002 (Columbia Powder Lite II, Razer Huntsman Mini, NORTIV 8 Snow Boots, Razer Naga V2 HyperSpeed, MAGCOMSEN Corduroy Sherpa).
   - שיטה מהירה: fetch ל-`/s?k=...&rh=p_n_deal_type%3A23566065011` → פרסור; ובדף מוצר (fetch) הטבלה עם "Import Charges" נותנת Price/Shipping/Imp/Total לישראל.
 
 **HT Deals (f=110), העמלה של Ash:**
@@ -205,6 +206,7 @@
 - **פוסטים אחרונים (23.11):** 404805 (אודיו) ו-404806 (UGREEN ו-Baseus).
 - **28.11:** 404947 (רכזת UGREEN 7-in-2, ₪70.88) ו-404950 (עגינה UGREEN 7-in-1, ₪88.19). מחירים בש"ח כפי שמוצגים ב-he.aliexpress. מתחת ל-₪74 בהזמנת Choice יש משלוח ₪7.49.
 - **29.11 ("| סייבר מאנדיי"):** 404991 RK S85 (₪362.22), 404992 BGVP Scale Pro (₪126.46), 404993 AJAZZ AK980MAX V2 (₪290.90), 404994 MHW-3BOMBER (₪124.21). Attack Shark R2 נפסל — לא נשלח לישראל.
+- **30.11:** 404996 הארון של טליה (4 פריטים עם תמונה לכל פריט: מגפוני פרווה 22.80$, ג'קט עור סינטטי 35.47$, מכנסיים מחויטים 21.36$, סט שמלה 17.61$; קישור ל-dealim.net/he/talia.html?ref=htmag). 404997 תזכורת "בלאק פריידיי נגמר ב-3.12" (UGREEN KVM 25.89$, רכזת UGREEN 5-in-1 16.15$, Baseus Stylus Lite 16.85$). סדר בכל פריט: שורת שם, קישור Admitad, ואז [img] — כדי שהקישור הראשון יהיה Admitad. המבצע של אליאקספרס נגמר 3.12 23:59 (CET).
 - **מה עובד:** הנושא "בלאק פריידיי" הביא הכי הרבה צפיות (94), ואחריו סיכומים מבוססי מותג. פרסום בערב.
 
 ---
