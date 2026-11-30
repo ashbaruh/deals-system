@@ -324,3 +324,7 @@
 - **פייסבוק (סרטון טוויטי EN):** הועלה כקובץ (`promo/tweety_en_fb.mp4`) ל-Black Friday deals (675773572864856) ול-Krazy Deals (krazydealsandsteals) — שניהם ממתינים לאישור. גם ממתינים: Black Friday Steals, finds01, Savvy Shopper. לכל פוסט שאושר להוסיף תגובה `https://dealim.net/en/?ref=fb_tweety`.
 - **תעבורה:** 24 שעות עד 28.11 07:50 — 68 ביקורים (34 מפייסבוק, 25 ישיר, 5 אינסטגרם), עמודי טליה מובילים. 28.11 מחצות עד 07:50 — 3 ביקורים.
 - **מה Ash מעדיף:** לבדוק ולאמת לפני שהוא מחליט; לא לקבוע בדיקות מתוזמנות בלי שביקש.
+
+## HT Deals 30.11 (2) — coffee roundup
+- t=405005: "דילים לחובבי קפה מאליאקספרס – 5 דילים עד 69% הנחה, החל מ-5.71$ כולל משלוח". Items: Nespresso drawer 1005006153605935, tamping station 1005012066217487, Basic 2 scale 1005012304390068, mini scale 1005012822124315, Dolce Gusto capsules 1005005505115269. Ends with dealim.net/he/niche/coffee?ref=htmag.
+- Rejected (shipping ≈/> price): manual grinder 1005013478258500, forME2603 1005013055169132, retro espresso 1005013055057838. Not used: French press 1005013613957621, shot cups 1005012873278465, E61 portafilter 1005012845752283.
