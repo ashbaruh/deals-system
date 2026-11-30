@@ -331,6 +331,6 @@
 
 ## Telegram he — the 29.11 jump (checked 30.11 in Channel Statistics)
 - 67 followers (+55). Followers by source 29.11 (UTC): Search 47, URL 1, total 48. 30.11: 0. Earlier days 0–4 per day (URL).
-- Subscriber list (aggregate only): 49/60 Hebrew names, 35 last seen "yesterday", so these are real people, not bots.
+- Subscriber list (aggregate only): 49/60 Hebrew names. CORRECTION: 33 accounts were last seen 29.11 between 16:53 and 17:07 (a 14-minute window) and not since; several share the same avatar photo. This is a fake-account farm, not real people. The 52 shares are probably the same farm.
 - Our only actions on 29.11 were the htmag posts and the FB EN/ES campaign. TGIL/TeleNavo submissions were 30.11 06:15, after the jump, so they are not the cause. Post 29.11 10:01 (top 5 deals) got 51 views and 52 shares.
 - Views per post on 30.11 are only 3–5 (vs ~50 on 29.11).
