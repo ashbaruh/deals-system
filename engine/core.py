@@ -188,6 +188,12 @@ def _row_to_product(row: dict, store: str) -> Product | None:
         return Product(pid=f"joom:{pid}", store="joom", title=title, price_usd=price,
                        old_price_usd=None, url=url, image=image or "",
                        category=_pick(row, "category") or "", ships_to=["ES"])
+    if store == "chicme":                     # ChicMe feed: prices in EUR, ships worldwide
+        rate = LANGS.get("es", {}).get("currency_rate_from_usd") or 0.92
+        price = round(price / rate, 2)
+        return Product(pid=f"chicme:{pid}", store="chicme", title=title, price_usd=price,
+                       old_price_usd=None, url=url, image=image or "",
+                       category=_pick(row, "category") or "", ships_to=["IL", "ES", "US"])
     return Product(
         pid=f"{store}:{pid}", store=store, title=title, price_usd=price,
         old_price_usd=_num(_pick(row, "old_price")), url=url, image=image or "",
@@ -316,7 +322,22 @@ def is_fav_brand(p) -> bool:
     return bool(_FAV_RE.search(p.title))
 
 
+# Stores whose feed has no reference ("old") price: we build our own price history for them.
+HIST_STORES = ("joom", "chicme")
+
 _JOOM_BRAND_RE = None
+
+
+def _chicme_niche(p: Product) -> str:
+    """ChicMe (women's fashion) feed categories are plain names ("Maxi Dresses", "Slippers")."""
+    cat = p.category.lower()
+    if any(x in cat for x in SETTINGS.get("chicme_exclude_categories", [])):
+        return ""
+    if _EXCL_RE.search(p.title):
+        return ""
+    if any(x in cat for x in SETTINGS.get("chicme_shoe_categories", [])):
+        return "shoes"
+    return "fashion"
 
 
 def _joom_niche(p: Product) -> str:
@@ -356,6 +377,8 @@ def assign_niche(p: Product, lang: str) -> str:
         _NICHE_RE[lang] = rules
     if p.store == "joom":
         return _joom_niche(p)
+    if p.store == "chicme":
+        return _chicme_niche(p)
     if _is_brand(p.title):          # genuine brand item: the junk filter below targets no-name listings
         # ...unless a niche asks for brand items too (chargers, dash cams: mostly Ugreen/Baseus/70mai)
         for key, cats, rx, tb in _NICHE_RE[lang]:
@@ -385,28 +408,30 @@ class History:
         """)
 
     def record(self, products: list[Product], day: str):
-        joom = [p for p in products if p.store == "joom"]
-        if joom:
-            # Joom has no "old price": we build our own history. Storing every product every
+        for st in HIST_STORES:
+            own = [p for p in products if p.store == st]
+            if not own:
+                continue
+            # No "old price" in these feeds: we build our own history. Storing every product every
             # day would bloat the database, so only price changes are stored (change points);
             # series() fills in the days between them.
             last = dict(self.db.execute(
-                "SELECT pid, price FROM prices WHERE pid LIKE 'joom:%' AND (pid, day) IN "
-                "(SELECT pid, MAX(day) FROM prices WHERE pid LIKE 'joom:%' GROUP BY pid)").fetchall())
+                f"SELECT pid, price FROM prices WHERE pid LIKE '{st}:%' AND (pid, day) IN "
+                f"(SELECT pid, MAX(day) FROM prices WHERE pid LIKE '{st}:%' GROUP BY pid)").fetchall())
             self.db.executemany("INSERT OR REPLACE INTO prices VALUES(?,?,?)",
-                                [(p.pid, day, p.price_usd) for p in joom
+                                [(p.pid, day, p.price_usd) for p in own
                                  if p.pid not in last or abs(last[p.pid] - p.price_usd) > 0.01 * last[p.pid]])
         self.db.executemany(
             "INSERT OR REPLACE INTO prices VALUES(?,?,?)",
             # Only discounted candidates: the full catalogue (millions of rows a day) would
             # bloat the cached database without ever being used.
             [(p.pid, day, p.price_usd) for p in products
-             if p.store != "joom" and p.old_price_usd and p.price_usd <= p.old_price_usd * 0.75])
+             if p.store not in HIST_STORES and p.old_price_usd and p.price_usd <= p.old_price_usd * 0.75])
         self.db.commit()
 
     def series(self, pid: str, days: int, today: str) -> list[tuple[str, float]]:
         start = (date.fromisoformat(today) - timedelta(days=days)).isoformat()
-        if pid.startswith("joom:"):            # change points -> one value per day
+        if pid.startswith(tuple(f"{x}:" for x in HIST_STORES)):   # change points -> one value per day
             pts = self.db.execute("SELECT day, price FROM prices WHERE pid=? AND day<=? ORDER BY day",
                                   (pid, today)).fetchall()
             if not pts:
@@ -541,7 +566,7 @@ def evaluate(p: Product, lang: str, hist: History, today: str,
     heat = 100 * sum(wt * v for wt, v in parts) / sum(wt for wt, _ in parts)
 
     threshold = s["heat_threshold_bootstrap"] if bootstrap else s["heat_threshold"]
-    if p.store == "joom":
+    if p.store in HIST_STORES:
         # Discounts here are measured against our own 30-day history (no inflated "old price"),
         # so a real 35-50% drop scores lower than AliExpress's list-price discounts.
         threshold = s.get("heat_threshold_joom", threshold)

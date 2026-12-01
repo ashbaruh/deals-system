@@ -127,23 +127,28 @@ def _still_valid(a: dict, lang: str) -> bool:
 
 
 def joom_showcase(products, lang: str, today: str) -> list:
-    """Joom products shown on the Spanish site while their own price history builds up.
-    They carry no discount claim (Joom's feed has no reference price): just the price.
-    Rotates daily, a few per category, and keeps at most `joom_showcase` on the site."""
+    """Products from stores with no reference price (Joom: Spanish site; ChicMe: all sites), shown
+    while their own price history builds up. No discount claim, just the price. Rotates daily,
+    a few per category, and keeps at most `<store>_showcase` of each store on the site."""
+    stores = (["joom"] if lang == "es" else []) + ["chicme"]
+    return [d for st in stores for d in _store_showcase(products, lang, today, st)]
+
+
+def _store_showcase(products, lang: str, today: str, store: str) -> list:
     import hashlib
     from .core import Deal
-    want = SETTINGS.get("joom_showcase", 0)
-    if lang != "es" or not want:
+    want = SETTINGS.get(f"{store}_showcase", 0)
+    if not want:
         return []
     path = DATA / f"deals_{lang}.json"
     live = sum(1 for a in (json.loads(path.read_text(encoding="utf-8")) if path.exists() else [])
-               if a.get("showcase") and not a.get("expired"))
+               if a.get("showcase") and not a.get("expired") and a.get("store", "joom") == store)
     need = max(0, want - live)
     if not need:
         return []
-    per = SETTINGS.get("joom_showcase_per_niche", 3)
-    lo, hi = SETTINGS.get("joom_showcase_price_usd", [8, 90])
-    pool = [p for p in products if p.store == "joom" and p.niche and p.image and lo <= p.price_usd <= hi
+    per = SETTINGS.get(f"{store}_showcase_per_niche", 3)
+    lo, hi = SETTINGS.get(f"{store}_showcase_price_usd", [8, 90])
+    pool = [p for p in products if p.store == store and p.niche and p.image and lo <= p.price_usd <= hi
             and 20 <= len(p.title) <= 140]
     pool.sort(key=lambda p: hashlib.md5(f"{today}{p.pid}".encode()).hexdigest())
     out, cnt = [], {}
@@ -154,7 +159,7 @@ def joom_showcase(products, lang: str, today: str) -> list:
         out.append(Deal(product=p, lang=lang, median_30d=p.price_usd, discount=0.0, heat=40.0, history=[]))
         if len(out) >= need:
             break
-    print(f"[{lang}] joom showcase: +{len(out)} (live {live}, pool {len(pool)})", flush=True)
+    print(f"[{lang}] {store} showcase: +{len(out)} (live {live}, pool {len(pool)})", flush=True)
     return out
 
 
@@ -184,7 +189,7 @@ def update_archive(lang: str, new_deals, products, today: str):
                 live[d["niche"]] -= 1
     for deal in new_deals:
         d = deal.to_dict()
-        if d.get("store") == "joom" and d.get("discount", 0) < 0.05:
+        if d.get("store") in ("joom", "chicme") and d.get("discount", 0) < 0.05:
             d["showcase"] = True
         d["slug"] = slug(d["title"], d["pid"])
         d["day"] = today

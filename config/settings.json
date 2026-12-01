@@ -37,6 +37,9 @@
     },
     "joom": {
       "_default": 0.07
+    },
+    "chicme": {
+      "_default": 0.12
     }
   },
   "weights": {
@@ -1897,5 +1900,33 @@
       "store": "Shop1105625350 Store",
       "live": true
     }
+  ],
+  "chicme_feed_id": 25178,
+  "chicme_exclude_categories": [
+    "bra",
+    "babydoll",
+    "bodystocking",
+    "lingerie",
+    "earring",
+    "belt",
+    "robe",
+    "night dress",
+    "pajama"
+  ],
+  "chicme_shoe_categories": [
+    "slipper",
+    "sneaker",
+    "pump",
+    "sandal",
+    "wedge",
+    "flip flop",
+    "boot",
+    "shoe"
+  ],
+  "chicme_showcase": 12,
+  "chicme_showcase_per_niche": 8,
+  "chicme_showcase_price_usd": [
+    10,
+    70
   ]
 }

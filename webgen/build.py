@@ -238,8 +238,16 @@ def _off(d: dict) -> bool:
     return d.get("discount", 0) >= 0.05
 
 
+STORE_NAMES = {"joom": "Joom", "chicme": "ChicMe"}
+STORE_HE = {"joom": "ג׳ום", "chicme": "ChicMe"}
+
+
+def store_name(d: dict) -> str:
+    return STORE_NAMES.get(d.get("store", ""), "Joom")
+
+
 def _pct_html(d: dict) -> str:
-    return f'<span class="pct"><bdi>-{round(d["discount"] * 100)}%</bdi></span>' if _off(d) else '<span class="pct joom">Joom</span>'
+    return f'<span class="pct"><bdi>-{round(d["discount"] * 100)}%</bdi></span>' if _off(d) else f'<span class="pct joom">{store_name(d)}</span>'
 
 
 def card(d: dict) -> str:
@@ -418,7 +426,7 @@ def row(d: dict) -> str:
 <div><div class="meta"><span class="temp"><bdi>{round(d['heat'])}°</bdi></span><span>{esc(when(d, lang))}</span>{tag}</div>
 <a class="t" href="{href}">{esc(title_of(d))}</a>
 <div class="prices"><span class="price">{money(d['price_usd'], lang)}</span>{f'<span class="was">{money(d["median_30d"], lang)}</span>' if _off(d) else ''}{_pct_html(d)}</div>
-<div class="row-foot"><span class="meta">{ICONS.get(d.get('niche', ''), '')} {esc(niche)} · {esc(u['at'] if d.get('store') != 'joom' else u['at'].replace('AliExpress', 'Joom').replace('אלי אקספרס', 'ג׳ום'))}</span>
+<div class="row-foot"><span class="meta">{ICONS.get(d.get('niche', ''), '')} {esc(niche)} · {esc(u['at'] if d.get('store') not in STORE_NAMES else u['at'].replace('AliExpress', STORE_NAMES[d['store']]).replace('אלי אקספרס', STORE_HE[d['store']]))}</span>
 <a class="go-btn" rel="sponsored nofollow" href="{esc(click_url(d))}">{esc(u['cta'])}</a></div></div></article>"""
 
 
@@ -532,7 +540,8 @@ def build():
                       f'<a href="/{lang}/guide/{GUIDE_SLUG}.html">{esc(GUIDE[lang]["strip_cta"])}</a></div></div>')
 
         jm = [d for d in live if d.get("showcase")][:16]
-        joom_rail = (f'<h2>🟣 {esc({"es": "Novedades en Joom", "en": "New on Joom", "he": "חדש ב-Joom"}[lang])}</h2>'
+        sn = " & ".join(sorted({store_name(d) for d in jm}))
+        joom_rail = (f'<h2>🟣 {esc({"es": "Novedades en ", "en": "New on ", "he": "חדש ב-"}[lang] + sn)}</h2>'
                      f'<div class="hotbar"><div class="rail">{"".join(card(d) for d in jm)}</div></div>') if len(jm) >= 4 else ""
         body = f"""{hot_rail(sorted([d for d in live if not d.get("showcase")], key=rank, reverse=True)[:12], lang)}{talia_rail(lang)}{joom_rail}
 <div class="layout"><section><h1 class="sr" style="font-size:1.3rem;margin:22px 0 4px">{esc(s['latest'])}</h1>{listing(ordered[:80], lang)}</section>{sidebar(lang)}</div>"""
@@ -561,8 +570,8 @@ def build():
                 title = f"{t0} – {plain(d['price_usd'], lang)} (-{pct}%) | {SEO_WORDS[lang][1]}"
                 desc = f"{s['now']} {plain(d['price_usd'], lang)} ({s['was']} {plain(d['median_30d'], lang)}). {c['site_tagline']}."
             else:
-                title = f"{t0} – {plain(d['price_usd'], lang)} | Joom"
-                desc = f"{s['now']} {plain(d['price_usd'], lang)} – Joom. {c['site_tagline']}."
+                title = f"{t0} – {plain(d['price_usd'], lang)} | {store_name(d)}"
+                desc = f"{s['now']} {plain(d['price_usd'], lang)} – {store_name(d)}. {c['site_tagline']}."
             schema = {"@context": "https://schema.org", "@type": "Product", "name": " ".join((d.get("title_local") or d["title"]).split()),
                       "description": desc, "image": d["image"], "offers": {"@type": "Offer",
                       "priceValidUntil": (date.today() + timedelta(days=7)).isoformat(),
@@ -584,7 +593,7 @@ def build():
             b = f"""<article class="deal"><img referrerpolicy="no-referrer" src="{esc(d['image'])}" alt="{esc(d['title'][:80])}">
 <div><h1>{esc(d.get('title_local') or d['title'])}</h1>
 <div><span class="price">{money(d['price_usd'], lang)}</span>{f'<span class="was">{money(d["median_30d"], lang)}</span>' if _off(d) else ''}</div>
-<div class="badges" style="margin:8px 0">{f'<span class="badge off">-{pct}%</span><span class="badge heat">{esc(s["heat"])} {round(d["heat"])}/100</span>' if _off(d) else '<span class="badge">Joom</span>'}</div>
+<div class="badges" style="margin:8px 0">{f'<span class="badge off">-{pct}%</span><span class="badge heat">{esc(s["heat"])} {round(d["heat"])}/100</span>' if _off(d) else f'<span class="badge">{store_name(d)}</span>'}</div>
 <p class="note">{meta}</p>{go}{chart(d.get('history', []), lang)}
 {f'<p class="note">{esc(s["price_note"])}</p>' if _off(d) else ''}</div></article>"""
             # A deal page only exists in its own language: hreflang points to the language homes.
