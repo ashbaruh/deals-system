@@ -1,132 +1,391 @@
 [
  {
-  "pid": "aliexpress:1005012362749076",
-  "store": "aliexpress",
-  "title": "Attack Shark M36HE Magnetic Switch Keyboard 8k 0.1ms Low Latency One-handed Gaming Keyboard Stable Non-disconnect Performance",
-  "price_usd": 57.81,
-  "old_price_usd": 76.07,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005012362749076.html%253Fpdp_npi%253D6%252540dis%252521USD%25252176.07%25252157.81%252521%252521%252521504.14%252521383.15%252521%2525402140d36217959948115061677e0c44%25252112000058180865587%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S45090d81b6044448bcaf138f95338b52I.jpg",
+  "pid": "chicme:8118614196281",
+  "store": "chicme",
+  "title": "Rhinestone Floral Pattern Hollow Out Flip Flops Slippers",
+  "price_usd": 10.87,
+  "old_price_usd": null,
+  "url": "https://rzekl.com/g/gf807z8tar13a2dc498e312b8f391a/?f_id=25178&ulp=https%3A%2F%2Fwww.chicme.com%2Fproducts%2Frhinestone-floral-pattern-hollow-out-flip-flops-slippers%3Futm_source%3Dadmitad%26utm_currency%3DEUR",
+  "image": "https://cdn.shopify.com/s/files/1/0748/9457/3625/files/1x7W2Z4h0z497c5i6S5N1B9P1b.jpg?v=1794451412",
   "rating": null,
   "orders": null,
-  "category": "Computer Peripherals",
-  "niche": "brands",
-  "ships_to": [],
-  "title_local": "Attack Shark M36HE Magnetic Keyboard",
-  "commission": 0.023,
-  "why": "One-handed gaming keyboard with 0.1ms low latency",
+  "category": "Slippers",
+  "niche": "shoes",
+  "ships_to": [
+   "IL",
+   "ES",
+   "US"
+  ],
+  "title_local": "Rhinestone Floral Hollow-Out Flip Flop Slippers",
+  "commission": null,
+  "why": "Add sparkle with a rhinestone floral hollow-out design",
   "lang": "en",
-  "median_30d": 76.07,
-  "discount": 0.24,
-  "heat": 64.8,
+  "median_30d": 10.87,
+  "discount": 0.0,
+  "heat": 40.0,
   "history": [],
-  "slug": "attack-shark-m36he-magnetic-switch-keyboard-8k-0-1ms-low-lat-2362749076",
+  "showcase": true,
+  "slug": "rhinestone-floral-pattern-hollow-out-flip-flops-slippers-8614196281",
   "day": "2026-12-01"
  },
  {
-  "pid": "aliexpress:1005010412845866",
-  "store": "aliexpress",
-  "title": "UGREEN Steam Deck Dock 6-in-1 USB C Docking Station with 4K 60Hz HD-MI Gigabit Ethernet PD 100W Charging Steam Deck Stand",
-  "price_usd": 50.97,
-  "old_price_usd": 67.07,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005010412845866.html%253Fpdp_npi%253D6%252540dis%252521USD%25252167.07%25252150.97%252521%252521%252521444.46%252521337.79%252521%2525402102f1cd17960070467637246e10e4%25252112000052326305085%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S6548eced50ea49c087e2760bc4dfc82bU.jpg",
+  "pid": "chicme:8118614655033",
+  "store": "chicme",
+  "title": "Zebra Stripe Leopard Pattern Toe Post Slippers",
+  "price_usd": 10.87,
+  "old_price_usd": null,
+  "url": "https://rzekl.com/g/gf807z8tar13a2dc498e312b8f391a/?f_id=25178&ulp=https%3A%2F%2Fwww.chicme.com%2Fproducts%2Fzebra-stripe-leopard-pattern-toe-post-slippers%3Futm_source%3Dadmitad%26utm_currency%3DEUR",
+  "image": "https://cdn.shopify.com/s/files/1/0748/9457/3625/files/117m5h868F5s419i6B6o6A0f5R.jpg?v=1765787585",
   "rating": null,
   "orders": null,
-  "category": "Packaging, Printing & Supporting Equipment",
-  "niche": "brands",
+  "category": "Slippers",
+  "niche": "shoes",
+  "ships_to": [
+   "IL",
+   "ES",
+   "US"
+  ],
+  "title_local": "Zebra and Leopard Pattern Toe Post Slippers",
+  "commission": null,
+  "why": "Make a statement with bold animal print toe posts",
+  "lang": "en",
+  "median_30d": 10.87,
+  "discount": 0.0,
+  "heat": 40.0,
+  "history": [],
+  "showcase": true,
+  "slug": "zebra-stripe-leopard-pattern-toe-post-slippers-8614655033",
+  "day": "2026-12-01"
+ },
+ {
+  "pid": "chicme:8118614163513",
+  "store": "chicme",
+  "title": "Floral Pattern Flip Flops Comfortable Casual Summer Beach Slippers",
+  "price_usd": 10.87,
+  "old_price_usd": null,
+  "url": "https://rzekl.com/g/gf807z8tar13a2dc498e312b8f391a/?f_id=25178&ulp=https%3A%2F%2Fwww.chicme.com%2Fproducts%2Ffloral-pattern-flip-flops-comfortable-casual-summer-beach-slippers%3Futm_source%3Dadmitad%26utm_currency%3DEUR",
+  "image": "https://cdn.shopify.com/s/files/1/0748/9457/3625/files/137g2g4u0q407t2f5N0I7d4s8C.jpg?v=1765786275",
+  "rating": null,
+  "orders": null,
+  "category": "Flip Flops",
+  "niche": "shoes",
+  "ships_to": [
+   "IL",
+   "ES",
+   "US"
+  ],
+  "title_local": "Floral Pattern Beach Slippers",
+  "commission": null,
+  "why": "Walk comfortably in casual summer flip flops",
+  "lang": "en",
+  "median_30d": 10.87,
+  "discount": 0.0,
+  "heat": 40.0,
+  "history": [],
+  "showcase": true,
+  "slug": "floral-pattern-flip-flops-comfortable-casual-summer-beach-sl-8614163513",
+  "day": "2026-12-01"
+ },
+ {
+  "pid": "chicme:8121947357241",
+  "store": "chicme",
+  "title": "Eyelet Lace-up Stiletto Heeled Sandals",
+  "price_usd": 20.65,
+  "old_price_usd": null,
+  "url": "https://rzekl.com/g/gf807z8tar13a2dc498e312b8f391a/?f_id=25178&ulp=https%3A%2F%2Fwww.chicme.com%2Fproducts%2Feyelet-lace-up-stiletto-heeled-sandals%3Futm_source%3Dadmitad%26utm_currency%3DEUR",
+  "image": "https://cdn.shopify.com/s/files/1/0748/9457/3625/files/1W7o18111N0c1b4n7M9x2n1R2F.jpg?v=1766049477",
+  "rating": null,
+  "orders": null,
+  "category": "Heeled-Sandals",
+  "niche": "shoes",
+  "ships_to": [
+   "IL",
+   "ES",
+   "US"
+  ],
+  "title_local": "Eyelet Lace-Up Stiletto Heeled Sandals",
+  "commission": null,
+  "why": "Step out in stylish heeled sandals with eyelet details",
+  "lang": "en",
+  "median_30d": 20.65,
+  "discount": 0.0,
+  "heat": 40.0,
+  "history": [],
+  "showcase": true,
+  "slug": "eyelet-lace-up-stiletto-heeled-sandals-1947357241",
+  "day": "2026-12-01"
+ },
+ {
+  "pid": "chicme:8158106484793",
+  "store": "chicme",
+  "title": "2 Pieces Round Sequin Knitted Halter Sleeveless Crop Top and Casual Strechy Waist Wide Leg Knit Pants Set",
+  "price_usd": 35.87,
+  "old_price_usd": null,
+  "url": "https://rzekl.com/g/gf807z8tar13a2dc498e312b8f391a/?f_id=25178&ulp=https%3A%2F%2Fwww.chicme.com%2Fproducts%2F2-pieces-round-sequin-knitted-halter-sleeveless-crop-top-and-casual-strechy-waist-wide-leg-knit-pants-set%3Futm_source%3Dadmitad%26utm_currency%3DEUR",
+  "image": "https://cdn.shopify.com/s/files/1/0748/9457/3625/files/1x7G3s3E892Q5s5W0T6S863e4q.jpg?v=1795143287",
+  "rating": null,
+  "orders": null,
+  "category": "Two-piece Sets",
+  "niche": "fashion",
+  "ships_to": [
+   "IL",
+   "ES",
+   "US"
+  ],
+  "title_local": "Sequin Halter Crop Top and Wide Leg Knit Pants Set",
+  "commission": null,
+  "why": "Shine in a two-piece set with a stretchy waist",
+  "lang": "en",
+  "median_30d": 35.87,
+  "discount": 0.0,
+  "heat": 40.0,
+  "history": [],
+  "showcase": true,
+  "slug": "2-pieces-round-sequin-knitted-halter-sleeveless-crop-top-and-8106484793",
+  "day": "2026-12-01"
+ },
+ {
+  "pid": "chicme:10491277082681",
+  "store": "chicme",
+  "title": "Women's Contrast Binding Boat Neck Long Sleeve Ribbed Slim Fit Top",
+  "price_usd": 14.13,
+  "old_price_usd": null,
+  "url": "https://rzekl.com/g/gf807z8tar13a2dc498e312b8f391a/?f_id=25178&ulp=https%3A%2F%2Fwww.chicme.com%2Fproducts%2Fwomens-contrast-binding-boat-neck-long-sleeve-ribbed-slim-fit-top%3Futm_source%3Dadmitad%26utm_currency%3DEUR",
+  "image": "https://cdn.shopify.com/s/files/1/0748/9457/3625/files/1x7Q9a5r4y108V432D0f8V5s66.jpg?v=1795771533",
+  "rating": null,
+  "orders": null,
+  "category": "T-shirt & Tees",
+  "niche": "fashion",
+  "ships_to": [
+   "IL",
+   "ES",
+   "US"
+  ],
+  "title_local": "Women's Contrast Binding Ribbed Slim Fit Top",
+  "commission": null,
+  "why": "Enjoy a sleek look with a boat neck and long sleeves",
+  "lang": "en",
+  "median_30d": 14.13,
+  "discount": 0.0,
+  "heat": 40.0,
+  "history": [],
+  "showcase": true,
+  "slug": "women-s-contrast-binding-boat-neck-long-sleeve-ribbed-slim-f-1277082681",
+  "day": "2026-12-01"
+ },
+ {
+  "pid": "chicme:10429239328825",
+  "store": "chicme",
+  "title": "Women's Lace Trim V-Neck Bow Accent Ribbed Long Sleeve Slim Fitted Top",
+  "price_usd": 22.83,
+  "old_price_usd": null,
+  "url": "https://rzekl.com/g/gf807z8tar13a2dc498e312b8f391a/?f_id=25178&ulp=https%3A%2F%2Fwww.chicme.com%2Fproducts%2Fwomens-lace-trim-v-neck-bow-accent-ribbed-long-sleeve-slim-fitted-top%3Futm_source%3Dadmitad%26utm_currency%3DEUR",
+  "image": "https://cdn.shopify.com/s/files/1/0748/9457/3625/files/177x9d4y2j18138y0o9Z1t5l59.jpg?v=1794211855",
+  "rating": null,
+  "orders": null,
+  "category": "T-shirt & Tees",
+  "niche": "fashion",
+  "ships_to": [
+   "IL",
+   "ES",
+   "US"
+  ],
+  "title_local": "Women's Lace Trim Ribbed Long Sleeve Slim Top",
+  "commission": null,
+  "why": "Showcase style with a V-neck and bow accent",
+  "lang": "en",
+  "median_30d": 22.83,
+  "discount": 0.0,
+  "heat": 40.0,
+  "history": [],
+  "showcase": true,
+  "slug": "women-s-lace-trim-v-neck-bow-accent-ribbed-long-sleeve-slim--9239328825",
+  "day": "2026-12-01"
+ },
+ {
+  "pid": "chicme:8314980007993",
+  "store": "chicme",
+  "title": "Women's Denim Look Two Piece Set Ruffle Short Sleeve Tie Neck Top and High Waist Shorts Casual Matching Set",
+  "price_usd": 23.91,
+  "old_price_usd": null,
+  "url": "https://rzekl.com/g/gf807z8tar13a2dc498e312b8f391a/?f_id=25178&ulp=https%3A%2F%2Fwww.chicme.com%2Fproducts%2Fwomens-denim-look-two-piece-set-ruffle-short-sleeve-tie-neck-top-and-high-waist-shorts-casual-matching-set%3Futm_source%3Dadmitad%26utm_currency%3DEUR",
+  "image": "https://cdn.shopify.com/s/files/1/0748/9457/3625/files/42e78b1dc0e8d98b74897a7dd81df23e_a82b4755-d9d0-4f2a-b323-6be1a0f1754c.jpg?v=1782464638",
+  "rating": null,
+  "orders": null,
+  "category": "Two-piece Sets",
+  "niche": "fashion",
+  "ships_to": [
+   "IL",
+   "ES",
+   "US"
+  ],
+  "title_local": "Women's Denim Look Ruffle Short Sleeve Outfit Set",
+  "commission": null,
+  "why": "Stay casual with a tie neck top and high waist shorts",
+  "lang": "en",
+  "median_30d": 23.91,
+  "discount": 0.0,
+  "heat": 40.0,
+  "history": [],
+  "showcase": true,
+  "slug": "women-s-denim-look-two-piece-set-ruffle-short-sleeve-tie-nec-4980007993",
+  "day": "2026-12-01"
+ },
+ {
+  "pid": "chicme:10420724301881",
+  "store": "chicme",
+  "title": "Women's Plaid Print Spliced Half Sleeve Bodycon Dress",
+  "price_usd": 25.0,
+  "old_price_usd": null,
+  "url": "https://rzekl.com/g/gf807z8tar13a2dc498e312b8f391a/?f_id=25178&ulp=https%3A%2F%2Fwww.chicme.com%2Fproducts%2Fwomens-plaid-print-spliced-half-sleeve-bodycon-dress%3Futm_source%3Dadmitad%26utm_currency%3DEUR",
+  "image": "https://cdn.shopify.com/s/files/1/0748/9457/3625/files/1C729a308M406n114X2Q1U8a28.jpg?v=1793866713",
+  "rating": null,
+  "orders": null,
+  "category": "Work Dresses",
+  "niche": "fashion",
+  "ships_to": [
+   "IL",
+   "ES",
+   "US"
+  ],
+  "title_local": "Women's Plaid Print Spliced Bodycon Dress",
+  "commission": null,
+  "why": "Flatter your figure with a half sleeve fitted cut",
+  "lang": "en",
+  "median_30d": 25.0,
+  "discount": 0.0,
+  "heat": 40.0,
+  "history": [],
+  "showcase": true,
+  "slug": "women-s-plaid-print-spliced-half-sleeve-bodycon-dress-0724301881",
+  "day": "2026-12-01"
+ },
+ {
+  "pid": "chicme:8322354380857",
+  "store": "chicme",
+  "title": "Women's Leopard Print Poncho Cardigan Contrast Striped Trim Open Front Loose Fit Batwing Sleeve Knit Cape Shawl",
+  "price_usd": 38.04,
+  "old_price_usd": null,
+  "url": "https://rzekl.com/g/gf807z8tar13a2dc498e312b8f391a/?f_id=25178&ulp=https%3A%2F%2Fwww.chicme.com%2Fproducts%2Fwomens-leopard-print-poncho-cardigan-contrast-striped-trim-open-front-loose-fit-batwing-sleeve-knit-cape-shawl%3Futm_source%3Dadmitad%26utm_currency%3DEUR",
+  "image": "https://cdn.shopify.com/s/files/1/0748/9457/3625/files/1D7L8I217e1u9A661K8T5V496V.jpg?v=1783045907",
+  "rating": null,
+  "orders": null,
+  "category": "Sweaters & Cardigans",
+  "niche": "fashion",
+  "ships_to": [
+   "IL",
+   "ES",
+   "US"
+  ],
+  "title_local": "Leopard Print Poncho Cardigan with Batwing Sleeves",
+  "commission": null,
+  "why": "Layer up with an open front and contrast striped trim",
+  "lang": "en",
+  "median_30d": 38.04,
+  "discount": 0.0,
+  "heat": 40.0,
+  "history": [],
+  "showcase": true,
+  "slug": "women-s-leopard-print-poncho-cardigan-contrast-striped-trim--2354380857",
+  "day": "2026-12-01"
+ },
+ {
+  "pid": "chicme:8243580010553",
+  "store": "chicme",
+  "title": "Women's 2-Piece Elegant Set Deep V-Neck Sleeveless Backless Pleated Top and Wide-Leg Pants Formal Outfit",
+  "price_usd": 51.09,
+  "old_price_usd": null,
+  "url": "https://rzekl.com/g/gf807z8tar13a2dc498e312b8f391a/?f_id=25178&ulp=https%3A%2F%2Fwww.chicme.com%2Fproducts%2F2-pieces-outfit-deep-v-neck-sleeveless-ruched-button-front-flap-detail-backless-cinched-waist-top-and-button-decor-seam-front-wide-leg-pants-set%3Futm_source%3Dadmitad%26utm_currency%3DEUR",
+  "image": "https://cdn.shopify.com/s/files/1/0748/9457/3625/files/42e78b1dc0e8d98b74897a7dd81df23e_59daceb0-d8d8-4eee-9579-4caaf1002817.jpg?v=1795486506",
+  "rating": null,
+  "orders": null,
+  "category": "Two-piece Sets",
+  "niche": "fashion",
+  "ships_to": [
+   "IL",
+   "ES",
+   "US"
+  ],
+  "title_local": "Women's Elegant Pleated Top and Wide-Leg Pants Set",
+  "commission": null,
+  "why": "Wear a formal outfit with a deep V-neck and backless cut",
+  "lang": "en",
+  "median_30d": 51.09,
+  "discount": 0.0,
+  "heat": 40.0,
+  "history": [],
+  "showcase": true,
+  "slug": "women-s-2-piece-elegant-set-deep-v-neck-sleeveless-backless--3580010553",
+  "day": "2026-12-01"
+ },
+ {
+  "pid": "chicme:8351656837177",
+  "store": "chicme",
+  "title": "Women's Deep V Neck Rhinestone Top Slim Fit Long Sleeve Ribbed Knit Tee Sparkly Blouse",
+  "price_usd": 21.74,
+  "old_price_usd": null,
+  "url": "https://rzekl.com/g/gf807z8tar13a2dc498e312b8f391a/?f_id=25178&ulp=https%3A%2F%2Fwww.chicme.com%2Fproducts%2Fwomens-deep-v-neck-rhinestone-top-slim-fit-long-sleeve-ribbed-knit-tee-sparkly-blouse%3Futm_source%3Dadmitad%26utm_currency%3DEUR",
+  "image": "https://cdn.shopify.com/s/files/1/0748/9457/3625/files/LZY2194.jpg?v=1795170328",
+  "rating": null,
+  "orders": null,
+  "category": "T-shirt & Tees",
+  "niche": "fashion",
+  "ships_to": [
+   "IL",
+   "ES",
+   "US"
+  ],
+  "title_local": "Women's Deep V-Neck Rhinestone Long Sleeve Top",
+  "commission": null,
+  "why": "Sparkle with a slim fit ribbed knit design",
+  "lang": "en",
+  "median_30d": 21.74,
+  "discount": 0.0,
+  "heat": 40.0,
+  "history": [],
+  "showcase": true,
+  "slug": "women-s-deep-v-neck-rhinestone-top-slim-fit-long-sleeve-ribb-1656837177",
+  "day": "2026-12-01"
+ },
+ {
+  "pid": "aliexpress:1005013618950676",
+  "store": "aliexpress",
+  "title": "Coffee Powder Needle Stirrer Tool Espresso Rotating Distributor Leveler Dispenser For Professional Barista Coffee Maker",
+  "price_usd": 42.16,
+  "old_price_usd": 136.02,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013618950676.html%253Fpdp_npi%253D6%252540dis%252521USD%252521136.02%25252142.16%252521%252521%252521901.40%252521279.43%252521%2525402101611117959936231686611e0d53%25252112000061666466890%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/Sdc24fbc61cf04aeeb027c99892865b54k.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Kitchen,Dining & Bar",
+  "niche": "coffee",
   "ships_to": [],
-  "title_local": "UGREEN Steam Deck 6-in-1 Docking Station",
+  "title_local": "Coffee Powder Needle Stirrer Espresso Distributor",
   "commission": 0.0538,
-  "why": "Delivers 4K 60Hz HDMI, Ethernet, and 100W PD charging",
+  "why": "Improve extraction with a rotating espresso leveler",
   "lang": "en",
-  "median_30d": 67.07,
-  "discount": 0.24,
-  "heat": 64.8,
+  "median_30d": 136.02,
+  "discount": 0.69,
+  "heat": 84.5,
   "history": [
    [
-    "2026-11-10",
-    50.88
-   ]
-  ],
-  "slug": "ugreen-steam-deck-dock-6-in-1-usb-c-docking-station-with-4k--0412845866",
-  "day": "2026-12-01"
- },
- {
-  "pid": "aliexpress:1005010463603886",
-  "store": "aliexpress",
-  "title": "UGREEN Ethernet Switch, 8 Port Gigabit Ethernet Splitter, Plug & Play, Wall Mount & Desktop Network Switch Hub, Unmanaged",
-  "price_usd": 22.92,
-  "old_price_usd": 30.16,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005010463603886.html%253Fpdp_npi%253D6%252540dis%252521USD%25252130.16%25252122.92%252521%252521%252521199.61%252521151.70%252521%2525402140d36117960817741917838e0e2c%25252112000052496726029%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D1&i=5&f_id=50003",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/Sc5c88ea518f64fab9b2aea0d6f769b62Z.jpg",
-  "rating": null,
-  "orders": null,
-  "category": "Packaging, Printing & Supporting Equipment",
-  "niche": "brands",
-  "ships_to": [],
-  "title_local": "UGREEN 8-Port Gigabit Ethernet Switch",
-  "commission": 0.061500000000000006,
-  "why": "Unmanaged desktop and wall-mount network splitter",
-  "lang": "en",
-  "median_30d": 30.16,
-  "discount": 0.2401,
-  "heat": 64.8,
-  "history": [
+    "2026-11-28",
+    42.16
+   ],
    [
-    "2026-11-10",
-    22.84
+    "2026-11-29",
+    42.16
+   ],
+   [
+    "2026-11-30",
+    42.16
+   ],
+   [
+    "2026-12-01",
+    42.16
    ]
   ],
-  "slug": "ugreen-ethernet-switch-8-port-gigabit-ethernet-splitter-plug-0463603886",
-  "day": "2026-12-01"
- },
- {
-  "pid": "aliexpress:1005010413530668",
-  "store": "aliexpress",
-  "title": "UGREEN 3.5mm to RCA Cable 6.6FT RCA Male to Aux Audio Adapter HiFi Sound Headphone Jack Adapter Metal Shell RCA Y Splitter",
-  "price_usd": 11.11,
-  "old_price_usd": 14.62,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005010413530668.html%253Fpdp_npi%253D6%252540dis%252521USD%25252114.62%25252111.11%252521%252521%25252196.78%25252173.55%252521%2525402140f89017960817273084477e11ad%25252112000052327664338%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D1&i=5&f_id=50003",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S37454bbaeb9b43968de1c3972dcc3d24h.jpg",
-  "rating": null,
-  "orders": null,
-  "category": "Packaging, Printing & Supporting Equipment",
-  "niche": "brands",
-  "ships_to": [],
-  "title_local": "UGREEN 3.5mm to RCA Audio Adapter Cable 6.6FT",
-  "commission": 0.061500000000000006,
-  "why": "Connect 3.5mm audio to RCA equipment",
-  "lang": "en",
-  "median_30d": 14.62,
-  "discount": 0.2401,
-  "heat": 64.8,
-  "history": [],
-  "slug": "ugreen-3-5mm-to-rca-cable-6-6ft-rca-male-to-aux-audio-adapte-0413530668",
-  "day": "2026-12-01"
- },
- {
-  "pid": "aliexpress:32611514539",
-  "store": "aliexpress",
-  "title": "Ugreen USB to RS232 COM Port Serial PDA 9 DB9 Pin Cable Adapter Prolific pl2303 for Windows 7 8.1 XP Vista Mac OS USB RS232 COM",
-  "price_usd": 14.24,
-  "old_price_usd": 18.74,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F32611514539.html%253Fpdp_npi%253D6%252540dis%252521USD%25252118.74%25252114.24%252521%252521%25252118.74%25252114.24%252521%2525402140f88817959948551636903e0cc5%25252112000033667462975%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/H8ab90225542d475fb2bad5a17000fa7b7.jpg",
-  "rating": null,
-  "orders": null,
-  "category": "Computer Peripherals",
-  "niche": "brands",
-  "ships_to": [],
-  "title_local": "Ugreen USB to RS232 Serial Adapter Cable",
-  "commission": 0.023,
-  "why": "COM port serial PDA 9 DB9 pin cable adapter",
-  "lang": "en",
-  "median_30d": 18.74,
-  "discount": 0.2401,
-  "heat": 64.8,
-  "history": [],
-  "slug": "ugreen-usb-to-rs232-com-port-serial-pda-9-db9-pin-cable-adap-2611514539",
+  "slug": "coffee-powder-needle-stirrer-tool-espresso-rotating-distribu-3618950676",
   "day": "2026-12-01"
  },
  {
@@ -159,27 +418,27 @@
   "day": "2026-12-01"
  },
  {
-  "pid": "aliexpress:1005010413701481",
+  "pid": "aliexpress:1005010413530668",
   "store": "aliexpress",
-  "title": "UGREEN AV102 3.5mm Female to 2 RCA Male Cable Gold Plated Stereo RCA Auxiliary Audio Adapter Flexible Metal Shell RCA Y Cable",
-  "price_usd": 10.97,
-  "old_price_usd": 14.44,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005010413701481.html%253Fpdp_npi%253D6%252540dis%252521USD%25252114.44%25252110.97%252521%252521%25252195.57%25252172.63%252521%2525402140f89017960817125815326e0f7c%25252112000052327894396%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D1&i=5&f_id=50003",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S3d18f462cafe4683afca55eca6f28db0v.jpg",
+  "title": "UGREEN 3.5mm to RCA Cable 6.6FT RCA Male to Aux Audio Adapter HiFi Sound Headphone Jack Adapter Metal Shell RCA Y Splitter",
+  "price_usd": 11.09,
+  "old_price_usd": 14.6,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005010413530668.html%253Fpdp_npi%253D6%252540dis%252521USD%25252114.60%25252111.09%252521%252521%25252196.78%25252173.55%252521%2525402101611117960071221876736e0fe6%25252112000052327664338%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S37454bbaeb9b43968de1c3972dcc3d24h.jpg",
   "rating": null,
   "orders": null,
   "category": "Packaging, Printing & Supporting Equipment",
   "niche": "brands",
   "ships_to": [],
-  "title_local": "UGREEN AV102 3.5mm to 2 RCA Cable",
-  "commission": 0.061500000000000006,
-  "why": "Gold plated stereo RCA auxiliary audio adapter",
+  "title_local": "UGREEN 3.5mm to RCA Audio Adapter Cable 6.6FT",
+  "commission": 0.0538,
+  "why": "Connect 3.5mm audio to RCA equipment",
   "lang": "en",
-  "median_30d": 14.44,
-  "discount": 0.2403,
+  "median_30d": 14.6,
+  "discount": 0.2404,
   "heat": 64.8,
   "history": [],
-  "slug": "ugreen-av102-3-5mm-female-to-2-rca-male-cable-gold-plated-st-0413701481",
+  "slug": "ugreen-3-5mm-to-rca-cable-6-6ft-rca-male-to-aux-audio-adapte-0413530668",
   "day": "2026-12-01"
  },
  {
@@ -534,6 +793,76 @@
   "day": "2026-12-01"
  },
  {
+  "pid": "aliexpress:1005013712810839",
+  "store": "aliexpress",
+  "title": "FiiO MAGE DSD Decoding, Computer Sound Card, Noise Cancelling Microphone, HiFi & Gaming Dual Mode, 8CH Independent Audio Channel",
+  "price_usd": 30.95,
+  "old_price_usd": 44.21,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013712810839.html%253Fpdp_npi%253D6%252540dis%252521USD%25252144.21%25252130.95%252521%252521%252521292.59%252521204.81%252521%2525400b8ded7b17960887958125991e0ded%25252112000061983180077%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D1&i=5&f_id=50003",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S65b6c7276f9341ba9f1a2ac28b46613cn.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Portable Audio & Video",
+  "niche": "brands",
+  "ships_to": [],
+  "title_local": "FiiO MAGE DSD Decoding HiFi & Gaming Sound Card",
+  "commission": 0.061500000000000006,
+  "why": "Provides noise cancelling microphone and dual mode audio.",
+  "lang": "en",
+  "median_30d": 44.21,
+  "discount": 0.2999,
+  "heat": 66.0,
+  "history": [
+   [
+    "2026-11-30",
+    30.9
+   ],
+   [
+    "2026-12-01",
+    30.95
+   ]
+  ],
+  "slug": "fiio-mage-dsd-decoding-computer-sound-card-noise-cancelling--3712810839",
+  "day": "2026-12-01"
+ },
+ {
+  "pid": "aliexpress:1005013695693902",
+  "store": "aliexpress",
+  "title": "FiiO Snow Sky WIND PRO Retro Semi-Open Wired Headphones, HiFi with Inline Mic & Control, Lightweight Design",
+  "price_usd": 32.56,
+  "old_price_usd": 46.51,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013695693902.html%253Fpdp_npi%253D6%252540dis%252521USD%25252146.51%25252132.56%252521%252521%252521307.80%252521215.46%252521%2525402141315917960888067497372e0d92%25252112000061907761309%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D1&i=5&f_id=50003",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S5f1becade6b94c4da0aaf53a4d8f7d082.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Portable Audio & Video",
+  "niche": "brands",
+  "ships_to": [],
+  "title_local": "FiiO Snow Sky WIND PRO Wired Headphones",
+  "commission": 0.061500000000000006,
+  "why": "Features inline mic and control with a lightweight design.",
+  "lang": "en",
+  "median_30d": 46.51,
+  "discount": 0.2999,
+  "heat": 66.0,
+  "history": [
+   [
+    "2026-11-28",
+    32.52
+   ],
+   [
+    "2026-11-30",
+    32.52
+   ],
+   [
+    "2026-12-01",
+    32.56
+   ]
+  ],
+  "slug": "fiio-snow-sky-wind-pro-retro-semi-open-wired-headphones-hifi-3695693902",
+  "day": "2026-12-01"
+ },
+ {
   "pid": "aliexpress:1005013696025457",
   "store": "aliexpress",
   "title": "New FiiO KA11 Audio Adapter: Type-C To 3.5mm 32-bit/384 KHz USB Adapter Hi-Fi DAC Amplifier, Compatible with Android/iOS/Windows",
@@ -613,6 +942,43 @@
    ]
   ],
   "slug": "ugreen-cm615-revodok-pro-209-9-in-1-usb-c-docking-station-di-3701542272",
+  "day": "2026-12-01"
+ },
+ {
+  "pid": "aliexpress:1005013695693803",
+  "store": "aliexpress",
+  "title": "FiiO NATURE HiFi Wired Over-Ear Headphones, Inline Mic & Control, Dual 3.5mm Detachable Cable, 50mm Dynamic Driver",
+  "price_usd": 64.42,
+  "old_price_usd": 92.03,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013695693803.html%253Fpdp_npi%253D6%252540dis%252521USD%25252192.03%25252164.42%252521%252521%252521609.04%252521426.33%252521%252540210152bd17960888690822785e0e43%25252112000061971254079%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D1&i=5&f_id=50003",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/Sccf38361bd3944da86a5623d2c979c397.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Portable Audio & Video",
+  "niche": "brands",
+  "ships_to": [],
+  "title_local": "FiiO NATURE HiFi Wired Over-Ear Headphones",
+  "commission": 0.061500000000000006,
+  "why": "Listen with 50mm dynamic drivers and an inline mic",
+  "lang": "en",
+  "median_30d": 92.03,
+  "discount": 0.3,
+  "heat": 66.0,
+  "history": [
+   [
+    "2026-11-28",
+    64.33
+   ],
+   [
+    "2026-11-30",
+    64.33
+   ],
+   [
+    "2026-12-01",
+    64.42
+   ]
+  ],
+  "slug": "fiio-nature-hifi-wired-over-ear-headphones-inline-mic-contro-3695693803",
   "day": "2026-12-01"
  },
  {
@@ -1803,6 +2169,35 @@
   "day": "2026-12-01"
  },
  {
+  "pid": "aliexpress:1005013670430929",
+  "store": "aliexpress",
+  "title": "FiiO LL-4.4A High-Quality Audio 4.4mm Balanced Headphone Cable for FT1 FT1 Pro JT1 Dual 3.5mm to 4.4mm 1.5M OFC Copper Hi-Fi",
+  "price_usd": 15.26,
+  "old_price_usd": 31.13,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013670430929.html%253Fpdp_npi%253D6%252540dis%252521USD%25252131.13%25252115.26%252521%252521%252521206.00%252521100.98%252521%2525402140f89017960888408991892e0ef8%25252112000061840832701%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D1&i=5&f_id=50003",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/A28a9c5a4357c4e5585118de524846fffY.png",
+  "rating": null,
+  "orders": null,
+  "category": "Portable Audio & Video",
+  "niche": "brands",
+  "ships_to": [],
+  "title_local": "FiiO LL-4.4A 4.4mm Balanced Headphone Cable 1.5M",
+  "commission": 0.061500000000000006,
+  "why": "Connect headphones with OFC copper hi-fi balanced audio",
+  "lang": "en",
+  "median_30d": 31.13,
+  "discount": 0.5098,
+  "heat": 70.2,
+  "history": [
+   [
+    "2026-12-01",
+    15.26
+   ]
+  ],
+  "slug": "fiio-ll-4-4a-high-quality-audio-4-4mm-balanced-headphone-cab-3670430929",
+  "day": "2026-12-01"
+ },
+ {
   "pid": "aliexpress:1005007626948375",
   "store": "aliexpress",
   "title": "Redragon K556 PRO TKL Wireless RGB Gaming Keyboard 80% 87 Keys BT/2.4Ghz Tri-Mode Hot-Swap Mechanical Keyboard",
@@ -2054,6 +2449,47 @@
    ]
   ],
   "slug": "ajazz-akp03-akp153-programmable-control-panel-mini-keyboard--3680449160",
+  "day": "2026-12-01"
+ },
+ {
+  "pid": "aliexpress:1005004885710468",
+  "store": "aliexpress",
+  "title": "Redragon M656 Gainer Wireless Gaming Mouse 4000 DPI 2.4GHz Gamer Mouse 7 Programmable Buttons 5 DPI Levels Red LED Backlit",
+  "price_usd": 14.96,
+  "old_price_usd": 35.98,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005004885710468.html%253Fpdp_npi%253D6%252540dis%252521USD%25252135.98%25252114.96%252521%252521%25252135.98%25252114.96%252521%2525402101611117960886093256228e0fc4%25252112000030891768235%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D1&i=5&f_id=50003",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S42eb29e501ac41dd9f6693c08865a827R.png",
+  "rating": null,
+  "orders": null,
+  "category": "Computer Peripherals",
+  "niche": "brands",
+  "ships_to": [],
+  "title_local": "Redragon M656 Gainer Wireless Gaming Mouse",
+  "commission": 0.061500000000000006,
+  "why": "4000 DPI with 7 programmable buttons",
+  "lang": "en",
+  "median_30d": 35.98,
+  "discount": 0.5842,
+  "heat": 73.1,
+  "history": [
+   [
+    "2026-11-24",
+    14.96
+   ],
+   [
+    "2026-11-25",
+    14.96
+   ],
+   [
+    "2026-11-30",
+    14.96
+   ],
+   [
+    "2026-12-01",
+    14.96
+   ]
+  ],
+  "slug": "redragon-m656-gainer-wireless-gaming-mouse-4000-dpi-2-4ghz-g-4885710468",
   "day": "2026-12-01"
  },
  {
@@ -2437,6 +2873,35 @@
   "day": "2026-12-01"
  },
  {
+  "pid": "aliexpress:1005013714956133",
+  "store": "aliexpress",
+  "title": "USB Gaming Microphone RGB DSP Noise Reduction Type-C XLR Touch Mute Plug and Play for PC PS5 Streaming Podcast Recording",
+  "price_usd": 31.27,
+  "old_price_usd": 65.16,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013714956133.html%253Fpdp_npi%253D6%252540dis%252521USD%25252165.16%25252131.27%252521%252521%252521431.26%252521207.00%252521%2525402151fce817960888325125980e0f33%25252112000061925223030%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D1&i=5&f_id=50003",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S6f2c139ea8e04af0b4f28c68ca8107ad7.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Portable Audio & Video",
+  "niche": "audio",
+  "ships_to": [],
+  "title_local": "USB Gaming Microphone with RGB and Noise Reduction",
+  "commission": 0.061500000000000006,
+  "why": "Enjoy clear audio with touch mute and plug-and-play setup",
+  "lang": "en",
+  "median_30d": 65.16,
+  "discount": 0.5201,
+  "heat": 68.6,
+  "history": [
+   [
+    "2026-12-01",
+    31.27
+   ]
+  ],
+  "slug": "usb-gaming-microphone-rgb-dsp-noise-reduction-type-c-xlr-tou-3714956133",
+  "day": "2026-12-01"
+ },
+ {
   "pid": "aliexpress:1005013716394142",
   "store": "aliexpress",
   "title": "Touchscreen Portable Monitor 8 Inch 1920x1200 FHD IPS LCD Display Mini PC Sub Monitor USB-C HDMI For Laptop PC Xbox PS4 PS5 Game",
@@ -2564,6 +3029,35 @@
   "day": "2026-12-01"
  },
  {
+  "pid": "aliexpress:1005013716154258",
+  "store": "aliexpress",
+  "title": "Original BTP-C3 USB Wired Gamepad Betop CIYING Game Controller Arcade Fighting Joystick For Android TV PC Computer PS3",
+  "price_usd": 24.33,
+  "old_price_usd": 60.82,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013716154258.html%253Fpdp_npi%253D6%252540dis%252521USD%25252160.82%25252124.33%252521%252521%252521402.52%252521161.01%252521%2525402140d36217960924287961297e0f5a%25252112000061992104564%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D1&i=5&f_id=50003",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S9f2647fe753c4b3bbe0a5d1cf468946cc.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Games & Accessories",
+  "niche": "tech",
+  "ships_to": [],
+  "title_local": "Betop BTP-C3 USB Wired Gamepad Arcade Joystick",
+  "commission": 0.07690000000000001,
+  "why": "Play on Android TV, PC, and PS3 with arcade controls",
+  "lang": "en",
+  "median_30d": 60.82,
+  "discount": 0.6,
+  "heat": 79.3,
+  "history": [
+   [
+    "2026-12-01",
+    24.33
+   ]
+  ],
+  "slug": "original-btp-c3-usb-wired-gamepad-betop-ciying-game-controll-3716154258",
+  "day": "2026-12-01"
+ },
+ {
   "pid": "aliexpress:1005013698588920",
   "store": "aliexpress",
   "title": "UGREEN CM624-95047 SWITCH HDMI 2.1 3 in 1 Out 8K 60Hz 4K 240Hz for Monitor TV Game Console PC",
@@ -2602,6 +3096,136 @@
    ]
   ],
   "slug": "ugreen-cm624-95047-switch-hdmi-2-1-3-in-1-out-8k-60hz-4k-240-3698588920",
+  "day": "2026-12-01"
+ },
+ {
+  "pid": "aliexpress:1005012362749076",
+  "store": "aliexpress",
+  "title": "Attack Shark M36HE Magnetic Switch Keyboard 8k 0.1ms Low Latency One-handed Gaming Keyboard Stable Non-disconnect Performance",
+  "price_usd": 57.81,
+  "old_price_usd": 76.07,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005012362749076.html%253Fpdp_npi%253D6%252540dis%252521USD%25252176.07%25252157.81%252521%252521%252521504.14%252521383.15%252521%2525402140d36217959948115061677e0c44%25252112000058180865587%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S45090d81b6044448bcaf138f95338b52I.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Computer Peripherals",
+  "niche": "brands",
+  "ships_to": [],
+  "title_local": "Attack Shark M36HE Magnetic Keyboard",
+  "commission": 0.023,
+  "why": "One-handed gaming keyboard with 0.1ms low latency",
+  "lang": "en",
+  "median_30d": 76.07,
+  "discount": 0.24,
+  "heat": 64.8,
+  "history": [],
+  "slug": "attack-shark-m36he-magnetic-switch-keyboard-8k-0-1ms-low-lat-2362749076",
+  "day": "2026-12-01"
+ },
+ {
+  "pid": "aliexpress:1005010412845866",
+  "store": "aliexpress",
+  "title": "UGREEN Steam Deck Dock 6-in-1 USB C Docking Station with 4K 60Hz HD-MI Gigabit Ethernet PD 100W Charging Steam Deck Stand",
+  "price_usd": 50.97,
+  "old_price_usd": 67.07,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005010412845866.html%253Fpdp_npi%253D6%252540dis%252521USD%25252167.07%25252150.97%252521%252521%252521444.46%252521337.79%252521%2525402102f1cd17960070467637246e10e4%25252112000052326305085%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S6548eced50ea49c087e2760bc4dfc82bU.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Packaging, Printing & Supporting Equipment",
+  "niche": "brands",
+  "ships_to": [],
+  "title_local": "UGREEN Steam Deck 6-in-1 Docking Station",
+  "commission": 0.0538,
+  "why": "Delivers 4K 60Hz HDMI, Ethernet, and 100W PD charging",
+  "lang": "en",
+  "median_30d": 67.07,
+  "discount": 0.24,
+  "heat": 64.8,
+  "history": [
+   [
+    "2026-11-10",
+    50.88
+   ]
+  ],
+  "slug": "ugreen-steam-deck-dock-6-in-1-usb-c-docking-station-with-4k--0412845866",
+  "day": "2026-12-01"
+ },
+ {
+  "pid": "aliexpress:1005010463603886",
+  "store": "aliexpress",
+  "title": "UGREEN Ethernet Switch, 8 Port Gigabit Ethernet Splitter, Plug & Play, Wall Mount & Desktop Network Switch Hub, Unmanaged",
+  "price_usd": 22.92,
+  "old_price_usd": 30.16,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005010463603886.html%253Fpdp_npi%253D6%252540dis%252521USD%25252130.16%25252122.92%252521%252521%252521199.61%252521151.70%252521%2525402140d36117960817741917838e0e2c%25252112000052496726029%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D1&i=5&f_id=50003",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/Sc5c88ea518f64fab9b2aea0d6f769b62Z.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Packaging, Printing & Supporting Equipment",
+  "niche": "brands",
+  "ships_to": [],
+  "title_local": "UGREEN 8-Port Gigabit Ethernet Switch",
+  "commission": 0.061500000000000006,
+  "why": "Unmanaged desktop and wall-mount network splitter",
+  "lang": "en",
+  "median_30d": 30.16,
+  "discount": 0.2401,
+  "heat": 64.8,
+  "history": [
+   [
+    "2026-11-10",
+    22.84
+   ]
+  ],
+  "slug": "ugreen-ethernet-switch-8-port-gigabit-ethernet-splitter-plug-0463603886",
+  "day": "2026-12-01"
+ },
+ {
+  "pid": "aliexpress:32611514539",
+  "store": "aliexpress",
+  "title": "Ugreen USB to RS232 COM Port Serial PDA 9 DB9 Pin Cable Adapter Prolific pl2303 for Windows 7 8.1 XP Vista Mac OS USB RS232 COM",
+  "price_usd": 14.24,
+  "old_price_usd": 18.74,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F32611514539.html%253Fpdp_npi%253D6%252540dis%252521USD%25252118.74%25252114.24%252521%252521%25252118.74%25252114.24%252521%2525402140f88817959948551636903e0cc5%25252112000033667462975%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/H8ab90225542d475fb2bad5a17000fa7b7.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Computer Peripherals",
+  "niche": "brands",
+  "ships_to": [],
+  "title_local": "Ugreen USB to RS232 Serial Adapter Cable",
+  "commission": 0.023,
+  "why": "COM port serial PDA 9 DB9 pin cable adapter",
+  "lang": "en",
+  "median_30d": 18.74,
+  "discount": 0.2401,
+  "heat": 64.8,
+  "history": [],
+  "slug": "ugreen-usb-to-rs232-com-port-serial-pda-9-db9-pin-cable-adap-2611514539",
+  "day": "2026-12-01"
+ },
+ {
+  "pid": "aliexpress:1005010413701481",
+  "store": "aliexpress",
+  "title": "UGREEN AV102 3.5mm Female to 2 RCA Male Cable Gold Plated Stereo RCA Auxiliary Audio Adapter Flexible Metal Shell RCA Y Cable",
+  "price_usd": 10.97,
+  "old_price_usd": 14.44,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005010413701481.html%253Fpdp_npi%253D6%252540dis%252521USD%25252114.44%25252110.97%252521%252521%25252195.57%25252172.63%252521%2525402140f89017960817125815326e0f7c%25252112000052327894396%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D1&i=5&f_id=50003",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S3d18f462cafe4683afca55eca6f28db0v.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Packaging, Printing & Supporting Equipment",
+  "niche": "brands",
+  "ships_to": [],
+  "title_local": "UGREEN AV102 3.5mm to 2 RCA Cable",
+  "commission": 0.061500000000000006,
+  "why": "Gold plated stereo RCA auxiliary audio adapter",
+  "lang": "en",
+  "median_30d": 14.44,
+  "discount": 0.2403,
+  "heat": 64.8,
+  "history": [],
+  "slug": "ugreen-av102-3-5mm-female-to-2-rca-male-cable-gold-plated-st-0413701481",
   "day": "2026-12-01"
  },
  {
@@ -4001,105 +4625,6 @@
    ]
   ],
   "slug": "room-fragrance-diffuser-wall-mounted-hotel-air-freshener-blu-7885560246",
-  "day": "2026-11-30"
- },
- {
-  "pid": "aliexpress:1005013695693902",
-  "store": "aliexpress",
-  "title": "FiiO Snow Sky WIND PRO Retro Semi-Open Wired Headphones, HiFi with Inline Mic & Control, Lightweight Design",
-  "price_usd": 32.52,
-  "old_price_usd": 46.45,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013695693902.html%253Fpdp_npi%253D6%252540dis%252521USD%25252146.45%25252132.52%252521%252521%252521307.80%252521215.46%252521%252540214114e317960023136837445e0e44%25252112000061907761309%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D1&i=5&f_id=50003",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S5f1becade6b94c4da0aaf53a4d8f7d082.jpg",
-  "rating": null,
-  "orders": null,
-  "category": "Portable Audio & Video",
-  "niche": "brands",
-  "ships_to": [],
-  "title_local": "FiiO Snow Sky WIND PRO Wired Headphones",
-  "commission": 0.061500000000000006,
-  "why": "Features inline mic and control with a lightweight design.",
-  "lang": "en",
-  "median_30d": 46.45,
-  "discount": 0.2999,
-  "heat": 66.0,
-  "history": [
-   [
-    "2026-11-28",
-    32.52
-   ],
-   [
-    "2026-11-30",
-    32.52
-   ]
-  ],
-  "slug": "fiio-snow-sky-wind-pro-retro-semi-open-wired-headphones-hifi-3695693902",
-  "day": "2026-11-30"
- },
- {
-  "pid": "aliexpress:1005013712810839",
-  "store": "aliexpress",
-  "title": "FiiO MAGE DSD Decoding, Computer Sound Card, Noise Cancelling Microphone, HiFi & Gaming Dual Mode, 8CH Independent Audio Channel",
-  "price_usd": 30.9,
-  "old_price_usd": 44.15,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013712810839.html%253Fpdp_npi%253D6%252540dis%252521USD%25252144.15%25252130.90%252521%252521%252521292.59%252521204.81%252521%25254021013cc617960023051302011e1094%25252112000061983180077%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D1&i=5&f_id=50003",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S65b6c7276f9341ba9f1a2ac28b46613cn.jpg",
-  "rating": null,
-  "orders": null,
-  "category": "Portable Audio & Video",
-  "niche": "brands",
-  "ships_to": [],
-  "title_local": "FiiO MAGE DSD Decoding HiFi & Gaming Sound Card",
-  "commission": 0.061500000000000006,
-  "why": "Provides noise cancelling microphone and dual mode audio.",
-  "lang": "en",
-  "median_30d": 44.15,
-  "discount": 0.3001,
-  "heat": 66.0,
-  "history": [
-   [
-    "2026-11-30",
-    30.9
-   ]
-  ],
-  "slug": "fiio-mage-dsd-decoding-computer-sound-card-noise-cancelling--3712810839",
-  "day": "2026-11-30"
- },
- {
-  "pid": "aliexpress:1005004885710468",
-  "store": "aliexpress",
-  "title": "Redragon M656 Gainer Wireless Gaming Mouse 4000 DPI 2.4GHz Gamer Mouse 7 Programmable Buttons 5 DPI Levels Red LED Backlit",
-  "price_usd": 14.96,
-  "old_price_usd": 35.98,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005004885710468.html%253Fpdp_npi%253D6%252540dis%252521USD%25252135.98%25252114.96%252521%252521%25252135.98%25252114.96%252521%2525402140da8b17960020794911657e0d2e%25252112000030891768235%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D1&i=5&f_id=50003",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S42eb29e501ac41dd9f6693c08865a827R.png",
-  "rating": null,
-  "orders": null,
-  "category": "Computer Peripherals",
-  "niche": "brands",
-  "ships_to": [],
-  "title_local": "Redragon M656 Gainer Wireless Gaming Mouse",
-  "commission": 0.061500000000000006,
-  "why": "4000 DPI with 7 programmable buttons",
-  "lang": "en",
-  "median_30d": 35.98,
-  "discount": 0.5842,
-  "heat": 73.1,
-  "history": [
-   [
-    "2026-11-24",
-    14.96
-   ],
-   [
-    "2026-11-25",
-    14.96
-   ],
-   [
-    "2026-11-30",
-    14.96
-   ]
-  ],
-  "slug": "redragon-m656-gainer-wireless-gaming-mouse-4000-dpi-2-4ghz-g-4885710468",
   "day": "2026-11-30"
  },
  {
@@ -8045,43 +8570,6 @@
   "day": "2026-11-28"
  },
  {
-  "pid": "aliexpress:1005013678942008",
-  "store": "aliexpress",
-  "title": "Fishing Net Fish Landing Net With Foldable Pole Handle And Nylon Mesh Fish Catching Or Releasing Triangular Fish Landing Net",
-  "price_usd": 19.04,
-  "old_price_usd": 54.4,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013678942008.html%253Fpdp_npi%253D6%252540dis%252521USD%25252154.40%25252119.04%252521%252521%252521360.76%252521126.27%252521%2525402151fca717957444054293642e0ee9%25252112000061869606252%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D1&i=5&f_id=50003",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S36a201dc85f747d984b9bc8c48cafd3eG.jpg",
-  "rating": null,
-  "orders": null,
-  "category": "Fishing",
-  "niche": "sports",
-  "ships_to": [],
-  "title_local": "Triangular Fish Landing Net with Foldable Pole Handle",
-  "commission": 0.1092,
-  "why": "Foldable handle and nylon mesh for catching or releasing fish",
-  "lang": "en",
-  "median_30d": 54.4,
-  "discount": 0.65,
-  "heat": 89.6,
-  "history": [
-   [
-    "2026-11-25",
-    19.06
-   ],
-   [
-    "2026-11-27",
-    19.04
-   ],
-   [
-    "2026-11-28",
-    19.04
-   ]
-  ],
-  "slug": "fishing-net-fish-landing-net-with-foldable-pole-handle-and-n-3678942008",
-  "day": "2026-11-28"
- },
- {
   "pid": "aliexpress:1005013673104117",
   "store": "aliexpress",
   "title": "1Pc Suction Cup Slipper Holder, Wall Mount for Bathroom Shower, Available in Black White",
@@ -9086,51 +9574,6 @@
    ]
   ],
   "slug": "10x-lip1078-2650mah-li-polymer-rechargeable-battery-for-sony-3642094391",
-  "day": "2026-11-27"
- },
- {
-  "pid": "aliexpress:1005013560280035",
-  "store": "aliexpress",
-  "title": "IBasso Jr. Klee Kiseki In Ear 0.78 2Pins 3.5mm and 4.4mm Interface Li-Mg Alloy Diaphragm Stainless Steel HIFI Music Earphones",
-  "price_usd": 80.04,
-  "old_price_usd": 167.59,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013560280035.html%253Fpdp_npi%253D6%252540dis%252521USD%252521167.59%25252180.04%252521%252521%2525211111.37%252521530.76%252521%2525400b8ded7b17957425930747287e0ef5%25252112000061433815094%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D1&i=5&f_id=50003",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/Sb1e148992b804aa38e469fcf06afe8f4l.jpg",
-  "rating": null,
-  "orders": null,
-  "category": "Portable Audio & Video",
-  "niche": "audio",
-  "ships_to": [],
-  "title_local": "IBasso Jr. Klee Kiseki In-Ear HIFI Earphones",
-  "commission": 0.061500000000000006,
-  "why": "Delivers HIFI music with dual interface options",
-  "lang": "en",
-  "median_30d": 167.59,
-  "discount": 0.5224,
-  "heat": 70.1,
-  "history": [
-   [
-    "2026-11-13",
-    80.73
-   ],
-   [
-    "2026-11-14",
-    80.73
-   ],
-   [
-    "2026-11-25",
-    80.1
-   ],
-   [
-    "2026-11-26",
-    80.15
-   ],
-   [
-    "2026-11-27",
-    80.04
-   ]
-  ],
-  "slug": "ibasso-jr-klee-kiseki-in-ear-0-78-2pins-3-5mm-and-4-4mm-inte-3560280035",
   "day": "2026-11-27"
  },
  {
@@ -12353,51 +12796,6 @@
    ]
   ],
   "slug": "custom-car-floor-mats-fit-for-zeekr-7x-2024-2025-2026-2027-2-2659021985",
-  "day": "2026-11-24"
- },
- {
-  "pid": "aliexpress:1005012336524066",
-  "store": "aliexpress",
-  "title": "12V 24V DC Self-Priming Slurry Pump Marine Toilet Waste Water Transfer  Portable Sewage Discharge  For RV Boat Sanitary System",
-  "price_usd": 88.85,
-  "old_price_usd": 246.81,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005012336524066.html%253Fpdp_npi%253D6%252540dis%252521USD%252521246.81%25252188.85%252521%252521%2525211639.94%252521590.38%252521%252540210152bd17954727652772397e0f29%25252112000058125246572%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D1&i=5&f_id=50003",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/Sbb53ede0de1f4b6795ed0d285c04ed72B.jpg",
-  "rating": null,
-  "orders": null,
-  "category": "Home Decor",
-  "niche": "home",
-  "ships_to": [],
-  "title_local": "",
-  "commission": 0.09230000000000001,
-  "why": "",
-  "lang": "en",
-  "median_30d": 246.81,
-  "discount": 0.64,
-  "heat": 88.6,
-  "history": [
-   [
-    "2026-11-15",
-    89.03
-   ],
-   [
-    "2026-11-16",
-    89.03
-   ],
-   [
-    "2026-11-17",
-    88.97
-   ],
-   [
-    "2026-11-18",
-    88.97
-   ],
-   [
-    "2026-11-24",
-    88.85
-   ]
-  ],
-  "slug": "12v-24v-dc-self-priming-slurry-pump-marine-toilet-waste-wate-2336524066",
   "day": "2026-11-24"
  },
  {
@@ -17572,6 +17970,136 @@
   "day": "2026-11-10"
  },
  {
+  "pid": "aliexpress:1005013678942008",
+  "store": "aliexpress",
+  "title": "Fishing Net Fish Landing Net With Foldable Pole Handle And Nylon Mesh Fish Catching Or Releasing Triangular Fish Landing Net",
+  "price_usd": 19.04,
+  "old_price_usd": 54.4,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013678942008.html%253Fpdp_npi%253D6%252540dis%252521USD%25252154.40%25252119.04%252521%252521%252521360.76%252521126.27%252521%2525402151fca717957444054293642e0ee9%25252112000061869606252%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D1&i=5&f_id=50003",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S36a201dc85f747d984b9bc8c48cafd3eG.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Fishing",
+  "niche": "sports",
+  "ships_to": [],
+  "title_local": "Triangular Fish Landing Net with Foldable Pole Handle",
+  "commission": 0.1092,
+  "why": "Foldable handle and nylon mesh for catching or releasing fish",
+  "lang": "en",
+  "median_30d": 54.4,
+  "discount": 0.65,
+  "heat": 89.6,
+  "history": [
+   [
+    "2026-11-25",
+    19.06
+   ],
+   [
+    "2026-11-27",
+    19.04
+   ],
+   [
+    "2026-11-28",
+    19.04
+   ]
+  ],
+  "slug": "fishing-net-fish-landing-net-with-foldable-pole-handle-and-n-3678942008",
+  "day": "2026-11-28",
+  "expired": true
+ },
+ {
+  "pid": "aliexpress:1005013560280035",
+  "store": "aliexpress",
+  "title": "IBasso Jr. Klee Kiseki In Ear 0.78 2Pins 3.5mm and 4.4mm Interface Li-Mg Alloy Diaphragm Stainless Steel HIFI Music Earphones",
+  "price_usd": 80.04,
+  "old_price_usd": 167.59,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013560280035.html%253Fpdp_npi%253D6%252540dis%252521USD%252521167.59%25252180.04%252521%252521%2525211111.37%252521530.76%252521%2525400b8ded7b17957425930747287e0ef5%25252112000061433815094%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D1&i=5&f_id=50003",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/Sb1e148992b804aa38e469fcf06afe8f4l.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Portable Audio & Video",
+  "niche": "audio",
+  "ships_to": [],
+  "title_local": "IBasso Jr. Klee Kiseki In-Ear HIFI Earphones",
+  "commission": 0.061500000000000006,
+  "why": "Delivers HIFI music with dual interface options",
+  "lang": "en",
+  "median_30d": 167.59,
+  "discount": 0.5224,
+  "heat": 70.1,
+  "history": [
+   [
+    "2026-11-13",
+    80.73
+   ],
+   [
+    "2026-11-14",
+    80.73
+   ],
+   [
+    "2026-11-25",
+    80.1
+   ],
+   [
+    "2026-11-26",
+    80.15
+   ],
+   [
+    "2026-11-27",
+    80.04
+   ]
+  ],
+  "slug": "ibasso-jr-klee-kiseki-in-ear-0-78-2pins-3-5mm-and-4-4mm-inte-3560280035",
+  "day": "2026-11-27",
+  "expired": true
+ },
+ {
+  "pid": "aliexpress:1005012336524066",
+  "store": "aliexpress",
+  "title": "12V 24V DC Self-Priming Slurry Pump Marine Toilet Waste Water Transfer  Portable Sewage Discharge  For RV Boat Sanitary System",
+  "price_usd": 88.85,
+  "old_price_usd": 246.81,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005012336524066.html%253Fpdp_npi%253D6%252540dis%252521USD%252521246.81%25252188.85%252521%252521%2525211639.94%252521590.38%252521%252540210152bd17954727652772397e0f29%25252112000058125246572%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D1&i=5&f_id=50003",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/Sbb53ede0de1f4b6795ed0d285c04ed72B.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Home Decor",
+  "niche": "home",
+  "ships_to": [],
+  "title_local": "",
+  "commission": 0.09230000000000001,
+  "why": "",
+  "lang": "en",
+  "median_30d": 246.81,
+  "discount": 0.64,
+  "heat": 88.6,
+  "history": [
+   [
+    "2026-11-15",
+    89.03
+   ],
+   [
+    "2026-11-16",
+    89.03
+   ],
+   [
+    "2026-11-17",
+    88.97
+   ],
+   [
+    "2026-11-18",
+    88.97
+   ],
+   [
+    "2026-11-24",
+    88.85
+   ]
+  ],
+  "slug": "12v-24v-dc-self-priming-slurry-pump-marine-toilet-waste-wate-2336524066",
+  "day": "2026-11-24",
+  "expired": true
+ },
+ {
   "pid": "aliexpress:1005012649957634",
   "store": "aliexpress",
   "title": "UGREEN USB C HUB 9-in-1 Dual HDMI 4K60Hz Display USB3.0 Type-C&USB-A Data Ports PD100W for Windows Laptop HP Dell Lenovo Samsung",
@@ -18534,756 +19062,6 @@
   ],
   "slug": "ugreen-cm636-85623-hub-usb-3-0-4-port-0-25m-aluminum-splitte-3626244480",
   "day": "2026-11-24",
-  "expired": true
- },
- {
-  "pid": "aliexpress:1005006619410179",
-  "store": "aliexpress",
-  "title": "UGREEN Dual HDMI USB HUB 8K HDMI Adapter 10 in 1 Splitter with RJ45 USB 3.0 PD 100W Dock for MacBook Pro Air M2 M1 USB C HUB",
-  "price_usd": 15.29,
-  "old_price_usd": 24.27,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005006619410179.html%253Fpdp_npi%253D6%252540dis%252521USD%25252124.27%25252115.29%252521%252521%25252124.27%25252115.29%252521%2525402151fca717953037983516086e1012%25252112000037840124986%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S7fbc1b31ac7445ac87733caf30b88c01O.jpg",
-  "rating": null,
-  "orders": null,
-  "category": "Computer Peripherals",
-  "niche": "brands",
-  "ships_to": [],
-  "title_local": "UGREEN 10-in-1 Dual HDMI USB-C Hub 8K Adapter",
-  "commission": 0.023,
-  "why": "Expands connectivity with dual HDMI and 100W power",
-  "lang": "en",
-  "median_30d": 24.27,
-  "discount": 0.37,
-  "heat": 67.4,
-  "history": [
-   [
-    "2026-11-12",
-    15.29
-   ],
-   [
-    "2026-11-16",
-    15.29
-   ],
-   [
-    "2026-11-17",
-    15.29
-   ],
-   [
-    "2026-11-18",
-    15.29
-   ],
-   [
-    "2026-11-20",
-    15.29
-   ],
-   [
-    "2026-11-21",
-    15.29
-   ],
-   [
-    "2026-11-22",
-    15.29
-   ]
-  ],
-  "slug": "ugreen-dual-hdmi-usb-hub-8k-hdmi-adapter-10-in-1-splitter-wi-6619410179",
-  "day": "2026-11-22",
-  "expired": true
- },
- {
-  "pid": "aliexpress:1005012876518307",
-  "store": "aliexpress",
-  "title": "UGREEN Thunderbolt 5 Docking Station Triple 4K144Hz 3xTBT5 Port 120Gbps  DP2.1 Dual/Single 8K@60Hz 140W Power GigabitRJ45 SD/TF",
-  "price_usd": 266.55,
-  "old_price_usd": 466.65,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005012876518307.html%253Fpdp_npi%253D6%252540dis%252521USD%252521466.65%252521266.55%252521%252521%252521466.65%252521266.55%252521%2525402140f88817956494814748412e10a4%25252112000059617112004%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/Sd9f840c33e56436d93370de6e2d129b3Q.jpg",
-  "rating": null,
-  "orders": null,
-  "category": "Computer Peripherals",
-  "niche": "brands",
-  "ships_to": [],
-  "title_local": "UGREEN Thunderbolt 5 Docking Station Triple 4K144Hz",
-  "commission": 0.023,
-  "why": "Supports triple 4K displays and ultra-fast 120Gbps data",
-  "lang": "en",
-  "median_30d": 466.65,
-  "discount": 0.4288,
-  "heat": 68.6,
-  "history": [
-   [
-    "2026-11-20",
-    279.99
-   ],
-   [
-    "2026-11-21",
-    279.99
-   ],
-   [
-    "2026-11-22",
-    266.83
-   ],
-   [
-    "2026-11-23",
-    266.83
-   ],
-   [
-    "2026-11-24",
-    267.11
-   ],
-   [
-    "2026-11-25",
-    267.11
-   ],
-   [
-    "2026-11-26",
-    266.55
-   ]
-  ],
-  "slug": "ugreen-thunderbolt-5-docking-station-triple-4k144hz-3xtbt5-p-2876518307",
-  "day": "2026-11-26",
-  "expired": true
- },
- {
-  "pid": "aliexpress:1005013693682087",
-  "store": "aliexpress",
-  "title": "GM999 M.2 NVMe SSD 4TB 2TB 1TB 500GB M2 SSD Disk M.2 PCIe4.0 2280 Internal Solid State Drive for PS5 Laptop Desktop",
-  "price_usd": 72.87,
-  "old_price_usd": 211.53,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013693682087.html%253Fpdp_npi%253D6%252540dis%252521USD%252521211.53%25252172.87%252521%252521%2525211400.86%252521482.60%252521%2525402151fd3a17956487431994953e0f9f%25252112000061925092835%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S667933b2455d49cda9964339d7b9a66by.jpg",
-  "rating": null,
-  "orders": null,
-  "category": "Storage Device",
-  "niche": "tech",
-  "ships_to": [],
-  "title_local": "GM999 M.2 NVMe SSD 4TB M.2 PCIe4.0 2280 Drive",
-  "commission": 0.023,
-  "why": "Provides internal solid state drive storage",
-  "lang": "en",
-  "median_30d": 211.53,
-  "discount": 0.6555,
-  "heat": 68.1,
-  "history": [
-   [
-    "2026-11-26",
-    72.87
-   ]
-  ],
-  "slug": "gm999-m-2-nvme-ssd-4tb-2tb-1tb-500gb-m2-ssd-disk-m-2-pcie4-0-3693682087",
-  "day": "2026-11-26",
-  "expired": true
- },
- {
-  "pid": "aliexpress:1005013683450954",
-  "store": "aliexpress",
-  "title": "UGREEN UG505-95579 CAPTURE CARD Dual HDMI 4K 60Hz Dual Screen Video Recorder for PC Live Stream",
-  "price_usd": 144.6,
-  "old_price_usd": 219.09,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013683450954.html%253Fpdp_npi%253D6%252540dis%252521USD%252521219.09%252521144.60%252521%252521%2525211450.92%252521957.61%252521%2525402140d36117956502360023228e0ee3%25252112000061887506559%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/Se38ac02b4dd54bf8874b75f4645612eav.jpg",
-  "rating": null,
-  "orders": null,
-  "category": "Laptop Parts & Accessories",
-  "niche": "brands",
-  "ships_to": [],
-  "title_local": "UGREEN UG505-95579 Dual HDMI 4K Capture Card",
-  "commission": 0.0538,
-  "why": "Dual HDMI 4K 60Hz video recorder for PC live streaming",
-  "lang": "en",
-  "median_30d": 219.09,
-  "discount": 0.34,
-  "heat": 66.8,
-  "history": [
-   [
-    "2026-11-26",
-    144.6
-   ]
-  ],
-  "slug": "ugreen-ug505-95579-capture-card-dual-hdmi-4k-60hz-dual-scree-3683450954",
-  "day": "2026-11-26",
-  "expired": true
- },
- {
-  "pid": "aliexpress:1005013670585732",
-  "store": "aliexpress",
-  "title": "UGREEN UG505-95579 CAPTURE CARD Dual HDMI 4K 60Hz Dual Screen Video Recorder for PC Live Stream",
-  "price_usd": 144.12,
-  "old_price_usd": 218.36,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013670585732.html%253Fpdp_npi%253D6%252540dis%252521USD%252521218.36%252521144.12%252521%252521%2525211450.92%252521957.61%252521%2525402140f88817954776129224769e0fde%25252112000061825273058%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/Sc3b5c08b405b4f1e9be0f7c1e0c31e73s.jpg",
-  "rating": null,
-  "orders": null,
-  "category": "Laptop Parts & Accessories",
-  "niche": "brands",
-  "ships_to": [],
-  "title_local": "UGREEN UG505-95579 Dual HDMI 4K Capture Card",
-  "commission": 0.0538,
-  "why": "Dual screen video recorder for PC live stream",
-  "lang": "en",
-  "median_30d": 218.36,
-  "discount": 0.34,
-  "heat": 66.8,
-  "history": [
-   [
-    "2026-11-24",
-    144.12
-   ],
-   [
-    "2026-11-25",
-    144.12
-   ]
-  ],
-  "slug": "ugreen-ug505-95579-capture-card-dual-hdmi-4k-60hz-dual-scree-3670585732",
-  "day": "2026-11-25",
-  "expired": true
- },
- {
-  "pid": "aliexpress:1005013670669495",
-  "store": "aliexpress",
-  "title": "UGREEN UG505-95579 CAPTURE CARD Dual HDMI 4K 60Hz Dual Screen Video Recorder for PC Live Stream",
-  "price_usd": 144.12,
-  "old_price_usd": 218.36,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013670669495.html%253Fpdp_npi%253D6%252540dis%252521USD%252521218.36%252521144.12%252521%252521%2525211450.92%252521957.61%252521%2525402140da8b17954775204187805e0f1c%25252112000061824597940%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S6e2069e70b1b4d439a4a12dbb48d4745x.jpg",
-  "rating": null,
-  "orders": null,
-  "category": "Laptop Parts & Accessories",
-  "niche": "brands",
-  "ships_to": [],
-  "title_local": "",
-  "commission": 0.0538,
-  "why": "",
-  "lang": "en",
-  "median_30d": 218.36,
-  "discount": 0.34,
-  "heat": 66.8,
-  "history": [
-   [
-    "2026-11-24",
-    144.12
-   ]
-  ],
-  "slug": "ugreen-ug505-95579-capture-card-dual-hdmi-4k-60hz-dual-scree-3670669495",
-  "day": "2026-11-24",
-  "expired": true
- },
- {
-  "pid": "aliexpress:1005013683692453",
-  "store": "aliexpress",
-  "title": "UGREEN UG505-95579 CAPTURE CARD Dual HDMI 4K 60Hz Dual Screen Video Recorder for PC Live Stream",
-  "price_usd": 144.12,
-  "old_price_usd": 218.36,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013683692453.html%253Fpdp_npi%253D6%252540dis%252521USD%252521218.36%252521144.12%252521%252521%2525211450.92%252521957.61%252521%2525402140f88817954774180706200e0eb5%25252112000061887290360%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S14c64bb41a1c4e75874bbd386dc1032bD.jpg",
-  "rating": null,
-  "orders": null,
-  "category": "Laptop Parts & Accessories",
-  "niche": "brands",
-  "ships_to": [],
-  "title_local": "UGREEN Dual HDMI 4K 60Hz Capture Card",
-  "commission": 0.0538,
-  "why": "Record dual screen video for PC live streaming in 4K",
-  "lang": "en",
-  "median_30d": 218.36,
-  "discount": 0.34,
-  "heat": 66.8,
-  "history": [
-   [
-    "2026-11-24",
-    144.12
-   ]
-  ],
-  "slug": "ugreen-ug505-95579-capture-card-dual-hdmi-4k-60hz-dual-scree-3683692453",
-  "day": "2026-11-24",
-  "expired": true
- },
- {
-  "pid": "aliexpress:1005012917593910",
-  "store": "aliexpress",
-  "title": "MISSUN 16\" 2K 120Hz OLED Monitor 2048×1280 100% Color Gamut VESA Mount External Screen for Laptop PS5 Switch Game Design Office",
-  "price_usd": 143.23,
-  "old_price_usd": 359.69,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005012917593910.html%253Fpdp_npi%253D6%252540dis%252521USD%252521359.69%252521143.23%252521%252521%2525212388.38%252521951.04%252521%2525402151fce817953042747014144e0f12%25252112000059773020773%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S60fa783fd542416f9ac61c263d9acfb2e.jpg",
-  "rating": null,
-  "orders": null,
-  "category": "Computer Peripherals",
-  "niche": "tech",
-  "ships_to": [],
-  "title_local": "MISSUN 16\" 2K 120Hz OLED Monitor 2048x1280",
-  "commission": 0.023,
-  "why": "Features a sharp 2K 120Hz OLED display panel",
-  "lang": "en",
-  "median_30d": 359.69,
-  "discount": 0.6018,
-  "heat": 68.2,
-  "history": [
-   [
-    "2026-11-14",
-    144.14
-   ],
-   [
-    "2026-11-15",
-    144.14
-   ],
-   [
-    "2026-11-16",
-    144.14
-   ],
-   [
-    "2026-11-17",
-    144.14
-   ],
-   [
-    "2026-11-18",
-    144.14
-   ],
-   [
-    "2026-11-22",
-    143.23
-   ]
-  ],
-  "slug": "missun-16-2k-120hz-oled-monitor-2048-1280-100-color-gamut-ve-2917593910",
-  "day": "2026-11-22",
-  "expired": true
- },
- {
-  "pid": "aliexpress:1005011930227357",
-  "store": "aliexpress",
-  "title": "2026 Spring New Women's Mesh Breathable Casual Sports Shoes Outdoor Versatile Thick Soled Height Increase Women's Sneakers",
-  "price_usd": 5.42,
-  "old_price_usd": 15.82,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005011930227357.html%253Fpdp_npi%253D6%252540dis%252521USD%25252115.82%2525215.42%252521%252521%252521105.06%25252136.01%252521%2525400b8ded7b17942710506066305e0fbd%25252112000057054563679%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D1&i=5&f_id=50003",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S0ff61aa2bb874405b4bfaddc96c9e5a3d.jpg",
-  "rating": null,
-  "orders": null,
-  "category": "Women's Shoes",
-  "niche": "shoes",
-  "ships_to": [],
-  "title_local": "",
-  "commission": 0.23070000000000002,
-  "why": "",
-  "lang": "en",
-  "median_30d": 15.82,
-  "discount": 0.66,
-  "heat": 100.0,
-  "history": [
-   [
-    "2026-11-10",
-    5.42
-   ]
-  ],
-  "slug": "2026-spring-new-women-s-mesh-breathable-casual-sports-shoes--1930227357",
-  "day": "2026-11-10",
-  "expired": true
- },
- {
-  "pid": "aliexpress:1005013670296865",
-  "store": "aliexpress",
-  "title": "Bracelet Strap For Apple Watch Series 12 46mm Soft Silicone Wristband Case For iWatch 46mm Luxury Modifications Accessories",
-  "price_usd": 43.53,
-  "old_price_usd": 129.3,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013670296865.html%253Fpdp_npi%253D6%252540dis%252521USD%252521129.30%25252143.53%252521%252521%252521856.84%252521288.45%252521%252540210152bd17958330752442265e1073%25252112000061839804487%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/Sff63da3fd5e3482a95728124cae503d8v.jpg",
-  "rating": null,
-  "orders": null,
-  "category": "Smart Electronics",
-  "niche": "watch",
-  "ships_to": [],
-  "title_local": "Silicone Strap & Case for Apple Watch",
-  "commission": 0.0538,
-  "why": "Soft wristband for series 12 46mm",
-  "lang": "en",
-  "median_30d": 129.3,
-  "discount": 0.6633,
-  "heat": 81.9,
-  "history": [
-   [
-    "2026-11-22",
-    56.13
-   ],
-   [
-    "2026-11-23",
-    56.13
-   ],
-   [
-    "2026-11-24",
-    36.31
-   ],
-   [
-    "2026-11-25",
-    36.31
-   ],
-   [
-    "2026-11-26",
-    40.52
-   ],
-   [
-    "2026-11-27",
-    40.52
-   ],
-   [
-    "2026-11-28",
-    43.53
-   ]
-  ],
-  "slug": "bracelet-strap-for-apple-watch-series-12-46mm-soft-silicone--3670296865",
-  "day": "2026-11-28",
-  "expired": true
- },
- {
-  "pid": "aliexpress:1005013657001865",
-  "store": "aliexpress",
-  "title": "LQT 5In1 Hair Cutting Set Holiday Gift For Him Portable Easy Clean Barber Kit Hair Clipper Trimmer Shaver For Winter Trip",
-  "price_usd": 37.54,
-  "old_price_usd": 122.95,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013657001865.html%253Fpdp_npi%253D6%252540dis%252521USD%252521122.95%25252137.54%252521%252521%252521814.78%252521248.77%252521%2525402151fca717958383011631416e0ff1%25252112000061837798646%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S8973ff4cc7c6494a9d6f7f576f212475a.jpg",
-  "rating": null,
-  "orders": null,
-  "category": "Personal Care Appliances",
-  "niche": "appliances",
-  "ships_to": [],
-  "title_local": "LQT 5-in-1 Hair Cutting Set & Shaver",
-  "commission": 0.0538,
-  "why": "Portable and easy to clean barber kit",
-  "lang": "en",
-  "median_30d": 122.95,
-  "discount": 0.6947,
-  "heat": 84.9,
-  "history": [
-   [
-    "2026-11-22",
-    33.73
-   ],
-   [
-    "2026-11-23",
-    33.73
-   ],
-   [
-    "2026-11-24",
-    33.79
-   ],
-   [
-    "2026-11-25",
-    33.79
-   ],
-   [
-    "2026-11-26",
-    37.52
-   ],
-   [
-    "2026-11-27",
-    37.52
-   ],
-   [
-    "2026-11-28",
-    37.54
-   ]
-  ],
-  "slug": "lqt-5in1-hair-cutting-set-holiday-gift-for-him-portable-easy-3657001865",
-  "day": "2026-11-28",
-  "expired": true
- },
- {
-  "pid": "aliexpress:1005013483797946",
-  "store": "aliexpress",
-  "title": "ATTACK SHARK R98HE RGB Magnetic Switch Keyboard Carbon Fiber HIFI Padding Hot Swappable DIY Web Driver for PC Gamer",
-  "price_usd": 85.65,
-  "old_price_usd": 171.3,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013483797946.html%253Fpdp_npi%253D6%252540dis%252521USD%252521171.30%25252185.65%252521%252521%2525211134.42%252521567.21%252521%252540210152bd17956493675154609e0fad%25252112000061303756792%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/Sc31d7f3738474d5f854b7cb8ae0738c9O.jpg",
-  "rating": null,
-  "orders": null,
-  "category": "Computer Peripherals",
-  "niche": "brands",
-  "ships_to": [],
-  "title_local": "ATTACK SHARK R98HE RGB Magnetic Switch Keyboard",
-  "commission": 0.023,
-  "why": "Built with carbon fiber HIFI padding and RGB",
-  "lang": "en",
-  "median_30d": 171.3,
-  "discount": 0.5,
-  "heat": 72.8,
-  "history": [
-   [
-    "2026-11-22",
-    85.42
-   ],
-   [
-    "2026-11-23",
-    85.42
-   ],
-   [
-    "2026-11-24",
-    85.36
-   ],
-   [
-    "2026-11-25",
-    85.36
-   ],
-   [
-    "2026-11-26",
-    85.65
-   ],
-   [
-    "2026-11-27",
-    85.65
-   ],
-   [
-    "2026-11-28",
-    85.65
-   ]
-  ],
-  "slug": "attack-shark-r98he-rgb-magnetic-switch-keyboard-carbon-fiber-3483797946",
-  "day": "2026-11-28",
-  "expired": true
- },
- {
-  "pid": "aliexpress:1005011932185079",
-  "store": "aliexpress",
-  "title": "ATTACK SHARK R68HE Magnetic Gaming Keyboard 65% 66 Keys Wired 8000Hz 0.005mm Rapid Trigger Low Latency RGB Hot Swap Hall Effect",
-  "price_usd": 48.53,
-  "old_price_usd": 65.32,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005011932185079.html%253Fpdp_npi%253D6%252540dis%252521USD%25252165.32%25252148.53%252521%252521%252521432.60%252521321.41%252521%2525402140d33617956493293085659e0cce%25252112000057059871381%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S6b5dc320bf6f411caa2f2f7cb89564a2K.jpg",
-  "rating": null,
-  "orders": null,
-  "category": "Computer Peripherals",
-  "niche": "brands",
-  "ships_to": [],
-  "title_local": "ATTACK SHARK R68HE Magnetic Gaming Keyboard",
-  "commission": 0.023,
-  "why": "65% layout with rapid trigger and low latency switches",
-  "lang": "en",
-  "median_30d": 65.32,
-  "discount": 0.257,
-  "heat": 65.1,
-  "history": [
-   [
-    "2026-11-20",
-    48.9
-   ],
-   [
-    "2026-11-21",
-    48.9
-   ],
-   [
-    "2026-11-22",
-    48.72
-   ],
-   [
-    "2026-11-23",
-    48.72
-   ],
-   [
-    "2026-11-24",
-    48.69
-   ],
-   [
-    "2026-11-25",
-    48.69
-   ],
-   [
-    "2026-11-26",
-    48.53
-   ]
-  ],
-  "slug": "attack-shark-r68he-magnetic-gaming-keyboard-65-66-keys-wired-1932185079",
-  "day": "2026-11-26",
-  "expired": true
- },
- {
-  "pid": "aliexpress:1005013316584369",
-  "store": "aliexpress",
-  "title": "UGREEN 50906 CM517 USB CFast Card Reader USB Type C Dual Interface Memory Card Adapter for Computer Laptop",
-  "price_usd": 31.66,
-  "old_price_usd": 47.97,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013316584369.html%253Fpdp_npi%253D6%252540dis%252521USD%25252147.97%25252131.66%252521%252521%252521317.68%252521209.67%252521%2525402141315917956498691342483e0f1e%25252112000060784723600%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S6fa88f01223345f1afcac5c11bb4abec5.jpg",
-  "rating": null,
-  "orders": null,
-  "category": "Laptop Parts & Accessories",
-  "niche": "brands",
-  "ships_to": [],
-  "title_local": "UGREEN 50906 USB CFast Card Reader",
-  "commission": 0.0538,
-  "why": "Dual USB Type-C interface for memory cards",
-  "lang": "en",
-  "median_30d": 47.97,
-  "discount": 0.34,
-  "heat": 66.8,
-  "history": [
-   [
-    "2026-11-20",
-    31.62
-   ],
-   [
-    "2026-11-21",
-    31.62
-   ],
-   [
-    "2026-11-22",
-    31.57
-   ],
-   [
-    "2026-11-23",
-    31.57
-   ],
-   [
-    "2026-11-24",
-    31.55
-   ],
-   [
-    "2026-11-25",
-    31.55
-   ],
-   [
-    "2026-11-26",
-    31.66
-   ]
-  ],
-  "slug": "ugreen-50906-cm517-usb-cfast-card-reader-usb-type-c-dual-int-3316584369",
-  "day": "2026-11-26",
-  "expired": true
- },
- {
-  "pid": "aliexpress:1005013625922605",
-  "store": "aliexpress",
-  "title": "UGREEN CM636-45038 HUB USB C 5 in 1 0.25m 1 USB 3.0 3 USB 2.0 PD Aluminum for Laptop PC",
-  "price_usd": 21.41,
-  "old_price_usd": 32.45,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013625922605.html%253Fpdp_npi%253D6%252540dis%252521USD%25252132.45%25252121.41%252521%252521%252521214.93%252521141.85%252521%2525402140d36217956498892021884e0e31%25252112000061691362080%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S702da972e46949659c75694c891d7813c.jpg",
-  "rating": null,
-  "orders": null,
-  "category": "Laptop Parts & Accessories",
-  "niche": "brands",
-  "ships_to": [],
-  "title_local": "UGREEN CM636 5-in-1 USB-C Aluminum Hub",
-  "commission": 0.0538,
-  "why": "Power delivery and extra ports in a compact design",
-  "lang": "en",
-  "median_30d": 32.45,
-  "discount": 0.3402,
-  "heat": 66.8,
-  "history": [
-   [
-    "2026-11-20",
-    21.39
-   ],
-   [
-    "2026-11-21",
-    21.39
-   ],
-   [
-    "2026-11-22",
-    21.36
-   ],
-   [
-    "2026-11-23",
-    21.36
-   ],
-   [
-    "2026-11-24",
-    21.35
-   ],
-   [
-    "2026-11-25",
-    21.35
-   ],
-   [
-    "2026-11-26",
-    21.41
-   ]
-  ],
-  "slug": "ugreen-cm636-45038-hub-usb-c-5-in-1-0-25m-1-usb-3-0-3-usb-2--3625922605",
-  "day": "2026-11-26",
-  "expired": true
- },
- {
-  "pid": "aliexpress:1005013654564965",
-  "store": "aliexpress",
-  "title": "[New！] Attack Shark X68 HE Magnetic Mechanical Gaming Keyboard 0.01mm Rapid Trigger 8K Polling Rate 128K Wired Christmas Gift",
-  "price_usd": 53.07,
-  "old_price_usd": 122.01,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013654564965.html%253Fpdp_npi%253D6%252540dis%252521USD%252521122.01%25252153.07%252521%252521%252521808.04%252521351.50%252521%2525402140d36217956492716974109e0ca6%25252112000061795814001%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S9478f63d8edc44fda6cb9d1044b57b7eh.jpg",
-  "rating": null,
-  "orders": null,
-  "category": "Computer Peripherals",
-  "niche": "brands",
-  "ships_to": [],
-  "title_local": "Attack Shark X68 HE Magnetic Mechanical Keyboard 8K",
-  "commission": 0.023,
-  "why": "Advanced rapid trigger mechanical keyboard with 8K polling",
-  "lang": "en",
-  "median_30d": 122.01,
-  "discount": 0.565,
-  "heat": 71.3,
-  "history": [
-   [
-    "2026-11-20",
-    53.0
-   ],
-   [
-    "2026-11-21",
-    53.0
-   ],
-   [
-    "2026-11-22",
-    52.93
-   ],
-   [
-    "2026-11-23",
-    52.93
-   ],
-   [
-    "2026-11-24",
-    52.9
-   ],
-   [
-    "2026-11-25",
-    52.9
-   ],
-   [
-    "2026-11-26",
-    53.07
-   ]
-  ],
-  "slug": "new-attack-shark-x68-he-magnetic-mechanical-gaming-keyboard--3654564965",
-  "day": "2026-11-26",
-  "expired": true
- },
- {
-  "pid": "aliexpress:1005013315717133",
-  "store": "aliexpress",
-  "title": "UGREEN 25913 HDMI 2.1 Cable 8m HD171 8K 60Hz Braided Male to Male with Aluminum Shell for TV Monitor Laptop Projector",
-  "price_usd": 56.27,
-  "old_price_usd": 85.26,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013315717133.html%253Fpdp_npi%253D6%252540dis%252521USD%25252185.26%25252156.27%252521%252521%252521564.62%252521372.65%252521%2525402140f89017956499894767854e0ef8%25252112000060862244488%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S23ea299a361d4f55b7262619e1b6a66f1.jpg",
-  "rating": null,
-  "orders": null,
-  "category": "Laptop Parts & Accessories",
-  "niche": "brands",
-  "ships_to": [],
-  "title_local": "UGREEN 25913 HDMI 2.1 Cable 8m 8K 60Hz Braided",
-  "commission": 0.0538,
-  "why": "Supports 8K 60Hz resolution and 8m length",
-  "lang": "en",
-  "median_30d": 85.26,
-  "discount": 0.34,
-  "heat": 66.8,
-  "history": [
-   [
-    "2026-11-26",
-    56.27
-   ]
-  ],
-  "slug": "ugreen-25913-hdmi-2-1-cable-8m-hd171-8k-60hz-braided-male-to-3315717133",
-  "day": "2026-11-26",
   "expired": true
  }
 ]

@@ -1,5 +1,659 @@
 [
  {
+  "pid": "aliexpress:1005013670585732",
+  "store": "aliexpress",
+  "title": "UGREEN UG505-95579 CAPTURE CARD Dual HDMI 4K 60Hz Dual Screen Video Recorder for PC Live Stream",
+  "price_usd": 144.12,
+  "old_price_usd": 218.36,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013670585732.html%253Fpdp_npi%253D6%252540dis%252521USD%252521218.36%252521144.12%252521%252521%2525211450.92%252521957.61%252521%2525402140f88817954776129224769e0fde%25252112000061825273058%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/Sc3b5c08b405b4f1e9be0f7c1e0c31e73s.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Laptop Parts & Accessories",
+  "niche": "brands",
+  "ships_to": [],
+  "title_local": "כרטיס לכידה UGREEN UG505-95579 כפול HDMI 4K",
+  "commission": 0.0538,
+  "why": "",
+  "lang": "he",
+  "median_30d": 218.36,
+  "discount": 0.34,
+  "heat": 66.8,
+  "history": [
+   [
+    "2026-11-24",
+    144.12
+   ]
+  ],
+  "slug": "ugreen-ug505-95579-capture-card-dual-hdmi-4k-60hz-dual-scree-3670585732",
+  "day": "2026-11-24",
+  "expired": true
+ },
+ {
+  "pid": "aliexpress:1005013683450954",
+  "store": "aliexpress",
+  "title": "UGREEN UG505-95579 CAPTURE CARD Dual HDMI 4K 60Hz Dual Screen Video Recorder for PC Live Stream",
+  "price_usd": 144.6,
+  "old_price_usd": 219.09,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013683450954.html%253Fpdp_npi%253D6%252540dis%252521USD%252521219.09%252521144.60%252521%252521%2525211450.92%252521957.61%252521%2525402140d36117956502360023228e0ee3%25252112000061887506559%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/Se38ac02b4dd54bf8874b75f4645612eav.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Laptop Parts & Accessories",
+  "niche": "brands",
+  "ships_to": [],
+  "title_local": "כרטיס לכידת וידאו כפול HDMI 4K מבית UGREEN",
+  "commission": 0.0538,
+  "why": "מקליט וידאו מסך כפול לשידור חי למחשב",
+  "lang": "he",
+  "median_30d": 219.09,
+  "discount": 0.34,
+  "heat": 66.8,
+  "history": [
+   [
+    "2026-11-26",
+    144.6
+   ]
+  ],
+  "slug": "ugreen-ug505-95579-capture-card-dual-hdmi-4k-60hz-dual-scree-3683450954",
+  "day": "2026-11-26",
+  "expired": true
+ },
+ {
+  "pid": "aliexpress:1005012876518307",
+  "store": "aliexpress",
+  "title": "UGREEN Thunderbolt 5 Docking Station Triple 4K144Hz 3xTBT5 Port 120Gbps  DP2.1 Dual/Single 8K@60Hz 140W Power GigabitRJ45 SD/TF",
+  "price_usd": 266.55,
+  "old_price_usd": 466.65,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005012876518307.html%253Fpdp_npi%253D6%252540dis%252521USD%252521466.65%252521266.55%252521%252521%252521466.65%252521266.55%252521%2525402140f88817956494814748412e10a4%25252112000059617112004%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/Sd9f840c33e56436d93370de6e2d129b3Q.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Computer Peripherals",
+  "niche": "brands",
+  "ships_to": [],
+  "title_local": "תחנת עגינה Thunderbolt 5 UGREEN",
+  "commission": 0.023,
+  "why": "תומכת בשלושה מסכי 4K וטעינה בהספק 140W",
+  "lang": "he",
+  "median_30d": 466.65,
+  "discount": 0.4288,
+  "heat": 68.6,
+  "history": [
+   [
+    "2026-11-20",
+    279.99
+   ],
+   [
+    "2026-11-21",
+    279.99
+   ],
+   [
+    "2026-11-22",
+    266.83
+   ],
+   [
+    "2026-11-23",
+    266.83
+   ],
+   [
+    "2026-11-24",
+    267.11
+   ],
+   [
+    "2026-11-25",
+    267.11
+   ],
+   [
+    "2026-11-26",
+    266.55
+   ]
+  ],
+  "slug": "ugreen-thunderbolt-5-docking-station-triple-4k144hz-3xtbt5-p-2876518307",
+  "day": "2026-11-26",
+  "expired": true
+ },
+ {
+  "pid": "aliexpress:1005013651503227",
+  "store": "aliexpress",
+  "title": "15.6 Inch FHD 1920*1080 Portable Monitor 72%sRGB HDR Gaming External Extended Display for Xbox PS4 PS5 Switch Laptop Phone PC",
+  "price_usd": 73.33,
+  "old_price_usd": 213.78,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013651503227.html%253Fpdp_npi%253D6%252540dis%252521USD%252521213.78%25252173.33%252521%252521%2525211419.50%252521486.86%252521%2525402151fca717953037834568780e1075%25252112000061821026636%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S8405476bd3724cb8b8bc32cfb6fbe491h.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Computer Peripherals",
+  "niche": "tech",
+  "ships_to": [],
+  "title_local": "מסך נייד 15.6 אינץ' FHD 1920x1080",
+  "commission": 0.023,
+  "why": "תצוגה חיצונית עם תמיכת HDR למחשב, סמארטפון וקונסולות",
+  "lang": "he",
+  "median_30d": 213.78,
+  "discount": 0.657,
+  "heat": 68.4,
+  "history": [
+   [
+    "2026-11-22",
+    73.33
+   ]
+  ],
+  "slug": "15-6-inch-fhd-1920-1080-portable-monitor-72-srgb-hdr-gaming--3651503227",
+  "day": "2026-11-22",
+  "expired": true
+ },
+ {
+  "pid": "aliexpress:1005006619410179",
+  "store": "aliexpress",
+  "title": "UGREEN Dual HDMI USB HUB 8K HDMI Adapter 10 in 1 Splitter with RJ45 USB 3.0 PD 100W Dock for MacBook Pro Air M2 M1 USB C HUB",
+  "price_usd": 15.29,
+  "old_price_usd": 24.27,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005006619410179.html%253Fpdp_npi%253D6%252540dis%252521USD%25252124.27%25252115.29%252521%252521%25252124.27%25252115.29%252521%2525402151fca717953037983516086e1012%25252112000037840124986%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S7fbc1b31ac7445ac87733caf30b88c01O.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Computer Peripherals",
+  "niche": "brands",
+  "ships_to": [],
+  "title_local": "UGREEN רכזת 10 ב-1 עם HDMI 8K ו-RJ45 לMacBook",
+  "commission": 0.023,
+  "why": "חיבור מרובה מכשירים עם טעינה מהירה PD 100W",
+  "lang": "he",
+  "median_30d": 24.27,
+  "discount": 0.37,
+  "heat": 67.4,
+  "history": [
+   [
+    "2026-11-12",
+    15.29
+   ],
+   [
+    "2026-11-16",
+    15.29
+   ],
+   [
+    "2026-11-17",
+    15.29
+   ],
+   [
+    "2026-11-18",
+    15.29
+   ],
+   [
+    "2026-11-20",
+    15.29
+   ],
+   [
+    "2026-11-21",
+    15.29
+   ],
+   [
+    "2026-11-22",
+    15.29
+   ]
+  ],
+  "slug": "ugreen-dual-hdmi-usb-hub-8k-hdmi-adapter-10-in-1-splitter-wi-6619410179",
+  "day": "2026-11-22",
+  "expired": true
+ },
+ {
+  "pid": "aliexpress:1005013626244480",
+  "store": "aliexpress",
+  "title": "UGREEN CM636-85623 HUB USB 3.0 4 Port 0.25m Aluminum Splitter for Keyboard Mouse Laptop PC",
+  "price_usd": 20.94,
+  "old_price_usd": 31.72,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013626244480.html%253Fpdp_npi%253D6%252540dis%252521USD%25252131.72%25252120.94%252521%252521%252521210.61%252521139.00%252521%2525402151fce817953042834434430e0f12%25252112000061691900930%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S496bcc7afdf34ea89abcc9ac613ad093k.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Laptop Parts & Accessories",
+  "niche": "brands",
+  "ships_to": [],
+  "title_local": "רכזת UGREEN CM636 USB 3.0 עם 4 פורטים",
+  "commission": 0.0538,
+  "why": "מתאים לחיבור מקלדת ועכבר למחשב",
+  "lang": "he",
+  "median_30d": 31.72,
+  "discount": 0.3398,
+  "heat": 66.8,
+  "history": [
+   [
+    "2026-11-18",
+    20.96
+   ],
+   [
+    "2026-11-19",
+    20.96
+   ],
+   [
+    "2026-11-20",
+    20.96
+   ],
+   [
+    "2026-11-21",
+    20.96
+   ],
+   [
+    "2026-11-22",
+    20.94
+   ],
+   [
+    "2026-11-23",
+    20.94
+   ],
+   [
+    "2026-11-24",
+    20.94
+   ]
+  ],
+  "slug": "ugreen-cm636-85623-hub-usb-3-0-4-port-0-25m-aluminum-splitte-3626244480",
+  "day": "2026-11-24",
+  "expired": true
+ },
+ {
+  "pid": "aliexpress:1005013192685061",
+  "store": "aliexpress",
+  "title": "UGREEN 25162 USB Printer Sharing Switch 2 In 1 Out Bidirectional USB Switch for Two Computers",
+  "price_usd": 24.21,
+  "old_price_usd": 36.69,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013192685061.html%253Fpdp_npi%253D6%252540dis%252521USD%25252136.69%25252124.21%252521%252521%252521243.81%252521160.91%252521%2525402140d33617954767351641152e0f84%25252112000060543888338%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S1b75258ba28d433d87d01ee4d9cdbdbfC.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Laptop Parts & Accessories",
+  "niche": "brands",
+  "ships_to": [],
+  "title_local": "מתג שיתוף מדפסת UGREEN 25162 USB ל-2 מחשבים",
+  "commission": 0.0538,
+  "why": "לחיבור מדפסת אחת לשני מחשבים בקלות",
+  "lang": "he",
+  "median_30d": 36.69,
+  "discount": 0.3401,
+  "heat": 66.8,
+  "history": [
+   [
+    "2026-11-10",
+    24.24
+   ],
+   [
+    "2026-11-11",
+    24.24
+   ],
+   [
+    "2026-11-12",
+    24.24
+   ],
+   [
+    "2026-11-22",
+    24.24
+   ],
+   [
+    "2026-11-23",
+    24.24
+   ],
+   [
+    "2026-11-24",
+    24.21
+   ],
+   [
+    "2026-11-25",
+    24.21
+   ]
+  ],
+  "slug": "ugreen-25162-usb-printer-sharing-switch-2-in-1-out-bidirecti-3192685061",
+  "day": "2026-11-25",
+  "expired": true
+ },
+ {
+  "pid": "aliexpress:1005013613617338",
+  "store": "aliexpress",
+  "title": "UGREEN CM636-45038 HUB USB C 5 in 1 0.25m 1 USB 3.0 3 USB 2.0 PD Aluminum for Laptop PC",
+  "price_usd": 21.35,
+  "old_price_usd": 32.35,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013613617338.html%253Fpdp_npi%253D6%252540dis%252521USD%25252132.35%25252121.35%252521%252521%252521214.93%252521141.85%252521%2525400b8ded7b17954769666592584e0dac%25252112000061629179984%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S980f2d7264b34510b0dd7e73c65095deZ.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Laptop Parts & Accessories",
+  "niche": "brands",
+  "ships_to": [],
+  "title_local": "רכזת UGREEN CM636-45038 USB-C 5 ב-1 ללפטופ",
+  "commission": 0.0538,
+  "why": "הרחבת חיבורי USB וטעינה מהירה למחשב האישי",
+  "lang": "he",
+  "median_30d": 32.35,
+  "discount": 0.34,
+  "heat": 66.8,
+  "history": [
+   [
+    "2026-11-20",
+    21.39
+   ],
+   [
+    "2026-11-21",
+    21.39
+   ],
+   [
+    "2026-11-22",
+    21.36
+   ],
+   [
+    "2026-11-23",
+    21.36
+   ],
+   [
+    "2026-11-24",
+    21.35
+   ],
+   [
+    "2026-11-25",
+    21.35
+   ],
+   [
+    "2026-11-26",
+    21.35
+   ]
+  ],
+  "slug": "ugreen-cm636-45038-hub-usb-c-5-in-1-0-25m-1-usb-3-0-3-usb-2--3613617338",
+  "day": "2026-11-26",
+  "expired": true
+ },
+ {
+  "pid": "aliexpress:1005013693702126",
+  "store": "aliexpress",
+  "title": "XX66Plus M.2 NVMe SSD 2TB 1TB 500GB M2 SSD Disk 7300 MB/S M.2 PCIe4.0 2280 Internal Solid State Drive for PS5 Laptop Desktop",
+  "price_usd": 72.87,
+  "old_price_usd": 211.53,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013693702126.html%253Fpdp_npi%253D6%252540dis%252521USD%252521211.53%25252172.87%252521%252521%2525211400.86%252521482.60%252521%2525402141315917956486878677550e0ebb%25252112000061925164898%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S6871d110139a4fc7afa6fb5bcd9b0346U.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Storage Device",
+  "niche": "tech",
+  "ships_to": [],
+  "title_local": "כונן SSD פנימי XX66Plus M.2 NVMe",
+  "commission": 0.023,
+  "why": "מהירות 7300 MB/S",
+  "lang": "he",
+  "median_30d": 211.53,
+  "discount": 0.6555,
+  "heat": 68.1,
+  "history": [
+   [
+    "2026-11-26",
+    72.87
+   ]
+  ],
+  "slug": "xx66plus-m-2-nvme-ssd-2tb-1tb-500gb-m2-ssd-disk-7300-mb-s-m--3693702126",
+  "day": "2026-11-26",
+  "expired": true
+ },
+ {
+  "pid": "aliexpress:1005013598823876",
+  "store": "aliexpress",
+  "title": "Minimalist Paper Cup Holder, Household Disposable Cup Storage Rack, Multifunctional Desktop Coffee and Milk Tea Cup Storage Rack",
+  "price_usd": 0.84,
+  "old_price_usd": 2.71,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013598823876.html%253Fpdp_npi%253D6%252540dis%252521USD%2525212.71%2525210.84%252521%252521%25252118.00%2525215.58%252521%2525402140d33617951370718774491e0ebe%25252112000061579537944%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D1&i=5&f_id=50003",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S8d5f6c3f2a8943d4bd30fbc566a75e75l.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Home Storage & Organization",
+  "niche": "dollar",
+  "ships_to": [],
+  "title_local": "מתקן מינימליסטי לכוסות נייר חד פעמיות",
+  "commission": 0.1153,
+  "why": "",
+  "lang": "he",
+  "median_30d": 2.71,
+  "discount": 0.69,
+  "heat": 90.2,
+  "history": [
+   [
+    "2026-11-16",
+    1.16
+   ],
+   [
+    "2026-11-17",
+    0.84
+   ],
+   [
+    "2026-11-18",
+    0.84
+   ],
+   [
+    "2026-11-19",
+    0.84
+   ],
+   [
+    "2026-11-20",
+    0.84
+   ]
+  ],
+  "slug": "minimalist-paper-cup-holder-household-disposable-cup-storage-3598823876",
+  "day": "2026-11-20",
+  "expired": true
+ },
+ {
+  "pid": "aliexpress:1005006159271257",
+  "store": "aliexpress",
+  "title": "MHW-3BOMBER Smart Coffee Scale Timer 2kg/0.1g High Precision Kitchen Scales Drip Coffee Espresso Scale Home Barista Tools",
+  "price_usd": 36.5,
+  "old_price_usd": 98.0,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005006159271257.html%253Fpdp_npi%253D6%252540dis%252521USD%25252198.00%25252136.50%252521%252521%25252198.00%25252136.50%252521%2525402151fca717951334610623889e0d9f%25252112000060198783848%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D1&i=5&f_id=50003",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/Saae10a0ba1744d97adadee68948d032ey.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Kitchen,Dining & Bar",
+  "niche": "coffee",
+  "ships_to": [],
+  "title_local": "משקל חכם לקפה MHW-3BOMBER עם טיימר",
+  "commission": 0.08460000000000001,
+  "why": "",
+  "lang": "he",
+  "median_30d": 98.0,
+  "discount": 0.6276,
+  "heat": 86.1,
+  "history": [
+   [
+    "2026-11-15",
+    36.5
+   ],
+   [
+    "2026-11-16",
+    36.42
+   ],
+   [
+    "2026-11-17",
+    36.42
+   ],
+   [
+    "2026-11-18",
+    36.5
+   ],
+   [
+    "2026-11-19",
+    36.5
+   ],
+   [
+    "2026-11-20",
+    36.5
+   ]
+  ],
+  "slug": "mhw-3bomber-smart-coffee-scale-timer-2kg-0-1g-high-precision-6159271257",
+  "day": "2026-11-20",
+  "expired": true
+ },
+ {
+  "pid": "aliexpress:1005013665379068",
+  "store": "aliexpress",
+  "title": "ATTACK SHARK R68HE Magnetic Axis Keyboard 0.005mm RT Precision 256K Scanning Sampling Rate 8000 Hz Polling Rate for E-Sports",
+  "price_usd": 59.53,
+  "old_price_usd": 162.94,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013665379068.html%253Fpdp_npi%253D6%252540dis%252521USD%252521162.94%25252159.53%252521%252521%2525211079.08%252521394.27%252521%25254021013cc617956493332436214e0ed6%25252112000061805471463%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S3690200db7384ca0bc479a01457ee06fq.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Computer Peripherals",
+  "niche": "brands",
+  "ships_to": [],
+  "title_local": "מקלדת מגנטית ATTACK SHARK R68HE",
+  "commission": 0.023,
+  "why": "דיוק RT של 0.005 מ\"מ",
+  "lang": "he",
+  "median_30d": 162.94,
+  "discount": 0.6347,
+  "heat": 75.9,
+  "history": [
+   [
+    "2026-11-26",
+    59.53
+   ],
+   [
+    "2026-11-27",
+    59.53
+   ]
+  ],
+  "slug": "attack-shark-r68he-magnetic-axis-keyboard-0-005mm-rt-precisi-3665379068",
+  "day": "2026-11-27",
+  "expired": true
+ },
+ {
+  "pid": "aliexpress:1005008090663231",
+  "store": "aliexpress",
+  "title": "Fosi Audio BOX X5 HIFI Phono Preamp, Mini Preamplifier Home Audio for MM/MC Cartridge Turntable RIAA Preamplifier Compact with V",
+  "price_usd": 86.1,
+  "old_price_usd": 109.99,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005008090663231.html%253Fpdp_npi%253D6%252540dis%252521USD%252521109.99%25252186.10%252521%252521%252521109.99%25252186.10%252521%2525402151fce817957485879185532e0f54%25252112000043694063121%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D1&i=5&f_id=50003",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/Sded7fc40f22d42269cadd058aaef5be8i.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Home Audio & Video",
+  "niche": "brands",
+  "ships_to": [],
+  "title_local": "קדם מגברה פונו HIFI לבית Fosi Audio BOX X5",
+  "commission": 0.0269,
+  "why": "קדם מגבר מיני לפטיפון ופטפון MM/MC",
+  "lang": "he",
+  "median_30d": 109.99,
+  "discount": 0.2172,
+  "heat": 64.3,
+  "history": [
+   [
+    "2026-11-17",
+    80.37
+   ],
+   [
+    "2026-11-18",
+    80.89
+   ]
+  ],
+  "slug": "fosi-audio-box-x5-hifi-phono-preamp-mini-preamplifier-home-a-8090663231",
+  "day": "2026-11-27",
+  "expired": true
+ },
+ {
+  "pid": "aliexpress:1005009446581525",
+  "store": "aliexpress",
+  "title": "Fosi Audio V3 Mono 240W Sound Amplifier TPA3255 PFFB Technology Mini Audio Amp For Subwoofer Speaker",
+  "price_usd": 87.13,
+  "old_price_usd": 109.99,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005009446581525.html%253Fpdp_npi%253D6%252540dis%252521USD%252521109.99%25252187.13%252521%252521%252521109.99%25252187.13%252521%2525402102f1cd17957485870638059e0e50%25252112000049127611756%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D1&i=5&f_id=50003",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/Sde46e393489b4fb1be874b1baac845a02.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Home Audio & Video",
+  "niche": "brands",
+  "ships_to": [],
+  "title_local": "מגבר סאונד מונו 240W Fosi Audio V3",
+  "commission": 0.0269,
+  "why": "מגבר שמע מיני עם טכנולוגיית PFFB",
+  "lang": "he",
+  "median_30d": 109.99,
+  "discount": 0.2078,
+  "heat": 64.2,
+  "history": [],
+  "slug": "fosi-audio-v3-mono-240w-sound-amplifier-tpa3255-pffb-technol-9446581525",
+  "day": "2026-11-27",
+  "expired": true
+ },
+ {
+  "pid": "aliexpress:1005006141126172",
+  "store": "aliexpress",
+  "title": "Fosi Audio P3 Bluetooth Tube Amplifier HiFi Stereo Preamplifier Valve Vacuum with Treble & Bass Tone Control For Home Speaker",
+  "price_usd": 63.99,
+  "old_price_usd": 79.99,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005006141126172.html%253Fpdp_npi%253D6%252540dis%252521USD%25252179.99%25252163.99%252521%252521%25252179.99%25252163.99%252521%2525400b8ded7b17957485835695258e1149%25252112000036051911864%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D1&i=5&f_id=50003",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/Sd9da27b9d02d4e47a572329bde57c933z.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Home Audio & Video",
+  "niche": "brands",
+  "ships_to": [],
+  "title_local": "מגבר שפופרות בלוטות' Fosi Audio P3",
+  "commission": 0.0269,
+  "why": "קדם מגבר סטריאו HiFi עם בקרת טון",
+  "lang": "he",
+  "median_30d": 79.99,
+  "discount": 0.2,
+  "heat": 64.0,
+  "history": [],
+  "slug": "fosi-audio-p3-bluetooth-tube-amplifier-hifi-stereo-preamplif-6141126172",
+  "day": "2026-11-27",
+  "expired": true
+ },
+ {
+  "pid": "aliexpress:1005004824726042",
+  "store": "aliexpress",
+  "title": "Ugreen USB to RS232 COM Port Serial PDA 9 DB9 Pin Cable Adapter Prolific pl2303 for Windows 7 8.1 XP Vista Mac OS USB RS232 COM",
+  "price_usd": 14.24,
+  "old_price_usd": 18.74,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005004824726042.html%253Fpdp_npi%253D6%252540dis%252521USD%25252118.74%25252114.24%252521%252521%25252118.74%25252114.24%252521%2525402141315917956491503842788e0dd4%25252112000033667775779%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S3d1d00dc2f2d4b6e95bb49da743b5ae7X.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Computer Peripherals",
+  "niche": "brands",
+  "ships_to": [],
+  "title_local": "כבל מתאם UGREEN מ-USB ל-RS232 COM Serial",
+  "commission": 0.023,
+  "why": "חיבור התקני טור, סיריאל ו-PDA למחשב",
+  "lang": "he",
+  "median_30d": 18.74,
+  "discount": 0.2401,
+  "heat": 64.8,
+  "history": [],
+  "slug": "ugreen-usb-to-rs232-com-port-serial-pda-9-db9-pin-cable-adap-4824726042",
+  "day": "2026-11-27",
+  "expired": true
+ },
+ {
+  "pid": "aliexpress:1005007592535777",
+  "store": "aliexpress",
+  "title": "UGREEN Hyper-Fast Scroll Wireless Mouse Bluetooth 5.4 2.4G Ergonomic 5000DPI for MacBook Tablet Laptops Computer PC Mice",
+  "price_usd": 20.41,
+  "old_price_usd": 26.7,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005007592535777.html%253Fpdp_npi%253D6%252540dis%252521USD%25252126.70%25252120.41%252521%252521%25252126.70%25252120.41%252521%2525402102f1cd17956495862352862e0fdc%25252112000041422647606%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S2211c89bbe91464dada1b0752fd9bb19R.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Computer Peripherals",
+  "niche": "brands",
+  "ships_to": [],
+  "title_local": "עכבר אלחוטי UGREEN Bluetooth 5.4 5000DPI",
+  "commission": 0.023,
+  "why": "",
+  "lang": "he",
+  "median_30d": 26.7,
+  "discount": 0.2356,
+  "heat": 64.7,
+  "history": [],
+  "slug": "ugreen-hyper-fast-scroll-wireless-mouse-bluetooth-5-4-2-4g-e-7592535777",
+  "day": "2026-11-27",
+  "expired": true
+ },
+ {
   "pid": "aliexpress:1005007713627856",
   "store": "aliexpress",
   "title": "Redragon K556 RGB LED Backlit Wired 104 Keys Hot-Swap Noise Absorbing Foams Mechanical Gaming Keyboard",
