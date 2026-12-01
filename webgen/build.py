@@ -472,6 +472,12 @@ def load_archive(lang: str) -> list[dict]:
     return json.loads(f.read_text(encoding="utf-8")) if f.exists() else []
 
 
+def load_retired(lang: str) -> list[dict]:
+    """Ended deals trimmed from the archive: page kept (as ended), not listed, not in the sitemap."""
+    f = DATA / f"retired_{lang}.json"
+    return [dict(d, expired=True) for d in json.loads(f.read_text(encoding="utf-8"))] if f.exists() else []
+
+
 ACTIVE: dict = {}   # lang -> niches that currently have live deals (empty ones are hidden from menus)
 
 
@@ -545,7 +551,8 @@ def build():
                 encoding="utf-8")
             urls.append(f"/{lang}/niche/{key}.html")
 
-        for d in deals:
+        live_pids = {d["pid"] for d in deals}
+        for d in deals + [r for r in load_retired(lang) if r["pid"] not in live_pids]:
             p_path = f"/{lang}/deal/{d['slug']}.html"
             pct = round(d["discount"] * 100)
             t0 = " ".join((d.get('title_local') or d['title']).split())

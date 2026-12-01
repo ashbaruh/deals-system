@@ -20,6 +20,7 @@ from .translate import localize
 from . import bot
 
 ARCHIVE_MAX = 450
+RETIRED_MAX = 2000      # ended deals whose pages stay up for search engines
 
 
 def feed_sources(lang: str) -> list[tuple[str, str]]:
@@ -189,6 +190,7 @@ def update_archive(lang: str, new_deals, products, today: str):
         d["day"] = today
         archive = [a for a in archive if a["pid"] != d["pid"]]
         archive.insert(0, d)
+    dropped = []
     if len(archive) > ARCHIVE_MAX:          # trim expired first, then the oldest of crowded niches
         floor = SETTINGS.get("site_per_niche", 12)
         archive = [a for a in archive if not a.get("expired")] + [a for a in archive if a.get("expired")]
@@ -200,8 +202,26 @@ def update_archive(lang: str, new_deals, products, today: str):
                 break
             if a.get("expired") or cnt[a["niche"]] > floor:
                 archive.remove(a); cnt[a["niche"]] -= 1
+                dropped.append(a)
+    retire(lang, dropped, archive)
     path.write_text(json.dumps(archive, ensure_ascii=False, indent=1), encoding="utf-8")
     return archive
+
+
+def retire(lang: str, dropped: list, archive: list):
+    """Deals trimmed from the archive keep their page (shown as ended) so Google doesn't hit a 404
+    and drop it from the index. Newest RETIRED_MAX per language; never a pid that is live again."""
+    path = DATA / f"retired_{lang}.json"
+    old = json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
+    live = {a["pid"] for a in archive}
+    seen, out = set(), []
+    for d in [dict(x, expired=True) for x in dropped] + old:
+        if d["pid"] in live or d["pid"] in seen:
+            continue
+        seen.add(d["pid"]); out.append(d)
+    out = out[:RETIRED_MAX]
+    if dropped or len(out) != len(old):
+        path.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
 def retranslate(hist) -> int:
