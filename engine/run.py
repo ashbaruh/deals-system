@@ -117,6 +117,8 @@ def load_products(lang: str, errors: list[str]):
 def _still_valid(a: dict, lang: str) -> bool:
     """Drop archived deals that today's (stricter) category rules would not accept."""
     from .core import Product, assign_niche
+    if a.get("store") == "chicme" and LANGS[lang]["country"] not in ("ES", "US"):
+        return False                            # ChicMe does not ship to Israel (checkout, 1.12)
     p = Product(pid=a["pid"], store=a.get("store", ""), title=a["title"], price_usd=a["price_usd"],
                 old_price_usd=None, url="", image="", category=a.get("category", ""))
     n = assign_niche(p, lang)
@@ -148,7 +150,9 @@ def _store_showcase(products, lang: str, today: str, store: str) -> list:
         return []
     per = SETTINGS.get(f"{store}_showcase_per_niche", 3)
     lo, hi = SETTINGS.get(f"{store}_showcase_price_usd", [8, 90])
+    country = LANGS[lang]["country"]
     pool = [p for p in products if p.store == store and p.niche and p.image and lo <= p.price_usd <= hi
+            and (not p.ships_to or country in p.ships_to)
             and 20 <= len(p.title) <= 140]
     pool.sort(key=lambda p: hashlib.md5(f"{today}{p.pid}".encode()).hexdigest())
     out, cnt = [], {}

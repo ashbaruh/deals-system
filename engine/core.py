@@ -188,12 +188,12 @@ def _row_to_product(row: dict, store: str) -> Product | None:
         return Product(pid=f"joom:{pid}", store="joom", title=title, price_usd=price,
                        old_price_usd=None, url=url, image=image or "",
                        category=_pick(row, "category") or "", ships_to=["ES"])
-    if store == "chicme":                     # ChicMe feed: prices in EUR, ships worldwide
+    if store == "chicme":                     # ChicMe feed: prices in EUR; checkout has no Israel (checked 1.12)
         rate = LANGS.get("es", {}).get("currency_rate_from_usd") or 0.92
         price = round(price / rate, 2)
         return Product(pid=f"chicme:{pid}", store="chicme", title=title, price_usd=price,
                        old_price_usd=None, url=url, image=image or "",
-                       category=_pick(row, "category") or "", ships_to=["IL", "ES", "US"])
+                       category=_pick(row, "category") or "", ships_to=["ES", "US"])
     return Product(
         pid=f"{store}:{pid}", store=store, title=title, price_usd=price,
         old_price_usd=_num(_pick(row, "old_price")), url=url, image=image or "",
