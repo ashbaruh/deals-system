@@ -7,7 +7,7 @@
 
 ## 1. מטרה
 
-אתר דילים אוטונומי של AliExpress (ו-Joom) עם קישורי שותפים של Admitad, בשלוש שפות שוות בחשיבותן: עברית, ספרדית ואנגלית.
+אתר דילים אוטונומי של AliExpress (ו-Joom, ומ-1.12 גם ChicMe) עם קישורי שותפים של Admitad, בשלוש שפות שוות בחשיבותן: עברית, ספרדית ואנגלית.
 - **יעד:** מנויים, תנועה והכנסה מעמלות, עם מינימום עבודה ידנית.
 - **יעד קרוב:** 50–100 חברים אמיתיים לפחות בערוץ טלגרם אחד.
 - **ערוצי טלגרם:**
@@ -92,6 +92,7 @@
   - `commission_by_category`.
   - `max_posts_per_day` / `per_run`: לפי מה ש-Ash ביקש, 20 פוסטים ליום בכל ערוץ.
 - **Joom:** `joom_*`.
+- **ChicMe (מ-1.12):** `chicme_feed_id` (25178), `chicme_exclude_categories`, `chicme_shoe_categories`, `chicme_showcase*`, עמלה ב-`store_commission_override.chicme`. חנויות בלי מחיר קודם מוגדרות ב-`HIST_STORES` ב-`engine/core.py`.
 
 **`data/`:**
 - `deals_{he,es,en}.json`: ארכיון הדילים באתר.
@@ -293,6 +294,8 @@
    - פרסום ממומן לערוץ הספרדי נשקל, רק בכרטיס או PayPal.
 4. **לייב בטיקטוק עם הבת:** ממתינים שתבחר תחום ותחליט אם היא מופיעה מול המצלמה. אחר כך בונים גלריה של כ-200 תמונות מהמבצעים, היא בוחרת, והלייב נבנה מהבחירות שלה.
 5. **Joom:** בדיקה ב-1.12, כולל נישת החיות.
+5א. **PatPat (Admitad):** בקשה הוגשה 1.12, ממוצע אישור 2.8 ימים. כשתאושר: לבדוק את הפיד (`probe.yml`), ואם אין בו מחיר קודם לחבר כמו ChicMe (הוספה ל-`HIST_STORES`, `_row_to_product`, נישה `kids`, `fetch.py`, matrix ב-`run.yml`, `STORE_NAMES` ב-`build.py`).
+5ב. **ChicMe:** לוודא שהשורה 'חדש ב-ChicMe' עלתה בשלוש השפות אחרי ההרצה של 1.12, ולעקוב אחרי ירידות מחיר אמיתיות.
 6. **לייבים רק כש-Ash מבקש (27.11).** ה-cron `37 17` ב-Worker עדיין שולח dispatch, אבל `live.yml` מדלג עליו כי חסר `manual=true`. הפעלה ידנית: `gh api repos/ashbaruh/deals-system/actions/workflows/live.yml/dispatches -f ref=main -f 'inputs[lang]=en' -f 'inputs[target]=youtube|twitch' -F 'inputs[stream]=true' -F 'inputs[manual]=true'` (twitch משדר גם ל-Kick).
 7. **`aggregateRating`:** כרגע `reviewCount` מקבל את מספר ההזמנות, שזה לא מספר ביקורות. לשקול להסיר את השדה כדי להימנע מנתונים מטעים.
 8. **WAF:** לחסום python-requests, Keenabl, ElevenLabs ו-Reflect. עדיפות נמוכה.
@@ -334,3 +337,14 @@
 - Subscriber list (aggregate only): 49/60 Hebrew names. CORRECTION: 33 accounts were last seen 29.11 between 16:53 and 17:07 (a 14-minute window) and not since; several share the same avatar photo. This is a fake-account farm, not real people. The 52 shares are probably the same farm.
 - Our only actions on 29.11 were the htmag posts and the FB EN/ES campaign. TGIL/TeleNavo submissions were 30.11 06:15, after the jump, so they are not the cause. Post 29.11 10:01 (top 5 deals) got 51 views and 52 shares.
 - Views per post on 30.11 are only 3–5 (vs ~50 on 29.11).
+
+## 1.12 — סיכום להמשך בשיחה חדשה
+
+- **Google Search Console:** התראת ה-noindex שולית (2 עמודים). הירידה באינדוקס (מ-1.09K ל-692) נבעה מעמודי דילים שנמחקו והחזירו 404. תוקן ב-commit 98e4e1d7: דילים שיוצאים מהארכיון נשמרים ב-`data/retired_<lang>.json` (עד 2000 לשפה) ומוצגים כ"מבצע הסתיים" עם קישור למחיר הנוכחי. הם לא נכנסים ל-sitemap.
+- **חנויות ב-Admitad** (Ash ביקש רק חנויות ששולחות לכל שלושת השווקים):
+  - ChicMe: אושרה וחוברה (commit 00118c45). 1,540 מוצרים, מחיר באירו, בלי מחיר קודם, לכן נשמרת להם היסטוריית מחירים כמו ב-Joom. עד 12 מוצרים בכל שפה בשורה "חדש ב-…".
+  - PatPat: ממתינה לאישור.
+  - נפסלו: Miravia (שולחת רק בתוך ספרד), Vevor (לפי Admitad רק ספרד וארה"ב), DHgate (1.6 ב-Trustpilot).
+  - ברזרבה: Geekbuying.
+  - Banggood ו-iHerb דחו בעבר.
+- **תזמון:** 4 הרצות ביום (ראה סעיף 2). קוד ה-Worker ב-`cloudflare/scheduler-worker.js` מציג בהערות cron ישן של 10 הרצות, אבל ה-cron הפעיל ב-Cloudflare הוא `5 7,12,17,22`.
