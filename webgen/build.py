@@ -438,6 +438,17 @@ def hot_rail(items: list, lang: str) -> str:
 <button class="arrow prev" type="button" aria-label="{esc(u['prev'])}">‹</button><button class="arrow next" type="button" aria-label="{esc(u['next'])}">›</button></div>"""
 
 
+TG_CTA = {"he": ("רוצים את הירידה הבאה בזמן? רק מחירים שנבדקו מול 30 יום, ישר לטלגרם.", "הצטרפות לערוץ"),
+          "es": ("¿Quieres la próxima bajada a tiempo? Solo precios comparados con los últimos 30 días, en Telegram.", "Unirme al canal"),
+          "en": ("Want the next price drop in time? Only prices checked against the last 30 days, on Telegram.", "Join the channel")}
+
+
+def tg_cta(lang: str) -> str:
+    t, b = TG_CTA[lang]
+    return (f'<div class="box" style="margin-top:14px"><p style="margin:0 0 8px">{esc(t)}</p>'
+            f'<a class="btn main" href="{LANGS[lang]["channel_url"]}">✈ {esc(b)}</a></div>')
+
+
 def sidebar(lang: str) -> str:
     c, u, s = LANGS[lang], UI[lang], LANGS[lang]["strings"]
     bot = f"https://t.me/{SETTINGS.get('bot_username', 'dilim_deals_bot')}"
@@ -595,7 +606,7 @@ def build():
 <div><span class="price">{money(d['price_usd'], lang)}</span>{f'<span class="was">{money(d["median_30d"], lang)}</span>' if _off(d) else ''}</div>
 <div class="badges" style="margin:8px 0">{f'<span class="badge off">-{pct}%</span><span class="badge heat">{esc(s["heat"])} {round(d["heat"])}/100</span>' if _off(d) else f'<span class="badge">{store_name(d)}</span>'}</div>
 <p class="note">{meta}</p>{go}{chart(d.get('history', []), lang)}
-{f'<p class="note">{esc(s["price_note"])}</p>' if _off(d) else ''}</div></article>"""
+{f'<p class="note">{esc(s["price_note"])}</p>' if _off(d) else ''}{tg_cta(lang)}</div></article>"""
             # A deal page only exists in its own language: hreflang points to the language homes.
             alts = {l: (p_path if l == lang else f"/{l}/") for l in LANGS}
             (root / "deal" / f"{d['slug']}.html").write_text(
