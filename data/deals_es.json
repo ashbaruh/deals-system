@@ -49,27 +49,78 @@
   "day": "2026-12-03"
  },
  {
-  "pid": "aliexpress:1005010413247945",
-  "store": "aliexpress",
-  "title": "UGREEN CM695 DP 1.4 Switch 8K 60Hz KVM Switch 2 PCs Sharing Display Printer Keyboard DP Cable Display Port Switcher Converter",
-  "price_usd": 76.73,
-  "old_price_usd": 100.96,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005010413247945.html%253Fpdp_npi%253D6%252540dis%252521USD%252521100.96%25252176.73%252521%252521%252521668.16%252521507.80%252521%2525402151fca717961803982814860e1033%25252112000052327107672%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/Sc1ec6d84b2c941c495eefae909aaee7ad.jpg",
+  "pid": "joom:6ae8e5bc11389101c837b931",
+  "store": "joom",
+  "title": "Botas de invierno para mujer Jaya Winter Comfort con cremallera con pelo negro 36 black",
+  "price_usd": 31.52,
+  "old_price_usd": null,
+  "url": "https://xnmik.com/g/k1grq9wd9g13a2dc498ebe0d510ed1/?f_id=24374&ulp=https%3A%2F%2Fwww.joom.com%2Fes%2Fproducts%2F6ae8e5bc11389101c837b931%3Fcurrency%3DEUR%26utm_productid%3D6ae8e5bc11389101c837b931%26utm_freeze_token%3DeyJraWQiOiJ2MSIsInR5cCI6IkpXVCIsImFsZyI6IkVTMjU2In0.eyJleHAiOjE3OTY4NjYwMzEsInIiOiJFUyIsImMiOiJFVVIiLCJ2Ijp0cnVlLCJwcyI6W3sicCI6IjZhZThlNWJjMTEzODkxMDFjODM3YjkzMSIsInYiOiI2YWU4ZTViYzExMzg5MTBjYzgzN2I5MzMiLCJjIjoyOS4wfV19.cEgPoFC98wb4ha_fUkQ0xxw-zt1RekNEfWywF_S-FgNCZBSvo8bvhbqr2FpfP9PMBfx7mqdBq8BWMASJDqISmQ%26variant_id%3D6ae8e5bc1138910cc837b933%26gsAttrs%3DeyJyZWdpb24iOiJFUyJ9%26country%3DES%26utm_audienceid%3Dadvertising_web_admitad_premium_2d%26utm_feed_id%3D935622805573705349%26utm_feed_date%3D2026-12-03",
+  "image": "https://img.joomcdn.net/7ed8e9b19e7f4351dd0f161df5da6c8dd12fee34_original.jpeg",
   "rating": null,
   "orders": null,
-  "category": "Packaging, Printing & Supporting Equipment",
-  "niche": "brands",
-  "ships_to": [],
-  "title_local": "UGREEN Conmutador DP 1.4 8K 60Hz KVM para 2 PCs",
-  "commission": 0.0538,
-  "why": "Comparte pantalla y periféricos entre 2 PCs",
+  "category": "Joom/Zapatos/Calzado para mujer/Botas altas",
+  "niche": "shoes",
+  "ships_to": [
+   "ES"
+  ],
+  "title_local": "Botas Jaya Winter Comfort pelo negro 36",
+  "commission": null,
+  "why": "Mantiene tus pies abrigados en invierno con cremallera",
   "lang": "es",
-  "median_30d": 100.96,
-  "discount": 0.24,
-  "heat": 64.8,
-  "history": [],
-  "slug": "ugreen-cm695-dp-1-4-switch-8k-60hz-kvm-switch-2-pcs-sharing--0413247945",
+  "median_30d": 140.22,
+  "discount": 0.7752,
+  "heat": 89.5,
+  "history": [
+   [
+    "2026-11-22",
+    140.22
+   ],
+   [
+    "2026-11-23",
+    140.22
+   ],
+   [
+    "2026-11-24",
+    140.22
+   ],
+   [
+    "2026-11-25",
+    140.22
+   ],
+   [
+    "2026-11-26",
+    140.22
+   ],
+   [
+    "2026-11-27",
+    140.22
+   ],
+   [
+    "2026-11-28",
+    140.22
+   ],
+   [
+    "2026-11-29",
+    140.22
+   ],
+   [
+    "2026-11-30",
+    140.22
+   ],
+   [
+    "2026-12-01",
+    140.22
+   ],
+   [
+    "2026-12-02",
+    140.22
+   ],
+   [
+    "2026-12-03",
+    31.52
+   ]
+  ],
+  "slug": "botas-de-invierno-para-mujer-jaya-winter-comfort-con-cremall-01c837b931",
   "day": "2026-12-03"
  },
  {
@@ -354,6 +405,96 @@
   "heat": 65.0,
   "history": [],
   "slug": "ugreen-docking-station-14-in-1-usb-hub-triple-display-hdmi-d-6656231236",
+  "day": "2026-12-03"
+ },
+ {
+  "pid": "aliexpress:1005013695693902",
+  "store": "aliexpress",
+  "title": "FiiO Snow Sky WIND PRO Retro Semi-Open Wired Headphones, HiFi with Inline Mic & Control, Lightweight Design",
+  "price_usd": 32.5,
+  "old_price_usd": 46.42,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013695693902.html%253Fpdp_npi%253D6%252540dis%252521USD%25252146.42%25252132.50%252521%252521%252521307.80%252521215.46%252521%2525402151fce817962622459297320e0e6d%25252112000061907761309%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D1&i=5&f_id=50003",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S5f1becade6b94c4da0aaf53a4d8f7d082.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Portable Audio & Video",
+  "niche": "brands",
+  "ships_to": [],
+  "title_local": "FiiO Snow Sky WIND PRO Auriculares",
+  "commission": 0.061500000000000006,
+  "why": "Diseño ligero con micrófono integrado",
+  "lang": "es",
+  "median_30d": 46.42,
+  "discount": 0.2999,
+  "heat": 66.0,
+  "history": [
+   [
+    "2026-11-28",
+    32.52
+   ],
+   [
+    "2026-11-30",
+    32.52
+   ],
+   [
+    "2026-12-01",
+    32.56
+   ],
+   [
+    "2026-12-03",
+    32.5
+   ]
+  ],
+  "slug": "fiio-snow-sky-wind-pro-retro-semi-open-wired-headphones-hifi-3695693902",
+  "day": "2026-12-03"
+ },
+ {
+  "pid": "aliexpress:1005013665277298",
+  "store": "aliexpress",
+  "title": "UGREEN 45W Universal Travel Adapter with USB Sockets Worldwide All-in-One International Power Charger Plug Fit EU UK US JP",
+  "price_usd": 36.16,
+  "old_price_usd": 51.65,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013665277298.html%253Fpdp_npi%253D6%252540dis%252521USD%25252151.65%25252136.16%252521%252521%252521342.48%252521239.74%252521%252540212a7b8d17962595384242404e0dbb%25252112000061805255032%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D1&i=5&f_id=50003",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S59f89b9f39294233ae3525646354fbecv.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Camera & Photo",
+  "niche": "brands",
+  "ships_to": [],
+  "title_local": "UGREEN 45W Adaptador de Viaje Universal",
+  "commission": 0.061500000000000006,
+  "why": "Carga tus aparatos en todo el mundo",
+  "lang": "es",
+  "median_30d": 51.65,
+  "discount": 0.2999,
+  "heat": 66.0,
+  "history": [
+   [
+    "2026-11-26",
+    36.2
+   ],
+   [
+    "2026-11-27",
+    36.16
+   ],
+   [
+    "2026-11-28",
+    36.16
+   ],
+   [
+    "2026-11-30",
+    36.18
+   ],
+   [
+    "2026-12-01",
+    36.23
+   ],
+   [
+    "2026-12-03",
+    36.16
+   ]
+  ],
+  "slug": "ugreen-45w-universal-travel-adapter-with-usb-sockets-worldwi-3665277298",
   "day": "2026-12-03"
  },
  {
@@ -1784,47 +1925,6 @@
   "day": "2026-12-03"
  },
  {
-  "pid": "aliexpress:1005003662782118",
-  "store": "aliexpress",
-  "title": "Royal Kludge RK61 Mechanical Keyboard Keycaps 61 Keys General PBT Two-color Injection Molding OEM Keycap for Cherry MX Gateron",
-  "price_usd": 20.99,
-  "old_price_usd": 41.98,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005003662782118.html%253Fpdp_npi%253D6%252540dis%252521USD%25252141.98%25252120.99%252521%252521%25252141.98%25252120.99%252521%2525402140d33617961677628074731e0f84%25252112000057661619599%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S0b228c1f9e7a4cb9a0a312a17ec5b77dB.jpg",
-  "rating": null,
-  "orders": null,
-  "category": "Computer Peripherals",
-  "niche": "brands",
-  "ships_to": [],
-  "title_local": "Teclas Royal Kludge RK61 61 Teclas PBT",
-  "commission": 0.023,
-  "why": "Compatible con interruptores Cherry MX y Gateron",
-  "lang": "es",
-  "median_30d": 41.98,
-  "discount": 0.5,
-  "heat": 70.0,
-  "history": [
-   [
-    "2026-11-30",
-    20.99
-   ],
-   [
-    "2026-12-01",
-    20.99
-   ],
-   [
-    "2026-12-02",
-    20.99
-   ],
-   [
-    "2026-12-03",
-    20.99
-   ]
-  ],
-  "slug": "royal-kludge-rk61-mechanical-keyboard-keycaps-61-keys-genera-3662782118",
-  "day": "2026-12-03"
- },
- {
   "pid": "aliexpress:1005013713058954",
   "store": "aliexpress",
   "title": "UGREEN M331 Ergonomic Wired Mouse, Stable Low Latency, 1600 DPI, 1.65m Cable,USB Plug and Play Computer Mouse for Laptop Desktop",
@@ -2333,7 +2433,7 @@
   "title": "Alfombra 3D para Consola de Juegos para Sala de Estar Juego Gamepad Alfombras para Dormitorio para Habitación de Niños Juego de Video Alfombra de Juego para Niños Alfombra para Habitación de Cocina 40x60cm",
   "price_usd": 18.85,
   "old_price_usd": null,
-  "url": "https://xnmik.com/g/k1grq9wd9g13a2dc498ebe0d510ed1/?f_id=24374&ulp=https%3A%2F%2Fwww.joom.com%2Fes%2Fproducts%2F69240c1d8aec9b01f817e818%3Fcurrency%3DEUR%26utm_productid%3D69240c1d8aec9b01f817e818%26utm_freeze_token%3DeyJraWQiOiJ2MSIsInR5cCI6IkpXVCIsImFsZyI6IkVTMjU2In0.eyJleHAiOjE3OTY3ODAyNTMsInIiOiJFUyIsImMiOiJFVVIiLCJ2Ijp0cnVlLCJwcyI6W3sicCI6IjY5MjQwYzFkOGFlYzliMDFmODE3ZTgxOCIsInYiOiI2OTI0MGMxZDhhZWM5Yjc2ZjgxN2U4NjgiLCJjIjoxNy4zNH1dfQ.T5m6Fzb3vZt6GnROrKP6apwemVrAGNPoRJ6Jw1EYfPV7dITJyXEDmZcn_yjt1VXTp0T3_yKM02Q7EVbrjtnnzQ%26variant_id%3D69240c1d8aec9b76f817e868%26gsAttrs%3DeyJyZWdpb24iOiJFUyJ9%26country%3DES%26utm_audienceid%3Dadvertising_web_admitad_2d%26utm_feed_id%3D935622805573705349%26utm_feed_date%3D2026-12-02",
+  "url": "https://xnmik.com/g/k1grq9wd9g13a2dc498ebe0d510ed1/?f_id=24374&ulp=https%3A%2F%2Fwww.joom.com%2Fes%2Fproducts%2F69240c1d8aec9b01f817e818%3Fcurrency%3DEUR%26utm_productid%3D69240c1d8aec9b01f817e818%26utm_freeze_token%3DeyJraWQiOiJ2MSIsInR5cCI6IkpXVCIsImFsZyI6IkVTMjU2In0.eyJleHAiOjE3OTY4NjYwMzksInIiOiJFUyIsImMiOiJFVVIiLCJ2Ijp0cnVlLCJwcyI6W3sicCI6IjY5MjQwYzFkOGFlYzliMDFmODE3ZTgxOCIsInYiOiI2OTI0MGMxZDhhZWM5Yjc2ZjgxN2U4NjgiLCJjIjoxNy4zNH1dfQ.G6laLkTcytN84psmhFriA7y0YDs4pBvCWUzj2w-3l7TuoCU2ph2bcmyQ9woryxvNVyeZHGyy8owHOwJHoFTihA%26variant_id%3D69240c1d8aec9b76f817e868%26gsAttrs%3DeyJyZWdpb24iOiJFUyJ9%26country%3DES%26utm_audienceid%3Dadvertising_web_admitad_2d%26utm_feed_id%3D935622805573705349%26utm_feed_date%3D2026-12-03",
   "image": "https://img.joomcdn.net/ab5d0a2c87847c088f2814c040ff3ea1c3b6d33c_original.jpeg",
   "rating": null,
   "orders": null,
@@ -2444,7 +2544,7 @@
   "title": "2 Piezas Cortina Gamer Para Decoración Adolescente Juegos Cortinas Gamepad Cortinas Tema Gaming Adecuadas Para Sala de Estar Dormitorio Cocina Y 29x65in(75x166cm) blue",
   "price_usd": 27.08,
   "old_price_usd": null,
-  "url": "https://xnmik.com/g/k1grq9wd9g13a2dc498ebe0d510ed1/?f_id=24374&ulp=https%3A%2F%2Fwww.joom.com%2Fes%2Fproducts%2F687a03a8dea9bd01184b35d2%3Fcurrency%3DEUR%26utm_productid%3D687a03a8dea9bd01184b35d2%26utm_freeze_token%3DeyJraWQiOiJ2MSIsInR5cCI6IkpXVCIsImFsZyI6IkVTMjU2In0.eyJleHAiOjE3OTY3ODAyNTMsInIiOiJFUyIsImMiOiJFVVIiLCJ2Ijp0cnVlLCJwcyI6W3sicCI6IjY4N2EwM2E4ZGVhOWJkMDExODRiMzVkMiIsInYiOiI2ODdhMDNhOGRlYTliZGIzMTg0YjM1ZDQiLCJjIjoyNC45MX1dfQ.irPyAb7PfNaV96yyJfH2KkHbSYRg8veeVLfahyWjrDO7TnoUGbytnm6k7BWOvSdQvVRwmK26S0aQd_uE9SZIGQ%26variant_id%3D687a03a8dea9bdb3184b35d4%26gsAttrs%3DeyJyZWdpb24iOiJFUyJ9%26country%3DES%26utm_audienceid%3Dadvertising_web_admitad_2d%26utm_feed_id%3D935622805573705349%26utm_feed_date%3D2026-12-02",
+  "url": "https://xnmik.com/g/k1grq9wd9g13a2dc498ebe0d510ed1/?f_id=24374&ulp=https%3A%2F%2Fwww.joom.com%2Fes%2Fproducts%2F687a03a8dea9bd01184b35d2%3Fcurrency%3DEUR%26utm_productid%3D687a03a8dea9bd01184b35d2%26utm_freeze_token%3DeyJraWQiOiJ2MSIsInR5cCI6IkpXVCIsImFsZyI6IkVTMjU2In0.eyJleHAiOjE3OTY4NjYwMzEsInIiOiJFUyIsImMiOiJFVVIiLCJ2Ijp0cnVlLCJwcyI6W3sicCI6IjY4N2EwM2E4ZGVhOWJkMDExODRiMzVkMiIsInYiOiI2ODdhMDNhOGRlYTliZGIzMTg0YjM1ZDQiLCJjIjoyNC45MX1dfQ.CNbNKdURAbTj0XJiMuGtqDK1FuvLhoxCGLcuLfugeP3CRklI0VrG9I81eb2He1MlHeIH_WzGYdcNOfC-_CQ-bg%26variant_id%3D687a03a8dea9bdb3184b35d4%26gsAttrs%3DeyJyZWdpb24iOiJFUyJ9%26country%3DES%26utm_audienceid%3Dadvertising_web_admitad_2d%26utm_feed_id%3D935622805573705349%26utm_feed_date%3D2026-12-03",
   "image": "https://img.joomcdn.net/1bf386453a71f19c3b1e4a51a7294501f6571787_original.jpeg",
   "rating": null,
   "orders": null,
@@ -2551,7 +2651,7 @@
   "title": "Joystick Electromagnético TMR para Mando PS5/PS4/Xbox Thumb Stick de Joystick Analógico 3D Sin Deriva Kit de Reemplazo de Actualización 2PCS blue",
   "price_usd": 10.12,
   "old_price_usd": null,
-  "url": "https://xnmik.com/g/k1grq9wd9g13a2dc498ebe0d510ed1/?f_id=24374&ulp=https%3A%2F%2Fwww.joom.com%2Fes%2Fproducts%2F6a8ffb824ee68201e2b4df52%3Fcurrency%3DEUR%26utm_productid%3D6a8ffb824ee68201e2b4df52%26utm_freeze_token%3DeyJraWQiOiJ2MSIsInR5cCI6IkpXVCIsImFsZyI6IkVTMjU2In0.eyJleHAiOjE3OTY3ODAyNTMsInIiOiJFUyIsImMiOiJFVVIiLCJ2Ijp0cnVlLCJwcyI6W3sicCI6IjZhOGZmYjgyNGVlNjgyMDFlMmI0ZGY1MiIsInYiOiI2YThmZmI4MjRlZTY4MmViZTJiNGRmNWUiLCJjIjo5LjMxfV19.FhRFYFCV3JaPQv-WhLCjo2HB0xPobBHeaNb1Da7PGwc_-EyIvqhSmUejXHMNKWbSkJ4DP9IfWDrtmsn2_xp1Yg%26variant_id%3D6a8ffb824ee682ebe2b4df5e%26gsAttrs%3DeyJyZWdpb24iOiJFUyJ9%26country%3DES%26utm_audienceid%3Dadvertising_web_admitad_2d%26utm_feed_id%3D935622805573705349%26utm_feed_date%3D2026-12-02",
+  "url": "https://xnmik.com/g/k1grq9wd9g13a2dc498ebe0d510ed1/?f_id=24374&ulp=https%3A%2F%2Fwww.joom.com%2Fes%2Fproducts%2F6a8ffb824ee68201e2b4df52%3Fcurrency%3DEUR%26utm_productid%3D6a8ffb824ee68201e2b4df52%26utm_freeze_token%3DeyJraWQiOiJ2MSIsInR5cCI6IkpXVCIsImFsZyI6IkVTMjU2In0.eyJleHAiOjE3OTY4NjYwMzEsInIiOiJFUyIsImMiOiJFVVIiLCJ2Ijp0cnVlLCJwcyI6W3sicCI6IjZhOGZmYjgyNGVlNjgyMDFlMmI0ZGY1MiIsInYiOiI2YThmZmI4MjRlZTY4MmViZTJiNGRmNWUiLCJjIjo5LjMxfV19.ZpaeYKMv6A9E9HNqzpDGJvUtJ4PwGMbaUc-T6q1yCo4iJe5x4tmN27SgmutRxo4CIOUeysw9AxK-0rYmJ7KoHQ%26variant_id%3D6a8ffb824ee682ebe2b4df5e%26gsAttrs%3DeyJyZWdpb24iOiJFUyJ9%26country%3DES%26utm_audienceid%3Dadvertising_web_admitad_2d%26utm_feed_id%3D935622805573705349%26utm_feed_date%3D2026-12-03",
   "image": "https://img.joomcdn.net/5c4515f58b80f2f16fc9cf507626495751afb3bb_original.jpeg",
   "rating": null,
   "orders": null,
@@ -2720,6 +2820,141 @@
    ]
   ],
   "slug": "forzola-10-1inch-portable-touchscreen-monitor-1920x1200-hd-i-3710665264",
+  "day": "2026-12-03"
+ },
+ {
+  "pid": "aliexpress:1005013715681646",
+  "store": "aliexpress",
+  "title": "100% WORX Original 20V Lithium-Ion Battery 6.0Ah 8.0Ah WA3054 WA3055 WA3406 Fit Jigsaw Oscillating Multi-Tool Air Inflator",
+  "price_usd": 21.55,
+  "old_price_usd": 67.34,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013715681646.html%253Fpdp_npi%253D6%252540dis%252521USD%25252167.34%25252121.55%252521%252521%252521446.54%252521142.89%252521%2525402141315917962570775363761e0d0e%25252112000061968253772%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D1&i=5&f_id=50003",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/Sa8121e5d6c654d62b07baf37eec854ba7.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Accessories & Parts",
+  "niche": "power",
+  "ships_to": [],
+  "title_local": "Batería WORX 20V Ion Litio 6.0Ah 8.0Ah WA3054",
+  "commission": 0.09230000000000001,
+  "why": "Compatible con múltiples herramientas y accesorios",
+  "lang": "es",
+  "median_30d": 67.34,
+  "discount": 0.68,
+  "heat": 92.3,
+  "history": [
+   [
+    "2026-12-01",
+    31.71
+   ],
+   [
+    "2026-12-02",
+    31.71
+   ],
+   [
+    "2026-12-03",
+    21.55
+   ]
+  ],
+  "slug": "100-worx-original-20v-lithium-ion-battery-6-0ah-8-0ah-wa3054-3715681646",
+  "day": "2026-12-03"
+ },
+ {
+  "pid": "aliexpress:1005013606817283",
+  "store": "aliexpress",
+  "title": "Laundry Basket Hanging Basket Door Top Basketball Laundry Basket Wash Laundry Basket Laundry Baskets for Dorm Room and Laundry",
+  "price_usd": 58.99,
+  "old_price_usd": 196.61,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013606817283.html%253Fpdp_npi%253D6%252540dis%252521USD%252521196.61%25252158.99%252521%252521%2525211303.76%252521391.13%252521%252540214114e317962589489245224e0d1c%25252112000061667016643%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D1&i=5&f_id=50003",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S66760e8c12444be78668e02eeb099328n.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Home Storage & Organization",
+  "niche": "home",
+  "ships_to": [],
+  "title_local": "Cesto de Ropa Colgante para Puerta",
+  "commission": 0.15380000000000002,
+  "why": "Ideal para ahorrar espacio en la habitación",
+  "lang": "es",
+  "median_30d": 196.61,
+  "discount": 0.7,
+  "heat": 94.4,
+  "history": [
+   [
+    "2026-12-02",
+    59.1
+   ],
+   [
+    "2026-12-03",
+    58.99
+   ]
+  ],
+  "slug": "laundry-basket-hanging-basket-door-top-basketball-laundry-ba-3606817283",
+  "day": "2026-12-03"
+ },
+ {
+  "pid": "aliexpress:1005010413247945",
+  "store": "aliexpress",
+  "title": "UGREEN CM695 DP 1.4 Switch 8K 60Hz KVM Switch 2 PCs Sharing Display Printer Keyboard DP Cable Display Port Switcher Converter",
+  "price_usd": 76.73,
+  "old_price_usd": 100.96,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005010413247945.html%253Fpdp_npi%253D6%252540dis%252521USD%252521100.96%25252176.73%252521%252521%252521668.16%252521507.80%252521%2525402151fca717961803982814860e1033%25252112000052327107672%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/Sc1ec6d84b2c941c495eefae909aaee7ad.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Packaging, Printing & Supporting Equipment",
+  "niche": "brands",
+  "ships_to": [],
+  "title_local": "UGREEN Conmutador DP 1.4 8K 60Hz KVM para 2 PCs",
+  "commission": 0.0538,
+  "why": "Comparte pantalla y periféricos entre 2 PCs",
+  "lang": "es",
+  "median_30d": 100.96,
+  "discount": 0.24,
+  "heat": 64.8,
+  "history": [],
+  "slug": "ugreen-cm695-dp-1-4-switch-8k-60hz-kvm-switch-2-pcs-sharing--0413247945",
+  "day": "2026-12-03"
+ },
+ {
+  "pid": "aliexpress:1005003662782118",
+  "store": "aliexpress",
+  "title": "Royal Kludge RK61 Mechanical Keyboard Keycaps 61 Keys General PBT Two-color Injection Molding OEM Keycap for Cherry MX Gateron",
+  "price_usd": 20.99,
+  "old_price_usd": 41.98,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005003662782118.html%253Fpdp_npi%253D6%252540dis%252521USD%25252141.98%25252120.99%252521%252521%25252141.98%25252120.99%252521%2525402140d33617961677628074731e0f84%25252112000057661619599%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S0b228c1f9e7a4cb9a0a312a17ec5b77dB.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Computer Peripherals",
+  "niche": "brands",
+  "ships_to": [],
+  "title_local": "Teclas Royal Kludge RK61 61 Teclas PBT",
+  "commission": 0.023,
+  "why": "Compatible con interruptores Cherry MX y Gateron",
+  "lang": "es",
+  "median_30d": 41.98,
+  "discount": 0.5,
+  "heat": 70.0,
+  "history": [
+   [
+    "2026-11-30",
+    20.99
+   ],
+   [
+    "2026-12-01",
+    20.99
+   ],
+   [
+    "2026-12-02",
+    20.99
+   ],
+   [
+    "2026-12-03",
+    20.99
+   ]
+  ],
+  "slug": "royal-kludge-rk61-mechanical-keyboard-keycaps-61-keys-genera-3662782118",
   "day": "2026-12-03"
  },
  {
@@ -5002,33 +5237,6 @@
   "day": "2026-12-01"
  },
  {
-  "pid": "joom:6af1972cb8459f014d3c8cce",
-  "store": "joom",
-  "title": "Organizador de Joyería de Pared con 56 Ganchos y Bandeja, Exhibidor de Collares Para Guardar y Mostrar Varios Artículos de Joyería blanco",
-  "price_usd": 21.2,
-  "old_price_usd": null,
-  "url": "https://xnmik.com/g/k1grq9wd9g13a2dc498ebe0d510ed1/?f_id=24374&ulp=https%3A%2F%2Fwww.joom.com%2Fes%2Fproducts%2F6af1972cb8459f014d3c8cce%3Fcurrency%3DEUR%26utm_productid%3D6af1972cb8459f014d3c8cce%26utm_freeze_token%3DeyJraWQiOiJ2MSIsInR5cCI6IkpXVCIsImFsZyI6IkVTMjU2In0.eyJleHAiOjE3OTY2OTM3MzIsInIiOiJFUyIsImMiOiJFVVIiLCJ2Ijp0cnVlLCJwcyI6W3sicCI6IjZhZjE5NzJjYjg0NTlmMDE0ZDNjOGNjZSIsInYiOiI2YWYxOTcyY2I4NDU5ZjkzNGQzYzhjZDAiLCJjIjoxOS41fV19.z_j_uw-lbqt7htUo47UNjKIMxCdlM52z4Mn5MB-LOf6LvLV_O9fgWb7kj0QZXECk3rhVur1YZL38t8wkN2TVhA%26variant_id%3D6af1972cb8459f934d3c8cd0%26gsAttrs%3DeyJyZWdpb24iOiJFUyJ9%26country%3DES%26utm_audienceid%3Dadvertising_web_admitad_2d%26utm_feed_id%3D935622805573705349%26utm_feed_date%3D2026-12-01",
-  "image": "https://img.joomcdn.net/46d70a8720a9111f27ef32051834564743d8f49c_original.jpeg",
-  "rating": null,
-  "orders": null,
-  "category": "Joom/Productos para el hogar/Organización y almacenamiento en el hogar/Almacenamiento de ropa/Estanterías",
-  "niche": "home",
-  "ships_to": [
-   "ES"
-  ],
-  "title_local": "Organizador de Joyería de Pared Blanco",
-  "commission": null,
-  "why": "Cuenta con 56 ganchos y bandeja",
-  "lang": "es",
-  "median_30d": 21.2,
-  "discount": 0.0,
-  "heat": 40.0,
-  "history": [],
-  "showcase": true,
-  "slug": "organizador-de-joyer-a-de-pared-con-56-ganchos-y-bandeja-exh-014d3c8cce",
-  "day": "2026-12-01"
- },
- {
   "pid": "aliexpress:1005012362749076",
   "store": "aliexpress",
   "title": "Attack Shark M36HE Magnetic Switch Keyboard 8k 0.1ms Low Latency One-handed Gaming Keyboard Stable Non-disconnect Performance",
@@ -6136,51 +6344,6 @@
   "day": "2026-12-01"
  },
  {
-  "pid": "aliexpress:1005013665277298",
-  "store": "aliexpress",
-  "title": "UGREEN 45W Universal Travel Adapter with USB Sockets Worldwide All-in-One International Power Charger Plug Fit EU UK US JP",
-  "price_usd": 36.23,
-  "old_price_usd": 51.75,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013665277298.html%253Fpdp_npi%253D6%252540dis%252521USD%25252151.75%25252136.23%252521%252521%252521342.48%252521239.74%252521%2525402151fd3a17960864635976906e0d4e%25252112000061805255032%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D1&i=5&f_id=50003",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S59f89b9f39294233ae3525646354fbecv.jpg",
-  "rating": null,
-  "orders": null,
-  "category": "Camera & Photo",
-  "niche": "brands",
-  "ships_to": [],
-  "title_local": "UGREEN 45W Adaptador de Viaje Universal",
-  "commission": 0.061500000000000006,
-  "why": "Carga tus aparatos en todo el mundo",
-  "lang": "es",
-  "median_30d": 51.75,
-  "discount": 0.2999,
-  "heat": 66.0,
-  "history": [
-   [
-    "2026-11-26",
-    36.2
-   ],
-   [
-    "2026-11-27",
-    36.16
-   ],
-   [
-    "2026-11-28",
-    36.16
-   ],
-   [
-    "2026-11-30",
-    36.18
-   ],
-   [
-    "2026-12-01",
-    36.23
-   ]
-  ],
-  "slug": "ugreen-45w-universal-travel-adapter-with-usb-sockets-worldwi-3665277298",
-  "day": "2026-12-01"
- },
- {
   "pid": "aliexpress:1005013712810839",
   "store": "aliexpress",
   "title": "FiiO MAGE DSD Decoding, Computer Sound Card, Noise Cancelling Microphone, HiFi & Gaming Dual Mode, 8CH Independent Audio Channel",
@@ -6211,72 +6374,6 @@
    ]
   ],
   "slug": "fiio-mage-dsd-decoding-computer-sound-card-noise-cancelling--3712810839",
-  "day": "2026-12-01"
- },
- {
-  "pid": "aliexpress:1005013695693902",
-  "store": "aliexpress",
-  "title": "FiiO Snow Sky WIND PRO Retro Semi-Open Wired Headphones, HiFi with Inline Mic & Control, Lightweight Design",
-  "price_usd": 32.56,
-  "old_price_usd": 46.51,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013695693902.html%253Fpdp_npi%253D6%252540dis%252521USD%25252146.51%25252132.56%252521%252521%252521307.80%252521215.46%252521%2525402141315917960888067497372e0d92%25252112000061907761309%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D1&i=5&f_id=50003",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S5f1becade6b94c4da0aaf53a4d8f7d082.jpg",
-  "rating": null,
-  "orders": null,
-  "category": "Portable Audio & Video",
-  "niche": "brands",
-  "ships_to": [],
-  "title_local": "FiiO Snow Sky WIND PRO Auriculares",
-  "commission": 0.061500000000000006,
-  "why": "Diseño ligero con micrófono integrado",
-  "lang": "es",
-  "median_30d": 46.51,
-  "discount": 0.2999,
-  "heat": 66.0,
-  "history": [
-   [
-    "2026-11-28",
-    32.52
-   ],
-   [
-    "2026-11-30",
-    32.52
-   ],
-   [
-    "2026-12-01",
-    32.56
-   ]
-  ],
-  "slug": "fiio-snow-sky-wind-pro-retro-semi-open-wired-headphones-hifi-3695693902",
-  "day": "2026-12-01"
- },
- {
-  "pid": "aliexpress:1005013670430929",
-  "store": "aliexpress",
-  "title": "FiiO LL-4.4A High-Quality Audio 4.4mm Balanced Headphone Cable for FT1 FT1 Pro JT1 Dual 3.5mm to 4.4mm 1.5M OFC Copper Hi-Fi",
-  "price_usd": 15.26,
-  "old_price_usd": 31.13,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013670430929.html%253Fpdp_npi%253D6%252540dis%252521USD%25252131.13%25252115.26%252521%252521%252521206.00%252521100.98%252521%2525402140f89017960888408991892e0ef8%25252112000061840832701%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D1&i=5&f_id=50003",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/A28a9c5a4357c4e5585118de524846fffY.png",
-  "rating": null,
-  "orders": null,
-  "category": "Portable Audio & Video",
-  "niche": "brands",
-  "ships_to": [],
-  "title_local": "Cable balanceado FiiO LL-4.4A de 4.4mm Hi-Fi",
-  "commission": 0.061500000000000006,
-  "why": "Cobre OFC de 1.5 metros para auriculares",
-  "lang": "es",
-  "median_30d": 31.13,
-  "discount": 0.5098,
-  "heat": 70.2,
-  "history": [
-   [
-    "2026-12-01",
-    15.26
-   ]
-  ],
-  "slug": "fiio-ll-4-4a-high-quality-audio-4-4mm-balanced-headphone-cab-3670430929",
   "day": "2026-12-01"
  },
  {
@@ -6367,35 +6464,6 @@
    ]
   ],
   "slug": "acrylic-game-controller-stand-display-transparent-organizer--3148653335",
-  "day": "2026-12-01"
- },
- {
-  "pid": "aliexpress:1005013714956133",
-  "store": "aliexpress",
-  "title": "USB Gaming Microphone RGB DSP Noise Reduction Type-C XLR Touch Mute Plug and Play for PC PS5 Streaming Podcast Recording",
-  "price_usd": 31.27,
-  "old_price_usd": 65.16,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013714956133.html%253Fpdp_npi%253D6%252540dis%252521USD%25252165.16%25252131.27%252521%252521%252521431.26%252521207.00%252521%2525402151fce817960888325125980e0f33%25252112000061925223030%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D1&i=5&f_id=50003",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S6f2c139ea8e04af0b4f28c68ca8107ad7.jpg",
-  "rating": null,
-  "orders": null,
-  "category": "Portable Audio & Video",
-  "niche": "audio",
-  "ships_to": [],
-  "title_local": "Micrófono USB RGB para gaming y streaming",
-  "commission": 0.061500000000000006,
-  "why": "Reducción de ruido y silencio táctil",
-  "lang": "es",
-  "median_30d": 65.16,
-  "discount": 0.5201,
-  "heat": 68.6,
-  "history": [
-   [
-    "2026-12-01",
-    31.27
-   ]
-  ],
-  "slug": "usb-gaming-microphone-rgb-dsp-noise-reduction-type-c-xlr-tou-3714956133",
   "day": "2026-12-01"
  },
  {
@@ -9009,43 +9077,6 @@
    ]
   ],
   "slug": "ugreen-95348-capture-card-hdmi-4k-60hz-rgb24-usb-type-c-vide-3568550406",
-  "day": "2026-11-29"
- },
- {
-  "pid": "aliexpress:1005013680323267",
-  "store": "aliexpress",
-  "title": "Disposable Transparent Car Cover Universal PEVA Dustproof Elastic Scratch Resistant Dust Cover Car Exterior Protection",
-  "price_usd": 1.59,
-  "old_price_usd": 5.13,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013680323267.html%253Fpdp_npi%253D6%252540dis%252521USD%2525215.13%2525211.59%252521%252521%25252134.00%25252110.54%252521%2525402140d36117959085239493175e0e1c%25252112000061861407748%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D1&i=5&f_id=50003",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S6c925f8cd2274fe18b144fc31a9b29f0v.jpg",
-  "rating": null,
-  "orders": null,
-  "category": "Exterior Accessories",
-  "niche": "dollar",
-  "ships_to": [],
-  "title_local": "Fundas para coche transparentes PEVA universales",
-  "commission": 0.1153,
-  "why": "Protección exterior contra el polvo y arañazos",
-  "lang": "es",
-  "median_30d": 5.13,
-  "discount": 0.6901,
-  "heat": 90.2,
-  "history": [
-   [
-    "2026-11-27",
-    2.21
-   ],
-   [
-    "2026-11-28",
-    2.21
-   ],
-   [
-    "2026-11-29",
-    1.59
-   ]
-  ],
-  "slug": "disposable-transparent-car-cover-universal-peva-dustproof-el-3680323267",
   "day": "2026-11-29"
  },
  {
@@ -12697,33 +12728,6 @@
   "day": "2026-11-24"
  },
  {
-  "pid": "joom:67c022527b021c012905e513",
-  "store": "joom",
-  "title": "Control remoto de TV profesional con botones grandes, reemplazo para Samsung UA40C7000 gray",
-  "price_usd": 11.92,
-  "old_price_usd": null,
-  "url": "https://xnmik.com/g/k1grq9wd9g13a2dc498ebe0d510ed1/?f_id=24374&ulp=https%3A%2F%2Fwww.joom.com%2Fes%2Fproducts%2F67c022527b021c012905e513%3Fcurrency%3DEUR%26utm_productid%3D67c022527b021c012905e513%26utm_freeze_token%3DeyJraWQiOiJ2MSIsInR5cCI6IkpXVCIsImFsZyI6IkVTMjU2In0.eyJleHAiOjE3OTYwODc1NzYsInIiOiJFUyIsImMiOiJFVVIiLCJ2Ijp0cnVlLCJwcyI6W3sicCI6IjY3YzAyMjUyN2IwMjFjMDEyOTA1ZTUxMyIsInYiOiI2N2MwMjI1MjdiMDIxY2M3MjkwNWU1MTUiLCJjIjoxMC45NywibyI6MTEuMTN9XX0.tWUQ17f6DHEUjJEGGKXZyQHPqGTCHYgOemm-6TVfxD8Q6sHgbhxr4RfzUbkODMWMjQSVMx9JVnu3g2NpFCvCSQ%26variant_id%3D67c022527b021cc72905e515%26gsAttrs%3DeyJyZWdpb24iOiJFUyJ9%26country%3DES%26utm_audienceid%3Dadvertising_web_admitad_2d%26utm_feed_id%3D935622805573705349%26utm_feed_date%3D2026-11-24",
-  "image": "https://img.joomcdn.net/7c0f814d47f063f2c42c85dbb5d2008da2bd3354_original.jpeg",
-  "rating": null,
-  "orders": null,
-  "category": "Joom/Electrónica/Vídeo y audio/Auriculares y equipos de audio/Accesorios para equipos de audio/Mandos a distancia",
-  "niche": "audio",
-  "ships_to": [
-   "ES"
-  ],
-  "title_local": "Mando Samsung UA40C7000 gris",
-  "commission": null,
-  "why": "Reemplazo con botones grandes",
-  "lang": "es",
-  "median_30d": 11.92,
-  "discount": 0.0,
-  "heat": 40.0,
-  "history": [],
-  "showcase": true,
-  "slug": "control-remoto-de-tv-profesional-con-botones-grandes-reempla-012905e513",
-  "day": "2026-11-24"
- },
- {
   "pid": "aliexpress:1005012370527681",
   "store": "aliexpress",
   "title": "For Sony PS5 PlayStation Portal Streaming Handheld Battery SNYGGV3",
@@ -14206,47 +14210,6 @@
   "day": "2026-11-22"
  },
  {
-  "pid": "aliexpress:1005011608318925",
-  "store": "aliexpress",
-  "title": "OneOdio EKSA E900 WT 2.4G Wireless Gaming Headset Tri-Mode Over Ear Bluetooth Headphones Gamer With Mic RGB For PC PS4 PS5 80Hr",
-  "price_usd": 28.11,
-  "old_price_usd": 71.98,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005011608318925.html%253Fpdp_npi%253D6%252540dis%252521USD%25252171.98%25252128.11%252521%252521%25252171.98%25252128.11%252521%252540214114e317953126948224342e0d9f%25252112000056050443899%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D1&i=5&f_id=50003",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S5d1939c849bb4806a037d1a806844ee9H.jpg",
-  "rating": null,
-  "orders": null,
-  "category": "Portable Audio & Video",
-  "niche": "audio",
-  "ships_to": [],
-  "title_local": "Auriculares OneOdio EKSA E900 WT Gaming",
-  "commission": 0.061500000000000006,
-  "why": "Hasta 80 horas de bateria y conexion inalambrica.",
-  "lang": "es",
-  "median_30d": 71.98,
-  "discount": 0.6095,
-  "heat": 74.0,
-  "history": [
-   [
-    "2026-11-18",
-    28.05
-   ],
-   [
-    "2026-11-19",
-    28.14
-   ],
-   [
-    "2026-11-20",
-    28.14
-   ],
-   [
-    "2026-11-22",
-    28.11
-   ]
-  ],
-  "slug": "oneodio-eksa-e900-wt-2-4g-wireless-gaming-headset-tri-mode-o-1608318925",
-  "day": "2026-11-22"
- },
- {
   "pid": "aliexpress:1005013626755036",
   "store": "aliexpress",
   "title": "Foldable Car Back Seat Travel Bed Inflatable Free Sleeping Mattress Portable Leather Cushion For SUV Sedan MPV Camping Gear",
@@ -15130,59 +15093,6 @@
    ]
   ],
   "slug": "smt-splice-splicing-tool-smt-splicing-pliers-hardware-tools--0909841014",
-  "day": "2026-11-20"
- },
- {
-  "pid": "aliexpress:1005008688918749",
-  "store": "aliexpress",
-  "title": "10PCS Mini Ladder Simulated Scene Props Home Decoration  Miniatures Crafts Garden Landscape Accessories Wood Crafts Ornamental",
-  "price_usd": 1.35,
-  "old_price_usd": 4.23,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005008688918749.html%253Fpdp_npi%253D6%252540dis%252521USD%2525214.23%2525211.35%252521%252521%2525214.23%2525211.35%252521%2525402151fd3a17950403971733997e0d4d%25252112000046251156148%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D1&i=5&f_id=50003",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S95276332093b4bb5b31e535b8c46d929l.jpg",
-  "rating": null,
-  "orders": null,
-  "category": "Home Decor",
-  "niche": "dollar",
-  "ships_to": [],
-  "title_local": "10 Mini Escaleras de Madera para Decoración",
-  "commission": 0.1153,
-  "why": "Accesorios en miniatura para manualidades y paisaje",
-  "lang": "es",
-  "median_30d": 4.23,
-  "discount": 0.6809,
-  "heat": 88.9,
-  "history": [
-   [
-    "2026-11-10",
-    1.35
-   ],
-   [
-    "2026-11-15",
-    1.35
-   ],
-   [
-    "2026-11-16",
-    1.35
-   ],
-   [
-    "2026-11-17",
-    1.35
-   ],
-   [
-    "2026-11-18",
-    1.35
-   ],
-   [
-    "2026-11-19",
-    1.35
-   ],
-   [
-    "2026-11-20",
-    1.35
-   ]
-  ],
-  "slug": "10pcs-mini-ladder-simulated-scene-props-home-decoration-mini-8688918749",
   "day": "2026-11-20"
  },
  {
@@ -16814,33 +16724,6 @@
   "day": "2026-11-13"
  },
  {
-  "pid": "joom:67e66e7feb9f9301412c25d6",
-  "store": "joom",
-  "title": "Estación de pronóstico del tiempo LCD con función de recepción RCC Termómetro higrómetro inalámbrico 100?240VUS beige",
-  "price_usd": 50.0,
-  "old_price_usd": null,
-  "url": "https://xnmik.com/g/k1grq9wd9g13a2dc498ebe0d510ed1/?f_id=24374&ulp=https%3A%2F%2Fwww.joom.com%2Fes%2Fproducts%2F67e66e7feb9f9301412c25d6%3Fcurrency%3DEUR%26utm_productid%3D67e66e7feb9f9301412c25d6%26utm_freeze_token%3DeyJraWQiOiJ2MSIsInR5cCI6IkpXVCIsImFsZyI6IkVTMjU2In0.eyJleHAiOjE3OTUwNTI4NDQsInIiOiJFUyIsImMiOiJFVVIiLCJ2Ijp0cnVlLCJwcyI6W3sicCI6IjY3ZTY2ZTdmZWI5ZjkzMDE0MTJjMjVkNiIsInYiOiI2N2U2NmU3ZmViOWY5Mzk4NDEyYzI1ZDkiLCJjIjo0Ni4wLCJvIjo0OC4wfV19.EGdLb4QXHgEhEhCLkC6b6edWZT_OSFyHDKnuJkRaV4nT8TtEb06pJZ5Rer__SzarUXYda3apdKwUVv9Cr31deQ%26variant_id%3D67e66e7feb9f9398412c25d9%26gsAttrs%3DeyJyZWdpb24iOiJFUyJ9%26country%3DES%26utm_audienceid%3Dadvertising_web_admitad_2d%26utm_feed_id%3D935622805573705349%26utm_feed_date%3D2026-11-12",
-  "image": "https://img.joomcdn.net/feeb37925ddb23a87f15311ce79386d1b73035fb_original.jpeg",
-  "rating": null,
-  "orders": null,
-  "category": "Joom/Electrodomésticos/Control de clima/Estaciones meteorológicas",
-  "niche": "appliances",
-  "ships_to": [
-   "ES"
-  ],
-  "title_local": "Estación meteorológica LCD con termómetro inalámbrico",
-  "commission": null,
-  "why": "Termómetro e higrómetro inalámbrico integrado",
-  "lang": "es",
-  "median_30d": 50.0,
-  "discount": 0.0,
-  "heat": 40.0,
-  "history": [],
-  "showcase": true,
-  "slug": "estaci-n-de-pron-stico-del-tiempo-lcd-con-funci-n-de-recepci-01412c25d6",
-  "day": "2026-11-13"
- },
- {
   "pid": "joom:5d5f90e18b2c370101b8e018",
   "store": "joom",
   "title": "Dispensador automático de bomba de agua eléctrica, botella de galón, interruptor para beber, USB oro",
@@ -16865,33 +16748,6 @@
   "history": [],
   "showcase": true,
   "slug": "dispensador-autom-tico-de-bomba-de-agua-el-ctrica-botella-de-0101b8e018",
-  "day": "2026-11-13"
- },
- {
-  "pid": "joom:67e66f9ceb9f9301412c38de",
-  "store": "joom",
-  "title": "Ventilador de extracción de acero inoxidable 410 de 220 V y 100 W, diámetro de 9,8 pulgadas, para baño, para pared black",
-  "price_usd": 68.48,
-  "old_price_usd": null,
-  "url": "https://xnmik.com/g/k1grq9wd9g13a2dc498ebe0d510ed1/?f_id=24374&ulp=https%3A%2F%2Fwww.joom.com%2Fes%2Fproducts%2F67e66f9ceb9f9301412c38de%3Fcurrency%3DEUR%26utm_productid%3D67e66f9ceb9f9301412c38de%26utm_freeze_token%3DeyJraWQiOiJ2MSIsInR5cCI6IkpXVCIsImFsZyI6IkVTMjU2In0.eyJleHAiOjE3OTUwNTI4NDQsInIiOiJFUyIsImMiOiJFVVIiLCJ2Ijp0cnVlLCJwcyI6W3sicCI6IjY3ZTY2ZjljZWI5ZjkzMDE0MTJjMzhkZSIsInYiOiI2N2U2NmY5Y2ViOWY5Mzk4NDEyYzM4ZTAiLCJjIjo2My4wfV19.fuPPRlj0n-gvy7nBhLWqUvLNLyeihSbh1N2L3dbPMyX0o3KzhAwCvoHkX5jZyUJQS5fdSHEI_48TeBUl-Cd2jA%26variant_id%3D67e66f9ceb9f9398412c38e0%26gsAttrs%3DeyJyZWdpb24iOiJFUyJ9%26country%3DES%26utm_audienceid%3Dadvertising_web_admitad_2d%26utm_feed_id%3D935622805573705349%26utm_feed_date%3D2026-11-12",
-  "image": "https://img.joomcdn.net/91cd36a457159ca904cdd53110aa0a3b24418531_original.jpeg",
-  "rating": null,
-  "orders": null,
-  "category": "Joom/Electrodomésticos/Control de clima/Ventiladores",
-  "niche": "appliances",
-  "ships_to": [
-   "ES"
-  ],
-  "title_local": "Ventilador de extracción 220V 100W",
-  "commission": null,
-  "why": "Potente ventilación de pared para el baño",
-  "lang": "es",
-  "median_30d": 68.48,
-  "discount": 0.0,
-  "heat": 40.0,
-  "history": [],
-  "showcase": true,
-  "slug": "ventilador-de-extracci-n-de-acero-inoxidable-410-de-220-v-y--01412c38de",
   "day": "2026-11-13"
  },
  {
@@ -17270,6 +17126,312 @@
   ],
   "slug": "58mm-portafilter-wood-coffee-machine-bottomless-filter-porta-2845752283",
   "day": "2026-11-10"
+ },
+ {
+  "pid": "joom:6af1972cb8459f014d3c8cce",
+  "store": "joom",
+  "title": "Organizador de Joyería de Pared con 56 Ganchos y Bandeja, Exhibidor de Collares Para Guardar y Mostrar Varios Artículos de Joyería blanco",
+  "price_usd": 21.2,
+  "old_price_usd": null,
+  "url": "https://xnmik.com/g/k1grq9wd9g13a2dc498ebe0d510ed1/?f_id=24374&ulp=https%3A%2F%2Fwww.joom.com%2Fes%2Fproducts%2F6af1972cb8459f014d3c8cce%3Fcurrency%3DEUR%26utm_productid%3D6af1972cb8459f014d3c8cce%26utm_freeze_token%3DeyJraWQiOiJ2MSIsInR5cCI6IkpXVCIsImFsZyI6IkVTMjU2In0.eyJleHAiOjE3OTY2OTM3MzIsInIiOiJFUyIsImMiOiJFVVIiLCJ2Ijp0cnVlLCJwcyI6W3sicCI6IjZhZjE5NzJjYjg0NTlmMDE0ZDNjOGNjZSIsInYiOiI2YWYxOTcyY2I4NDU5ZjkzNGQzYzhjZDAiLCJjIjoxOS41fV19.z_j_uw-lbqt7htUo47UNjKIMxCdlM52z4Mn5MB-LOf6LvLV_O9fgWb7kj0QZXECk3rhVur1YZL38t8wkN2TVhA%26variant_id%3D6af1972cb8459f934d3c8cd0%26gsAttrs%3DeyJyZWdpb24iOiJFUyJ9%26country%3DES%26utm_audienceid%3Dadvertising_web_admitad_2d%26utm_feed_id%3D935622805573705349%26utm_feed_date%3D2026-12-01",
+  "image": "https://img.joomcdn.net/46d70a8720a9111f27ef32051834564743d8f49c_original.jpeg",
+  "rating": null,
+  "orders": null,
+  "category": "Joom/Productos para el hogar/Organización y almacenamiento en el hogar/Almacenamiento de ropa/Estanterías",
+  "niche": "home",
+  "ships_to": [
+   "ES"
+  ],
+  "title_local": "Organizador de Joyería de Pared Blanco",
+  "commission": null,
+  "why": "Cuenta con 56 ganchos y bandeja",
+  "lang": "es",
+  "median_30d": 21.2,
+  "discount": 0.0,
+  "heat": 40.0,
+  "history": [],
+  "showcase": true,
+  "slug": "organizador-de-joyer-a-de-pared-con-56-ganchos-y-bandeja-exh-014d3c8cce",
+  "day": "2026-12-01",
+  "expired": true
+ },
+ {
+  "pid": "aliexpress:1005013670430929",
+  "store": "aliexpress",
+  "title": "FiiO LL-4.4A High-Quality Audio 4.4mm Balanced Headphone Cable for FT1 FT1 Pro JT1 Dual 3.5mm to 4.4mm 1.5M OFC Copper Hi-Fi",
+  "price_usd": 15.26,
+  "old_price_usd": 31.13,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013670430929.html%253Fpdp_npi%253D6%252540dis%252521USD%25252131.13%25252115.26%252521%252521%252521206.00%252521100.98%252521%2525402140f89017960888408991892e0ef8%25252112000061840832701%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D1&i=5&f_id=50003",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/A28a9c5a4357c4e5585118de524846fffY.png",
+  "rating": null,
+  "orders": null,
+  "category": "Portable Audio & Video",
+  "niche": "brands",
+  "ships_to": [],
+  "title_local": "Cable balanceado FiiO LL-4.4A de 4.4mm Hi-Fi",
+  "commission": 0.061500000000000006,
+  "why": "Cobre OFC de 1.5 metros para auriculares",
+  "lang": "es",
+  "median_30d": 31.13,
+  "discount": 0.5098,
+  "heat": 70.2,
+  "history": [
+   [
+    "2026-12-01",
+    15.26
+   ]
+  ],
+  "slug": "fiio-ll-4-4a-high-quality-audio-4-4mm-balanced-headphone-cab-3670430929",
+  "day": "2026-12-01",
+  "expired": true
+ },
+ {
+  "pid": "aliexpress:1005013714956133",
+  "store": "aliexpress",
+  "title": "USB Gaming Microphone RGB DSP Noise Reduction Type-C XLR Touch Mute Plug and Play for PC PS5 Streaming Podcast Recording",
+  "price_usd": 31.27,
+  "old_price_usd": 65.16,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013714956133.html%253Fpdp_npi%253D6%252540dis%252521USD%25252165.16%25252131.27%252521%252521%252521431.26%252521207.00%252521%2525402151fce817960888325125980e0f33%25252112000061925223030%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D1&i=5&f_id=50003",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S6f2c139ea8e04af0b4f28c68ca8107ad7.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Portable Audio & Video",
+  "niche": "audio",
+  "ships_to": [],
+  "title_local": "Micrófono USB RGB para gaming y streaming",
+  "commission": 0.061500000000000006,
+  "why": "Reducción de ruido y silencio táctil",
+  "lang": "es",
+  "median_30d": 65.16,
+  "discount": 0.5201,
+  "heat": 68.6,
+  "history": [
+   [
+    "2026-12-01",
+    31.27
+   ]
+  ],
+  "slug": "usb-gaming-microphone-rgb-dsp-noise-reduction-type-c-xlr-tou-3714956133",
+  "day": "2026-12-01",
+  "expired": true
+ },
+ {
+  "pid": "aliexpress:1005013680323267",
+  "store": "aliexpress",
+  "title": "Disposable Transparent Car Cover Universal PEVA Dustproof Elastic Scratch Resistant Dust Cover Car Exterior Protection",
+  "price_usd": 1.59,
+  "old_price_usd": 5.13,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013680323267.html%253Fpdp_npi%253D6%252540dis%252521USD%2525215.13%2525211.59%252521%252521%25252134.00%25252110.54%252521%2525402140d36117959085239493175e0e1c%25252112000061861407748%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D1&i=5&f_id=50003",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S6c925f8cd2274fe18b144fc31a9b29f0v.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Exterior Accessories",
+  "niche": "dollar",
+  "ships_to": [],
+  "title_local": "Fundas para coche transparentes PEVA universales",
+  "commission": 0.1153,
+  "why": "Protección exterior contra el polvo y arañazos",
+  "lang": "es",
+  "median_30d": 5.13,
+  "discount": 0.6901,
+  "heat": 90.2,
+  "history": [
+   [
+    "2026-11-27",
+    2.21
+   ],
+   [
+    "2026-11-28",
+    2.21
+   ],
+   [
+    "2026-11-29",
+    1.59
+   ]
+  ],
+  "slug": "disposable-transparent-car-cover-universal-peva-dustproof-el-3680323267",
+  "day": "2026-11-29",
+  "expired": true
+ },
+ {
+  "pid": "joom:67c022527b021c012905e513",
+  "store": "joom",
+  "title": "Control remoto de TV profesional con botones grandes, reemplazo para Samsung UA40C7000 gray",
+  "price_usd": 11.92,
+  "old_price_usd": null,
+  "url": "https://xnmik.com/g/k1grq9wd9g13a2dc498ebe0d510ed1/?f_id=24374&ulp=https%3A%2F%2Fwww.joom.com%2Fes%2Fproducts%2F67c022527b021c012905e513%3Fcurrency%3DEUR%26utm_productid%3D67c022527b021c012905e513%26utm_freeze_token%3DeyJraWQiOiJ2MSIsInR5cCI6IkpXVCIsImFsZyI6IkVTMjU2In0.eyJleHAiOjE3OTYwODc1NzYsInIiOiJFUyIsImMiOiJFVVIiLCJ2Ijp0cnVlLCJwcyI6W3sicCI6IjY3YzAyMjUyN2IwMjFjMDEyOTA1ZTUxMyIsInYiOiI2N2MwMjI1MjdiMDIxY2M3MjkwNWU1MTUiLCJjIjoxMC45NywibyI6MTEuMTN9XX0.tWUQ17f6DHEUjJEGGKXZyQHPqGTCHYgOemm-6TVfxD8Q6sHgbhxr4RfzUbkODMWMjQSVMx9JVnu3g2NpFCvCSQ%26variant_id%3D67c022527b021cc72905e515%26gsAttrs%3DeyJyZWdpb24iOiJFUyJ9%26country%3DES%26utm_audienceid%3Dadvertising_web_admitad_2d%26utm_feed_id%3D935622805573705349%26utm_feed_date%3D2026-11-24",
+  "image": "https://img.joomcdn.net/7c0f814d47f063f2c42c85dbb5d2008da2bd3354_original.jpeg",
+  "rating": null,
+  "orders": null,
+  "category": "Joom/Electrónica/Vídeo y audio/Auriculares y equipos de audio/Accesorios para equipos de audio/Mandos a distancia",
+  "niche": "audio",
+  "ships_to": [
+   "ES"
+  ],
+  "title_local": "Mando Samsung UA40C7000 gris",
+  "commission": null,
+  "why": "Reemplazo con botones grandes",
+  "lang": "es",
+  "median_30d": 11.92,
+  "discount": 0.0,
+  "heat": 40.0,
+  "history": [],
+  "showcase": true,
+  "slug": "control-remoto-de-tv-profesional-con-botones-grandes-reempla-012905e513",
+  "day": "2026-11-24",
+  "expired": true
+ },
+ {
+  "pid": "aliexpress:1005011608318925",
+  "store": "aliexpress",
+  "title": "OneOdio EKSA E900 WT 2.4G Wireless Gaming Headset Tri-Mode Over Ear Bluetooth Headphones Gamer With Mic RGB For PC PS4 PS5 80Hr",
+  "price_usd": 28.11,
+  "old_price_usd": 71.98,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005011608318925.html%253Fpdp_npi%253D6%252540dis%252521USD%25252171.98%25252128.11%252521%252521%25252171.98%25252128.11%252521%252540214114e317953126948224342e0d9f%25252112000056050443899%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D1&i=5&f_id=50003",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S5d1939c849bb4806a037d1a806844ee9H.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Portable Audio & Video",
+  "niche": "audio",
+  "ships_to": [],
+  "title_local": "Auriculares OneOdio EKSA E900 WT Gaming",
+  "commission": 0.061500000000000006,
+  "why": "Hasta 80 horas de bateria y conexion inalambrica.",
+  "lang": "es",
+  "median_30d": 71.98,
+  "discount": 0.6095,
+  "heat": 74.0,
+  "history": [
+   [
+    "2026-11-18",
+    28.05
+   ],
+   [
+    "2026-11-19",
+    28.14
+   ],
+   [
+    "2026-11-20",
+    28.14
+   ],
+   [
+    "2026-11-22",
+    28.11
+   ]
+  ],
+  "slug": "oneodio-eksa-e900-wt-2-4g-wireless-gaming-headset-tri-mode-o-1608318925",
+  "day": "2026-11-22",
+  "expired": true
+ },
+ {
+  "pid": "aliexpress:1005008688918749",
+  "store": "aliexpress",
+  "title": "10PCS Mini Ladder Simulated Scene Props Home Decoration  Miniatures Crafts Garden Landscape Accessories Wood Crafts Ornamental",
+  "price_usd": 1.35,
+  "old_price_usd": 4.23,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005008688918749.html%253Fpdp_npi%253D6%252540dis%252521USD%2525214.23%2525211.35%252521%252521%2525214.23%2525211.35%252521%2525402151fd3a17950403971733997e0d4d%25252112000046251156148%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D1&i=5&f_id=50003",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S95276332093b4bb5b31e535b8c46d929l.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Home Decor",
+  "niche": "dollar",
+  "ships_to": [],
+  "title_local": "10 Mini Escaleras de Madera para Decoración",
+  "commission": 0.1153,
+  "why": "Accesorios en miniatura para manualidades y paisaje",
+  "lang": "es",
+  "median_30d": 4.23,
+  "discount": 0.6809,
+  "heat": 88.9,
+  "history": [
+   [
+    "2026-11-10",
+    1.35
+   ],
+   [
+    "2026-11-15",
+    1.35
+   ],
+   [
+    "2026-11-16",
+    1.35
+   ],
+   [
+    "2026-11-17",
+    1.35
+   ],
+   [
+    "2026-11-18",
+    1.35
+   ],
+   [
+    "2026-11-19",
+    1.35
+   ],
+   [
+    "2026-11-20",
+    1.35
+   ]
+  ],
+  "slug": "10pcs-mini-ladder-simulated-scene-props-home-decoration-mini-8688918749",
+  "day": "2026-11-20",
+  "expired": true
+ },
+ {
+  "pid": "joom:67e66e7feb9f9301412c25d6",
+  "store": "joom",
+  "title": "Estación de pronóstico del tiempo LCD con función de recepción RCC Termómetro higrómetro inalámbrico 100?240VUS beige",
+  "price_usd": 50.0,
+  "old_price_usd": null,
+  "url": "https://xnmik.com/g/k1grq9wd9g13a2dc498ebe0d510ed1/?f_id=24374&ulp=https%3A%2F%2Fwww.joom.com%2Fes%2Fproducts%2F67e66e7feb9f9301412c25d6%3Fcurrency%3DEUR%26utm_productid%3D67e66e7feb9f9301412c25d6%26utm_freeze_token%3DeyJraWQiOiJ2MSIsInR5cCI6IkpXVCIsImFsZyI6IkVTMjU2In0.eyJleHAiOjE3OTUwNTI4NDQsInIiOiJFUyIsImMiOiJFVVIiLCJ2Ijp0cnVlLCJwcyI6W3sicCI6IjY3ZTY2ZTdmZWI5ZjkzMDE0MTJjMjVkNiIsInYiOiI2N2U2NmU3ZmViOWY5Mzk4NDEyYzI1ZDkiLCJjIjo0Ni4wLCJvIjo0OC4wfV19.EGdLb4QXHgEhEhCLkC6b6edWZT_OSFyHDKnuJkRaV4nT8TtEb06pJZ5Rer__SzarUXYda3apdKwUVv9Cr31deQ%26variant_id%3D67e66e7feb9f9398412c25d9%26gsAttrs%3DeyJyZWdpb24iOiJFUyJ9%26country%3DES%26utm_audienceid%3Dadvertising_web_admitad_2d%26utm_feed_id%3D935622805573705349%26utm_feed_date%3D2026-11-12",
+  "image": "https://img.joomcdn.net/feeb37925ddb23a87f15311ce79386d1b73035fb_original.jpeg",
+  "rating": null,
+  "orders": null,
+  "category": "Joom/Electrodomésticos/Control de clima/Estaciones meteorológicas",
+  "niche": "appliances",
+  "ships_to": [
+   "ES"
+  ],
+  "title_local": "Estación meteorológica LCD con termómetro inalámbrico",
+  "commission": null,
+  "why": "Termómetro e higrómetro inalámbrico integrado",
+  "lang": "es",
+  "median_30d": 50.0,
+  "discount": 0.0,
+  "heat": 40.0,
+  "history": [],
+  "showcase": true,
+  "slug": "estaci-n-de-pron-stico-del-tiempo-lcd-con-funci-n-de-recepci-01412c25d6",
+  "day": "2026-11-13",
+  "expired": true
+ },
+ {
+  "pid": "joom:67e66f9ceb9f9301412c38de",
+  "store": "joom",
+  "title": "Ventilador de extracción de acero inoxidable 410 de 220 V y 100 W, diámetro de 9,8 pulgadas, para baño, para pared black",
+  "price_usd": 68.48,
+  "old_price_usd": null,
+  "url": "https://xnmik.com/g/k1grq9wd9g13a2dc498ebe0d510ed1/?f_id=24374&ulp=https%3A%2F%2Fwww.joom.com%2Fes%2Fproducts%2F67e66f9ceb9f9301412c38de%3Fcurrency%3DEUR%26utm_productid%3D67e66f9ceb9f9301412c38de%26utm_freeze_token%3DeyJraWQiOiJ2MSIsInR5cCI6IkpXVCIsImFsZyI6IkVTMjU2In0.eyJleHAiOjE3OTUwNTI4NDQsInIiOiJFUyIsImMiOiJFVVIiLCJ2Ijp0cnVlLCJwcyI6W3sicCI6IjY3ZTY2ZjljZWI5ZjkzMDE0MTJjMzhkZSIsInYiOiI2N2U2NmY5Y2ViOWY5Mzk4NDEyYzM4ZTAiLCJjIjo2My4wfV19.fuPPRlj0n-gvy7nBhLWqUvLNLyeihSbh1N2L3dbPMyX0o3KzhAwCvoHkX5jZyUJQS5fdSHEI_48TeBUl-Cd2jA%26variant_id%3D67e66f9ceb9f9398412c38e0%26gsAttrs%3DeyJyZWdpb24iOiJFUyJ9%26country%3DES%26utm_audienceid%3Dadvertising_web_admitad_2d%26utm_feed_id%3D935622805573705349%26utm_feed_date%3D2026-11-12",
+  "image": "https://img.joomcdn.net/91cd36a457159ca904cdd53110aa0a3b24418531_original.jpeg",
+  "rating": null,
+  "orders": null,
+  "category": "Joom/Electrodomésticos/Control de clima/Ventiladores",
+  "niche": "appliances",
+  "ships_to": [
+   "ES"
+  ],
+  "title_local": "Ventilador de extracción 220V 100W",
+  "commission": null,
+  "why": "Potente ventilación de pared para el baño",
+  "lang": "es",
+  "median_30d": 68.48,
+  "discount": 0.0,
+  "heat": 40.0,
+  "history": [],
+  "showcase": true,
+  "slug": "ventilador-de-extracci-n-de-acero-inoxidable-410-de-220-v-y--01412c38de",
+  "day": "2026-11-13",
+  "expired": true
  },
  {
   "pid": "aliexpress:1005013700646167",
@@ -19104,168 +19266,6 @@
   ],
   "slug": "ajazz-ak980max-v2-98-key-hot-swappable-wired-magnetic-axis-k-2437141944",
   "day": "2026-11-29",
-  "expired": true
- },
- {
-  "pid": "aliexpress:1005013512124522",
-  "store": "aliexpress",
-  "title": "UGREEN CM930-75726 4K Webcam 30fps AI Auto Framing Autofocus Dual Noise Reduction Microphones for Video Calls Streaming",
-  "price_usd": 115.43,
-  "old_price_usd": 174.9,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013512124522.html%253Fpdp_npi%253D6%252540dis%252521USD%252521174.90%252521115.43%252521%252521%2525211159.04%252521764.97%252521%2525402151fce817958226561954252e0c80%25252112000061356350861%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S7077f72ab51441d6b47bed50b7bd171ci.jpg",
-  "rating": null,
-  "orders": null,
-  "category": "Computer Peripherals",
-  "niche": "brands",
-  "ships_to": [],
-  "title_local": "UGREEN CM930 Webcam 4K 30fps con Autoenfoque",
-  "commission": 0.023,
-  "why": "Videollamadas nítidas en calidad 4K con autoenfoque",
-  "lang": "es",
-  "median_30d": 174.9,
-  "discount": 0.34,
-  "heat": 66.8,
-  "history": [
-   [
-    "2026-11-22",
-    115.2
-   ],
-   [
-    "2026-11-23",
-    115.2
-   ],
-   [
-    "2026-11-24",
-    115.13
-   ],
-   [
-    "2026-11-25",
-    115.13
-   ],
-   [
-    "2026-11-26",
-    115.52
-   ],
-   [
-    "2026-11-27",
-    115.52
-   ],
-   [
-    "2026-11-28",
-    115.43
-   ]
-  ],
-  "slug": "ugreen-cm930-75726-4k-webcam-30fps-ai-auto-framing-autofocus-3512124522",
-  "day": "2026-11-28",
-  "expired": true
- },
- {
-  "pid": "aliexpress:1005013642123018",
-  "store": "aliexpress",
-  "title": "ATTACK SHARK X68HE 8K Magnetic Switch Gaming Keyboard 0.01mm RT Precision 0.125ms Ultra-Low Latency Wired Mechanical Keyboard",
-  "price_usd": 54.51,
-  "old_price_usd": 125.31,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013642123018.html%253Fpdp_npi%253D6%252540dis%252521USD%252521125.31%25252154.51%252521%252521%252521830.41%252521361.26%252521%2525402140d36217958220122298274e0e73%25252112000061732651322%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S028153f1213f448d9aebec041c6f99ed8.jpg",
-  "rating": null,
-  "orders": null,
-  "category": "Computer Peripherals",
-  "niche": "brands",
-  "ships_to": [],
-  "title_local": "ATTACK SHARK X68HE 8K Magnetic Keyboard",
-  "commission": 0.023,
-  "why": "Teclado mecanico con latencia ultrabaja",
-  "lang": "es",
-  "median_30d": 125.31,
-  "discount": 0.565,
-  "heat": 71.3,
-  "history": [
-   [
-    "2026-11-22",
-    52.82
-   ],
-   [
-    "2026-11-23",
-    52.82
-   ],
-   [
-    "2026-11-24",
-    54.37
-   ],
-   [
-    "2026-11-25",
-    54.37
-   ],
-   [
-    "2026-11-26",
-    54.54
-   ],
-   [
-    "2026-11-27",
-    54.54
-   ],
-   [
-    "2026-11-28",
-    54.51
-   ]
-  ],
-  "slug": "attack-shark-x68he-8k-magnetic-switch-gaming-keyboard-0-01mm-3642123018",
-  "day": "2026-11-28",
-  "expired": true
- },
- {
-  "pid": "aliexpress:1005010209625169",
-  "store": "aliexpress",
-  "title": "UGREEN Magnetic Car Phone Holder Strong Magnets 2 IN 1 360° Rotatable Car Mount For Magsafe iPhone 16 15 Pro Samsumg S25 Xiaomi",
-  "price_usd": 10.66,
-  "old_price_usd": 24.8,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005010209625169.html%253Fpdp_npi%253D6%252540dis%252521USD%25252124.80%25252110.66%252521%252521%25252124.80%25252110.66%252521%2525402140d33617958380609388553e0c4a%25252112000051527898070%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/Scf18cde1fd424668b947addfa5549d2d1.jpg",
-  "rating": null,
-  "orders": null,
-  "category": "Holders & Stands",
-  "niche": "brands",
-  "ships_to": [],
-  "title_local": "UGREEN Soporte Móvil Coche Magnético 360°",
-  "commission": 0.0538,
-  "why": "Rotación de 360 grados para mayor comodidad",
-  "lang": "es",
-  "median_30d": 24.8,
-  "discount": 0.5702,
-  "heat": 71.4,
-  "history": [
-   [
-    "2026-11-22",
-    11.08
-   ],
-   [
-    "2026-11-23",
-    11.08
-   ],
-   [
-    "2026-11-24",
-    10.77
-   ],
-   [
-    "2026-11-25",
-    10.77
-   ],
-   [
-    "2026-11-26",
-    10.65
-   ],
-   [
-    "2026-11-27",
-    10.65
-   ],
-   [
-    "2026-11-28",
-    10.66
-   ]
-  ],
-  "slug": "ugreen-magnetic-car-phone-holder-strong-magnets-2-in-1-360-r-0209625169",
-  "day": "2026-11-28",
   "expired": true
  }
 ]
