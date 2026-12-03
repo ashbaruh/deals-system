@@ -49,27 +49,85 @@
   "day": "2026-12-03"
  },
  {
-  "pid": "aliexpress:1005010413247945",
+  "pid": "aliexpress:1005008632449514",
   "store": "aliexpress",
-  "title": "UGREEN CM695 DP 1.4 Switch 8K 60Hz KVM Switch 2 PCs Sharing Display Printer Keyboard DP Cable Display Port Switcher Converter",
-  "price_usd": 76.73,
-  "old_price_usd": 100.96,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005010413247945.html%253Fpdp_npi%253D6%252540dis%252521USD%252521100.96%25252176.73%252521%252521%252521668.16%252521507.80%252521%2525402151fca717961803982814860e1033%25252112000052327107672%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/Sc1ec6d84b2c941c495eefae909aaee7ad.jpg",
+  "title": "XINHS HA017 8 Strand Graphene Silver Plated HiFi Headphone Upgrade CableWith 3.5/4.4mm 2PIN/MMCX/IE900 litz Construction Audio",
+  "price_usd": 64.45,
+  "old_price_usd": 165.26,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005008632449514.html%253Fpdp_npi%253D6%252540dis%252521USD%252521165.26%25252164.45%252521%252521%2525211095.92%252521427.41%252521%2525402151fd2c17962623210434698e0e5c%25252112000046030813405%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D1&i=5&f_id=50003",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S9b715716ce97434cbb93066c9d1b96769.jpg",
   "rating": null,
   "orders": null,
-  "category": "Packaging, Printing & Supporting Equipment",
-  "niche": "brands",
+  "category": "Portable Audio & Video",
+  "niche": "audio",
   "ships_to": [],
-  "title_local": "UGREEN CM695 8K DisplayPort 1.4 KVM Switch",
-  "commission": 0.0538,
-  "why": "Share one display and peripherals between two PCs",
+  "title_local": "XINHS HA017 8 Strand Graphene Upgrade Cable",
+  "commission": 0.09230000000000001,
+  "why": "Litz construction audio cable with interchangeable plugs",
   "lang": "en",
-  "median_30d": 100.96,
-  "discount": 0.24,
-  "heat": 64.8,
-  "history": [],
-  "slug": "ugreen-cm695-dp-1-4-switch-8k-60hz-kvm-switch-2-pcs-sharing--0413247945",
+  "median_30d": 165.26,
+  "discount": 0.61,
+  "heat": 85.7,
+  "history": [
+   [
+    "2026-11-11",
+    64.42
+   ],
+   [
+    "2026-11-12",
+    64.42
+   ],
+   [
+    "2026-11-28",
+    64.49
+   ],
+   [
+    "2026-11-30",
+    64.49
+   ],
+   [
+    "2026-12-01",
+    64.58
+   ],
+   [
+    "2026-12-03",
+    64.45
+   ]
+  ],
+  "slug": "xinhs-ha017-8-strand-graphene-silver-plated-hifi-headphone-u-8632449514",
+  "day": "2026-12-03"
+ },
+ {
+  "pid": "aliexpress:1005013722290554",
+  "store": "aliexpress",
+  "title": "DAINU IE100PROX Wired in-ear Monitor Earphone High Fidelity Stereo Earbuds for Stage Recording Music Listening Fast Shipping",
+  "price_usd": 43.45,
+  "old_price_usd": 144.81,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013722290554.html%253Fpdp_npi%253D6%252540dis%252521USD%252521144.81%25252143.45%252521%252521%252521960.25%252521288.07%252521%2525402101611117962625640827815e0fc4%25252112000061946217461%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D1&i=5&f_id=50003",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/Sf9248005fddf49e5964208112c8fe48bD.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Portable Audio & Video",
+  "niche": "audio",
+  "ships_to": [],
+  "title_local": "DAINU IE100PROX Wired In-Ear Monitor Earphones",
+  "commission": 0.061500000000000006,
+  "why": "High fidelity stereo sound for stage and recording",
+  "lang": "en",
+  "median_30d": 144.81,
+  "discount": 0.7,
+  "heat": 87.4,
+  "history": [
+   [
+    "2026-12-01",
+    43.52
+   ],
+   [
+    "2026-12-03",
+    43.45
+   ]
+  ],
+  "slug": "dainu-ie100prox-wired-in-ear-monitor-earphone-high-fidelity--3722290554",
   "day": "2026-12-03"
  },
  {
@@ -227,30 +285,6 @@
   "day": "2026-12-03"
  },
  {
-  "pid": "aliexpress:1005004824726042",
-  "store": "aliexpress",
-  "title": "Ugreen USB to RS232 COM Port Serial PDA 9 DB9 Pin Cable Adapter Prolific pl2303 for Windows 7 8.1 XP Vista Mac OS USB RS232 COM",
-  "price_usd": 14.24,
-  "old_price_usd": 18.74,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005004824726042.html%253Fpdp_npi%253D6%252540dis%252521USD%25252118.74%25252114.24%252521%252521%25252118.74%25252114.24%252521%2525402141149b17961675518873446e1054%25252112000033667775779%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S3d1d00dc2f2d4b6e95bb49da743b5ae7X.jpg",
-  "rating": null,
-  "orders": null,
-  "category": "Computer Peripherals",
-  "niche": "brands",
-  "ships_to": [],
-  "title_local": "Ugreen USB to RS232 Serial DB9 Adapter Cable",
-  "commission": 0.023,
-  "why": "Connect serial devices to your computer",
-  "lang": "en",
-  "median_30d": 18.74,
-  "discount": 0.2401,
-  "heat": 64.8,
-  "history": [],
-  "slug": "ugreen-usb-to-rs232-com-port-serial-pda-9-db9-pin-cable-adap-4824726042",
-  "day": "2026-12-03"
- },
- {
   "pid": "aliexpress:1005010409272306",
   "store": "aliexpress",
   "title": "Ugreen USB Type-C Adapter Type C To Micro USB Female To Male Converters For Samsung Charger Data Cable USBC USB C Adapter",
@@ -309,30 +343,6 @@
   "day": "2026-12-03"
  },
  {
-  "pid": "aliexpress:1005007082132073",
-  "store": "aliexpress",
-  "title": "UGREEN Ethernet Switch 1000Mbps Mini Network Expension 5Ports All Gigabit for Router Lan Hub Full/Half Duplex Plug and Play",
-  "price_usd": 19.99,
-  "old_price_usd": 26.65,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005007082132073.html%253Fpdp_npi%253D6%252540dis%252521USD%25252126.65%25252119.99%252521%252521%25252126.65%25252119.99%252521%252540212a7b8d17961674045811303e0d16%25252112000042930753239%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/Se8b7184a2d004adba79800e1671b5f1cG.jpg",
-  "rating": null,
-  "orders": null,
-  "category": "Networking",
-  "niche": "brands",
-  "ships_to": [],
-  "title_local": "UGREEN 5-Port Gigabit Ethernet Switch",
-  "commission": 0.0538,
-  "why": "Expand your LAN network easily with plug-and-play",
-  "lang": "en",
-  "median_30d": 26.65,
-  "discount": 0.2499,
-  "heat": 65.0,
-  "history": [],
-  "slug": "ugreen-ethernet-switch-1000mbps-mini-network-expension-5port-7082132073",
-  "day": "2026-12-03"
- },
- {
   "pid": "aliexpress:1005006656231236",
   "store": "aliexpress",
   "title": "UGREEN Docking Station 14-in-1 USB HUB Triple Display HDMI DP 10Gbps USB-A/C RJ45 SD&TF PD100W for Laptop Windows Lenovo HP Dell",
@@ -354,6 +364,47 @@
   "heat": 65.0,
   "history": [],
   "slug": "ugreen-docking-station-14-in-1-usb-hub-triple-display-hdmi-d-6656231236",
+  "day": "2026-12-03"
+ },
+ {
+  "pid": "aliexpress:1005013695693902",
+  "store": "aliexpress",
+  "title": "FiiO Snow Sky WIND PRO Retro Semi-Open Wired Headphones, HiFi with Inline Mic & Control, Lightweight Design",
+  "price_usd": 32.5,
+  "old_price_usd": 46.42,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013695693902.html%253Fpdp_npi%253D6%252540dis%252521USD%25252146.42%25252132.50%252521%252521%252521307.80%252521215.46%252521%2525402151fce817962622459297320e0e6d%25252112000061907761309%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D1&i=5&f_id=50003",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S5f1becade6b94c4da0aaf53a4d8f7d082.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Portable Audio & Video",
+  "niche": "brands",
+  "ships_to": [],
+  "title_local": "FiiO Snow Sky WIND PRO Wired Headphones",
+  "commission": 0.061500000000000006,
+  "why": "Features inline mic and control with a lightweight design.",
+  "lang": "en",
+  "median_30d": 46.42,
+  "discount": 0.2999,
+  "heat": 66.0,
+  "history": [
+   [
+    "2026-11-28",
+    32.52
+   ],
+   [
+    "2026-11-30",
+    32.52
+   ],
+   [
+    "2026-12-01",
+    32.56
+   ],
+   [
+    "2026-12-03",
+    32.5
+   ]
+  ],
+  "slug": "fiio-snow-sky-wind-pro-retro-semi-open-wired-headphones-hifi-3695693902",
   "day": "2026-12-03"
  },
  {
@@ -530,6 +581,43 @@
    ]
   ],
   "slug": "ugreen-13-in-1-smart-docking-station-with-sound-card-functio-3672762309",
+  "day": "2026-12-03"
+ },
+ {
+  "pid": "aliexpress:1005013712810839",
+  "store": "aliexpress",
+  "title": "FiiO MAGE DSD Decoding, Computer Sound Card, Noise Cancelling Microphone, HiFi & Gaming Dual Mode, 8CH Independent Audio Channel",
+  "price_usd": 30.88,
+  "old_price_usd": 44.12,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013712810839.html%253Fpdp_npi%253D6%252540dis%252521USD%25252144.12%25252130.88%252521%252521%252521292.59%252521204.81%252521%252540212a7b8d17962622348541312e0cd4%25252112000061983180077%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D1&i=5&f_id=50003",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S65b6c7276f9341ba9f1a2ac28b46613cn.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Portable Audio & Video",
+  "niche": "brands",
+  "ships_to": [],
+  "title_local": "FiiO MAGE DSD Decoding HiFi & Gaming Sound Card",
+  "commission": 0.061500000000000006,
+  "why": "Provides noise cancelling microphone and dual mode audio.",
+  "lang": "en",
+  "median_30d": 44.12,
+  "discount": 0.3001,
+  "heat": 66.0,
+  "history": [
+   [
+    "2026-11-30",
+    30.9
+   ],
+   [
+    "2026-12-01",
+    30.95
+   ],
+   [
+    "2026-12-03",
+    30.88
+   ]
+  ],
+  "slug": "fiio-mage-dsd-decoding-computer-sound-card-noise-cancelling--3712810839",
   "day": "2026-12-03"
  },
  {
@@ -2336,6 +2424,35 @@
   "day": "2026-12-03"
  },
  {
+  "pid": "aliexpress:1005013675906639",
+  "store": "aliexpress",
+  "title": "FiiO JD1 GAMING in-Ear Esports Earphones10mm LCP Liquid Crystal Diaphragm Independent DSP Sound Card 5 EQ Presets for PC Mobile",
+  "price_usd": 41.07,
+  "old_price_usd": 68.45,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013675906639.html%253Fpdp_npi%253D6%252540dis%252521USD%25252168.45%25252141.07%252521%252521%252521453.94%252521272.36%252521%2525402141149b17962622842076148e0fed%25252112000061859582746%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D1&i=5&f_id=50003",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S67717f0b611b4de6b088d10de8716e4fB.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Portable Audio & Video",
+  "niche": "brands",
+  "ships_to": [],
+  "title_local": "FiiO JD1 Gaming In-Ear Esports Earphones",
+  "commission": 0.061500000000000006,
+  "why": "Built-in DSP sound card with 5 EQ presets for gaming",
+  "lang": "en",
+  "median_30d": 68.45,
+  "discount": 0.4,
+  "heat": 73.2,
+  "history": [
+   [
+    "2026-12-03",
+    41.07
+   ]
+  ],
+  "slug": "fiio-jd1-gaming-in-ear-esports-earphones10mm-lcp-liquid-crys-3675906639",
+  "day": "2026-12-03"
+ },
+ {
   "pid": "aliexpress:1005013701983967",
   "store": "aliexpress",
   "title": "GM999 M.2 NVMe SSD 4TB 2TB 1TB 500GB M2 SSD Disk M.2 PCIe4.0 2280 Internal Solid State Drive for PS5 Laptop Desktop",
@@ -2492,6 +2609,47 @@
   "day": "2026-12-03"
  },
  {
+  "pid": "aliexpress:1005013715964522",
+  "store": "aliexpress",
+  "title": "RCA AV to USB Capture Card 1080P 30fps VHS Digitizer with HD Loopout Analog to Digital Converter for VCR, DVD, Hi8, PS2, Wii",
+  "price_usd": 23.75,
+  "old_price_usd": 67.86,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013715964522.html%253Fpdp_npi%253D6%252540dis%252521USD%25252167.86%25252123.75%252521%252521%252521450.00%252521157.50%252521%2525402101611117962621250228872e0ebd%25252112000061929499025%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D1&i=5&f_id=50003",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/Se1b923c2da714cdc9984de4967a0765dn.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Computer Peripherals",
+  "niche": "tech",
+  "ships_to": [],
+  "title_local": "RCA AV to USB Capture Card 1080P",
+  "commission": 0.061500000000000006,
+  "why": "Convert old analog tapes to digital in 1080P",
+  "lang": "en",
+  "median_30d": 67.86,
+  "discount": 0.65,
+  "heat": 73.5,
+  "history": [
+   [
+    "2026-11-30",
+    33.95
+   ],
+   [
+    "2026-12-01",
+    33.95
+   ],
+   [
+    "2026-12-02",
+    23.8
+   ],
+   [
+    "2026-12-03",
+    23.75
+   ]
+  ],
+  "slug": "rca-av-to-usb-capture-card-1080p-30fps-vhs-digitizer-with-hd-3715964522",
+  "day": "2026-12-03"
+ },
+ {
   "pid": "aliexpress:1005012933930546",
   "store": "aliexpress",
   "title": "DroMa120mm USB 5V Quiet Cooling Fan 3-Speed Adjustable Metal Grill Protective 52CFM For Router PS5 NAS Cabinet",
@@ -2551,6 +2709,177 @@
    ]
   ],
   "slug": "ugreen-cm410-hdmi-video-capture-card-4k-hd-usb-for-dslr-came-3455403287",
+  "day": "2026-12-03"
+ },
+ {
+  "pid": "aliexpress:1005013245071682",
+  "store": "aliexpress",
+  "title": "UGREEN CM713 25859 HDMI 2.1 Splitter 1x4 8K 60Hz 4K 240Hz HDMI Distribution Amplifier for Laptop PC TV Box Monitor",
+  "price_usd": 81.3,
+  "old_price_usd": 123.18,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013245071682.html%253Fpdp_npi%253D6%252540dis%252521USD%252521123.18%25252181.30%252521%252521%252521815.24%252521538.06%252521%2525402140d36117961684001626851e0d57%25252112000060678958872%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/See130821a38045bda1694d3c82f802b1X.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Laptop Parts & Accessories",
+  "niche": "brands",
+  "ships_to": [],
+  "title_local": "UGREEN CM713 HDMI 2.1 1x4 Splitter",
+  "commission": 0.0538,
+  "why": "Distributes 8K video to four displays simultaneously",
+  "lang": "en",
+  "median_30d": 123.18,
+  "discount": 0.34,
+  "heat": 66.8,
+  "history": [
+   [
+    "2026-12-02",
+    81.3
+   ],
+   [
+    "2026-12-03",
+    81.3
+   ]
+  ],
+  "slug": "ugreen-cm713-25859-hdmi-2-1-splitter-1x4-8k-60hz-4k-240hz-hd-3245071682",
+  "day": "2026-12-03"
+ },
+ {
+  "pid": "aliexpress:1005013728186976",
+  "store": "aliexpress",
+  "title": "UGREEN UG707-45647 CAPTURE CARD HDMI 4K USB Video Recorder for Camera Phone Game Live Streaming",
+  "price_usd": 88.05,
+  "old_price_usd": 133.41,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013728186976.html%253Fpdp_npi%253D6%252540dis%252521USD%252521133.41%25252188.05%252521%252521%252521882.91%252521582.72%252521%2525402140d36117961683828311072e0f67%25252112000062030248866%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/Se7f49481dd314b10b9d765d5c51dbac04.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Laptop Parts & Accessories",
+  "niche": "brands",
+  "ships_to": [],
+  "title_local": "UGREEN UG707 4K HDMI Capture Card",
+  "commission": 0.0538,
+  "why": "Enables video recording for camera, phone, or live streaming",
+  "lang": "en",
+  "median_30d": 133.41,
+  "discount": 0.34,
+  "heat": 66.8,
+  "history": [
+   [
+    "2026-12-02",
+    88.05
+   ],
+   [
+    "2026-12-03",
+    88.05
+   ]
+  ],
+  "slug": "ugreen-ug707-45647-capture-card-hdmi-4k-usb-video-recorder-f-3728186976",
+  "day": "2026-12-03"
+ },
+ {
+  "pid": "aliexpress:1005013728232681",
+  "store": "aliexpress",
+  "title": "UGREEN CM624-95047 SWITCH HDMI 2.1 3 in 1 Out 8K 60Hz 4K 240Hz for Monitor TV Game Console PC",
+  "price_usd": 45.5,
+  "old_price_usd": 68.94,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013728232681.html%253Fpdp_npi%253D6%252540dis%252521USD%25252168.94%25252145.50%252521%252521%252521456.23%252521301.11%252521%2525402140f88817961681319508480e0fde%25252112000061965787990%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S4be49b60178245cea48c7e37e9c1d257M.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Laptop Parts & Accessories",
+  "niche": "brands",
+  "ships_to": [],
+  "title_local": "UGREEN CM624-95047 HDMI 2.1 3-in-1 8K Switch",
+  "commission": 0.0538,
+  "why": "Connects three devices to one monitor with 8K resolution support.",
+  "lang": "en",
+  "median_30d": 68.94,
+  "discount": 0.34,
+  "heat": 66.8,
+  "history": [
+   [
+    "2026-12-02",
+    45.5
+   ],
+   [
+    "2026-12-03",
+    45.5
+   ]
+  ],
+  "slug": "ugreen-cm624-95047-switch-hdmi-2-1-3-in-1-out-8k-60hz-4k-240-3728232681",
+  "day": "2026-12-03"
+ },
+ {
+  "pid": "aliexpress:1005010413247945",
+  "store": "aliexpress",
+  "title": "UGREEN CM695 DP 1.4 Switch 8K 60Hz KVM Switch 2 PCs Sharing Display Printer Keyboard DP Cable Display Port Switcher Converter",
+  "price_usd": 76.73,
+  "old_price_usd": 100.96,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005010413247945.html%253Fpdp_npi%253D6%252540dis%252521USD%252521100.96%25252176.73%252521%252521%252521668.16%252521507.80%252521%2525402151fca717961803982814860e1033%25252112000052327107672%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/Sc1ec6d84b2c941c495eefae909aaee7ad.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Packaging, Printing & Supporting Equipment",
+  "niche": "brands",
+  "ships_to": [],
+  "title_local": "UGREEN CM695 8K DisplayPort 1.4 KVM Switch",
+  "commission": 0.0538,
+  "why": "Share one display and peripherals between two PCs",
+  "lang": "en",
+  "median_30d": 100.96,
+  "discount": 0.24,
+  "heat": 64.8,
+  "history": [],
+  "slug": "ugreen-cm695-dp-1-4-switch-8k-60hz-kvm-switch-2-pcs-sharing--0413247945",
+  "day": "2026-12-03"
+ },
+ {
+  "pid": "aliexpress:1005004824726042",
+  "store": "aliexpress",
+  "title": "Ugreen USB to RS232 COM Port Serial PDA 9 DB9 Pin Cable Adapter Prolific pl2303 for Windows 7 8.1 XP Vista Mac OS USB RS232 COM",
+  "price_usd": 14.24,
+  "old_price_usd": 18.74,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005004824726042.html%253Fpdp_npi%253D6%252540dis%252521USD%25252118.74%25252114.24%252521%252521%25252118.74%25252114.24%252521%2525402141149b17961675518873446e1054%25252112000033667775779%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S3d1d00dc2f2d4b6e95bb49da743b5ae7X.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Computer Peripherals",
+  "niche": "brands",
+  "ships_to": [],
+  "title_local": "Ugreen USB to RS232 Serial DB9 Adapter Cable",
+  "commission": 0.023,
+  "why": "Connect serial devices to your computer",
+  "lang": "en",
+  "median_30d": 18.74,
+  "discount": 0.2401,
+  "heat": 64.8,
+  "history": [],
+  "slug": "ugreen-usb-to-rs232-com-port-serial-pda-9-db9-pin-cable-adap-4824726042",
+  "day": "2026-12-03"
+ },
+ {
+  "pid": "aliexpress:1005007082132073",
+  "store": "aliexpress",
+  "title": "UGREEN Ethernet Switch 1000Mbps Mini Network Expension 5Ports All Gigabit for Router Lan Hub Full/Half Duplex Plug and Play",
+  "price_usd": 19.99,
+  "old_price_usd": 26.65,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005007082132073.html%253Fpdp_npi%253D6%252540dis%252521USD%25252126.65%25252119.99%252521%252521%25252126.65%25252119.99%252521%252540212a7b8d17961674045811303e0d16%25252112000042930753239%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/Se8b7184a2d004adba79800e1671b5f1cG.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Networking",
+  "niche": "brands",
+  "ships_to": [],
+  "title_local": "UGREEN 5-Port Gigabit Ethernet Switch",
+  "commission": 0.0538,
+  "why": "Expand your LAN network easily with plug-and-play",
+  "lang": "en",
+  "median_30d": 26.65,
+  "discount": 0.2499,
+  "heat": 65.0,
+  "history": [],
+  "slug": "ugreen-ethernet-switch-1000mbps-mini-network-expension-5port-7082132073",
   "day": "2026-12-03"
  },
  {
@@ -2789,105 +3118,6 @@
    ]
   ],
   "slug": "royal-kludge-rk61-mechanical-keyboard-keycaps-61-keys-genera-3662782118",
-  "day": "2026-12-03"
- },
- {
-  "pid": "aliexpress:1005013245071682",
-  "store": "aliexpress",
-  "title": "UGREEN CM713 25859 HDMI 2.1 Splitter 1x4 8K 60Hz 4K 240Hz HDMI Distribution Amplifier for Laptop PC TV Box Monitor",
-  "price_usd": 81.3,
-  "old_price_usd": 123.18,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013245071682.html%253Fpdp_npi%253D6%252540dis%252521USD%252521123.18%25252181.30%252521%252521%252521815.24%252521538.06%252521%2525402140d36117961684001626851e0d57%25252112000060678958872%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/See130821a38045bda1694d3c82f802b1X.jpg",
-  "rating": null,
-  "orders": null,
-  "category": "Laptop Parts & Accessories",
-  "niche": "brands",
-  "ships_to": [],
-  "title_local": "UGREEN CM713 HDMI 2.1 1x4 Splitter",
-  "commission": 0.0538,
-  "why": "Distributes 8K video to four displays simultaneously",
-  "lang": "en",
-  "median_30d": 123.18,
-  "discount": 0.34,
-  "heat": 66.8,
-  "history": [
-   [
-    "2026-12-02",
-    81.3
-   ],
-   [
-    "2026-12-03",
-    81.3
-   ]
-  ],
-  "slug": "ugreen-cm713-25859-hdmi-2-1-splitter-1x4-8k-60hz-4k-240hz-hd-3245071682",
-  "day": "2026-12-03"
- },
- {
-  "pid": "aliexpress:1005013728186976",
-  "store": "aliexpress",
-  "title": "UGREEN UG707-45647 CAPTURE CARD HDMI 4K USB Video Recorder for Camera Phone Game Live Streaming",
-  "price_usd": 88.05,
-  "old_price_usd": 133.41,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013728186976.html%253Fpdp_npi%253D6%252540dis%252521USD%252521133.41%25252188.05%252521%252521%252521882.91%252521582.72%252521%2525402140d36117961683828311072e0f67%25252112000062030248866%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/Se7f49481dd314b10b9d765d5c51dbac04.jpg",
-  "rating": null,
-  "orders": null,
-  "category": "Laptop Parts & Accessories",
-  "niche": "brands",
-  "ships_to": [],
-  "title_local": "UGREEN UG707 4K HDMI Capture Card",
-  "commission": 0.0538,
-  "why": "Enables video recording for camera, phone, or live streaming",
-  "lang": "en",
-  "median_30d": 133.41,
-  "discount": 0.34,
-  "heat": 66.8,
-  "history": [
-   [
-    "2026-12-02",
-    88.05
-   ],
-   [
-    "2026-12-03",
-    88.05
-   ]
-  ],
-  "slug": "ugreen-ug707-45647-capture-card-hdmi-4k-usb-video-recorder-f-3728186976",
-  "day": "2026-12-03"
- },
- {
-  "pid": "aliexpress:1005013728232681",
-  "store": "aliexpress",
-  "title": "UGREEN CM624-95047 SWITCH HDMI 2.1 3 in 1 Out 8K 60Hz 4K 240Hz for Monitor TV Game Console PC",
-  "price_usd": 45.5,
-  "old_price_usd": 68.94,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013728232681.html%253Fpdp_npi%253D6%252540dis%252521USD%25252168.94%25252145.50%252521%252521%252521456.23%252521301.11%252521%2525402140f88817961681319508480e0fde%25252112000061965787990%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S4be49b60178245cea48c7e37e9c1d257M.jpg",
-  "rating": null,
-  "orders": null,
-  "category": "Laptop Parts & Accessories",
-  "niche": "brands",
-  "ships_to": [],
-  "title_local": "UGREEN CM624-95047 HDMI 2.1 3-in-1 8K Switch",
-  "commission": 0.0538,
-  "why": "Connects three devices to one monitor with 8K resolution support.",
-  "lang": "en",
-  "median_30d": 68.94,
-  "discount": 0.34,
-  "heat": 66.8,
-  "history": [
-   [
-    "2026-12-02",
-    45.5
-   ],
-   [
-    "2026-12-03",
-    45.5
-   ]
-  ],
-  "slug": "ugreen-cm624-95047-switch-hdmi-2-1-3-in-1-out-8k-60hz-4k-240-3728232681",
   "day": "2026-12-03"
  },
  {
@@ -6000,76 +6230,6 @@
   "day": "2026-12-01"
  },
  {
-  "pid": "aliexpress:1005013712810839",
-  "store": "aliexpress",
-  "title": "FiiO MAGE DSD Decoding, Computer Sound Card, Noise Cancelling Microphone, HiFi & Gaming Dual Mode, 8CH Independent Audio Channel",
-  "price_usd": 30.95,
-  "old_price_usd": 44.21,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013712810839.html%253Fpdp_npi%253D6%252540dis%252521USD%25252144.21%25252130.95%252521%252521%252521292.59%252521204.81%252521%2525400b8ded7b17960887958125991e0ded%25252112000061983180077%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D1&i=5&f_id=50003",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S65b6c7276f9341ba9f1a2ac28b46613cn.jpg",
-  "rating": null,
-  "orders": null,
-  "category": "Portable Audio & Video",
-  "niche": "brands",
-  "ships_to": [],
-  "title_local": "FiiO MAGE DSD Decoding HiFi & Gaming Sound Card",
-  "commission": 0.061500000000000006,
-  "why": "Provides noise cancelling microphone and dual mode audio.",
-  "lang": "en",
-  "median_30d": 44.21,
-  "discount": 0.2999,
-  "heat": 66.0,
-  "history": [
-   [
-    "2026-11-30",
-    30.9
-   ],
-   [
-    "2026-12-01",
-    30.95
-   ]
-  ],
-  "slug": "fiio-mage-dsd-decoding-computer-sound-card-noise-cancelling--3712810839",
-  "day": "2026-12-01"
- },
- {
-  "pid": "aliexpress:1005013695693902",
-  "store": "aliexpress",
-  "title": "FiiO Snow Sky WIND PRO Retro Semi-Open Wired Headphones, HiFi with Inline Mic & Control, Lightweight Design",
-  "price_usd": 32.56,
-  "old_price_usd": 46.51,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013695693902.html%253Fpdp_npi%253D6%252540dis%252521USD%25252146.51%25252132.56%252521%252521%252521307.80%252521215.46%252521%2525402141315917960888067497372e0d92%25252112000061907761309%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D1&i=5&f_id=50003",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S5f1becade6b94c4da0aaf53a4d8f7d082.jpg",
-  "rating": null,
-  "orders": null,
-  "category": "Portable Audio & Video",
-  "niche": "brands",
-  "ships_to": [],
-  "title_local": "FiiO Snow Sky WIND PRO Wired Headphones",
-  "commission": 0.061500000000000006,
-  "why": "Features inline mic and control with a lightweight design.",
-  "lang": "en",
-  "median_30d": 46.51,
-  "discount": 0.2999,
-  "heat": 66.0,
-  "history": [
-   [
-    "2026-11-28",
-    32.52
-   ],
-   [
-    "2026-11-30",
-    32.52
-   ],
-   [
-    "2026-12-01",
-    32.56
-   ]
-  ],
-  "slug": "fiio-snow-sky-wind-pro-retro-semi-open-wired-headphones-hifi-3695693902",
-  "day": "2026-12-01"
- },
- {
   "pid": "aliexpress:1005004885710468",
   "store": "aliexpress",
   "title": "Redragon M656 Gainer Wireless Gaming Mouse 4000 DPI 2.4GHz Gamer Mouse 7 Programmable Buttons 5 DPI Levels Red LED Backlit",
@@ -8403,35 +8563,6 @@
   "day": "2026-11-30"
  },
  {
-  "pid": "aliexpress:1005013715964522",
-  "store": "aliexpress",
-  "title": "RCA AV to USB Capture Card 1080P 30fps VHS Digitizer with HD Loopout Analog to Digital Converter for VCR, DVD, Hi8, PS2, Wii",
-  "price_usd": 33.95,
-  "old_price_usd": 67.9,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013715964522.html%253Fpdp_npi%253D6%252540dis%252521USD%25252167.90%25252133.95%252521%252521%252521450.00%252521225.00%252521%252540212a7b8d17959164498596694e0f26%25252112000061929499025%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D1&i=5&f_id=50003",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/Se1b923c2da714cdc9984de4967a0765dn.jpg",
-  "rating": null,
-  "orders": null,
-  "category": "Computer Peripherals",
-  "niche": "tech",
-  "ships_to": [],
-  "title_local": "RCA AV to USB Capture Card 1080P",
-  "commission": 0.061500000000000006,
-  "why": "Convert old analog tapes to digital in 1080P",
-  "lang": "en",
-  "median_30d": 67.9,
-  "discount": 0.5,
-  "heat": 67.9,
-  "history": [
-   [
-    "2026-11-30",
-    33.95
-   ]
-  ],
-  "slug": "rca-av-to-usb-capture-card-1080p-30fps-vhs-digitizer-with-hd-3715964522",
-  "day": "2026-11-30"
- },
- {
   "pid": "aliexpress:1005013262990194",
   "store": "aliexpress",
   "title": "UGREEN 15389 CM629 HDMI Video Capture Card 2K 30Hz USB USB-C Dual Interface Game Live Streaming Recorder",
@@ -9108,59 +9239,6 @@
    ]
   ],
   "slug": "ajazz-ak029-wired-professional-gaming-keyboard-29-key-layout-2536421193",
-  "day": "2026-11-28"
- },
- {
-  "pid": "aliexpress:1005013619024842",
-  "store": "aliexpress",
-  "title": "AJAZZ AJ199 Carbon Fiber Gaming Mouse 60g Ultra-Light Wireless PAW3311 Sensor 24000 DPI Tri-Mode Esports Mice for PC FPS Gamer",
-  "price_usd": 19.52,
-  "old_price_usd": 48.8,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013619024842.html%253Fpdp_npi%253D6%252540dis%252521USD%25252148.80%25252119.52%252521%252521%252521323.40%252521129.36%252521%2525402140d33617958219735144606e0cef%25252112000061605689130%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S5fd5cc6edab44ab28f1901aefcffb7eeX.jpg",
-  "rating": null,
-  "orders": null,
-  "category": "Computer Peripherals",
-  "niche": "brands",
-  "ships_to": [],
-  "title_local": "AJAZZ AJ199 Carbon Fiber Gaming Mouse",
-  "commission": 0.023,
-  "why": "Offers ultra-light 60g wireless esports performance",
-  "lang": "en",
-  "median_30d": 48.8,
-  "discount": 0.6,
-  "heat": 72.0,
-  "history": [
-   [
-    "2026-11-22",
-    12.72
-   ],
-   [
-    "2026-11-23",
-    12.72
-   ],
-   [
-    "2026-11-24",
-    12.17
-   ],
-   [
-    "2026-11-25",
-    12.17
-   ],
-   [
-    "2026-11-26",
-    12.2
-   ],
-   [
-    "2026-11-27",
-    12.2
-   ],
-   [
-    "2026-11-28",
-    19.52
-   ]
-  ],
-  "slug": "ajazz-aj199-carbon-fiber-gaming-mouse-60g-ultra-light-wirele-3619024842",
   "day": "2026-11-28"
  },
  {
@@ -11588,59 +11666,6 @@
   "day": "2026-11-25"
  },
  {
-  "pid": "aliexpress:1005012384751308",
-  "store": "aliexpress",
-  "title": "Newest WUP-001 3.6V 6000mAh Li-ion Rechargeable Battery for Nintendo Wii U Gamepad WUP-010 WUP-012 High Quality Digital Battery",
-  "price_usd": 40.62,
-  "old_price_usd": 81.25,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005012384751308.html%253Fpdp_npi%253D6%252540dis%252521USD%25252181.25%25252140.62%252521%252521%252521538.45%252521269.22%252521%2525402140d36117955667270678589e10b1%25252112000058263156301%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D1&i=5&f_id=50003",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S385928ec75dc479c888ff1f5d15b583ce.jpg",
-  "rating": null,
-  "orders": null,
-  "category": "Accessories & Parts",
-  "niche": "power",
-  "ships_to": [],
-  "title_local": "WUP-001 3.6V 6000mAh Battery for Nintendo Wii U Gamepad",
-  "commission": 0.061500000000000006,
-  "why": "High-capacity 6000mAh battery for extended gaming sessions",
-  "lang": "en",
-  "median_30d": 81.25,
-  "discount": 0.5001,
-  "heat": 67.9,
-  "history": [
-   [
-    "2026-11-19",
-    40.57
-   ],
-   [
-    "2026-11-20",
-    40.6
-   ],
-   [
-    "2026-11-21",
-    40.54
-   ],
-   [
-    "2026-11-22",
-    40.54
-   ],
-   [
-    "2026-11-23",
-    40.54
-   ],
-   [
-    "2026-11-24",
-    40.52
-   ],
-   [
-    "2026-11-25",
-    40.62
-   ]
-  ],
-  "slug": "newest-wup-001-3-6v-6000mah-li-ion-rechargeable-battery-for--2384751308",
-  "day": "2026-11-25"
- },
- {
   "pid": "aliexpress:1005012883613446",
   "store": "aliexpress",
   "title": "2026 Punk Style Round Toe Women Knee-High Boots Designer Buckle Strap Long Booties Autumn Winter Low Heels Shoes",
@@ -13986,55 +14011,6 @@
   "day": "2026-11-21"
  },
  {
-  "pid": "aliexpress:1005010449194680",
-  "store": "aliexpress",
-  "title": "Allergy Alert No Fish Please Safety Warning Sign Vinyl Graphic Decals Waterproof Decals Motorcycle Suv Window Sunshade Camping",
-  "price_usd": 1.73,
-  "old_price_usd": 5.73,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005010449194680.html%253Fpdp_npi%253D6%252540dis%252521USD%2525215.73%2525211.73%252521%252521%25252138.00%25252111.43%252521%2525402141149b17951307307855745e0fee%25252112000052447935084%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D1&i=5&f_id=50003",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S73928955ef1c4d52abccf961ee7b859dX.jpg",
-  "rating": null,
-  "orders": null,
-  "category": "Exterior Accessories",
-  "niche": "dollar",
-  "ships_to": [],
-  "title_local": "Allergy Alert No Fish Please Vinyl Warning Decal",
-  "commission": 0.07690000000000001,
-  "why": "Waterproof safety warning sign for vehicles and windows",
-  "lang": "en",
-  "median_30d": 5.73,
-  "discount": 0.6981,
-  "heat": 86.5,
-  "history": [
-   [
-    "2026-11-15",
-    1.73
-   ],
-   [
-    "2026-11-16",
-    1.73
-   ],
-   [
-    "2026-11-17",
-    1.73
-   ],
-   [
-    "2026-11-18",
-    1.73
-   ],
-   [
-    "2026-11-20",
-    1.73
-   ],
-   [
-    "2026-11-21",
-    1.73
-   ]
-  ],
-  "slug": "allergy-alert-no-fish-please-safety-warning-sign-vinyl-graph-0449194680",
-  "day": "2026-11-21"
- },
- {
   "pid": "aliexpress:4000114161169",
   "store": "aliexpress",
   "title": "smt splice tape cutter splicing tool splice scissor shears pliers",
@@ -14469,51 +14445,6 @@
    ]
   ],
   "slug": "ps5-10c-10-2-5-inch-pp-sediment-filter-cartridge-3029669508",
-  "day": "2026-11-20"
- },
- {
-  "pid": "aliexpress:1005013625438755",
-  "store": "aliexpress",
-  "title": "Lifelike Reborn Olivia Doll Kit 22Inch Unfinished Blank DIY Doll Components with Cloth Body and Random Eyes Collectible Craft",
-  "price_usd": 39.81,
-  "old_price_usd": 132.7,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013625438755.html%253Fpdp_npi%253D6%252540dis%252521USD%252521132.70%25252139.81%252521%252521%252521879.96%252521263.99%252521%2525402101611117949613163864243e0f20%25252112000061627931623%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/Sb968ae78c0de4e63ae208dc7ada78808G.jpg",
-  "rating": null,
-  "orders": null,
-  "category": "Dolls & Accessories",
-  "niche": "kids",
-  "ships_to": [],
-  "title_local": "Lifelike 22-Inch Reborn Olivia Unfinished Doll Kit",
-  "commission": 0.0538,
-  "why": "Includes cloth body and components for DIY crafting.",
-  "lang": "en",
-  "median_30d": 132.7,
-  "discount": 0.7,
-  "heat": 85.4,
-  "history": [
-   [
-    "2026-11-16",
-    39.81
-   ],
-   [
-    "2026-11-17",
-    39.81
-   ],
-   [
-    "2026-11-18",
-    39.81
-   ],
-   [
-    "2026-11-19",
-    39.81
-   ],
-   [
-    "2026-11-20",
-    39.81
-   ]
-  ],
-  "slug": "lifelike-reborn-olivia-doll-kit-22inch-unfinished-blank-diy--3625438755",
   "day": "2026-11-20"
  },
  {
@@ -16492,6 +16423,210 @@
   "day": "2026-11-10"
  },
  {
+  "pid": "aliexpress:1005013619024842",
+  "store": "aliexpress",
+  "title": "AJAZZ AJ199 Carbon Fiber Gaming Mouse 60g Ultra-Light Wireless PAW3311 Sensor 24000 DPI Tri-Mode Esports Mice for PC FPS Gamer",
+  "price_usd": 19.52,
+  "old_price_usd": 48.8,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013619024842.html%253Fpdp_npi%253D6%252540dis%252521USD%25252148.80%25252119.52%252521%252521%252521323.40%252521129.36%252521%2525402140d33617958219735144606e0cef%25252112000061605689130%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S5fd5cc6edab44ab28f1901aefcffb7eeX.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Computer Peripherals",
+  "niche": "brands",
+  "ships_to": [],
+  "title_local": "AJAZZ AJ199 Carbon Fiber Gaming Mouse",
+  "commission": 0.023,
+  "why": "Offers ultra-light 60g wireless esports performance",
+  "lang": "en",
+  "median_30d": 48.8,
+  "discount": 0.6,
+  "heat": 72.0,
+  "history": [
+   [
+    "2026-11-22",
+    12.72
+   ],
+   [
+    "2026-11-23",
+    12.72
+   ],
+   [
+    "2026-11-24",
+    12.17
+   ],
+   [
+    "2026-11-25",
+    12.17
+   ],
+   [
+    "2026-11-26",
+    12.2
+   ],
+   [
+    "2026-11-27",
+    12.2
+   ],
+   [
+    "2026-11-28",
+    19.52
+   ]
+  ],
+  "slug": "ajazz-aj199-carbon-fiber-gaming-mouse-60g-ultra-light-wirele-3619024842",
+  "day": "2026-11-28",
+  "expired": true
+ },
+ {
+  "pid": "aliexpress:1005012384751308",
+  "store": "aliexpress",
+  "title": "Newest WUP-001 3.6V 6000mAh Li-ion Rechargeable Battery for Nintendo Wii U Gamepad WUP-010 WUP-012 High Quality Digital Battery",
+  "price_usd": 40.62,
+  "old_price_usd": 81.25,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005012384751308.html%253Fpdp_npi%253D6%252540dis%252521USD%25252181.25%25252140.62%252521%252521%252521538.45%252521269.22%252521%2525402140d36117955667270678589e10b1%25252112000058263156301%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D1&i=5&f_id=50003",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S385928ec75dc479c888ff1f5d15b583ce.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Accessories & Parts",
+  "niche": "power",
+  "ships_to": [],
+  "title_local": "WUP-001 3.6V 6000mAh Battery for Nintendo Wii U Gamepad",
+  "commission": 0.061500000000000006,
+  "why": "High-capacity 6000mAh battery for extended gaming sessions",
+  "lang": "en",
+  "median_30d": 81.25,
+  "discount": 0.5001,
+  "heat": 67.9,
+  "history": [
+   [
+    "2026-11-19",
+    40.57
+   ],
+   [
+    "2026-11-20",
+    40.6
+   ],
+   [
+    "2026-11-21",
+    40.54
+   ],
+   [
+    "2026-11-22",
+    40.54
+   ],
+   [
+    "2026-11-23",
+    40.54
+   ],
+   [
+    "2026-11-24",
+    40.52
+   ],
+   [
+    "2026-11-25",
+    40.62
+   ]
+  ],
+  "slug": "newest-wup-001-3-6v-6000mah-li-ion-rechargeable-battery-for--2384751308",
+  "day": "2026-11-25",
+  "expired": true
+ },
+ {
+  "pid": "aliexpress:1005010449194680",
+  "store": "aliexpress",
+  "title": "Allergy Alert No Fish Please Safety Warning Sign Vinyl Graphic Decals Waterproof Decals Motorcycle Suv Window Sunshade Camping",
+  "price_usd": 1.73,
+  "old_price_usd": 5.73,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005010449194680.html%253Fpdp_npi%253D6%252540dis%252521USD%2525215.73%2525211.73%252521%252521%25252138.00%25252111.43%252521%2525402141149b17951307307855745e0fee%25252112000052447935084%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D1&i=5&f_id=50003",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S73928955ef1c4d52abccf961ee7b859dX.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Exterior Accessories",
+  "niche": "dollar",
+  "ships_to": [],
+  "title_local": "Allergy Alert No Fish Please Vinyl Warning Decal",
+  "commission": 0.07690000000000001,
+  "why": "Waterproof safety warning sign for vehicles and windows",
+  "lang": "en",
+  "median_30d": 5.73,
+  "discount": 0.6981,
+  "heat": 86.5,
+  "history": [
+   [
+    "2026-11-15",
+    1.73
+   ],
+   [
+    "2026-11-16",
+    1.73
+   ],
+   [
+    "2026-11-17",
+    1.73
+   ],
+   [
+    "2026-11-18",
+    1.73
+   ],
+   [
+    "2026-11-20",
+    1.73
+   ],
+   [
+    "2026-11-21",
+    1.73
+   ]
+  ],
+  "slug": "allergy-alert-no-fish-please-safety-warning-sign-vinyl-graph-0449194680",
+  "day": "2026-11-21",
+  "expired": true
+ },
+ {
+  "pid": "aliexpress:1005013625438755",
+  "store": "aliexpress",
+  "title": "Lifelike Reborn Olivia Doll Kit 22Inch Unfinished Blank DIY Doll Components with Cloth Body and Random Eyes Collectible Craft",
+  "price_usd": 39.81,
+  "old_price_usd": 132.7,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013625438755.html%253Fpdp_npi%253D6%252540dis%252521USD%252521132.70%25252139.81%252521%252521%252521879.96%252521263.99%252521%2525402101611117949613163864243e0f20%25252112000061627931623%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/Sb968ae78c0de4e63ae208dc7ada78808G.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Dolls & Accessories",
+  "niche": "kids",
+  "ships_to": [],
+  "title_local": "Lifelike 22-Inch Reborn Olivia Unfinished Doll Kit",
+  "commission": 0.0538,
+  "why": "Includes cloth body and components for DIY crafting.",
+  "lang": "en",
+  "median_30d": 132.7,
+  "discount": 0.7,
+  "heat": 85.4,
+  "history": [
+   [
+    "2026-11-16",
+    39.81
+   ],
+   [
+    "2026-11-17",
+    39.81
+   ],
+   [
+    "2026-11-18",
+    39.81
+   ],
+   [
+    "2026-11-19",
+    39.81
+   ],
+   [
+    "2026-11-20",
+    39.81
+   ]
+  ],
+  "slug": "lifelike-reborn-olivia-doll-kit-22inch-unfinished-blank-diy--3625438755",
+  "day": "2026-11-20",
+  "expired": true
+ },
+ {
   "pid": "aliexpress:1005013712251679",
   "store": "aliexpress",
   "title": "‌3-Tier Corner Storage Rack 16.93\" - Light Brown Bathroom Counter Organizer for Kitchen/Bedroom, Multi-layer Dressing Table Tray",
@@ -18309,156 +18444,6 @@
   ],
   "slug": "dual-frequency-satellite-gps-sports-smart-watch-compass-baro-3656635548",
   "day": "2026-11-30",
-  "expired": true
- },
- {
-  "pid": "aliexpress:1005007885560246",
-  "store": "aliexpress",
-  "title": "Room Fragrance Diffuser Wall Mounted Hotel Air Freshener Bluetooth Flavoring Diffuser For Essential Oil Electric Smell For Home",
-  "price_usd": 46.42,
-  "old_price_usd": 153.07,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005007885560246.html%253Fpdp_npi%253D6%252540dis%252521USD%252521153.07%25252146.42%252521%252521%2525211013.07%252521307.25%252521%2525402140d33617960135570715759e0e39%25252112000042708822318%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S6f257478dbd642b495759fc740f1069cu.jpg",
-  "rating": null,
-  "orders": null,
-  "category": "Household Appliances",
-  "niche": "appliances",
-  "ships_to": [],
-  "title_local": "Wall Mounted Hotel Air Freshener Bluetooth Diffuser",
-  "commission": 0.0538,
-  "why": "Provides electric smell for home using essential oils.",
-  "lang": "en",
-  "median_30d": 153.07,
-  "discount": 0.6967,
-  "heat": 85.1,
-  "history": [
-   [
-    "2026-11-26",
-    46.24
-   ],
-   [
-    "2026-11-27",
-    46.24
-   ],
-   [
-    "2026-11-28",
-    46.24
-   ],
-   [
-    "2026-11-30",
-    46.42
-   ]
-  ],
-  "slug": "room-fragrance-diffuser-wall-mounted-hotel-air-freshener-blu-7885560246",
-  "day": "2026-11-30",
-  "expired": true
- },
- {
-  "pid": "aliexpress:1005011851691417",
-  "store": "aliexpress",
-  "title": "Baseus Stylus Lite with LED for Apple Pencil iPad Palm Rejection Magnetic Design Touch Pen for Tablet for iPad Pro 2018-2023",
-  "price_usd": 15.65,
-  "old_price_usd": 39.99,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005011851691417.html%253Fpdp_npi%253D6%252540dis%252521USD%25252139.99%25252115.65%252521%252521%252521265.02%252521103.75%252521%2525402140f89017958233944501990e0dae%25252112000056781001241%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/Saf4485a6dd5a4661a1ab1ed6d4755b554.jpg",
-  "rating": null,
-  "orders": null,
-  "category": "Tablet Accessories & Parts",
-  "niche": "brands",
-  "ships_to": [],
-  "title_local": "Baseus Stylus Lite with LED for iPad",
-  "commission": 0.0538,
-  "why": "Supports palm rejection and magnetic design",
-  "lang": "en",
-  "median_30d": 39.99,
-  "discount": 0.6087,
-  "heat": 72.3,
-  "history": [
-   [
-    "2026-11-24",
-    15.62
-   ],
-   [
-    "2026-11-25",
-    15.62
-   ],
-   [
-    "2026-11-26",
-    15.67
-   ],
-   [
-    "2026-11-27",
-    15.67
-   ],
-   [
-    "2026-11-28",
-    15.65
-   ],
-   [
-    "2026-11-29",
-    15.65
-   ],
-   [
-    "2026-11-30",
-    15.65
-   ]
-  ],
-  "slug": "baseus-stylus-lite-with-led-for-apple-pencil-ipad-palm-rejec-1851691417",
-  "day": "2026-11-30",
-  "expired": true
- },
- {
-  "pid": "aliexpress:1005013671264407",
-  "store": "aliexpress",
-  "title": "UGREEN USB C Docking Station Dual Monitor 7-in-1 2xHDMI Dual 4K@60Hz 10Gbps USB-A&C Data Port PD100W for HP Thinkpad Dell Lenovo",
-  "price_usd": 25.33,
-  "old_price_usd": 68.12,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013671264407.html%253Fpdp_npi%253D6%252540dis%252521USD%25252168.12%25252125.33%252521%252521%25252168.12%25252125.33%252521%2525402140f89017958219765744238e10e7%25252112000061779995144%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/Sfa98554f06f84e2a816cc2bf5139f7382.jpg",
-  "rating": null,
-  "orders": null,
-  "category": "Computer Peripherals",
-  "niche": "brands",
-  "ships_to": [],
-  "title_local": "UGREEN 7-in-1 USB-C Dual Monitor Docking Station",
-  "commission": 0.023,
-  "why": "Connects dual 4K monitors with 100W power delivery",
-  "lang": "en",
-  "median_30d": 68.12,
-  "discount": 0.6282,
-  "heat": 72.6,
-  "history": [
-   [
-    "2026-11-22",
-    21.92
-   ],
-   [
-    "2026-11-23",
-    21.92
-   ],
-   [
-    "2026-11-24",
-    21.05
-   ],
-   [
-    "2026-11-25",
-    21.05
-   ],
-   [
-    "2026-11-26",
-    21.05
-   ],
-   [
-    "2026-11-28",
-    25.33
-   ],
-   [
-    "2026-11-29",
-    25.33
-   ]
-  ],
-  "slug": "ugreen-usb-c-docking-station-dual-monitor-7-in-1-2xhdmi-dual-3671264407",
-  "day": "2026-11-29",
   "expired": true
  }
 ]
