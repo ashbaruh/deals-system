@@ -438,9 +438,9 @@ def hot_rail(items: list, lang: str) -> str:
 <button class="arrow prev" type="button" aria-label="{esc(u['prev'])}">‹</button><button class="arrow next" type="button" aria-label="{esc(u['next'])}">›</button></div>"""
 
 
-TG_CTA = {"he": ("רוצים את הירידה הבאה בזמן? רק מחירים שנבדקו מול 30 יום, ישר לטלגרם.", "הצטרפות לערוץ"),
-          "es": ("¿Quieres la próxima bajada a tiempo? Solo precios comparados con los últimos 30 días, en Telegram.", "Unirme al canal"),
-          "en": ("Want the next price drop in time? Only prices checked against the last 30 days, on Telegram.", "Join the channel")}
+TG_CTA = {"he": ("רוצים את הדיל הבא בזמן? דילים חדשים ישר לטלגרם.", "הצטרפות לערוץ"),
+          "es": ("¿Quieres la próxima oferta a tiempo? Nuevas ofertas directas en Telegram.", "Unirme al canal"),
+          "en": ("Want the next deal in time? New deals straight to Telegram.", "Join the channel")}
 
 
 def tg_cta(lang: str) -> str:
