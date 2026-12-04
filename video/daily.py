@@ -15,11 +15,11 @@ from . import make
 from .make import OUT, ROOT, TMP, money, page
 
 TXT = {
-    "he": dict(top="3 דילים של היום", hook="3 דילים מאלי אקספרס<br>שבאמת שווים היום", sub="המחירים נבדקו מול 30 יום",
+    "he": dict(top="3 דילים של היום", hook="3 דילים מאלי אקספרס<br>שבאמת שווים היום", sub="המחירים עשויים להשתנות",
                now="עכשיו", was="במקום", cta1="עוד דילים כל יום", tg="@mivtzaim_kuponim"),
-    "es": dict(top="3 CHOLLOS DE HOY", hook="3 chollos de AliExpress<br>que merecen la pena hoy", sub="Precios comprobados (30 días)",
+    "es": dict(top="3 CHOLLOS DE HOY", hook="3 chollos de AliExpress<br>que merecen la pena hoy", sub="Los precios pueden cambiar",
                now="Ahora", was="Antes", cta1="Más chollos cada día", tg="@ofertas_descuentos_es"),
-    "en": dict(top="TODAY'S TOP 3", hook="3 AliExpress deals<br>actually worth it today", sub="Prices checked vs 30-day history",
+    "en": dict(top="TODAY'S TOP 3", hook="3 AliExpress deals<br>actually worth it today", sub="Prices can change",
                now="Now", was="Was", cta1="New deals every day", tg="@discount_deals_promo"),
 }
 SITE = os.environ.get("SITE_TAG", "dealim.net/tt")

@@ -19,17 +19,17 @@ UI = {
     "he": {"search": "חיפוש דיל...", "hot": "🔥 הכי חמים עכשיו", "tab_hot": "חמים", "tab_new": "חדשים",
            "tab_off": "ההנחה הגדולה", "today": "היום", "yday": "אתמול", "at": "באלי אקספרס", "cta": "באליאקספרס ↗",
            "join_box": "כל דיל חדש ישר לטלגרם", "alert_box": "מחכים למוצר מסוים? הבוט ישלח הודעה כשיש עליו דיל",
-           "how_box": "איך אנחנו בודקים", "how_short": "כל מחיר מושווה להיסטוריה של המוצר עצמו. מתפרסם רק מה שבאמת ירד במחיר.",
+           "how_box": "איך אנחנו בודקים", "how_short": "ההנחה מחושבת מול מחיר החנות, או מול היסטוריית המחיר כשיש מספיק נתונים.",
            "cats": "קטגוריות", "prev": "הקודם", "next": "הבא", "none_found": "לא נמצאו דילים. נסו מילה אחרת."},
     "es": {"search": "Buscar oferta...", "hot": "🔥 Lo más caliente ahora", "tab_hot": "Calientes", "tab_new": "Nuevos",
            "tab_off": "Mayor descuento", "today": "Hoy", "yday": "Ayer", "at": "en AliExpress", "cta": "Ver en AliExpress",
            "join_box": "Cada oferta nueva directa a Telegram", "alert_box": "¿Esperas un producto? El bot te avisa cuando baje",
-           "how_box": "Cómo lo comprobamos", "how_short": "Cada precio se compara con el historial del propio producto. Solo publicamos bajadas reales.",
+           "how_box": "Cómo lo comprobamos", "how_short": "El descuento se calcula sobre el precio de la tienda, o sobre el historial cuando hay datos suficientes.",
            "cats": "Categorías", "prev": "Anterior", "next": "Siguiente", "none_found": "No hay ofertas. Prueba otra palabra."},
     "en": {"search": "Search deals...", "hot": "🔥 Hottest right now", "tab_hot": "Hottest", "tab_new": "Newest",
            "tab_off": "Biggest discount", "today": "Today", "yday": "Yesterday", "at": "at AliExpress", "cta": "On AliExpress ↗",
            "join_box": "Every new deal straight to Telegram", "alert_box": "Waiting for something? The bot pings you when it drops",
-           "how_box": "How we check", "how_short": "Every price is compared with the product's own history. Only real drops get posted.",
+           "how_box": "How we check", "how_short": "Discounts are measured against the store price, or price history when we have enough data.",
            "cats": "Categories", "prev": "Previous", "next": "Next", "none_found": "No deals found. Try another word."},
 }
 ICONS = {"nails": "💅", "coffee": "☕", "fashion": "👗", "audio": "🎧", "home": "🏠", "tech": "📱", "tools": "🔧",
@@ -127,9 +127,9 @@ if(f&&document.getElementById('list'))f.addEventListener('submit',function(e){e.
 if(q){q.addEventListener('input',filt);var p=new URLSearchParams(location.search).get('q');if(p&&list){q.value=p;filt();}}
 document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){
  document.querySelectorAll('.tabs button').forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});
- var k=b.dataset.k,rows=[].slice.call(list.children);
+ var k=b.dataset.k,mid=list.querySelector('.midcta'),rows=[].slice.call(list.querySelectorAll('.deal-row'));
  rows.sort(function(a,c){return parseFloat(c.dataset[k])-parseFloat(a.dataset[k])});
- rows.forEach(function(r){list.appendChild(r)});});});
+ rows.forEach(function(r){list.appendChild(r)});if(mid&&rows[8])list.insertBefore(mid,rows[8]);});});
 var rail=document.getElementById('rail'),rtl=document.dir==='rtl';
 document.querySelectorAll('.arrow').forEach(function(a){a.addEventListener('click',function(){
  var d=(a.classList.contains('next')?1:-1)*(rtl?-1:1)*rail.clientWidth*0.8;
@@ -210,14 +210,13 @@ def page(lang: str, path: str, title: str, desc: str, body: str, alt_paths: dict
 <style>{CSS}</style>{ld}</head><body>
 <header><div class="wrap"><nav class="langs langbar" aria-label="Language">{langs}</nav><div class="top"><a class="brand" href="/{lang}/">🔥 <b>{esc(c['site_title'].split('|')[0].strip())}</b></a>
 <form class="search" action="/{lang}/" role="search"><input id="q" name="q" type="search" placeholder="{esc(u['search'])}" aria-label="{esc(u['search'])}"></form>
-<div class="acts"><a class="btn" href="{bot}" aria-label="{esc(s.get('alert_cta', 'Alerts'))}">🔔 <span class="lbl">{esc(s.get('alert_cta', 'Alerts'))}</span></a>
-<a class="btn main" href="{c['channel_url']}">✈ Telegram</a></div></div>
+<div class="acts"><a class="btn main" href="{c['channel_url']}">✈ Telegram</a></div></div>
 <nav class="cats" aria-label="{esc(u['cats'])}">{cats}</nav></div></header>
 {top}<main class="wrap">{body}</main>
 <div class="tgfab" id="tgfab" hidden><a href="{c['channel_url']}" class="tgfab-go">✈ <span>{esc(u['join_box'])}</span> <b>{esc(s['join_channel'])}</b></a><button type="button" aria-label="close" onclick="this.parentNode.hidden=true;try{{localStorage.setItem('tgfab','x')}}catch(e){{}}">×</button></div>
 <script>(function(){{var f=document.getElementById("tgfab");var x=null;try{{x=localStorage.getItem("tgfab")}}catch(e){{}}if(x)return;var shown=false;function on(){{if(!shown&&scrollY>500){{f.hidden=false;shown=true}}}}addEventListener("scroll",on,{{passive:true}});setTimeout(function(){{if(!shown){{f.hidden=false;shown=true}}}},12000)}})()</script>
 <footer><div class="wrap foot"><p><b>{esc(s.get('not_store', ''))}</b></p><p>{esc(s['disclosure'])}</p>
-<p><a href="/{lang}/about.html">{esc(s.get('about_title', 'About'))}</a> &nbsp; <a href="/{lang}/how.html">{esc(s['how_title'])}</a> &nbsp; <a href="{c['channel_url']}">{esc(s['join_channel'])}</a></p></div></footer>
+<p><a href="/{lang}/about.html">{esc(s.get('about_title', 'About'))}</a> &nbsp; <a href="/{lang}/how.html">{esc(s['how_title'])}</a> &nbsp; <a href="{c['channel_url']}">{esc(s['join_channel'])}</a> &nbsp; <a href="{bot}">🔔 {esc(s.get('alert_cta', 'Alerts'))}</a></p></div></footer>
 {JS}{REF_JS}<script>try{{localStorage.setItem("lang","{lang}")}}catch(e){{}}</script></body></html>""")
 
 
@@ -459,13 +458,20 @@ def sidebar(lang: str) -> str:
 <div class="box"><h3>{esc(u['cats'])}</h3><div class="cl">{cl}</div></div></aside>"""
 
 
+def _rows_with_cta(deals: list) -> str:
+    rows = [row(d) for d in deals]
+    if len(rows) > 8:
+        rows.insert(8, tg_cta(deals[0]["lang"]).replace('class="box"', 'class="box midcta"', 1))
+    return "".join(rows)
+
+
 def listing(deals: list, lang: str) -> str:
     u, s = UI[lang], LANGS[lang]["strings"]
     if not deals:
         return f'<p class="empty">{esc(s["no_deals"])}</p>'
     return f"""<div class="tabs" role="tablist"><button class="on" data-k="heat" role="tab" aria-selected="true">{esc(u['tab_hot'])}</button>
 <button data-k="new" role="tab" aria-selected="false">{esc(u['tab_new'])}</button><button data-k="off" role="tab" aria-selected="false">{esc(u['tab_off'])}</button></div>
-<div class="list" id="list">{''.join(row(d) for d in deals)}</div><p class="empty" id="none" hidden>{esc(u['none_found'])}</p>"""
+<div class="list" id="list">{_rows_with_cta(deals)}</div><p class="empty" id="none" hidden>{esc(u['none_found'])}</p>"""
 
 
 def chart(history: list, lang: str) -> str:
@@ -562,12 +568,12 @@ def build():
 
         for key, n in c["niches"].items():
             items = [d for d in ordered if d.get("niche") == key]
-            title = f"{n['title']} – {SEO_WORDS[lang][0]} | dealim.net"
+            title = f"{n.get('h1') or n['title'] + ' – ' + SEO_WORDS[lang][0]} | dealim.net"
             hot_n = [d for d in items if not d.get("expired")][:12]
-            b = f"""{hot_rail(hot_n, lang) if len(hot_n) >= 4 else ''}{picks_rail(lang) if key in ("brands", "audio") else ''}{talia_rail(lang) if key == "fashion" else ''}{fashion_picks_rail(lang) if key == "fashion" else ''}<div class="layout"><section><h1 style="font-size:1.3rem;margin:22px 0 4px">{ICONS.get(key, '')} {esc(n['title'])}</h1>
+            b = f"""{hot_rail(hot_n, lang) if len(hot_n) >= 4 else ''}{picks_rail(lang) if key in ("brands", "audio") else ''}{talia_rail(lang) if key == "fashion" else ''}{fashion_picks_rail(lang) if key == "fashion" else ''}<div class="layout"><section><h1 style="font-size:1.3rem;margin:22px 0 4px">{ICONS.get(key, '')} {esc(n.get('h1') or n['title'])}</h1>
 {listing(items[:80], lang)}</section>{sidebar(lang)}</div>"""
             (root / "niche" / f"{key}.html").write_text(
-                page(lang, f"/{lang}/niche/{key}.html", title, f"{n['title']} – {c['meta_description']}", b, active=key),
+                page(lang, f"/{lang}/niche/{key}.html", title, n.get('desc') or f"{n['title']} – {c['meta_description']}", b, active=key),
                 encoding="utf-8")
             urls.append(f"/{lang}/niche/{key}.html")
 
@@ -648,7 +654,7 @@ def build():
         f'<a class="btn main" style="margin-bottom:8px" href="/{l}/" hreflang="{l}">{esc(c["name"])} →</a>'
         f'<a class="btn" href="{esc(c["channel_url"])}" rel="noopener">Telegram · {esc(c["channel_url"].rsplit("/", 1)[-1])}</a></section>'
         for l, c in LANGS.items())
-    root_desc = "AliExpress deals, coupons and promo codes – only real price drops, verified against price history. עברית · Español · English."
+    root_desc = "AliExpress deals, coupons and promo codes, updated daily. עברית · Español · English."
     script = """<script>try{var s=null;try{s=localStorage.getItem('lang')}catch(e){}
 var b=(navigator.languages&&navigator.languages[0]||navigator.language||'').toLowerCase().slice(0,2);if(b=='iw')b='he';
 var l=['he','es','en'].indexOf(s)>-1?s:(['he','es'].indexOf(b)>-1?b:'en');location.replace('/'+l+'/'+location.search+location.hash)}catch(e){}</script>"""
@@ -696,13 +702,13 @@ var l=['he','es','en'].indexOf(s)>-1?s:(['he','es'].indexOf(b)>-1?b:'en');locati
     (OUT / "_headers").write_text("/*/feed.xml\n  Content-Type: application/rss+xml; charset=utf-8\n  Access-Control-Allow-Origin: *\n/logo.png\n  Access-Control-Allow-Origin: *\n", encoding="utf-8")
     shutil.copy(ROOT / "webgen" / "logo.png", OUT / "logo.png")
     (OUT / "llms.txt").write_text(   # short site map for AI assistants (ChatGPT, Perplexity, Meta AI...)
-        "# dealim.net\n\n> AliExpress deals whose discount is checked against each product's own 30-day price history. "
+        "# dealim.net\n\n> AliExpress deals. Discounts are measured against the store's original price, or the product's price history when enough data exists. "
         "Updated several times a day in Hebrew, Spanish and English.\n\n## Pages\n"
         f"- [Hebrew deals]({BASE}/he/): דילים מאליאקספרס שבאמת ירדו במחיר\n"
-        f"- [Spanish deals]({BASE}/es/): ofertas de AliExpress con precio comprobado\n"
-        f"- [English deals]({BASE}/en/): AliExpress price drops checked against 30-day history\n"
+        f"- [Spanish deals]({BASE}/es/): ofertas de AliExpress\n"
+        f"- [English deals]({BASE}/en/): AliExpress deals\n"
         f"- [Audio picks (Hebrew)]({BASE}/he/niche/audio.html): DACs, amplifiers and players from official brand stores\n"
-        f"- [How prices are checked]({BASE}/he/how.html)\n"
+        f"- [How discounts are calculated]({BASE}/he/how.html)\n"
         f"- [Feeds]({BASE}/he/feed.xml), [ES]({BASE}/es/feed.xml), [EN]({BASE}/en/feed.xml)\n", encoding="utf-8")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n", encoding="utf-8")
     # Per-platform short links (dealim.net/tt, /yt, ...): typeable in a TikTok caption or a bio,

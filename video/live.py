@@ -33,11 +33,11 @@ TOTAL = float(os.environ.get("LIVE_SECONDS", "600"))
 INTRO, OUTRO = 8.0, 12.0
 PREF = ["audio", "power", "dashcam", "tech", "brands", "coffee", "appliances", "home", "pets", "tools", "car", "sports", "shoes", "fashion", "kids"]
 TXT = {
-    "en": dict(live="LIVE · AliExpress deals right now", hook="Real AliExpress price drops", sub="Every price checked against its own 30-day history",
-               now="Now", was="30-day price", link="Link #{n} in the description", foot="All links in the description · Telegram @discount_deals_promo",
+    "en": dict(live="LIVE · AliExpress deals right now", hook="Real AliExpress price drops", sub="Prices can change",
+               now="Now", was="Was", link="Link #{n} in the description", foot="All links in the description · Telegram @discount_deals_promo",
                cta="New deals every day", tg="@discount_deals_promo"),
-    "es": dict(live="EN DIRECTO · Chollos de AliExpress", hook="Bajadas de precio reales en AliExpress", sub="Cada precio comparado con sus últimos 30 días",
-               now="Ahora", was="Precio 30 días", link="Enlace #{n} en la descripción", foot="Todos los enlaces en la descripción · Telegram @ofertas_descuentos_es",
+    "es": dict(live="EN DIRECTO · Chollos de AliExpress", hook="Bajadas de precio reales en AliExpress", sub="Los precios pueden cambiar",
+               now="Ahora", was="Antes", link="Enlace #{n} en la descripción", foot="Todos los enlaces en la descripción · Telegram @ofertas_descuentos_es",
                cta="Chollos nuevos cada día", tg="@ofertas_descuentos_es"),
 }
 
@@ -361,9 +361,9 @@ def main() -> int:
     (ldir / "index.html").write_text(index_html(links, LPFX), encoding="utf-8")
     (ROOT / "data" / ("live_links.json" if LPFX == "l" else f"live_links_{LPFX}.json")).write_text(json.dumps(links, indent=1), encoding="utf-8")
 
-    hdr = {"en": "🔥 Real AliExpress price drops, checked against each product's own 30-day price history.\n"
+    hdr = {"en": "🔥 AliExpress deals, updated automatically.\n"
                  "Tap a number to open the deal:\n",
-           "es": "🔥 Bajadas de precio reales en AliExpress, comparadas con el historial de 30 días de cada producto.\n"
+           "es": "🔥 Ofertas de AliExpress, actualizadas automáticamente.\n"
                  "Toca un número para abrir el chollo:\n"}[lang]
     lines = [f"#{n} {short_name(d)} – {money(d['price_usd'], lang)} (-{round(d['discount'] * 100)}%) https://dealim.net/{LPFX}/{n}"
              for n, d in enumerate(ds, 1)]

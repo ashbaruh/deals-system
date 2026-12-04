@@ -453,9 +453,9 @@ def main() -> int:
                         name = " ".join((a.get("title_local") or a["title"]).split())[:90]
                         ev = _ev(deal)
                         tags = f"#AliExpress #deals #{a.get('niche', 'sale')}" + (" " + " ".join(ev.get("hashtags", [])) if ev else "")
-                        text = (f"🔥 {name}\n${a['price_usd']:.2f} (-{pct}% vs its 30-day price)\n" + tags)
+                        text = (f"🔥 {name}\n${a['price_usd']:.2f} (-{pct}% {'vs its 30-day price' if len(deal.history) > 7 else 'vs store price'})\n" + tags)
                         n += bluesky.post(text, f"{base}/en/deal/{a['slug']}", name,
-                                          f"Now ${a['price_usd']:.2f}, was ${a['median_30d']:.2f}. Real price drop, checked daily.",
+                                          f"Now ${a['price_usd']:.2f}, was ${a['median_30d']:.2f}. Prices can change.",
                                           a.get("image"))
                     print(f"en: bluesky posts {n}")
                 except Exception:

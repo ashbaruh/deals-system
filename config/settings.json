@@ -142,9 +142,9 @@
       "min_discount": 0.25,
       "site_extra": 60,
       "subtitle": {
-        "he": "שלטים, אוזניות, מעמדים וקירור ל-PS5 ו-Xbox כדי לשחק ב-GTA 6 — רק הנחות אמיתיות, נבדקו מול מחיר 30 הימים",
-        "es": "Mandos, auriculares, soportes y refrigeración para PS5 y Xbox para jugar a GTA 6: solo descuentos reales frente al precio de 30 días",
-        "en": "Controllers, headsets, stands and cooling for PS5 & Xbox to play GTA 6 — real discounts only, checked against the 30-day price"
+        "he": "שלטים, אוזניות, מעמדים וקירור ל-PS5 ו-Xbox כדי לשחק ב-GTA 6 — מתעדכן כל יום",
+        "es": "Mandos, auriculares, soportes y refrigeración para PS5 y Xbox para jugar a GTA 6: actualizado a diario",
+        "en": "Controllers, headsets, stands and cooling for PS5 & Xbox to play GTA 6 — updated daily"
       },
       "badge": {
         "he": "🎮 ל-GTA 6",
@@ -175,9 +175,9 @@
       "start": "2026-11-10",
       "end": "2026-11-13",
       "title": {
-        "he": "11.11 יום הרווקים: הנחות אמיתיות בלבד",
-        "es": "11.11 Singles Day: solo descuentos reales",
-        "en": "11.11 Singles Day: real discounts only"
+        "he": "11.11 יום הרווקים: דילים",
+        "es": "11.11 Singles Day: ofertas",
+        "en": "11.11 Singles Day deals"
       },
       "post_on": "2026-11-11",
       "pre_post_on": "2026-11-10"

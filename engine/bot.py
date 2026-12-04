@@ -53,7 +53,7 @@ TEXT = {
         "none": "אין התראות פעילות. שלחו למשל: /alert קפה",
         "stopped": "כל ההתראות בוטלו.",
         "hit": "🔔 דיל שמתאים להתראה \"{kw}\":",
-        "welcome": "👋 ברוכים הבאים ל{title}!\n\n🔎 מערכת אוטומטית בודקת אלפי מוצרים פעמיים ביום ומשווה כל מחיר להיסטוריה שלו. מתפרסם רק דיל עם הנחה אמיתית של 30% ומעלה, ולכן יש ימים בלי פוסטים, וזה בכוונה.\n\n🔔 רוצים התראה על מוצר מסוים? שלחו ל-@{bot} את הפקודה: /alert והמילה\n\nחלק מהקישורים הם קישורי שותפים, בלי עלות נוספת עבורכם.",
+        "welcome": "👋 ברוכים הבאים ל{title}!\n\n🔎 מערכת אוטומטית סורקת אלפי מוצרים כל יום ובוחרת מוצרים בהנחה עם דירוג טוב.\n\n🔔 רוצים התראה על מוצר מסוים? שלחו ל-@{bot} את הפקודה: /alert והמילה\n\nחלק מהקישורים הם קישורי שותפים, בלי עלות נוספת עבורכם.",
         "weekly": "🏆 חמשת הדילים הכי חמים השבוע",
     },
     "es": {
@@ -64,7 +64,7 @@ TEXT = {
         "none": "No tienes avisos. Ejemplo: /alert café",
         "stopped": "Avisos borrados.",
         "hit": "🔔 Oferta para tu aviso \"{kw}\":",
-        "welcome": "👋 ¡Bienvenido a {title}!\n\n🔎 Un sistema automático revisa miles de productos dos veces al día y compara cada precio con su historial. Solo se publican rebajas reales del 30% o más, así que hay días sin publicaciones, a propósito.\n\n🔔 ¿Quieres un aviso de un producto concreto? Envía a @{bot}: /alert y la palabra\n\nAlgunos enlaces son de afiliado, sin coste extra para ti.",
+        "welcome": "👋 ¡Bienvenido a {title}!\n\n🔎 Un sistema automático revisa miles de productos cada día y elige ofertas bien valoradas.\n\n🔔 ¿Quieres un aviso de un producto concreto? Envía a @{bot}: /alert y la palabra\n\nAlgunos enlaces son de afiliado, sin coste extra para ti.",
         "weekly": "🏆 Las 5 ofertas más calientes de la semana",
     },
     "en": {
@@ -75,7 +75,7 @@ TEXT = {
         "none": "No active alerts. Example: /alert coffee",
         "stopped": "All alerts removed.",
         "hit": "🔔 Deal matching your alert \"{kw}\":",
-        "welcome": "👋 Welcome to {title}!\n\n🔎 An automated system checks thousands of products twice a day against each item's own price history. Only real discounts of 30%+ get posted, so some days are quiet, on purpose.\n\n🔔 Want an alert for a specific product? Send @{bot}: /alert and the word\n\nSome links are affiliate links, at no extra cost to you.",
+        "welcome": "👋 Welcome to {title}!\n\n🔎 An automated system scans thousands of products every day and picks discounted, well-rated items.\n\n🔔 Want an alert for a specific product? Send @{bot}: /alert and the word\n\nSome links are affiliate links, at no extra cost to you.",
         "weekly": "🏆 This week's 5 hottest deals",
     },
 }
@@ -252,9 +252,9 @@ def cleanup(hist: History) -> int:
     return deleted
 
 
-EVENT_TEXT = {"he": "🎯 {t}\n\nהדילים הכי חמים היום, כל אחד נבדק מול היסטוריית המחיר שלו:",
-              "es": "🎯 {t}\n\nLas ofertas más calientes de hoy, cada una comparada con su historial de precio:",
-              "en": "🎯 {t}\n\nToday's hottest deals, each checked against its own price history:"}
+EVENT_TEXT = {"he": "🎯 {t}\n\nהדילים הכי חמים היום:",
+              "es": "🎯 {t}\n\nLas ofertas más calientes de hoy:",
+              "en": "🎯 {t}\n\nToday's hottest deals:"}
 EVENT_ALL = {"he": "כל דילי האירוע באתר", "es": "Todas las ofertas del evento", "en": "All event deals"}
 
 

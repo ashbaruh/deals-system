@@ -8,8 +8,8 @@
     "channel_env": "TELEGRAM_CHANNEL_HE",
     "channel_url": "https://t.me/mivtzaim_kuponim",
     "site_title": "מבצעים וקופונים | דילים מאומתים",
-    "site_tagline": "רק הנחות אמיתיות, שנבדקו מול היסטוריית המחיר",
-    "meta_description": "מבצעים, קופונים ודילים מאלי אקספרס ועוד – רק הנחות אמיתיות שנבדקו מול היסטוריית המחיר. מתעדכן פעמיים ביום.",
+    "site_tagline": "דילים אוטומטיים עם הנחה, דירוג ומספר הזמנות",
+    "meta_description": "מבצעים, קופונים ודילים מאלי אקספרס ועוד. ההנחה מחושבת מול מחיר החנות, או מול היסטוריית מחיר כשיש מספיק נתונים.",
     "post_times": [
       "09:00",
       "20:00"
@@ -28,7 +28,7 @@
       "price_note": "המחיר נכון לשעת הפרסום ועשוי להשתנות.",
       "disclosure": "חלק מהקישורים באתר הם קישורי שותפים: אם תקנו דרכם נקבל עמלה קטנה, בלי עלות נוספת עבורכם.",
       "how_title": "איך נבחרים הדילים",
-      "how_body": "מערכת אוטומטית סורקת מוצרים פעמיים ביום, משווה כל מחיר להיסטוריית המחיר שלו ב-30 הימים האחרונים, ומפרסמת רק מוצרים עם הנחה אמיתית של 30% ומעלה, דירוג גבוה ומאות הזמנות. כותרות ותיאורים נוצרים אוטומטית, חלקם בעזרת בינה מלאכותית, ונבדקים מול נתוני החנות.",
+      "how_body": "מערכת אוטומטית סורקת מוצרים כמה פעמים ביום ומסננת לפי הנחה, דירוג ומספר הזמנות. כשיש לנו מספיק היסטוריה, ההנחה מחושבת מול חציון המחיר ב-30 הימים האחרונים. אחרת, וכרגע ברוב הדילים, היא מחושבת מול המחיר המקורי שהחנות מציגה. כותרות ותיאורים נוצרים אוטומטית, חלקם בעזרת בינה מלאכותית.",
       "latest": "הדילים החמים עכשיו",
       "join_channel": "הצטרפו לערוץ הטלגרם",
       "expired": "פג תוקף",
@@ -37,7 +37,7 @@
       "alert_cta": "התראה על מוצר",
       "not_store": "dealim.net הוא אתר המלצות ולא חנות: אנחנו לא מוכרים, לא גובים תשלום ולא אוספים פרטי אשראי. כל רכישה נעשית ישירות באתר AliExpress.",
       "about_title": "אודות dealim.net",
-      "about_1": "dealim.net הוא אתר עצמאי שמאתר ירידות מחיר אמיתיות באליאקספרס. מערכת אוטומטית משווה את המחיר של כל מוצר להיסטוריית המחיר שלו ב-30 הימים האחרונים ומציגה רק הנחות אמיתיות.",
+      "about_1": "dealim.net הוא אתר עצמאי שמאתר דילים באליאקספרס. ההנחה מחושבת מול המחיר המקורי של החנות, או מול היסטוריית המחיר כשיש מספיק נתונים.",
       "about_2": "אנחנו לא חנות ולא נציגים של AliExpress. אין באתר עגלת קניות, תשלום או הרשמה, ואנחנו לא מבקשים פרטים אישיים. לחיצה על מוצר מעבירה אתכם לעמוד המוצר באתר AliExpress, ושם מתבצעת הרכישה ישירות מול המוכר, עם הגנת הקונה של AliExpress.",
       "about_contact": "יצירת קשר: דרך ערוץ הטלגרם שלנו."
     },
@@ -98,6 +98,8 @@
         ]
       },
       "audio": {
+        "h1": "דילים לאודיו: אוזניות, מגברים ורמקולים",
+        "desc": "דילים מאלי אקספרס על אוזניות IEM, מגברים, רמקולים וכבלים. מתעדכן כל יום.",
         "title": "אודיו",
         "keywords": [
           "earbuds",
@@ -572,9 +574,9 @@
     "currency_rate_from_usd": 0.92,
     "channel_env": "TELEGRAM_CHANNEL_ES",
     "channel_url": "https://t.me/ofertas_descuentos_es",
-    "site_title": "Ofertas y Descuentos Verificados",
-    "site_tagline": "Solo rebajas reales, comprobadas con el historial de precios",
-    "meta_description": "Ofertas, descuentos y cupones de AliExpress y más: solo rebajas reales comprobadas con el historial de precios. Actualizado dos veces al día.",
+    "site_title": "Ofertas y Descuentos",
+    "site_tagline": "Ofertas automáticas filtradas por descuento, valoración y pedidos",
+    "meta_description": "Ofertas, descuentos y cupones de AliExpress y más. El descuento se calcula sobre el precio de la tienda, o sobre el historial cuando hay datos suficientes.",
     "post_times": [
       "10:00",
       "21:00"
@@ -593,7 +595,7 @@
       "price_note": "Precio válido en el momento de publicación; puede cambiar.",
       "disclosure": "Algunos enlaces son de afiliado: si compras a través de ellos recibimos una pequeña comisión, sin coste extra para ti.",
       "how_title": "Cómo elegimos las ofertas",
-      "how_body": "Un sistema automático revisa productos dos veces al día, compara cada precio con su historial de los últimos 30 días y solo publica rebajas reales del 30% o más, con buena valoración y cientos de pedidos. Los títulos y descripciones se generan automáticamente, en parte con inteligencia artificial.",
+      "how_body": "Un sistema automático revisa productos varias veces al día y filtra por descuento, valoración y pedidos. Cuando tenemos historial suficiente, el descuento se calcula frente a la mediana de 30 días. Si no, que hoy es el caso de la mayoría, se calcula frente al precio original que muestra la tienda. Los títulos y descripciones se generan automáticamente, en parte con inteligencia artificial.",
       "latest": "Las ofertas más calientes",
       "join_channel": "Únete al canal de Telegram",
       "expired": "Caducada",
@@ -602,7 +604,7 @@
       "alert_cta": "Aviso de producto",
       "not_store": "dealim.net es un sitio de recomendaciones, no una tienda: no vendemos, no cobramos ni pedimos datos de pago. Toda compra se hace directamente en AliExpress.",
       "about_title": "Sobre dealim.net",
-      "about_1": "dealim.net es un sitio independiente que detecta bajadas de precio reales en AliExpress. Un sistema automático compara el precio de cada producto con su historial de 30 días y muestra solo descuentos reales.",
+      "about_1": "dealim.net es un sitio independiente que busca ofertas en AliExpress. El descuento se calcula sobre el precio original de la tienda, o sobre el historial de precios cuando hay datos suficientes.",
       "about_2": "No somos una tienda ni representantes de AliExpress. No hay carrito, pagos ni registro, y no pedimos datos personales. Al pulsar un producto vas a su página en AliExpress, donde compras directamente al vendedor con la protección al comprador de AliExpress.",
       "about_contact": "Contacto: a través de nuestro canal de Telegram."
     },
@@ -663,6 +665,8 @@
         ]
       },
       "audio": {
+        "h1": "Ofertas de audio: auriculares IEM, amplificadores y altavoces",
+        "desc": "Ofertas de audio en AliExpress: auriculares IEM, amplificadores, altavoces y cables. Actualizado a diario.",
         "title": "Audio",
         "keywords": [
           "earbuds",
@@ -1138,8 +1142,8 @@
     "channel_env": "TELEGRAM_CHANNEL_EN",
     "channel_url": "https://t.me/discount_deals_promo",
     "site_title": "Discount Deals & Promo Codes",
-    "site_tagline": "Only real price drops, verified against price history",
-    "meta_description": "Discount deals and promo codes from AliExpress and more: only real price drops verified against 30-day price history. Updated twice a day.",
+    "site_tagline": "Automated deals filtered by discount, rating and orders",
+    "meta_description": "Deals and promo codes from AliExpress and more. Discounts are measured against the store price, or our price history when we have enough data.",
     "post_times": [
       "10:00",
       "19:00"
@@ -1158,7 +1162,7 @@
       "price_note": "Price correct at time of posting and may change.",
       "disclosure": "Some links are affiliate links: if you buy through them we may earn a small commission at no extra cost to you.",
       "how_title": "How deals are chosen",
-      "how_body": "An automated system scans products twice a day, compares each price with its own 30-day price history, and only publishes real discounts of 30% or more with high ratings and hundreds of orders. Titles and descriptions are generated automatically, partly with AI.",
+      "how_body": "An automated system scans products several times a day and filters by discount, rating and orders. When we have enough history, the discount is measured against the 30-day median price. Otherwise, which today means most deals, it is measured against the original price shown by the store. Titles and descriptions are generated automatically, partly with AI.",
       "latest": "Hottest deals right now",
       "join_channel": "Join the Telegram channel",
       "expired": "Expired",
@@ -1167,7 +1171,7 @@
       "alert_cta": "Product alerts",
       "not_store": "dealim.net is a recommendation site, not a store: we don't sell anything, take payments or ask for card details. Every purchase happens directly on AliExpress.",
       "about_title": "About dealim.net",
-      "about_1": "dealim.net is an independent site that finds real price drops on AliExpress. An automated system compares each product's price with its own 30-day price history and lists only genuine discounts.",
+      "about_1": "dealim.net is an independent site that finds deals on AliExpress. Discounts are measured against the store's original price, or against price history when we have enough data.",
       "about_2": "We are not a store and not affiliated with AliExpress. There is no cart, no payment and no sign-up, and we never ask for personal details. Clicking a product takes you to its page on AliExpress, where you buy directly from the seller with AliExpress buyer protection.",
       "about_contact": "Contact: through our Telegram channel."
     },
@@ -1228,6 +1232,8 @@
         ]
       },
       "audio": {
+        "h1": "Budget Hi-Fi Deals: IEMs, Amps & Speakers",
+        "desc": "AliExpress audio deals on IEMs, amplifiers, speakers and cables. Updated daily.",
         "title": "Audio",
         "keywords": [
           "earbuds",

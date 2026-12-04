@@ -22,9 +22,9 @@ BASE = "https://dealim.net"
 W, H = 1000, 1500
 RED, INK, PAPER, MUTED = "#d0001b", "#1d1d1f", "#fff4ec", "#6b6b70"
 TXT = {
-    "he": {"now": "עכשיו", "was": "במקום", "tag": "דיל שנבדק מול מחיר 30 יום", "rtl": True},
-    "es": {"now": "Ahora", "was": "Antes", "tag": "Precio comprobado vs. 30 días", "rtl": False},
-    "en": {"now": "Now", "was": "Was", "tag": "Checked against its 30-day price", "rtl": False},
+    "he": {"now": "עכשיו", "was": "במקום", "tag": "הדיל של היום", "rtl": True},
+    "es": {"now": "Ahora", "was": "Antes", "tag": "La oferta de hoy", "rtl": False},
+    "en": {"now": "Now", "was": "Was", "tag": "Today's deal", "rtl": False},
 }
 
 
