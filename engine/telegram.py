@@ -19,9 +19,9 @@ def fmt_price(usd: float, lang: str) -> str:
     return f"{cfg['currency']}{v:,.2f}" if lang != "he" else f"{v:,.2f} {cfg['currency']}"
 
 
-LABELS = {"he": {"verified": "מאומת מול 30 יום", "store": "מול מחיר החנות"},
-          "es": {"verified": "verificado vs 30 días", "store": "vs precio de la tienda"},
-          "en": {"verified": "verified vs 30 days", "store": "vs store price"}}
+LABELS = {"he": {"verified": "מול היסטוריית המחיר", "store": "מול מחיר החנות"},
+          "es": {"verified": "vs historial de precios", "store": "vs precio de la tienda"},
+          "en": {"verified": "vs price history", "store": "vs store price"}}
 
 
 def caption(deal: Deal, site_url: str) -> str:
