@@ -85,9 +85,9 @@ def _call(token: str, method: str, payload: dict) -> dict:
 
 SHARE = {"he": "mivtzaim_kuponim", "es": "ofertas_descuentos_es", "en": "discount_deals_promo"}
 SHARE_LABEL = {"he": "📣 שתפו חבר", "es": "📣 Compartir con un amigo", "en": "📣 Share with a friend"}
-SHARE_TEXT = {"he": "ערוץ דילים מאלי אקספרס עם הנחות אמיתיות שנבדקו – שווה להצטרף",
-              "es": "Canal de chollos de AliExpress con descuentos reales comprobados – merece la pena",
-              "en": "AliExpress deals channel with real, price-checked discounts – worth joining"}
+SHARE_TEXT = {"he": "ערוץ דילים מאלי אקספרס, כל יום – שווה להצטרף",
+              "es": "Canal de chollos de AliExpress cada día – merece la pena",
+              "en": "AliExpress deals channel, updated daily – worth joining"}
 
 
 def post_deal(deal: Deal, click_url: str, site_url: str) -> bool:
@@ -107,13 +107,23 @@ def post_deal(deal: Deal, click_url: str, site_url: str) -> bool:
         return True
     payload = {"chat_id": chat, "caption": text, "parse_mode": "HTML",
                "reply_markup": markup}
-    if deal.product.image:
-        payload["photo"] = deal.product.image
-        res = _call(token, "sendPhoto", payload)
-    else:
-        payload.pop("caption")
-        payload["text"] = text
-        res = _call(token, "sendMessage", payload)
+    plain = {k: v for k, v in payload.items() if k != "caption"}
+    plain["text"] = text
+    # one rejected deal must not stop the rest of the language run
+    try:
+        if deal.product.image:
+            try:
+                res = _call(token, "sendPhoto", dict(payload, photo=deal.product.image))
+            except urllib.error.HTTPError as e:
+                if e.code != 400:       # only a definite rejection is safe to resend without the photo
+                    raise
+                print(f"[telegram:{deal.lang}] photo rejected for {deal.product.pid}, sending text")
+                res = _call(token, "sendMessage", plain)
+        else:
+            res = _call(token, "sendMessage", plain)
+    except Exception as e:
+        print(f"[telegram:{deal.lang}] post failed for {deal.product.pid}: {type(e).__name__} {e}")
+        return False
     return bool(res.get("ok"))
 
 
