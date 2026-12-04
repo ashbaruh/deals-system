@@ -357,3 +357,35 @@
 - אתר: תיבת הצטרפות לטלגרם מתחת למחיר בעמוד דיל (tg_cta ב-webgen/build.py).
 - **בעיה פתוחה:** ב-data/deals_*.json כ-99% מהדילים באלי עם הנחה מחושבת מול המחיר המחוק (bootstrap ב-engine/core.py), לא מול חציון 30 יום, בעוד האתר טוען "נבדק מול 30 יום". לא לפרסם את הטענה עד תיקון.
 - ChatGPT (3.12) המליץ: X, מדריכי YouTube, כרטיסי השוואה; Quora אוסרת קישורי שותפים.
+
+## 4.12 — קידום: מצב והמשך (Claude)
+
+### בוצע עד עכשיו (3–4.12)
+| ערוץ | פעולה | מצב / צפיות ב-4.12 |
+|---|---|---|
+| TikTok (דילים לאלי אקספרס) | "Adivina el precio" (3.12 08:38), "Guess the price" (3.12 22:00) | 114 (לייק 1) / 79 |
+| YouTube Shorts | https://youtube.com/shorts/iaYz6Jr6M2o , https://youtube.com/shorts/rtAvj1HUVr4 | 10 / 19 |
+| Pinterest | פין וידאו ES, לוח "Ofertas AliExpress – chollos reales", ref=pin | לא נבדק 4.12 |
+| X @BaruhAsh | פוסטים ES/EN + תמונת ניחוש | 2–4 |
+| Facebook | פוסט בקבוצה aexpresscouponpromocodedeals | לא נבדק 4.12 |
+| TeleSeeker | הגשת ערוצי ES/EN | לא נבדק |
+| מייל (החלפת אזכורים) 3.12 | hola@buscazon.es, cvarcas6@gmail.com, canaldechollos@outlook.es | אין תשובה, לא נמצאה החזרה |
+| TikTok DM 3.12 | @cosasdealiexpresss, @tecnochollo1 | אין תשובה. @chollosaliexpress: השליחה נכשלה (t.me/chollosadmin) |
+
+מנויי טלגרם: HE 67, ES 3, EN 5 (היה 6).
+
+### סדרת "¿Cuál elegirías?" — הופקה, טרם הועלתה
+5 סרטונים ES, 15.5 שנ', 3 מוצרים, בלי מחירים. סקריפט: `tools/promo/which_would_you_pick.py` (תמונות מהיסטוריית git של public/pins, אין צורך בדומיינים חיצוניים; דורש PIL + ffmpeg; בשכפול רדוד ייתכן שחלק מהפינים חסרים).
+תאריכים מוצעים 20:00 ישראל: 4.12 גיימינג, 5.12 רכב, 6.12 מטבח, 7.12 חיות, 8.12 שולחן.
+כיתוב: `¿Cuál elegirías: A, B o C? 👇 [נושא]. Más ofertas en dealim.net/es #publi #aliexpress #chollos`
+לא נבדק שכל 15 המוצרים עדיין במבצע.
+
+### להמשך
+1. ממתין ל-"תזמן" מ-Ash → העלאת 5 הסרטונים לטיקטוק.
+2. 5.12 10:17 משימה מתוזמנת לבדיקת תוצאות (לא כוללת הודעות טיקטוק).
+3. לפי Ash (4.12): בינתיים בלי פניות נוספות (כולל @cholloshopexpress ו-HWzone).
+4. Ash: העלאת ריל באינסטגרם ידנית.
+5. פתוח: חישוב ההנחות (רובן מול מחיר מחוק, לא 30 יום) — engine/core.py.
+
+### כללים
+לא מקלידים סיסמאות, לא פותרים CAPTCHA, אינסטגרם — רק קובץ + כיתוב, בלי עומס על htmag מעבר לשוטף, לינקים והודעה בתוך כל סרטון.
