@@ -253,9 +253,11 @@
     }
   ],
   "per_niche_max": 3,
+  "min_price_usd_christmas": 0.7,
   "min_price_usd": 4,
   "bootstrap_max_discount": 0.7,
   "exclude_keywords": [
+    "reborn",
     "3d printed",
     "acura",
     "adapter",

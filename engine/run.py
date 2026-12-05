@@ -125,7 +125,8 @@ def _still_valid(a: dict, lang: str) -> bool:
     if a.get("niche") == "dollar":
         return bool(n) and n in SETTINGS.get("dollar_from_niches", [])
     top = SETTINGS.get(f"max_price_usd_{n}", SETTINGS.get("max_price_usd", 1e9))
-    return n == a.get("niche") and SETTINGS.get("min_price_usd", 0) <= a["price_usd"] <= top
+    low = SETTINGS.get(f"min_price_usd_{n}", SETTINGS.get("min_price_usd", 0))
+    return n == a.get("niche") and low <= a["price_usd"] <= top
 
 
 def joom_showcase(products, lang: str, today: str) -> list:
