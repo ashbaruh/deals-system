@@ -19,7 +19,7 @@ from .telegram import notify_owner, post_deal
 from .translate import localize
 from . import bot
 
-ARCHIVE_MAX = 600
+ARCHIVE_MAX = 900
 RETIRED_MAX = 2000      # ended deals whose pages stay up for search engines
 
 

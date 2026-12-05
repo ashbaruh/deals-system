@@ -105,7 +105,7 @@
       ],
       "extra_per_run": 2,
       "min_discount": 0.25,
-      "site_extra": 60,
+      "site_extra": 150,
       "subtitle": {
           "he": "קישוטים, תאורה, מתנות וציוד למסיבת סילבסטר, מתעדכן כל יום",
           "es": "Decoración, luces, regalos y artículos para la fiesta de Nochevieja, actualizado a diario",
@@ -209,7 +209,7 @@
       ],
       "extra_per_run": 3,
       "min_discount": 0.25,
-      "site_extra": 60,
+      "site_extra": 150,
       "subtitle": {
         "he": "שלטים, אוזניות, מעמדים וקירור ל-PS5 ו-Xbox כדי לשחק ב-GTA 6 — מתעדכן כל יום",
         "es": "Mandos, auriculares, soportes y refrigeración para PS5 y Xbox para jugar a GTA 6: actualizado a diario",
@@ -253,6 +253,7 @@
     }
   ],
   "per_niche_max": 3,
+  "list_max_christmas": 300,
   "min_price_usd_christmas": 0.7,
   "min_price_usd": 4,
   "bootstrap_max_discount": 0.7,
