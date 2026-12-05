@@ -242,10 +242,12 @@ STORE_HE = {"joom": "ג׳ום", "chicme": "ChicMe"}
 
 
 def store_name(d: dict) -> str:
-    return STORE_NAMES.get(d.get("store", ""), "Joom")
+    return "AliExpress" if d.get("store") == "aliexpress" else STORE_NAMES.get(d.get("store", ""), "Joom")
 
 
 def _pct_html(d: dict) -> str:
+    if not _off(d) and d.get("store") == "aliexpress":
+        return ""   # no was-price: show the price alone
     return f'<span class="pct"><bdi>-{round(d["discount"] * 100)}%</bdi></span>' if _off(d) else f'<span class="pct joom">{store_name(d)}</span>'
 
 
