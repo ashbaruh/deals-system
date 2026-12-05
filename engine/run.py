@@ -19,7 +19,7 @@ from .telegram import notify_owner, post_deal
 from .translate import localize
 from . import bot
 
-ARCHIVE_MAX = 450
+ARCHIVE_MAX = 600
 RETIRED_MAX = 2000      # ended deals whose pages stay up for search engines
 
 
@@ -171,6 +171,12 @@ def update_archive(lang: str, new_deals, products, today: str):
     from webgen.build import slug  # local import keeps engine importable without site/
     path = DATA / f"deals_{lang}.json"
     archive = json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
+    from .core import Product as _P, assign_niche as _an
+    for a in archive:                       # seasonal niche takes over matching items that were filed elsewhere
+        if a.get("niche") not in ("christmas", "dollar") and a.get("store") not in ("joom", "chicme"):
+            if _an(_P(pid=a["pid"], store=a.get("store", ""), title=a["title"], price_usd=a["price_usd"],
+                      old_price_usd=None, url="", image="", category=a.get("category", "")), lang) == "christmas":
+                a["niche"] = "christmas"
     archive = [a for a in archive if _still_valid(a, lang)]
     if products is not None:                # None = publishing a reviewed preview, no fresh prices
         current = {p.pid: p.price_usd for p in products}

@@ -12,6 +12,7 @@
   "suspicious_drop": 0.9,
   "history_retention_days": 90,
   "commission_by_category": {
+    "christmas": 0.069,
     "fashion": 0.069,
     "home": 0.069,
     "nails": 0.054,
@@ -54,6 +55,74 @@
   "bootstrap_post": true,
   "bot_username": "dilim_deals_bot",
   "events": [
+  {
+      "key": "christmas-newyear",
+      "start": "2026-12-05",
+      "end": "2027-01-02",
+      "title": {
+          "he": "קריסמס וסילבסטר: דילים לחג עם הנחה אמיתית",
+          "es": "Navidad y Fin de Año: ofertas reales para las fiestas",
+          "en": "Christmas & New Year: real deals for the holidays"
+      },
+      "keywords": [
+          "christmas",
+          "xmas",
+          "santa",
+          "santa claus",
+          "new year",
+          "new years",
+          "new year's",
+          "nye",
+          
+          "reindeer",
+          "snowman",
+          "snowflake",
+          "advent",
+          "fairy lights",
+          "string lights",
+          "curtain lights",
+          "icicle lights",
+          "wreath",
+          "garland",
+          "tinsel",
+          "party popper",
+          "confetti",
+          "party hat",
+          "disco ball",
+          "photo booth",
+          "gift wrap",
+          "wrapping paper",
+          
+          "ugly sweater"
+      ],
+      "exclude": [
+          "halloween",
+          "easter",
+          "valentine",
+          "wedding",
+          "birthday",
+          "baby shower"
+      ],
+      "extra_per_run": 2,
+      "min_discount": 0.25,
+      "site_extra": 60,
+      "subtitle": {
+          "he": "קישוטים, תאורה, מתנות וציוד למסיבת סילבסטר, מתעדכן כל יום",
+          "es": "Decoración, luces, regalos y artículos para la fiesta de Nochevieja, actualizado a diario",
+          "en": "Decorations, lights, gifts and New Year's Eve party gear, updated daily"
+      },
+      "badge": {
+          "he": "🎄 לחג",
+          "es": "🎄 Para las fiestas",
+          "en": "🎄 For the holidays"
+      },
+      "hero_css": "background:linear-gradient(120deg,#0b6b3a 0%,#c8102e 55%,#f5c542 100%);color:#fff",
+      "hashtags": [
+          "#Christmas",
+          "#NewYear",
+          "#NYE"
+      ]
+  },
     {
       "key": "gta6",
       "start": "2026-11-19",
@@ -420,6 +489,7 @@
   "dollar_max_price_usd": 1.99,
   "dollar_min_price_usd": 0.5,
   "dollar_from_niches": [
+    "christmas",
     "tech",
     "home",
     "nails",

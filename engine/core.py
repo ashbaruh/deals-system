@@ -370,8 +370,8 @@ def assign_niche(p: Product, lang: str) -> str:
         for key, n in LANGS[lang]["niches"].items():
             # a niche may list extra rules ("also"): items from other categories that match given keywords
             for r in [n] + n.get("also", []):
-                if r.get("categories_exact"):
-                    rules.append((key, set(r["categories_exact"]),
+                if r.get("categories_exact") or r.get("any_category"):
+                    rules.append((key, set(r["categories_exact"]) if r.get("categories_exact") else None,
                                   re.compile(r"\b(" + "|".join(re.escape(k) for k in r["keywords"]) + r")s?\b", re.I)
                                   if r.get("keywords") else None, bool(n.get("take_brands"))))
         _NICHE_RE[lang] = rules
@@ -382,13 +382,13 @@ def assign_niche(p: Product, lang: str) -> str:
     if _is_brand(p.title):          # genuine brand item: the junk filter below targets no-name listings
         # ...unless a niche asks for brand items too (chargers, dash cams: mostly Ugreen/Baseus/70mai)
         for key, cats, rx, tb in _NICHE_RE[lang]:
-            if tb and p.category in cats and (rx is None or rx.search(p.title)):
+            if tb and (cats is None or p.category in cats) and (rx is None or rx.search(p.title)):
                 return key
         return "brands"
     if _EXCL_RE.search(p.title):
         return ""
     for key, cats, rx, _tb in _NICHE_RE[lang]:
-        if p.category in cats and (rx is None or rx.search(p.title)):
+        if (cats is None or p.category in cats) and (rx is None or rx.search(p.title)):
             return key
     return ""
 

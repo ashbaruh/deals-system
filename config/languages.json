@@ -47,6 +47,11 @@
         "keywords": [],
         "categories": []
       },
+      "christmas": {
+        "title": "קריסמס וסילבסטר",
+        "keywords": ["christmas", "xmas", "santa", "santa claus", "new year", "new years", "new year's", "nye", "reindeer", "snowman", "snowflake", "advent", "fairy lights", "string lights", "curtain lights", "icicle lights", "wreath", "garland", "tinsel", "party popper", "confetti", "party hat", "disco ball", "photo booth", "gift wrap", "wrapping paper", "ugly sweater"],
+        "any_category": true
+      },
       "coffee": {
         "title": "קפה",
         "keywords": [
@@ -614,6 +619,11 @@
         "keywords": [],
         "categories": []
       },
+      "christmas": {
+        "title": "Navidad y Fin de Año",
+        "keywords": ["christmas", "xmas", "santa", "santa claus", "new year", "new years", "new year's", "nye", "reindeer", "snowman", "snowflake", "advent", "fairy lights", "string lights", "curtain lights", "icicle lights", "wreath", "garland", "tinsel", "party popper", "confetti", "party hat", "disco ball", "photo booth", "gift wrap", "wrapping paper", "ugly sweater"],
+        "any_category": true
+      },
       "coffee": {
         "title": "Café",
         "keywords": [
@@ -1180,6 +1190,11 @@
         "title": "Official brands",
         "keywords": [],
         "categories": []
+      },
+      "christmas": {
+        "title": "Christmas & New Year",
+        "keywords": ["christmas", "xmas", "santa", "santa claus", "new year", "new years", "new year's", "nye", "reindeer", "snowman", "snowflake", "advent", "fairy lights", "string lights", "curtain lights", "icicle lights", "wreath", "garland", "tinsel", "party popper", "confetti", "party hat", "disco ball", "photo booth", "gift wrap", "wrapping paper", "ugly sweater"],
+        "any_category": true
       },
       "coffee": {
         "title": "Coffee",
