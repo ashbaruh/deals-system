@@ -287,6 +287,34 @@
   "expired": true
  },
  {
+  "pid": "joom:611646e26df02501ee0b1b75",
+  "store": "joom",
+  "title": "Bolsa más fresca de 15L, bolsa más fresca con aislamiento portátil para viajes, senderismo, picnic en la playa, fiesta de barbacoa black",
+  "price_usd": 12.87,
+  "old_price_usd": null,
+  "url": "https://xnmik.com/g/k1grq9wd9g13a2dc498ebe0d510ed1/?f_id=24374&ulp=https%3A%2F%2Fwww.joom.com%2Fes%2Fproducts%2F611646e26df02501ee0b1b75%3Fcurrency%3DEUR%26utm_productid%3D611646e26df02501ee0b1b75%26utm_freeze_token%3DeyJraWQiOiJ2MSIsInR5cCI6IkpXVCIsImFsZyI6IkVTMjU2In0.eyJleHAiOjE3OTY2OTM3MzIsInIiOiJFUyIsImMiOiJFVVIiLCJ2Ijp0cnVlLCJwcyI6W3sicCI6IjYxMTY0NmUyNmRmMDI1MDFlZTBiMWI3NSIsInYiOiI2MTE2NDZlMjZkZjAyNThjZWUwYjFiN2EiLCJjIjoxMS44NH1dfQ.IicB4U2ARcHUYbmmBC-iY5hfub3iW2181obC7eZsm0C0rMe3GtcSH1WdpJqtbcpLJycc9nn5gq3ojreHQPU3rg%26variant_id%3D611646e26df0258cee0b1b7a%26gsAttrs%3DeyJyZWdpb24iOiJFUyJ9%26country%3DES%26utm_audienceid%3Dadvertising_web_admitad_2d%26utm_feed_id%3D935622805573705349%26utm_feed_date%3D2026-12-01",
+  "image": "https://img.joomcdn.net/1b7b79324c23a4092104464958cfd0df65aaad9c_original.jpeg",
+  "rating": null,
+  "orders": null,
+  "category": "Joom/Productos para el hogar/Organización y almacenamiento en el hogar/Almacenamiento en la cocina/Bolsos/Bolsas de enfriamiento",
+  "niche": "home",
+  "ships_to": [
+   "ES"
+  ],
+  "title_local": "Bolsa térmica portátil 15L negra para playa y picnic",
+  "commission": null,
+  "why": "Mantiene tus alimentos y bebidas fríos durante los viajes",
+  "lang": "es",
+  "median_30d": 12.87,
+  "discount": 0.0,
+  "heat": 40.0,
+  "history": [],
+  "showcase": true,
+  "slug": "bolsa-m-s-fresca-de-15l-bolsa-m-s-fresca-con-aislamiento-por-01ee0b1b75",
+  "day": "2026-12-02",
+  "expired": true
+ },
+ {
   "pid": "aliexpress:1005013670189851",
   "store": "aliexpress",
   "title": "UGREEN 95511 DOCK USB4 13 in 1 8K 60Hz 4K 240Hz 40Gbps Gigabit Ethernet 140W for Mac Windows",
