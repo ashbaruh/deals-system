@@ -565,7 +565,7 @@ def build():
         body = f"""{hot_rail(sorted([d for d in live if not d.get("showcase")], key=rank, reverse=True)[:12], lang)}{talia_rail(lang)}{joom_rail}
 <div class="layout"><section><h1 class="sr" style="font-size:1.3rem;margin:22px 0 4px">{esc(s['latest'])}</h1>{listing(ordered[:80], lang)}</section>{sidebar(lang)}</div>"""
         (root / "index.html").write_text(
-            page(lang, f"/{lang}/", c["site_title"], c["meta_description"], body, active="all", top=strip), encoding="utf-8")
+            page(lang, f"/{lang}/", c["site_title"], c["meta_description"], body, active="all", top=strip, og_image=next((d.get("image") for d in ordered if not d.get("expired") and d.get("image")), "")), encoding="utf-8")
         urls.append(f"/{lang}/")
 
         for key, n in c["niches"].items():
@@ -575,7 +575,7 @@ def build():
             b = f"""{hot_rail(hot_n, lang) if len(hot_n) >= 4 else ''}{picks_rail(lang) if key in ("brands", "audio") else ''}{talia_rail(lang) if key == "fashion" else ''}{fashion_picks_rail(lang) if key == "fashion" else ''}<div class="layout"><section><h1 style="font-size:1.3rem;margin:22px 0 4px">{ICONS.get(key, '')} {esc(n.get('h1') or n['title'])}</h1>
 {listing(items[:SETTINGS.get(f"list_max_{key}", 80)], lang)}</section>{sidebar(lang)}</div>"""
             (root / "niche" / f"{key}.html").write_text(
-                page(lang, f"/{lang}/niche/{key}.html", title, n.get('desc') or f"{n['title']} – {c['meta_description']}", b, active=key),
+                page(lang, f"/{lang}/niche/{key}.html", title, n.get('desc') or f"{n['title']} – {c['meta_description']}", b, active=key, og_image=next((d.get("image") for d in items if not d.get("expired") and d.get("image")), "")),
                 encoding="utf-8")
             urls.append(f"/{lang}/niche/{key}.html")
 
@@ -618,7 +618,7 @@ def build():
             # A deal page only exists in its own language: hreflang points to the language homes.
             alts = {l: (p_path if l == lang else f"/{l}/") for l in LANGS}
             (root / "deal" / f"{d['slug']}.html").write_text(
-                page(lang, p_path, title, desc, b, alt_paths=alts, schema=schema), encoding="utf-8")
+                page(lang, p_path, title, desc, b, alt_paths=alts, schema=schema, og_image=d.get("image") or ""), encoding="utf-8")
             if not d.get("expired"):
                 urls.append(p_path)
 
