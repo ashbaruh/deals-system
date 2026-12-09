@@ -1,5 +1,72 @@
 [
  {
+  "pid": "aliexpress:1005013701542272",
+  "store": "aliexpress",
+  "title": "UGREEN CM615 Revodok Pro 209 9 in 1 USB C Docking Station Display Link Dual 4K 60hz Monitor USB Hub for Macbook Laptop",
+  "price_usd": 190.77,
+  "old_price_usd": 272.53,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013701542272.html%253Fpdp_npi%253D6%252540dis%252521USD%252521272.53%252521190.77%252521%252521%2525211806.02%2525211264.21%252521%252540212a7b8d17959950023025167e0e3f%25252112000061885725795%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/Sc66c8e2d04644413ab8194e4e28b5f1am.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Computer Peripherals",
+  "niche": "brands",
+  "ships_to": [],
+  "title_local": "תחנת עגינה Revodok Pro 9 ב-1",
+  "commission": 0.023,
+  "why": "תומך בשני מסכי 4K בו זמנית",
+  "lang": "he",
+  "median_30d": 272.53,
+  "discount": 0.3,
+  "heat": 66.0,
+  "history": [
+   [
+    "2026-11-28",
+    190.77
+   ],
+   [
+    "2026-11-29",
+    190.77
+   ],
+   [
+    "2026-11-30",
+    190.77
+   ],
+   [
+    "2026-12-01",
+    190.77
+   ]
+  ],
+  "slug": "ugreen-cm615-revodok-pro-209-9-in-1-usb-c-docking-station-di-3701542272",
+  "day": "2026-12-01",
+  "expired": true
+ },
+ {
+  "pid": "aliexpress:1005004038680879",
+  "store": "aliexpress",
+  "title": "UGREEN 6-in-2 USB-C HUB Type-C to Thunderbolt 3 4K HDMI SD&TF USB3.0 Adapter for MacBook Pro Air Docking Station USB-C Splitter",
+  "price_usd": 18.04,
+  "old_price_usd": 23.98,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005004038680879.html%253Fpdp_npi%253D6%252540dis%252521USD%25252123.98%25252118.04%252521%252521%25252123.98%25252118.04%252521%2525402101611117959949036901498e0df7%25252112000058662032069%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/Sca0b257c4cc34ee0a62e7953ca31891a2.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Computer Peripherals",
+  "niche": "brands",
+  "ships_to": [],
+  "title_local": "מפצל UGREEN 6-in-2 USB-C ל-MacBook",
+  "commission": 0.023,
+  "why": "חיבור 6 התקנים למחשב נייד דרך יציאה אחת",
+  "lang": "he",
+  "median_30d": 23.98,
+  "discount": 0.2477,
+  "heat": 65.0,
+  "history": [],
+  "slug": "ugreen-6-in-2-usb-c-hub-type-c-to-thunderbolt-3-4k-hdmi-sd-t-4038680879",
+  "day": "2026-12-01",
+  "expired": true
+ },
+ {
   "pid": "aliexpress:1005013591052061",
   "store": "aliexpress",
   "title": "UGREEN Alliance Q Pai Five-in-One Docking Station-Same Model As Yiyang Qianxi CM888 4K Video 3 USB-A3.0 PD100W Fast Charge 75214",
