@@ -10,6 +10,7 @@ from datetime import date, timedelta
 from pathlib import Path
 
 from engine.core import DATA, LANGS, ROOT, SETTINGS
+from webgen import coupons as COUPONS
 
 OUT = ROOT / "public"
 BASE = (os.environ.get("SITE_BASE_URL") or SETTINGS["site_base_url"]).rstrip("/")
@@ -197,6 +198,7 @@ def page(lang: str, path: str, title: str, desc: str, body: str, alt_paths: dict
     cats = f'<a class="{"on" if active == "all" else ""}" href="/{lang}/">🔥 {esc(u["tab_hot"])}</a>'
     if len(SETTINGS.get("talia_picks", [])) >= 4:
         cats += f'<a class="{"on" if active == "talia" else ""}" href="/{lang}/talia.html">👗 {esc(TALIA[lang]["t"])}</a>'
+    cats += f'<a class="{"on" if active == "coupons" else ""}" href="/{lang}/coupons.html">🎟️ {esc(COUPONS.tab_label(lang))}</a>'
     cats += "".join(
         f'<a class="{"on" if active == k else ""}" href="/{lang}/niche/{k}.html">{ICONS.get(k, "")} {esc(n["title"])}</a>'
         for k, n in c["niches"].items() if k != "brands" or k in ACTIVE.get(lang, ()))   # brands: shown once filled
@@ -453,7 +455,7 @@ def tg_cta(lang: str) -> str:
 def sidebar(lang: str) -> str:
     c, u, s = LANGS[lang], UI[lang], LANGS[lang]["strings"]
     bot = f"https://t.me/{SETTINGS.get('bot_username', 'dilim_deals_bot')}"
-    cl = "".join(f'<a href="/{lang}/niche/{k}.html">{ICONS.get(k, "")} {esc(n["title"])}</a>' for k, n in c["niches"].items() if k != "brands" or k in ACTIVE.get(lang, ()))
+    cl = f'<a href="/{lang}/coupons.html">🎟️ {esc(COUPONS.tab_label(lang))}</a>' + "".join(f'<a href="/{lang}/niche/{k}.html">{ICONS.get(k, "")} {esc(n["title"])}</a>' for k, n in c["niches"].items() if k != "brands" or k in ACTIVE.get(lang, ()))
     return f"""<aside class="side"><div class="box"><h3>✈ Telegram</h3><p>{esc(u['join_box'])}</p><a class="btn main" href="{c['channel_url']}">{esc(s['join_channel'])}</a></div>
 <div class="box"><h3>🔔 {esc(s.get('alert_cta', ''))}</h3><p>{esc(u['alert_box'])}</p><a class="btn" href="{bot}">@{esc(SETTINGS.get('bot_username', ''))}</a></div>
 <div class="box"><h3>{esc(u['how_box'])}</h3><p>{esc(u['how_short'])}</p><a class="btn" href="/{lang}/how.html">{esc(s['how_title'])}</a></div>
@@ -638,6 +640,9 @@ def build():
                 lang, gp, f"{G['title']} | dealim.net", G["meta"], guide_page(lang), active="talia", schema=schema,
                 og_image=SETTINGS["talia_picks"][0]["img"]), encoding="utf-8")
             urls.append(gp)
+        (root / "coupons.html").write_text(page(lang, f"/{lang}/coupons.html", f"{COUPONS.T[lang]['h1']} | dealim.net",
+                                                COUPONS.T[lang]["meta"], COUPONS.page_body(lang, live, card), active="coupons"), encoding="utf-8")
+        urls.append(f"/{lang}/coupons.html")
         how =f'<section class="hero"><h1>{esc(s["how_title"])}</h1><p>{esc(s["how_body"])}</p><p>{esc(s["disclosure"])}</p></section>'
         (root / "how.html").write_text(page(lang, f"/{lang}/how.html", s["how_title"], s["how_body"][:150], how),
                                        encoding="utf-8")

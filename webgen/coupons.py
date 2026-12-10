@@ -1,0 +1,97 @@
+"""AliExpress coupon codes page (/<lang>/coupons). Codes live in config/coupons.json (refresh weekly)."""
+import json
+from datetime import date
+from pathlib import Path
+from html import escape as esc
+
+CFG = Path(__file__).resolve().parent.parent / "config" / "coupons.json"
+
+T = {
+    "he": dict(tab="קופונים", h1="קופונים לאליאקספרס – קודים שפעילים עכשיו", sub="קודי הנחה של אליאקספרס ישראל שפועלים לכל מי שנכנס. מעודכן ל-{d}.",
+               meta="קודי קופון עדכניים לאליאקספרס (ILCS1–ILCS7) לפי סכום הזמנה, וקודים למשתמשים חדשים. מתעדכן כל שבוע.",
+               pub="קודים לכולם (פלטפורמה)", pub_s="תקפים עד {u}. הקוד מוזן בקופה או נבחר בחלון הקופונים בעמוד המוצר.",
+               nu="קודים למשתמשים חדשים בלבד", nu_s="חלים רק על לקוחות חדשים באליאקספרס, תקפים עד {u}.",
+               off="הנחה של ${o} בהזמנה מעל ${m}", copy="העתקה", copied="הועתק ✓", new="משתמש חדש בלבד",
+               pick="מוצרים שעוברים את הסף:", none="חברו 2–3 מוצרים לסל כדי לעבור את הסף.",
+               notes=["הקודים חלים על פריטים נבחרים ולא על כל מוצר. את התוקף על המוצר שלכם רואים בחלון הקופונים בעמוד המוצר באליאקספרס.",
+                      "אפשר להשתמש בקופון אחד בלבד בכל הזמנה: או קוד או קופון מהעמוד, לא שניהם.",
+                      "הקודים הם של אליאקספרס, לא שלנו. אנחנו מרכזים אותם ומעדכנים כשהם מתחלפים."],
+               none_all="הקודים של השבוע הסתיימו. מתעדכנים בקרוב, הצטרפו לטלגרם כדי לקבל אותם ראשונים.", go="לדיל"),
+    "es": dict(tab="Cupones", h1="Cupones de AliExpress – códigos activos ahora", sub="Códigos de descuento de AliExpress válidos para todos. Actualizado {d}.",
+               meta="Códigos de cupón actuales de AliExpress (ILCS1–ILCS7) por importe del pedido, y códigos para nuevos usuarios. Se actualiza cada semana.",
+               pub="Códigos para todos (plataforma)", pub_s="Válidos hasta {u}. Introduce el código al pagar o elígelo en la ventana de cupones del producto.",
+               nu="Solo para nuevos usuarios", nu_s="Solo clientes nuevos de AliExpress, válidos hasta {u}.",
+               off="${o} de descuento en pedidos de más de ${m}", copy="Copiar", copied="Copiado ✓", new="Solo nuevos usuarios",
+               pick="Productos que superan el mínimo:", none="Combina 2–3 productos en el carrito para llegar al mínimo.",
+               notes=["Los códigos se aplican a artículos seleccionados, no a todos los productos. Comprueba el cupón en la ventana de cupones de la página del producto.",
+                      "Solo se puede usar un cupón por pedido: código o cupón de la página, no ambos.",
+                      "Los códigos son de AliExpress, no nuestros. Los reunimos y los actualizamos cuando cambian."],
+               none_all="Los códigos de esta semana han terminado. Se actualizan pronto; únete a Telegram para recibirlos primero.", go="Ver oferta"),
+    "en": dict(tab="Coupons", h1="AliExpress coupon codes – active right now", sub="AliExpress discount codes anyone can use. Updated {d}.",
+               meta="Current AliExpress coupon codes (ILCS1–ILCS7) by order amount, plus new-user codes. Refreshed weekly.",
+               pub="Codes for everyone (platform)", pub_s="Valid until {u}. Enter at checkout or pick it in the product page coupon window.",
+               nu="New users only", nu_s="New AliExpress customers only, valid until {u}.",
+               off="${o} off orders over ${m}", copy="Copy", copied="Copied ✓", new="New users only",
+               pick="Products that clear the minimum:", none="Combine 2–3 products in your cart to reach the minimum.",
+               notes=["Codes apply to selected items, not every product. Check the coupon window on the product page.",
+                      "Only one coupon per order: a code or a page coupon, not both.",
+                      "The codes belong to AliExpress, not us. We collect them and update when they change."],
+               none_all="This week's codes have ended. Updating soon; join Telegram to get them first.", go="See deal"),
+}
+
+
+def cfg() -> dict:
+    return json.loads(CFG.read_text(encoding="utf-8"))
+
+
+def tab_label(lang: str) -> str:
+    return T[lang]["tab"]
+
+
+def _active(block: dict, today: str) -> list:
+    return block["codes"] if today <= block["valid_until"] else []
+
+
+def _fmt_date(iso: str) -> str:
+    y, m, d = iso.split("-")
+    return f"{d}.{m}.{y}"
+
+
+def picks(live: list, minimum: float, n: int = 4) -> list:
+    ok = [d for d in live if d.get("store") == "aliexpress" and not d.get("expired") and d.get("price_usd", 0) >= minimum]
+    ok.sort(key=lambda d: (d["price_usd"] > minimum * 1.8, -d["heat"]))
+    return ok[:n]
+
+
+def page_body(lang: str, live: list, card_fn) -> str:
+    t, c = T[lang], cfg()
+    today = date.today().isoformat()
+    pub, nu = _active(c["public"], today), _active(c["new_user"], today)
+
+    def tile(x, label=""):
+        return (f'<div class="box cp"><div class="cpt"><b class="cpc">{esc(x["code"])}</b>{f"<span class=badge>{esc(label)}</span>" if label else ""}</div>'
+                f'<p>{esc(t["off"].format(o=x["off"], m=x["min"]))}</p>'
+                f'<button class="btn" type="button" data-code="{esc(x["code"])}" data-ok="{esc(t["copied"])}">{esc(t["copy"])}</button></div>')
+
+    out = [f'<section class="hero"><h1>🎟️ {esc(t["h1"])}</h1><p>{esc(t["sub"].format(d=_fmt_date(c["checked"])))}</p></section>']
+    if not pub and not nu:
+        out.append(f'<div class="box"><p>{esc(t["none_all"])}</p></div>')
+    if pub:
+        out.append(f'<h2>{esc(t["pub"])}</h2><p>{esc(t["pub_s"].format(u=c["public"]["until_label"]))}</p><div class="cpgrid">')
+        for x in pub:
+            ps = picks(live, x["min"])
+            blk = tile(x)
+            rail = (f'<p><b>{esc(t["pick"])}</b></p><div class="hotbar"><div class="rail">{"".join(card_fn(d) for d in ps)}</div></div>'
+                    if ps else f'<p>{esc(t["none"])}</p>')
+            out.append(f'<div class="cpwrap">{blk}{rail}</div>')
+        out.append("</div>")
+    if nu:
+        out.append(f'<h2>{esc(t["nu"])}</h2><p>{esc(t["nu_s"].format(u=c["new_user"]["until_label"]))}</p><div class="cpgrid">'
+                   + "".join(f'<div class="cpwrap">{tile(x, t["new"])}</div>' for x in nu) + "</div>")
+    out.append("<ul>" + "".join(f"<li>{esc(n)}</li>" for n in t["notes"]) + "</ul>")
+    out.append("""<style>.cpgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}.cpwrap{min-width:0}
+.cp .cpt{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.cpc{font-size:1.4rem;letter-spacing:1px;direction:ltr}.cp p{margin:8px 0}</style>
+<script>document.querySelectorAll('[data-code]').forEach(function(b){b.addEventListener('click',function(){var c=b.dataset.code;
+function ok(){var o=b.textContent;b.textContent=b.dataset.ok;setTimeout(function(){b.textContent=o},1500)}
+if(navigator.clipboard){navigator.clipboard.writeText(c).then(ok,ok)}else{ok()}})})</script>""")
+    return "".join(out)
