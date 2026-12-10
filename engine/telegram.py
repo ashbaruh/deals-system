@@ -154,6 +154,47 @@ def post_talia(item: dict, lang: str, click_url: str, site_url: str, title: str)
     return bool(res.get("ok"))
 
 
+COUPON_TXT = {
+    "he": ("🎟️ <b>קופונים לאליאקספרס להיום</b>", "קודי הפלטפורמה (לכולם, עד {u}):", "משתמש חדש בלבד:",
+           "הנחה ${o} מעל ${m}", "לכל הקודים והמוצרים שעוברים את הסף", "חלים על פריטים נבחרים. קופון אחד להזמנה."),
+    "es": ("🎟️ <b>Cupones de AliExpress de hoy</b>", "Códigos de la plataforma (para todos, hasta {u}):", "Solo nuevos usuarios:",
+           "${o} de descuento desde ${m}", "Todos los códigos y productos que superan el mínimo", "Se aplican a artículos seleccionados. Un cupón por pedido."),
+    "en": ("🎟️ <b>Today's AliExpress coupons</b>", "Platform codes (for everyone, until {u}):", "New users only:",
+           "${o} off over ${m}", "All codes and products that clear the minimum", "Apply to selected items. One coupon per order."),
+}
+
+
+def post_coupons(lang: str, site_url: str) -> bool:
+    """Daily coupons post (Ash 10.12): current codes from config/coupons.json + link to the coupons page."""
+    from datetime import date
+    from webgen import coupons as C
+    c, today = C.cfg(), date.today().isoformat()
+    pub, nu = C._active(c["public"], today), C._active(c["new_user"], today)
+    if not pub and not nu:
+        return False
+    head, pub_h, nu_h, line, btn, note = COUPON_TXT[lang]
+    out = [head, ""]
+    if pub:
+        out.append(f"<b>{pub_h.format(u=c['public']['until_label'])}</b>")
+        out += [f"<code>{x['code']}</code> – {line.format(o=x['off'], m=x['min'])}" for x in pub]
+        out.append("")
+    if nu:
+        out.append(f"<b>{nu_h}</b>")
+        out += [f"<code>{x['code']}</code> – {line.format(o=x['off'], m=x['min'])}" for x in nu]
+        out.append("")
+    out += [f"👉 {site_url}", "", f"<i>{html.escape(note)}</i>"]
+    rows = [[{"text": f"🎟️ {btn}", "url": site_url}]]
+    token = os.environ.get("TELEGRAM_BOT_TOKEN")
+    chat = os.environ.get(LANGS[lang]["channel_env"])
+    if not token or not chat:
+        print(f"[dry-run:{lang}] coupons post -> {site_url}")
+        return True
+    res = _call(token, "sendMessage", {"chat_id": chat, "text": "\n".join(out), "parse_mode": "HTML",
+                                      "disable_web_page_preview": "false",
+                                      "reply_markup": json.dumps({"inline_keyboard": rows})})
+    return bool(res.get("ok"))
+
+
 def notify_owner(text: str):
     """Private message to the owner (alerts + weekly report)."""
     token, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_OWNER_CHAT_ID")
