@@ -414,6 +414,16 @@ def main() -> int:
                 print(f"[{lang}] Talia-only run: {n} posted, regular deals skipped", flush=True)
                 SETTINGS["max_posts_per_run"] = 0
                 SETTINGS["_daily_left"] = 0
+            # Daily coupons post (Ash 10.12): once per day per channel, in posting hours only, outside the deal cap.
+            cmark = DATA / f"coupons_tg_{today}_{lang}.done"
+            if SETTINGS["max_posts_per_run"] > 0 and not cmark.exists() and not only and not SETTINGS.get("preview_only"):
+                try:
+                    from .telegram import post_coupons
+                    ok = post_coupons(lang, f"{base}/{lang}/coupons")
+                    cmark.write_text(f"{today} {int(bool(ok))}\n", encoding="utf-8")
+                    print(f"[{lang}] coupons post: {'sent' if ok else 'skipped'}", flush=True)
+                except Exception as e:
+                    print(f"[{lang}] coupons post failed: {type(e).__name__} {e}", flush=True)
             SETTINGS["_audio_extra_ok"] = SETTINGS["_daily_left"] > 0 \
                 and (8 <= hour < 23 or bool(os.environ.get("PUBLISH_ANYTIME"))) and not only and not SETTINGS.get("preview_only")
             deals, site_only = select_deals(products, lang, hist, today, posted_today, live_on_site)
