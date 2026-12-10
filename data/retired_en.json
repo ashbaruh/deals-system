@@ -1,5 +1,113 @@
 [
  {
+  "pid": "aliexpress:1005013230719486",
+  "store": "aliexpress",
+  "title": "UGREEN CM498 25042 9-in-1 USB-C Hub, 4K 60Hz HDMI, VGA, Gigabit Ethernet, 3 USB 3.0, SD/TF Card Reader, 100W PD",
+  "price_usd": 50.32,
+  "old_price_usd": 76.24,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013230719486.html%253Fpdp_npi%253D6%252540dis%252521USD%25252176.24%25252150.32%252521%252521%252521504.89%252521333.23%252521%2525402101611117963414074807965e0f80%25252112000060640586315%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S88db3dfc96734bc68f25628c6f819142j.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Laptop Parts & Accessories",
+  "niche": "brands",
+  "ships_to": [],
+  "title_local": "UGREEN CM498 9-in-1 USB-C Hub",
+  "commission": 0.0538,
+  "why": "Provides 4K 60Hz HDMI, VGA, and card reader",
+  "lang": "en",
+  "median_30d": 76.24,
+  "discount": 0.34,
+  "heat": 66.8,
+  "history": [
+   [
+    "2026-11-12",
+    50.19
+   ],
+   [
+    "2026-11-13",
+    50.19
+   ],
+   [
+    "2026-11-14",
+    50.19
+   ],
+   [
+    "2026-11-28",
+    50.29
+   ],
+   [
+    "2026-11-29",
+    50.29
+   ],
+   [
+    "2026-11-30",
+    50.29
+   ],
+   [
+    "2026-12-04",
+    50.32
+   ]
+  ],
+  "slug": "ugreen-cm498-25042-9-in-1-usb-c-hub-4k-60hz-hdmi-vga-gigabit-3230719486",
+  "day": "2026-12-04",
+  "expired": true
+ },
+ {
+  "pid": "aliexpress:1005013486962497",
+  "store": "aliexpress",
+  "title": "UGREEN CM769-35629 USB Condenser Microphone Desktop Stand DSP Noise Reduction 96kHz RGB for PC",
+  "price_usd": 53.72,
+  "old_price_usd": 81.39,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013486962497.html%253Fpdp_npi%253D6%252540dis%252521USD%25252181.39%25252153.72%252521%252521%252521539.03%252521355.76%252521%2525402101611117963414074807965e0f80%25252112000061270898060%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S11017e3324f64d8eb894b59aa414eb0dw.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Laptop Parts & Accessories",
+  "niche": "brands",
+  "ships_to": [],
+  "title_local": "UGREEN CM769 USB Condenser Microphone with RGB",
+  "commission": 0.0538,
+  "why": "Reduce noise for PC audio recording",
+  "lang": "en",
+  "median_30d": 81.39,
+  "discount": 0.34,
+  "heat": 66.8,
+  "history": [
+   [
+    "2026-11-12",
+    50.21
+   ],
+   [
+    "2026-11-13",
+    50.21
+   ],
+   [
+    "2026-11-14",
+    50.21
+   ],
+   [
+    "2026-11-28",
+    53.68
+   ],
+   [
+    "2026-11-29",
+    53.68
+   ],
+   [
+    "2026-11-30",
+    53.68
+   ],
+   [
+    "2026-12-04",
+    53.72
+   ]
+  ],
+  "slug": "ugreen-cm769-35629-usb-condenser-microphone-desktop-stand-ds-3486962497",
+  "day": "2026-12-04",
+  "expired": true
+ },
+ {
   "pid": "aliexpress:1005013695693902",
   "store": "aliexpress",
   "title": "FiiO Snow Sky WIND PRO Retro Semi-Open Wired Headphones, HiFi with Inline Mic & Control, Lightweight Design",
