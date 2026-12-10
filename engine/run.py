@@ -416,7 +416,7 @@ def main() -> int:
                 SETTINGS["_daily_left"] = 0
             # Daily coupons post (Ash 10.12): once per day per channel, in posting hours only, outside the deal cap.
             cmark = DATA / f"coupons_tg_{today}_{lang}.done"
-            if SETTINGS["max_posts_per_run"] > 0 and not cmark.exists() and not only and not SETTINGS.get("preview_only"):
+            if (8 <= hour < 23 or bool(os.environ.get("PUBLISH_ANYTIME"))) and not cmark.exists() and not only and not SETTINGS.get("preview_only"):
                 try:
                     from .telegram import post_coupons
                     ok = post_coupons(lang, f"{base}/{lang}/coupons")
