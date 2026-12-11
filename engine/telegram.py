@@ -170,7 +170,8 @@ def post_coupons(lang: str, site_url: str) -> bool:
     from webgen import coupons as C
     c, today = C.cfg(), date.today().isoformat()
     pub, nu = C._active(c["public"], today), C._active(c["new_user"], today)
-    if not pub and not nu:
+    ad = C.admitad_codes(lang, c, today)[:5]
+    if not pub and not nu and not ad:
         return False
     head, pub_h, nu_h, line, btn, note = COUPON_TXT[lang]
     out = [head, ""]
@@ -181,6 +182,10 @@ def post_coupons(lang: str, site_url: str) -> bool:
     if nu:
         out.append(f"<b>{nu_h}</b>")
         out += [f"<code>{x['code']}</code> – {line.format(o=x['off'], m=x['min'])}" for x in nu]
+        out.append("")
+    if ad:
+        out.append(f"<b>{C.AD_T[lang][0]}</b>")
+        out += [f"<code>{x['code']}</code> – " + (line.format(o=x['off'], m=x['min']) if x.get('off') and x.get('min') else html.escape(x['title'])) for x in ad]
         out.append("")
     out += [f"👉 {site_url}", "", f"<i>{html.escape(note)}</i>"]
     rows = [[{"text": f"🎟️ {btn}", "url": site_url}]]

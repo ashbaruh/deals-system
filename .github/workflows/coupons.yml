@@ -1,0 +1,27 @@
+name: coupons
+# Every 3 days: pull AliExpress promo codes from the Admitad export and update config/coupons.json (Ash 11.12.2026).
+on:
+  schedule:
+    - cron: "17 6 */3 * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: {group: coupons, cancel-in-progress: false}
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: python tools/admitad_coupons.py
+        env:
+          ADMITAD_COUPONS_URL: ${{ secrets.ADMITAD_COUPONS_URL }}
+      - name: commit if changed
+        run: |
+          git diff --quiet config/coupons.json && { echo "no change"; exit 0; }
+          git config user.name "deals-bot"; git config user.email "deals-bot@users.noreply.github.com"
+          git add config/coupons.json
+          git commit -m "coupons: Admitad auto-refresh $(date -u +%F)"
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
