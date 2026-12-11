@@ -169,7 +169,7 @@ def post_coupons(lang: str, site_url: str) -> bool:
     from datetime import date
     from webgen import coupons as C
     c, today = C.cfg(), date.today().isoformat()
-    pub, nu = C._active(c["public"], today), C._active(c["new_user"], today)
+    pub, nu = C._active(c["public"], today, lang), C._active(c["new_user"], today, lang)
     ad = C.admitad_codes(lang, c, today)[:5]
     if not pub and not nu and not ad:
         return False

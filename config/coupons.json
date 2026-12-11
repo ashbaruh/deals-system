@@ -41,6 +41,9 @@
         "off": 33,
         "min": 329
       }
+    ],
+    "langs": [
+      "he"
     ]
   },
   "new_user": {
@@ -62,6 +65,9 @@
         "off": 12,
         "min": 80
       }
+    ],
+    "langs": [
+      "en"
     ]
   },
   "admitad": {

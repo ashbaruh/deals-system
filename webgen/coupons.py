@@ -48,7 +48,10 @@ def tab_label(lang: str) -> str:
     return T[lang]["tab"]
 
 
-def _active(block: dict, today: str) -> list:
+def _active(block: dict, today: str, lang: str = "") -> list:
+    """Codes of a block if still valid and meant for this market (block "langs": ILCS = he only, US new-user = en only)."""
+    if lang and lang not in block.get("langs", ["he", "es", "en"]):
+        return []
     return block["codes"] if today <= block["valid_until"] else []
 
 
@@ -59,7 +62,7 @@ AD_T = {"he": ("קודים נוספים מאליאקספרס (מתעדכן או�
 
 def admitad_codes(lang: str, c: dict, today: str) -> list:
     """Codes pulled from the Admitad export by tools/admitad_coupons.py, minus ones already shown."""
-    shown = {x["code"] for b in ("public", "new_user") for x in c[b]["codes"]}
+    shown = {x["code"] for b in ("public", "new_user") for x in _active(c[b], today, lang)}
     rows = c.get("admitad", {}).get("by_lang", {}).get(lang, [])
     return [x for x in rows if x["code"] not in shown and (not x.get("until") or x["until"] >= today)]
 
@@ -78,7 +81,7 @@ def picks(live: list, minimum: float, n: int = 4) -> list:
 def page_body(lang: str, live: list, card_fn) -> str:
     t, c = T[lang], cfg()
     today = date.today().isoformat()
-    pub, nu = _active(c["public"], today), _active(c["new_user"], today)
+    pub, nu = _active(c["public"], today, lang), _active(c["new_user"], today, lang)
 
     def tile(x, label=""):
         return (f'<div class="box cp"><div class="cpt"><b class="cpc">{esc(x["code"])}</b>{f"<span class=badge>{esc(label)}</span>" if label else ""}</div>'
