@@ -52,6 +52,18 @@ def _active(block: dict, today: str) -> list:
     return block["codes"] if today <= block["valid_until"] else []
 
 
+AD_T = {"he": ("קודים נוספים מאליאקספרס (מתעדכן אוטומטית)", "תקף עד {u}"),
+        "es": ("Más códigos de AliExpress (actualización automática)", "Válido hasta {u}"),
+        "en": ("More AliExpress codes (auto-updated)", "Valid until {u}")}
+
+
+def admitad_codes(lang: str, c: dict, today: str) -> list:
+    """Codes pulled from the Admitad export by tools/admitad_coupons.py, minus ones already shown."""
+    shown = {x["code"] for b in ("public", "new_user") for x in c[b]["codes"]}
+    rows = c.get("admitad", {}).get("by_lang", {}).get(lang, [])
+    return [x for x in rows if x["code"] not in shown and (not x.get("until") or x["until"] >= today)]
+
+
 def _fmt_date(iso: str) -> str:
     y, m, d = iso.split("-")
     return f"{d}.{m}.{y}"
@@ -74,7 +86,7 @@ def page_body(lang: str, live: list, card_fn) -> str:
                 f'<button class="btn" type="button" data-code="{esc(x["code"])}" data-ok="{esc(t["copied"])}">{esc(t["copy"])}</button></div>')
 
     out = [f'<section class="hero"><h1>🎟️ {esc(t["h1"])}</h1><p>{esc(t["sub"].format(d=_fmt_date(c["checked"])))}</p></section>']
-    if not pub and not nu:
+    if not pub and not nu and not admitad_codes(lang, c, today):
         out.append(f'<div class="box"><p>{esc(t["none_all"])}</p></div>')
     if pub:
         out.append(f'<h2>{esc(t["pub"])}</h2><p>{esc(t["pub_s"].format(u=c["public"]["until_label"]))}</p><div class="cpgrid">')
@@ -88,6 +100,15 @@ def page_body(lang: str, live: list, card_fn) -> str:
     if nu:
         out.append(f'<h2>{esc(t["nu"])}</h2><p>{esc(t["nu_s"].format(u=c["new_user"]["until_label"]))}</p><div class="cpgrid">'
                    + "".join(f'<div class="cpwrap">{tile(x, t["new"])}</div>' for x in nu) + "</div>")
+    ad = admitad_codes(lang, c, today)
+    if ad:
+        h, until = AD_T[lang]
+        def adtile(x):
+            sub = t["off"].format(o=int(x["off"]) if x["off"] == int(x["off"]) else x["off"], m=int(x["min"]) if x["min"] == int(x["min"]) else x["min"]) if x.get("off") and x.get("min") else x["title"]
+            exp = f'<p><small>{esc(until.format(u=_fmt_date(x["until"])))}</small></p>' if x.get("until") else ""
+            return (f'<div class="cpwrap"><div class="box cp"><div class="cpt"><b class="cpc">{esc(x["code"])}</b></div><p>{esc(sub)}</p>{exp}'
+                    f'<button class="btn" type="button" data-code="{esc(x["code"])}" data-ok="{esc(t["copied"])}">{esc(t["copy"])}</button></div></div>')
+        out.append(f'<h2>{esc(h)}</h2><div class="cpgrid">' + "".join(adtile(x) for x in ad) + "</div>")
     out.append("<ul>" + "".join(f"<li>{esc(n)}</li>" for n in t["notes"]) + "</ul>")
     out.append("""<style>.cpgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}.cpwrap{min-width:0}
 .cp .cpt{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.cpc{font-size:1.4rem;letter-spacing:1px;direction:ltr}.cp p{margin:8px 0}</style>
