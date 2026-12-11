@@ -40,7 +40,7 @@ MONEY = r"(?:[A-Z]{2,3}\s?)?[$€£₪]\s?(\d+(?:[.,]\d+)?)|(\d+(?:[.,]\d+)?)\s?
 
 def off_min(text: str):
     nums = [float((a or b).replace(",", ".")) for a, b in re.findall(MONEY, text)]
-    if len(nums) >= 2 and re.search(r"\b(over|above|min|más de|desde|from|on orders)\b", text, re.I):
+    if len(nums) >= 2 and re.search(r"(over|above|min|más de|mínimas de|desde|from|on orders)", text, re.I):
         return nums[0], nums[1]
     return None, None
 
@@ -66,7 +66,7 @@ def main():
         if "aliexpress" not in blob.lower():
             continue
         code = pick(row, "promocode", "promo_code", "code")
-        if not code or code.lower() in ("not required", "не требуется", "-") or " " in code:
+        if not code or not re.fullmatch(r"[A-Z0-9]{4,20}", code) or not re.search(r"\d", code):
             continue
         start, end = parse_date(pick(row, "date_start", "start", "begin")), parse_date(pick(row, "date_end", "end", "expir"))
         if (start and start > today) or (end and end < today):
@@ -75,11 +75,13 @@ def main():
         o, m = off_min(title + " " + pick(row, "discount", "description"))
         regs = regions_of(row)
         for lang, names in MARKET.items():
-            tagged = re.search(r"\b(" + "|".join(n for n in names if len(n) <= 3) + r")\b", title, re.I)
-            other_cc = re.match(r"^\s*([A-Z]{2})\b", title) and not tagged
-            if (regs & names) or tagged or (regs <= WORLD and not other_cc):
+            tagged = re.match(r"^\s*(" + "|".join(n for n in names if len(n) == 2) + r")\b", title, re.I)
+            # The export has no region column: a code counts for a market only if its title starts with that
+            # country tag (IL/ES/US) or says worldwide. Untagged codes (e.g. OTCS = other countries) are skipped.
+            world = re.search(r"\b(worldwide|global|all countries)\b", title, re.I)
+            if (regs & names) or tagged or world:
                 out[lang].append({"code": code, "title": title[:140], "off": o, "min": m,
-                                  "until": end.isoformat() if end else "",
+                                  "until": end.isoformat() if end else "", "cur": "€" if "€" in title or "EUR" in title else "$",
                                   "link": pick(row, "goto", "link", "url")})
     for lang in out:
         seen, keep = set(), []

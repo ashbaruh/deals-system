@@ -104,7 +104,7 @@ def page_body(lang: str, live: list, card_fn) -> str:
     if ad:
         h, until = AD_T[lang]
         def adtile(x):
-            sub = t["off"].format(o=int(x["off"]) if x["off"] == int(x["off"]) else x["off"], m=int(x["min"]) if x["min"] == int(x["min"]) else x["min"]) if x.get("off") and x.get("min") else x["title"]
+            sub = t["off"].replace("$", x.get("cur", "$")).format(o=int(x["off"]) if x["off"] == int(x["off"]) else x["off"], m=int(x["min"]) if x["min"] == int(x["min"]) else x["min"]) if x.get("off") and x.get("min") else x["title"]
             exp = f'<p><small>{esc(until.format(u=_fmt_date(x["until"])))}</small></p>' if x.get("until") else ""
             return (f'<div class="cpwrap"><div class="box cp"><div class="cpt"><b class="cpc">{esc(x["code"])}</b></div><p>{esc(sub)}</p>{exp}'
                     f'<button class="btn" type="button" data-code="{esc(x["code"])}" data-ok="{esc(t["copied"])}">{esc(t["copy"])}</button></div></div>')

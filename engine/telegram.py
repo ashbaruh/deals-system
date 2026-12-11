@@ -185,7 +185,7 @@ def post_coupons(lang: str, site_url: str) -> bool:
         out.append("")
     if ad:
         out.append(f"<b>{C.AD_T[lang][0]}</b>")
-        out += [f"<code>{x['code']}</code> – " + (line.format(o=x['off'], m=x['min']) if x.get('off') and x.get('min') else html.escape(x['title'])) for x in ad]
+        out += [f"<code>{x['code']}</code> – " + (line.replace("$", x.get("cur", "$")).format(o=x['off'], m=x['min']) if x.get('off') and x.get('min') else html.escape(x['title'])) for x in ad]
         out.append("")
     out += [f"👉 {site_url}", "", f"<i>{html.escape(note)}</i>"]
     rows = [[{"text": f"🎟️ {btn}", "url": site_url}]]
