@@ -306,6 +306,10 @@ def _is_brand(title: str) -> bool:
     if re.search(r"\b(sexy|lingerie|wig|crown|tiara|wedding|bridal|jewelry|necklace|earrings?|bracelet|"
                  r"pendant|knife|knives|(?<!fascia )(?<!massage )(?<!glue )(?<!heat )gun|tactical|dildo|vibrator|t-shirt|tee)\b", title, re.I):
         return False
+    # Projectors (Ash 11.12): only Global versions — CN units lack official Netflix and Israeli warranty.
+    if m.group("b").lower() in {b.lower() for b in SETTINGS.get("global_only_brands", [])}:
+        if re.search(r"\b(CN|China|Chinese)\s*(version|ver\.?|rom)\b", title, re.I) or not re.search(r"\bglobal\b", title, re.I):
+            return False
     return not _ACCESSORY_RE.search(title[:m.end() + 60])
 
 
