@@ -199,7 +199,7 @@ def _row_to_product(row: dict, store: str) -> Product | None:
         old_price_usd=_num(_pick(row, "old_price")), url=url, image=image or "",
         rating=rating, orders=int(orders) if orders is not None else None,
         category=_pick(row, "category") or "",
-        commission=(_num(row.get("_commission")) or 0) / 100 or None,
+        commission=None if _num(row.get("_commission")) is None else _num(row.get("_commission")) / 100,
         ships_to=[c.strip().upper() for c in ships.split("|")] if ships else [],
     )
 

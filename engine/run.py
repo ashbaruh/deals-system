@@ -56,7 +56,10 @@ def _keep(p) -> bool:
 def _load_cached_buckets():
     """Products saved by the parallel bucket-fetch jobs (engine.fetch), or None."""
     d = os.environ.get("FEED_CACHE_DIR")
-    files = sorted(Path(d).glob("products_*.json.gz")) if d and Path(d).is_dir() else []
+    # Hot Products (15830) first: when a pid is also in a price bucket, keep the hot link and rate.
+    hot = f"products_{SETTINGS.get('hot_feed_id', 15830)}."
+    files = sorted(Path(d).glob("products_*.json.gz"), key=lambda f: (not f.name.startswith(hot), f.name)) \
+        if d and Path(d).is_dir() else []
     if not files:
         return None
     import gzip
@@ -187,6 +190,7 @@ def update_archive(lang: str, new_deals, products, today: str):
     archive = [a for a in archive if _still_valid(a, lang)]
     if products is not None:                # None = publishing a reviewed preview, no fresh prices
         current = {p.pid: p.price_usd for p in products}
+        links = {p.pid: (p.url, p.commission) for p in products if p.url}
         floor = SETTINGS.get("site_per_niche", 12)
         cutoff = (date.fromisoformat(today) - timedelta(days=3)).isoformat()
         live = {}
@@ -216,6 +220,10 @@ def update_archive(lang: str, new_deals, products, today: str):
             # "seen" = last day the pid was in the feed (clock starts on the first run that tracks it).
             if now is not None:
                 d["seen"] = today
+                if d["pid"] in links:                  # use the current (possibly higher-paying) link
+                    d["url"] = links[d["pid"]][0]
+                    if links[d["pid"]][1] is not None:
+                        d["commission"] = links[d["pid"]][1]
             elif full and d.get("store") in stores and d.setdefault("seen", today) < stale_cut:
                 gone, aged = True, aged + 1
             if gone:
@@ -401,7 +409,8 @@ def main() -> int:
 
     for lang in LANGS:
         try:
-            products = [p for p in loaded[lang] if p.pid not in dead_pids(lang)]
+            # Never list a product the feed marks as paying nothing.
+            products = [p for p in loaded[lang] if p.pid not in dead_pids(lang) and p.commission != 0]
             if not products:
                 errors.append(f"{lang}: no products loaded – skipped (nothing posted)")
                 continue
