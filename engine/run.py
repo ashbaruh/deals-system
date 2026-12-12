@@ -230,8 +230,13 @@ def update_archive(lang: str, new_deals, products, today: str):
                     d["median_30d"] = round(now, 2)
         if aged:
             print(f"[{lang}] expired {aged} deals absent {absent}+ days", flush=True)
+    def same(x):   # same listing under another pid: identical title and price
+        return (x.get("title"), x.get("price_usd"))
+    shown = {same(a): a["pid"] for a in archive if not a.get("expired")}
     for deal in new_deals:
         d = deal.to_dict()
+        if shown.setdefault(same(d), d["pid"]) != d["pid"]:
+            continue
         if d.get("store") in ("joom", "chicme") and d.get("discount", 0) < 0.05:
             d["showcase"] = True
         d["slug"] = slug(d["title"], d["pid"])

@@ -1,8 +1,8 @@
 name: coupons
-# Every 3 days: pull AliExpress promo codes from the Admitad export and update config/coupons.json (Ash 11.12.2026).
+# Daily (Ash 12.12, so expired codes are replaced the same day): pull AliExpress promo codes from the Admitad export and update config/coupons.json (Ash 11.12.2026).
 on:
   schedule:
-    - cron: "17 6 */3 * *"
+    - cron: "17 6 * * *"
   workflow_dispatch:
 permissions:
   contents: write
