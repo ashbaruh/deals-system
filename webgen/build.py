@@ -198,6 +198,7 @@ def page(lang: str, path: str, title: str, desc: str, body: str, alt_paths: dict
         f'<a class="{"on" if l == lang else ""}" href="{alts[l]}" hreflang="{l}">{esc(LANGS[l]["name"])}</a>'
         for l in LANGS)
     s = c["strings"]
+    tg = tg_url(lang, "coupons" if active == "coupons" else "site")
     bot = f"https://t.me/{SETTINGS.get('bot_username', 'dilim_deals_bot')}"
     cats = f'<a class="{"on" if active == "all" else ""}" href="/{lang}/">🔥 {esc(u["tab_hot"])}</a>'
     if len(SETTINGS.get("talia_picks", [])) >= 4:
@@ -216,13 +217,13 @@ def page(lang: str, path: str, title: str, desc: str, body: str, alt_paths: dict
 <style>{CSS}</style>{ld}</head><body>
 <header><div class="wrap"><nav class="langs langbar" aria-label="Language">{langs}</nav><div class="top"><a class="brand" href="/{lang}/">🔥 <b>{esc(c['site_title'].split('|')[0].strip())}</b></a>
 <form class="search" action="/{lang}/" role="search"><input id="q" name="q" type="search" placeholder="{esc(u['search'])}" aria-label="{esc(u['search'])}"></form>
-<div class="acts"><a class="btn main" href="{c['channel_url']}">✈ Telegram</a></div></div>
+<div class="acts"><a class="btn main" href="{tg}">✈ Telegram</a></div></div>
 <nav class="cats" aria-label="{esc(u['cats'])}">{cats}</nav></div></header>
 {top}<main class="wrap">{body}</main>
-<div class="tgfab" id="tgfab" hidden><a href="{c['channel_url']}" class="tgfab-go">✈ <span>{esc(u['join_box'])}</span> <b>{esc(s['join_channel'])}</b></a><button type="button" aria-label="close" onclick="this.parentNode.hidden=true;try{{localStorage.setItem('tgfab','x')}}catch(e){{}}">×</button></div>
+<div class="tgfab" id="tgfab" hidden><a href="{tg}" class="tgfab-go">✈ <span>{esc(u['join_box'])}</span> <b>{esc(s['join_channel'])}</b></a><button type="button" aria-label="close" onclick="this.parentNode.hidden=true;try{{localStorage.setItem('tgfab','x')}}catch(e){{}}">×</button></div>
 <script>(function(){{var f=document.getElementById("tgfab");var x=null;try{{x=localStorage.getItem("tgfab")}}catch(e){{}}if(x)return;var shown=false;function on(){{if(!shown&&scrollY>500){{f.hidden=false;shown=true}}}}addEventListener("scroll",on,{{passive:true}});setTimeout(function(){{if(!shown){{f.hidden=false;shown=true}}}},12000)}})()</script>
 <footer><div class="wrap foot"><p><b>{esc(s.get('not_store', ''))}</b></p><p>{esc(s['disclosure'])}</p>
-<p><a href="/{lang}/about.html">{esc(s.get('about_title', 'About'))}</a> &nbsp; <a href="/{lang}/how.html">{esc(s['how_title'])}</a> &nbsp; <a href="{c['channel_url']}">{esc(s['join_channel'])}</a> &nbsp; <a href="{bot}">🔔 {esc(s.get('alert_cta', 'Alerts'))}</a></p></div></footer>
+<p><a href="/{lang}/about.html">{esc(s.get('about_title', 'About'))}</a> &nbsp; <a href="/{lang}/how.html">{esc(s['how_title'])}</a> &nbsp; <a href="{tg}">{esc(s['join_channel'])}</a> &nbsp; <a href="{bot}">🔔 {esc(s.get('alert_cta', 'Alerts'))}</a></p></div></footer>
 {JS}{REF_JS}<script>try{{localStorage.setItem("lang","{lang}")}}catch(e){{}}</script></body></html>""")
 
 
@@ -450,17 +451,22 @@ TG_CTA = {"he": ("רוצים את הדיל הבא בזמן? דילים חדשי�
           "en": ("Want the next deal in time? New deals straight to Telegram.", "Join the channel")}
 
 
+def tg_url(lang: str, place: str = "site") -> str:
+    """Channel link for site buttons: a named invite link (measurable) or the public one."""
+    return SETTINGS.get("tg_invites", {}).get(lang, {}).get(place) or LANGS[lang]["channel_url"]
+
+
 def tg_cta(lang: str) -> str:
     t, b = TG_CTA[lang]
     return (f'<div class="box" style="margin-top:14px"><p style="margin:0 0 8px">{esc(t)}</p>'
-            f'<a class="btn main" href="{LANGS[lang]["channel_url"]}">✈ {esc(b)}</a></div>')
+            f'<a class="btn main" href="{tg_url(lang)}">✈ {esc(b)}</a></div>')
 
 
 def sidebar(lang: str) -> str:
     c, u, s = LANGS[lang], UI[lang], LANGS[lang]["strings"]
     bot = f"https://t.me/{SETTINGS.get('bot_username', 'dilim_deals_bot')}"
     cl = f'<a href="/{lang}/coupons.html">🎟️ {esc(COUPONS.tab_label(lang))}</a>' + "".join(f'<a href="/{lang}/niche/{k}.html">{ICONS.get(k, "")} {esc(n["title"])}</a>' for k, n in c["niches"].items() if k != "brands" or k in ACTIVE.get(lang, ()))
-    return f"""<aside class="side"><div class="box"><h3>✈ Telegram</h3><p>{esc(u['join_box'])}</p><a class="btn main" href="{c['channel_url']}">{esc(s['join_channel'])}</a></div>
+    return f"""<aside class="side"><div class="box"><h3>✈ Telegram</h3><p>{esc(u['join_box'])}</p><a class="btn main" href="{tg_url(lang)}">{esc(s['join_channel'])}</a></div>
 <div class="box"><h3>🔔 {esc(s.get('alert_cta', ''))}</h3><p>{esc(u['alert_box'])}</p><a class="btn" href="{bot}">@{esc(SETTINGS.get('bot_username', ''))}</a></div>
 <div class="box"><h3>{esc(u['how_box'])}</h3><p>{esc(u['how_short'])}</p><a class="btn" href="/{lang}/how.html">{esc(s['how_title'])}</a></div>
 <div class="box"><h3>{esc(u['cats'])}</h3><div class="cl">{cl}</div></div></aside>"""

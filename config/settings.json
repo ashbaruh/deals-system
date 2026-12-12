@@ -1,4 +1,6 @@
 {
+  "_tg_invites_note": "Measurement links (who joins from the site / coupons page). Delete tg_invites to go back to the public channel links.",
+  "tg_invites": {"he": {"site": "https://t.me/+2riJCZ9839djMzg0", "coupons": "https://t.me/+5Or92d_NbvxhNzY0"}, "es": {"site": "https://t.me/+YpvGNanqpuYwMGJk", "coupons": "https://t.me/+I_ueW2nylrdlZmI0"}, "en": {"site": "https://t.me/+Trv2W-3sw5lkODg0", "coupons": "https://t.me/+zVV0uIOZ5lw5Yjk0"}},
   "site_base_url": "https://dealim.net",
   "min_discount": 0.3,
   "min_rating": 4.7,
