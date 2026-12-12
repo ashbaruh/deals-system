@@ -18,17 +18,17 @@ CLICK_BASE = os.environ.get("CLICK_BASE_URL", "").rstrip("/")   # Cloudflare Wor
 
 UI = {
     "he": {"search": "חיפוש דיל...", "hot": "🔥 הכי חמים עכשיו", "tab_hot": "חמים", "tab_new": "חדשים",
-           "tab_off": "ההנחה הגדולה", "today": "היום", "yday": "אתמול", "at": "באלי אקספרס", "cta": "באליאקספרס ↗",
+           "tab_off": "ההנחה הגדולה", "today": "היום", "yday": "אתמול", "at": "באלי אקספרס", "cta": "באליאקספרס ↗", "ev_cta": "לכל הדילים",
            "join_box": "כל דיל חדש ישר לטלגרם", "alert_box": "מחכים למוצר מסוים? הבוט ישלח הודעה כשיש עליו דיל",
            "how_box": "איך אנחנו בודקים", "how_short": "ההנחה מחושבת מול מחיר החנות, או מול היסטוריית המחיר כשיש מספיק נתונים.",
            "cats": "קטגוריות", "prev": "הקודם", "next": "הבא", "none_found": "לא נמצאו דילים. נסו מילה אחרת."},
     "es": {"search": "Buscar oferta...", "hot": "🔥 Lo más caliente ahora", "tab_hot": "Calientes", "tab_new": "Nuevos",
-           "tab_off": "Mayor descuento", "today": "Hoy", "yday": "Ayer", "at": "en AliExpress", "cta": "Ver en AliExpress",
+           "tab_off": "Mayor descuento", "today": "Hoy", "yday": "Ayer", "at": "en AliExpress", "cta": "Ver en AliExpress", "ev_cta": "Ver ofertas",
            "join_box": "Cada oferta nueva directa a Telegram", "alert_box": "¿Esperas un producto? El bot te avisa cuando baje",
            "how_box": "Cómo lo comprobamos", "how_short": "El descuento se calcula sobre el precio de la tienda, o sobre el historial cuando hay datos suficientes.",
            "cats": "Categorías", "prev": "Anterior", "next": "Siguiente", "none_found": "No hay ofertas. Prueba otra palabra."},
     "en": {"search": "Search deals...", "hot": "🔥 Hottest right now", "tab_hot": "Hottest", "tab_new": "Newest",
-           "tab_off": "Biggest discount", "today": "Today", "yday": "Yesterday", "at": "at AliExpress", "cta": "On AliExpress ↗",
+           "tab_off": "Biggest discount", "today": "Today", "yday": "Yesterday", "at": "at AliExpress", "cta": "On AliExpress ↗", "ev_cta": "See deals",
            "join_box": "Every new deal straight to Telegram", "alert_box": "Waiting for something? The bot pings you when it drops",
            "how_box": "How we check", "how_short": "Discounts are measured against the store price, or price history when we have enough data.",
            "cats": "Categories", "prev": "Previous", "next": "Next", "none_found": "No deals found. Try another word."},
@@ -559,7 +559,7 @@ def build():
             if today <= ev["end"]:
                 urls.append(f"/{lang}/event/{ev['key']}.html")
             if ev["start"] <= today <= ev["end"]:
-                strip += f'<div class="event"><div class="wrap"><span>🎯 {esc(t)}</span><a href="/{lang}/event/{ev["key"]}.html">{esc(UI[lang]["cta"])}</a></div></div>'
+                strip += f'<div class="event"><div class="wrap"><span>🎯 {esc(t)}</span><a href="/{lang}/event/{ev["key"]}.html">{esc(UI[lang]["ev_cta"])}</a></div></div>'
 
         if today <= GUIDE_UNTIL and len(SETTINGS.get("talia_picks", [])) >= 4:   # Black Friday guide banner
             strip += (f'<div class="event" style="background:linear-gradient(90deg,#ff7eb3,#a66cff)"><div class="wrap"><span>🖤 {esc(GUIDE[lang]["strip"])}</span>'

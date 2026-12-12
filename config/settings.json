@@ -507,6 +507,8 @@
   "dollar_per_run": 3,
   "per_niche_per_day": 4,
   "site_per_niche": 12,
+  "expire_absent_days": 10,
+  "dead_pids": {"es": ["aliexpress:1005013657517028", "aliexpress:1005013647722602"], "he": ["aliexpress:1005013308657783", "aliexpress:1005013784512980", "aliexpress:33000908458"], "en": ["aliexpress:1005013771567007"]},
   "single_feed": true,
   "delete_posts": {
     "he": [

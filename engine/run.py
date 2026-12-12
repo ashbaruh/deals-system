@@ -168,6 +168,11 @@ def _store_showcase(products, lang: str, today: str, store: str) -> list:
     return out
 
 
+def dead_pids(lang: str) -> set:
+    """Products found removed or wrong on the store (manual list in settings "dead_pids")."""
+    return set(SETTINGS.get("dead_pids", {}).get(lang, []))
+
+
 def update_archive(lang: str, new_deals, products, today: str):
     from webgen.build import slug  # local import keeps engine importable without site/
     path = DATA / f"deals_{lang}.json"
@@ -187,7 +192,19 @@ def update_archive(lang: str, new_deals, products, today: str):
         for d in archive:
             if not d.get("expired"):
                 live[d["niche"]] = live.get(d["niche"], 0) + 1
+        dead = dead_pids(lang)
+        stores = {p.store for p in products}
+        absent = SETTINGS.get("expire_absent_days", 10)
+        # Age by absence only on a full feed: not in delta mode or a single-niche fill.
+        full = not SETTINGS.get("feed_delta_hours") and not os.environ.get("ONLY_NICHE")
+        stale_cut = (date.fromisoformat(today) - timedelta(days=absent)).isoformat()
+        aged = 0
         for d in sorted(archive, key=lambda a: a.get("day", today)):   # oldest first
+            if d["pid"] in dead:
+                if not d.get("expired"):
+                    d["expired"] = True
+                    live[d["niche"]] -= 1
+                continue
             if d.get("expired"):
                 continue
             now = current.get(d["pid"])
@@ -195,9 +212,22 @@ def update_archive(lang: str, new_deals, products, today: str):
             # rise, or when absent 3+ days AND the niche still keeps its minimum on the site.
             gone = now is None and not SETTINGS.get("feed_delta_hours") and d.get("day", today) < cutoff \
                 and live.get(d["niche"], 0) > floor
+            # "seen" = last day the pid was in the feed (clock starts on the first run that tracks it).
+            if now is not None:
+                d["seen"] = today
+            elif full and d.get("store") in stores and d.setdefault("seen", today) < stale_cut:
+                gone, aged = True, aged + 1
             if (now is not None and now > d["price_usd"] * 1.05) or gone:
                 d["expired"] = True
                 live[d["niche"]] -= 1
+            elif now is not None and now != d["price_usd"]:       # show today's price and discount
+                d["price_usd"] = round(now, 2)
+                if d.get("discount", 0) > 0 and d.get("median_30d"):
+                    d["discount"] = round(max(0.0, 1 - now / d["median_30d"]), 3)
+                else:
+                    d["median_30d"] = round(now, 2)
+        if aged:
+            print(f"[{lang}] expired {aged} deals absent {absent}+ days", flush=True)
     for deal in new_deals:
         d = deal.to_dict()
         if d.get("store") in ("joom", "chicme") and d.get("discount", 0) < 0.05:
@@ -364,7 +394,7 @@ def main() -> int:
 
     for lang in LANGS:
         try:
-            products = loaded[lang]
+            products = [p for p in loaded[lang] if p.pid not in dead_pids(lang)]
             if not products:
                 errors.append(f"{lang}: no products loaded – skipped (nothing posted)")
                 continue
