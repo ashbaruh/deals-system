@@ -494,7 +494,9 @@ def main() -> int:
             from webgen.build import click_url
             links, posted = {}, []
             for deal in deals:
-                a = by_pid[deal.product.pid]
+                a = by_pid.get(deal.product.pid)
+                if a is None:          # duplicate listing kept off the site: don't post it either
+                    continue
                 links[deal.product.pid] = click_url(a, "tg")
                 if post_deal(deal, links[deal.product.pid], f"{base}/{lang}/deal/{a['slug']}.html"):
                     hist.mark_posted(deal.product.pid, lang, today)
