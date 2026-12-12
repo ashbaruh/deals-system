@@ -184,12 +184,16 @@ def clean_urls(html_: str) -> str:
 
 
 def page(lang: str, path: str, title: str, desc: str, body: str, alt_paths: dict | None = None,
-         schema: dict | None = None, active: str = "", top: str = "", og_image: str = "") -> str:
+         schema: dict | None = None, active: str = "", top: str = "", og_image: str = "",
+         hreflang_self: bool = False) -> str:
     c = LANGS[lang]
     u = UI[lang]
     alts = alt_paths or {l: path.replace(f"/{lang}/", f"/{l}/", 1) for l in LANGS}
-    hreflang = "".join(f'<link rel="alternate" hreflang="{l}" href="{BASE}{p}">' for l, p in alts.items())
-    hreflang += f'<link rel="alternate" hreflang="x-default" href="{BASE}{alts.get("en", path)}">'
+    if hreflang_self:     # page exists in one language only (deal pages): no false equivalents
+        hreflang = f'<link rel="alternate" hreflang="{lang}" href="{BASE}{path}">'
+    else:
+        hreflang = "".join(f'<link rel="alternate" hreflang="{l}" href="{BASE}{p}">' for l, p in alts.items())
+        hreflang += f'<link rel="alternate" hreflang="x-default" href="{BASE}{alts.get("en", path)}">'
     langs = "".join(
         f'<a class="{"on" if l == lang else ""}" href="{alts[l]}" hreflang="{l}">{esc(LANGS[l]["name"])}</a>'
         for l in LANGS)
@@ -552,7 +556,8 @@ def build():
             (root / "event" / f"{ev['key']}.html").write_text(page(
                 lang, f"/{lang}/event/{ev['key']}.html", f"{t} | {c['site_title']}", sub, eb,
                 og_image=ev_sorted[0]["image"] if ev_sorted else ""), encoding="utf-8")
-            urls.append(f"/{lang}/event/{ev['key']}.html")
+            if today <= ev["end"]:
+                urls.append(f"/{lang}/event/{ev['key']}.html")
             if ev["start"] <= today <= ev["end"]:
                 strip += f'<div class="event"><div class="wrap"><span>🎯 {esc(t)}</span><a href="/{lang}/event/{ev["key"]}.html">{esc(UI[lang]["cta"])}</a></div></div>'
 
@@ -589,22 +594,25 @@ def build():
             t0 = t0 if len(t0) <= 60 else t0[:60].rsplit(" ", 1)[0]
             if _off(d):
                 title = f"{t0} – {plain(d['price_usd'], lang)} (-{pct}%) | {SEO_WORDS[lang][1]}"
-                desc = f"{s['now']} {plain(d['price_usd'], lang)} ({s['was']} {plain(d['median_30d'], lang)}). {c['site_tagline']}."
+                price, was, shop = plain(d['price_usd'], lang), plain(d['median_30d'], lang), store_name(d)
+                desc = {"he": f"{t0} ב-{price} במקום {was} (-{pct}%) ב-{shop}. דילים חדשים כל יום בטלגרם.",
+                        "es": f"{t0} por {price} (antes {was}, -{pct}%) en {shop}. Nuevas ofertas cada día en Telegram.",
+                        "en": f"{t0} for {price} (was {was}, -{pct}%) at {shop}. New deals daily on Telegram."}[lang]
             else:
                 title = f"{t0} – {plain(d['price_usd'], lang)} | {store_name(d)}"
-                desc = f"{s['now']} {plain(d['price_usd'], lang)} – {store_name(d)}. {c['site_tagline']}."
+                price, shop = plain(d['price_usd'], lang), store_name(d)
+                desc = {"he": f"{t0} ב-{price} ב-{shop}. דילים חדשים כל יום בטלגרם.",
+                        "es": f"{t0} por {price} en {shop}. Nuevas ofertas cada día en Telegram.",
+                        "en": f"{t0} for {price} at {shop}. New deals daily on Telegram."}[lang]
             schema = {"@context": "https://schema.org", "@type": "Product", "name": " ".join((d.get("title_local") or d["title"]).split()),
                       "description": desc, "image": d["image"], "offers": {"@type": "Offer",
                       "priceValidUntil": (date.today() + timedelta(days=7)).isoformat(),
                       "price": round(d["price_usd"] * c["currency_rate_from_usd"], 2),
                       "priceCurrency": {"₪": "ILS", "€": "EUR", "$": "USD"}[c["currency"]],
                       "availability": "https://schema.org/OutOfStock" if d.get("expired") else "https://schema.org/InStock",
-                      "url": BASE + p_path}}
+                      "url": BASE + p_path.removesuffix(".html")}}
             if d.get("title_local") and d["title_local"] != d["title"]:
                 schema["alternateName"] = d["title"]   # original name: matches searches in English too
-            if d.get("rating"):
-                schema["aggregateRating"] = {"@type": "AggregateRating", "ratingValue": d["rating"],
-                                             "reviewCount": max(d.get("orders") or 1, 1)}
             meta = f"⭐ {d['rating']:.1f} · {d.get('orders') or 0:,} {esc(s['orders'])}" if d.get("rating") else ""
             # An expired deal still links out: the visitor came for this product, and the current
             # price may still be good (the click and any sale stay attributed).
@@ -617,10 +625,11 @@ def build():
 <div class="badges" style="margin:8px 0">{f'<span class="badge off">-{pct}%</span><span class="badge heat">{esc(s["heat"])} {round(d["heat"])}/100</span>' if _off(d) else f'<span class="badge">{store_name(d)}</span>'}</div>
 <p class="note">{meta}</p>{go}{chart(d.get('history', []), lang)}
 {f'<p class="note">{esc(s["price_note"])}</p>' if _off(d) else ''}{tg_cta(lang)}</div></article>"""
-            # A deal page only exists in its own language: hreflang points to the language homes.
+            # A deal page only exists in its own language: the switcher links to the language homes.
             alts = {l: (p_path if l == lang else f"/{l}/") for l in LANGS}
             (root / "deal" / f"{d['slug']}.html").write_text(
-                page(lang, p_path, title, desc, b, alt_paths=alts, schema=schema, og_image=d.get("image") or ""), encoding="utf-8")
+                page(lang, p_path, title, desc, b, alt_paths=alts, schema=schema, og_image=d.get("image") or "",
+                     hreflang_self=True), encoding="utf-8")
             if not d.get("expired"):
                 urls.append(p_path)
 
@@ -640,7 +649,7 @@ def build():
                 lang, gp, f"{G['title']} | dealim.net", G["meta"], guide_page(lang), active="talia", schema=schema,
                 og_image=SETTINGS["talia_picks"][0]["img"]), encoding="utf-8")
             urls.append(gp)
-        (root / "coupons.html").write_text(page(lang, f"/{lang}/coupons.html", f"{COUPONS.T[lang]['h1']} | dealim.net",
+        (root / "coupons.html").write_text(page(lang, f"/{lang}/coupons.html", f"{COUPONS.title(lang)} | dealim.net",
                                                 COUPONS.T[lang]["meta"], COUPONS.page_body(lang, live, card), active="coupons"), encoding="utf-8")
         urls.append(f"/{lang}/coupons.html")
         how =f'<section class="hero"><h1>{esc(s["how_title"])}</h1><p>{esc(s["how_body"])}</p><p>{esc(s["disclosure"])}</p></section>'

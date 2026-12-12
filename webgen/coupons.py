@@ -8,7 +8,7 @@ CFG = Path(__file__).resolve().parent.parent / "config" / "coupons.json"
 
 T = {
     "he": dict(tab="קופונים", h1="קופונים לאליאקספרס – קודים שפעילים עכשיו", sub="קודי הנחה של אליאקספרס ישראל שפועלים לכל מי שנכנס. מעודכן ל-{d}.",
-               meta="קודי קופון עדכניים לאליאקספרס (ILCS1–ILCS7) לפי סכום הזמנה, וקודים למשתמשים חדשים. מתעדכן כל שבוע.",
+               meta="קודי קופון לאליאקספרס לפי סכום הזמנה, וקודים למשתמשים חדשים. נבדק ומתעדכן כל שבוע.",
                pub="קודים לכולם (פלטפורמה)", pub_s="תקפים עד {u}. הקוד מוזן בקופה או נבחר בחלון הקופונים בעמוד המוצר.",
                nu="קודים למשתמשים חדשים בלבד", nu_s="חלים רק על לקוחות חדשים באליאקספרס, תקפים עד {u}.",
                off="הנחה של ${o} בהזמנה מעל ${m}", copy="העתקה", copied="הועתק ✓", new="משתמש חדש בלבד",
@@ -18,7 +18,7 @@ T = {
                       "הקודים הם של אליאקספרס, לא שלנו. אנחנו מרכזים אותם ומעדכנים כשהם מתחלפים."],
                none_all="הקודים של השבוע הסתיימו. מתעדכנים בקרוב, הצטרפו לטלגרם כדי לקבל אותם ראשונים.", go="לדיל"),
     "es": dict(tab="Cupones", h1="Cupones de AliExpress – códigos activos ahora", sub="Códigos de descuento de AliExpress válidos para todos. Actualizado {d}.",
-               meta="Códigos de cupón actuales de AliExpress (ILCS1–ILCS7) por importe del pedido, y códigos para nuevos usuarios. Se actualiza cada semana.",
+               meta="Cupones y códigos promocionales de AliExpress, comprobados y actualizados cada semana. Incluye códigos para nuevos usuarios.",
                pub="Códigos para todos (plataforma)", pub_s="Válidos hasta {u}. Introduce el código al pagar o elígelo en la ventana de cupones del producto.",
                nu="Solo para nuevos usuarios", nu_s="Solo clientes nuevos de AliExpress, válidos hasta {u}.",
                off="${o} de descuento en pedidos de más de ${m}", copy="Copiar", copied="Copiado ✓", new="Solo nuevos usuarios",
@@ -28,7 +28,7 @@ T = {
                       "Los códigos son de AliExpress, no nuestros. Los reunimos y los actualizamos cuando cambian."],
                none_all="Los códigos de esta semana han terminado. Se actualizan pronto; únete a Telegram para recibirlos primero.", go="Ver oferta"),
     "en": dict(tab="Coupons", h1="AliExpress coupon codes – active right now", sub="AliExpress discount codes anyone can use. Updated {d}.",
-               meta="Current AliExpress coupon codes (ILCS1–ILCS7) by order amount, plus new-user codes. Refreshed weekly.",
+               meta="AliExpress coupon and promo codes, checked and refreshed weekly. Includes new-user codes.",
                pub="Codes for everyone (platform)", pub_s="Valid until {u}. Enter at checkout or pick it in the product page coupon window.",
                nu="New users only", nu_s="New AliExpress customers only, valid until {u}.",
                off="${o} off orders over ${m}", copy="Copy", copied="Copied ✓", new="New users only",
@@ -38,6 +38,18 @@ T = {
                       "The codes belong to AliExpress, not us. We collect them and update when they change."],
                none_all="This week's codes have ended. Updating soon; join Telegram to get them first.", go="See deal"),
 }
+
+
+MONTHS = {"he": "ינואר פברואר מרץ אפריל מאי יוני יולי אוגוסט ספטמבר אוקטובר נובמבר דצמבר",
+          "es": "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre",
+          "en": "January February March April May June July August September October November December"}
+TITLE = {"he": "קופונים לאליאקספרס {m} {y} – קודים פעילים", "es": "Cupones AliExpress {m} {y} – códigos activos",
+         "en": "AliExpress Coupon Codes {m} {y} – Active Now"}
+
+
+def title(lang: str) -> str:
+    d = date.today()
+    return TITLE[lang].format(m=MONTHS[lang].split()[d.month - 1], y=d.year)
 
 
 def cfg() -> dict:
@@ -88,7 +100,7 @@ def page_body(lang: str, live: list, card_fn) -> str:
                 f'<p>{esc(t["off"].format(o=x["off"], m=x["min"]))}</p>'
                 f'<button class="btn" type="button" data-code="{esc(x["code"])}" data-ok="{esc(t["copied"])}">{esc(t["copy"])}</button></div>')
 
-    out = [f'<section class="hero"><h1>🎟️ {esc(t["h1"])}</h1><p>{esc(t["sub"].format(d=_fmt_date(c["checked"])))}</p></section>']
+    out = [f'<section class="hero"><h1>🎟️ {esc(title(lang))}</h1><p>{esc(t["sub"].format(d=_fmt_date(c["checked"])))}</p></section>']
     if not pub and not nu and not admitad_codes(lang, c, today):
         out.append(f'<div class="box"><p>{esc(t["none_all"])}</p></div>')
     if pub:
