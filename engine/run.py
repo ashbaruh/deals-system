@@ -121,12 +121,13 @@ def _still_valid(a: dict, lang: str) -> bool:
         return False                            # ChicMe does not ship to Israel (checkout, 1.12)
     p = Product(pid=a["pid"], store=a.get("store", ""), title=a["title"], price_usd=a["price_usd"],
                 old_price_usd=None, url="", image="", category=a.get("category", ""))
+    p.price_usd = a.get("entry_price", a["price_usd"])   # later price changes never remove a deal
     n = assign_niche(p, lang)
     if a.get("niche") == "dollar":
         return bool(n) and n in SETTINGS.get("dollar_from_niches", [])
     top = SETTINGS.get(f"max_price_usd_{n}", SETTINGS.get("max_price_usd", 1e9))
     low = SETTINGS.get(f"min_price_usd_{n}", SETTINGS.get("min_price_usd", 0))
-    return n == a.get("niche") and low <= a["price_usd"] <= top
+    return n == a.get("niche") and low <= p.price_usd <= top
 
 
 def joom_showcase(products, lang: str, today: str) -> list:
@@ -208,8 +209,8 @@ def update_archive(lang: str, new_deals, products, today: str):
             if d.get("expired"):
                 continue
             now = current.get(d["pid"])
-            # The feed is partial and rotates, so absence is weak evidence: expire on a price
-            # rise, or when absent 3+ days AND the niche still keeps its minimum on the site.
+            # The feed is partial and rotates, so absence is weak evidence. A price rise never
+            # expires a deal (Ash 12.12: keep the site full); only when absent 3+ days AND the niche still keeps its minimum on the site.
             gone = now is None and not SETTINGS.get("feed_delta_hours") and d.get("day", today) < cutoff \
                 and live.get(d["niche"], 0) > floor
             # "seen" = last day the pid was in the feed (clock starts on the first run that tracks it).
@@ -217,10 +218,11 @@ def update_archive(lang: str, new_deals, products, today: str):
                 d["seen"] = today
             elif full and d.get("store") in stores and d.setdefault("seen", today) < stale_cut:
                 gone, aged = True, aged + 1
-            if (now is not None and now > d["price_usd"] * 1.05) or gone:
+            if gone:
                 d["expired"] = True
                 live[d["niche"]] -= 1
             elif now is not None and now != d["price_usd"]:       # show today's price and discount
+                d.setdefault("entry_price", d["price_usd"])
                 d["price_usd"] = round(now, 2)
                 if d.get("discount", 0) > 0 and d.get("median_30d"):
                     d["discount"] = round(max(0.0, 1 - now / d["median_30d"]), 3)
