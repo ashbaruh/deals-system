@@ -333,7 +333,9 @@ def publish_preview(hist, today, base, errors) -> int:
         by_pid = {a["pid"]: a for a in archive}
         links, posted = {}, []
         for deal in deals:
-            a = by_pid[deal.product.pid]
+            a = by_pid.get(deal.product.pid)
+            if a is None:              # duplicate listing kept off the site
+                continue
             links[deal.product.pid] = click_url(a, "tg")
             if post_deal(deal, links[deal.product.pid], f"{base}/{lang}/deal/{a['slug']}.html"):
                 hist.mark_posted(deal.product.pid, lang, today)
