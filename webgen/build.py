@@ -461,6 +461,56 @@ def tg_url(lang: str, place: str = "site") -> str:
     return SETTINGS.get("tg_invites", {}).get(lang, {}).get(place) or LANGS[lang]["channel_url"]
 
 
+NICHE_DESC = {"he": "{t}: דילים מאלי אקספרס עם מחיר וקישור ישיר לכל מוצר. מתעדכן כל יום.",
+              "es": "{t}: ofertas de AliExpress con precio y enlace directo a cada producto. Actualizado a diario.",
+              "en": "{t}: AliExpress deals with price and a direct link to every product. Updated daily."}
+SIMILAR = {"he": "דילים דומים", "es": "Ofertas similares", "en": "Similar deals"}
+SHARE = {"he": ("שלחו לחבר:", "וואטסאפ", "טלגרם"), "es": ("Envíalo a un amigo:", "WhatsApp", "Telegram"),
+         "en": ("Send to a friend:", "WhatsApp", "Telegram")}
+
+
+def share_buttons(d: dict, path: str) -> str:
+    """Plain share links; ?ref= marks visits that came from a shared deal."""
+    from urllib.parse import quote
+    url, text = BASE + path.removesuffix(".html"), title_of(d)[:90]
+    t, wa, tg = SHARE[d["lang"]]
+    wa_url = "https://wa.me/?text=" + quote(f"{text} {url}?ref=wa", safe="")
+    tg_share = "https://t.me/share/url?url=" + quote(f"{url}?ref=tg", safe="") + "&text=" + quote(text, safe="")
+    return (f'<p class="share" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0 0"><span>{esc(t)}</span>'
+            f'<a class="btn" rel="nofollow noopener" target="_blank" href="{esc(wa_url)}">{esc(wa)}</a>'
+            f'<a class="btn" rel="nofollow noopener" target="_blank" href="{esc(tg_share)}">{esc(tg)}</a></p>')
+
+
+def similar(d: dict, rings: dict, n: int = 6) -> str:
+    """Live deals of the same niche. A live deal shows the next n in a fixed ring, so every one gets links."""
+    ring = rings.get(d.get("niche", ""), [])
+    pids = [x["pid"] for x in ring]
+    start = pids.index(d["pid"]) + 1 if d["pid"] in pids else sum(map(ord, d["pid"])) % max(len(ring), 1)
+    picks = [x for x in (ring[(start + i) % len(ring)] for i in range(min(n, len(ring)))) if x["pid"] != d["pid"]]
+    if not picks:
+        return ""
+    return (f'<h2>{esc(SIMILAR[d["lang"]])}</h2><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">'
+            f'{"".join(card(x) for x in picks)}</div>')
+
+
+# Spanish gift page for 6 January. Built only until that date.
+REYES_UNTIL = "2027-01-06"
+REYES_NICHES = ("kids", "watch", "audio", "tech", "fashion", "home", "sports", "pets")
+REYES = dict(title="Regalos de Reyes en AliExpress 2027: ¿llegan a tiempo? | dealim.net",
+             h1="Regalos de Reyes en AliExpress",
+             desc="Ideas de regalo para Reyes en AliExpress: juguetes, relojes, auriculares, moda y hogar. Antes de pagar, mira la fecha de entrega estimada.",
+             warn="Puede que un pedido no llegue antes del 6 de enero. Revisa la fecha de entrega estimada en AliExpress antes de pagar.",
+             strip="Ideas de regalo para Reyes", cta="Ver ideas")
+
+
+def reyes_body(live: list) -> str:
+    by = {k: sorted((d for d in live if d.get("niche") == k and not d.get("showcase")),
+                    key=lambda d: (d["heat"], d.get("orders") or 0), reverse=True)[:6] for k in REYES_NICHES}
+    picks = [d for k in REYES_NICHES for d in by[k]]
+    return (f'<section class="hero"><h1>🎁 {esc(REYES["h1"])}</h1><p>{esc(REYES["warn"])}</p></section>'
+            + listing(picks, "es")) if picks else ""
+
+
 def tg_cta(lang: str) -> str:
     t, b = TG_CTA[lang]
     return (f'<div class="box" style="margin-top:14px"><p style="margin:0 0 8px">{esc(t)}</p>'
@@ -579,6 +629,15 @@ def build():
             if ev["start"] <= today <= ev["end"]:
                 strip += f'<div class="event"><div class="wrap"><span>🎯 {esc(t)}</span><a href="/{lang}/event/{ev["key"]}.html">{esc(UI[lang]["ev_cta"])}</a></div></div>'
 
+        rb = reyes_body(ordered[:len(live)]) if lang == "es" and today <= REYES_UNTIL else ""
+        if rb:
+            (root / "reyes.html").write_text(page(lang, "/es/reyes.html", REYES["title"], REYES["desc"], rb,
+                                                  alt_paths={"es": "/es/reyes.html", "he": "/he/", "en": "/en/"},
+                                                  hreflang_self=True), encoding="utf-8")
+            urls.append("/es/reyes.html")
+            strip += (f'<div class="event" style="background:linear-gradient(90deg,#5b2a86,#c8102e)"><div class="wrap"><span>👑 {esc(REYES["strip"])}</span>'
+                      f'<a href="/es/reyes.html">{esc(REYES["cta"])}</a></div></div>')
+
         if today <= GUIDE_UNTIL and len(SETTINGS.get("talia_picks", [])) >= 4:   # Black Friday guide banner
             strip += (f'<div class="event" style="background:linear-gradient(90deg,#ff7eb3,#a66cff)"><div class="wrap"><span>🖤 {esc(GUIDE[lang]["strip"])}</span>'
                       f'<a href="/{lang}/guide/{GUIDE_SLUG}.html">{esc(GUIDE[lang]["strip_cta"])}</a></div></div>')
@@ -600,18 +659,22 @@ def build():
             b = f"""{hot_rail(hot_n, lang) if len(hot_n) >= 4 else ''}{picks_rail(lang) if key in ("brands", "audio") else ''}{talia_rail(lang) if key == "fashion" else ''}{fashion_picks_rail(lang) if key == "fashion" else ''}<div class="layout"><section><h1 style="font-size:1.3rem;margin:22px 0 4px">{ICONS.get(key, '')} {esc(n.get('h1') or n['title'])}</h1>
 {listing(items[:SETTINGS.get(f"list_max_{key}", 80)], lang)}</section>{sidebar(lang)}</div>"""
             (root / "niche" / f"{key}.html").write_text(
-                page(lang, f"/{lang}/niche/{key}.html", title, n.get('desc') or f"{n['title']} – {c['meta_description']}", b, active=key, og_image=next((d.get("image") for d in items if not d.get("expired") and d.get("image")), "")),
+                page(lang, f"/{lang}/niche/{key}.html", title, n.get('desc') or NICHE_DESC[lang].format(t=n['title']), b, active=key, og_image=next((d.get("image") for d in items if not d.get("expired") and d.get("image")), "")),
                 encoding="utf-8")
             urls.append(f"/{lang}/niche/{key}.html")
 
         live_pids = {d["pid"] for d in deals}
+        rings: dict = {}
+        for d in sorted((x for x in deals if not x.get("expired")), key=lambda x: x["pid"]):
+            rings.setdefault(d.get("niche", ""), []).append(d)
+        seen_titles: set = set()
         for d in deals + [r for r in load_retired(lang) if r["pid"] not in live_pids]:
             p_path = f"/{lang}/deal/{d['slug']}.html"
             pct = round(d["discount"] * 100)
             t0 = " ".join((d.get('title_local') or d['title']).split())
-            t0 = t0 if len(t0) <= 60 else t0[:60].rsplit(" ", 1)[0]
+            t0 = t0 if len(t0) <= 42 else t0[:42].rsplit(" ", 1)[0]
             if _off(d):
-                title = f"{t0} – {plain(d['price_usd'], lang)} (-{pct}%) | {SEO_WORDS[lang][1]}"
+                title = f"{t0} – {plain(d['price_usd'], lang)} (-{pct}%) | {store_name(d)}"
                 price, was, shop = plain(d['price_usd'], lang), plain(d['median_30d'], lang), store_name(d)
                 desc = {"he": f"{t0} ב-{price} במקום {was} (-{pct}%) ב-{shop}. דילים חדשים כל יום בטלגרם.",
                         "es": f"{t0} por {price} (antes {was}, -{pct}%) en {shop}. Nuevas ofertas cada día en Telegram.",
@@ -622,6 +685,9 @@ def build():
                 desc = {"he": f"{t0} ב-{price} ב-{shop}. דילים חדשים כל יום בטלגרם.",
                         "es": f"{t0} por {price} en {shop}. Nuevas ofertas cada día en Telegram.",
                         "en": f"{t0} for {price} at {shop}. New deals daily on Telegram."}[lang]
+            if title in seen_titles:
+                title = f"{title} #{d['pid'][-4:]}"
+            seen_titles.add(title)
             schema = {"@context": "https://schema.org", "@type": "Product", "name": " ".join((d.get("title_local") or d["title"]).split()),
                       "description": desc, "image": d["image"], "offers": {"@type": "Offer",
                       "priceValidUntil": (date.today() + timedelta(days=7)).isoformat(),
@@ -642,7 +708,8 @@ def build():
 <div><span class="price">{money(d['price_usd'], lang)}</span>{f'<span class="was">{money(d["median_30d"], lang)}</span>' if _off(d) else ''}</div>
 <div class="badges" style="margin:8px 0">{f'<span class="badge off">-{pct}%</span><span class="badge heat">{esc(s["heat"])} {round(d["heat"])}/100</span>' if _off(d) else f'<span class="badge">{store_name(d)}</span>'}</div>
 <p class="note">{meta}</p>{go}{chart(d.get('history', []), lang)}
-{f'<p class="note">{esc(s["price_note"])}</p>' if _off(d) else ''}{tg_cta(lang)}</div></article>"""
+{f'<p class="note">{esc(s["price_note"])}</p>' if _off(d) else ''}{share_buttons(d, p_path)}{tg_cta(lang)}</div></article>"""
+            b += similar(d, rings)
             # A deal page only exists in its own language: the switcher links to the language homes.
             alts = {l: (p_path if l == lang else f"/{l}/") for l in LANGS}
             (root / "deal" / f"{d['slug']}.html").write_text(
