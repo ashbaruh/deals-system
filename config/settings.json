@@ -1,6 +1,19 @@
 {
   "_tg_invites_note": "Measurement links (who joins from the site / coupons page). Delete tg_invites to go back to the public channel links.",
-  "tg_invites": {"he": {"site": "https://t.me/+2riJCZ9839djMzg0", "coupons": "https://t.me/+5Or92d_NbvxhNzY0"}, "es": {"site": "https://t.me/+YpvGNanqpuYwMGJk", "coupons": "https://t.me/+I_ueW2nylrdlZmI0"}, "en": {"site": "https://t.me/+Trv2W-3sw5lkODg0", "coupons": "https://t.me/+zVV0uIOZ5lw5Yjk0"}},
+  "tg_invites": {
+    "he": {
+      "site": "https://t.me/+2riJCZ9839djMzg0",
+      "coupons": "https://t.me/+5Or92d_NbvxhNzY0"
+    },
+    "es": {
+      "site": "https://t.me/+YpvGNanqpuYwMGJk",
+      "coupons": "https://t.me/+I_ueW2nylrdlZmI0"
+    },
+    "en": {
+      "site": "https://t.me/+Trv2W-3sw5lkODg0",
+      "coupons": "https://t.me/+zVV0uIOZ5lw5Yjk0"
+    }
+  },
   "site_base_url": "https://dealim.net",
   "min_discount": 0.3,
   "min_rating": 4.7,
@@ -510,7 +523,21 @@
   "per_niche_per_day": 4,
   "site_per_niche": 12,
   "expire_absent_days": 36500,
-  "dead_pids": {"es": ["aliexpress:1005013657517028", "aliexpress:1005013647722602"], "he": ["aliexpress:1005013308657783", "aliexpress:1005013784512980", "aliexpress:33000908458", "aliexpress:1005013752607897"], "en": ["aliexpress:1005013771567007"]},
+  "dead_pids": {
+    "es": [
+      "aliexpress:1005013657517028",
+      "aliexpress:1005013647722602"
+    ],
+    "he": [
+      "aliexpress:1005013308657783",
+      "aliexpress:1005013784512980",
+      "aliexpress:33000908458",
+      "aliexpress:1005013752607897"
+    ],
+    "en": [
+      "aliexpress:1005013771567007"
+    ]
+  },
   "single_feed": true,
   "delete_posts": {
     "he": [
@@ -889,8 +916,24 @@
       "capture card"
     ]
   },
-  "audiophile_blocked_stores": ["BrightAudio Store"],
-  "audiophile_blocked_ids": ["1005008929073197", "1005010260034809", "1005004488147832", "1005006081773814", "1005006468787689", "1005006242723506", "1005010341030557", "1005007894706898", "1005012922841967", "1005010555410450", "1005012519329580", "1005009873858885"],
+  "audiophile_blocked_stores": [
+    "BrightAudio Store"
+  ],
+  "audiophile_blocked_ids": [
+    "1005008929073197",
+    "1005010260034809",
+    "1005004488147832",
+    "1005006081773814",
+    "1005006468787689",
+    "1005006242723506",
+    "1005010341030557",
+    "1005007894706898",
+    "1005012922841967",
+    "1005010555410450",
+    "1005012519329580",
+    "1005009873858885",
+    "1005008788440918"
+  ],
   "audiophile_picks": [
     {
       "id": "1005007510100112",
@@ -898,52 +941,52 @@
       "name": "Zidoo Z30 Pro 8K Media Player",
       "price_usd": 559.0,
       "list_usd": null,
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "store": "zidoo Official Store"
     },
     {
       "id": "1005009227635103",
       "img": "https://ae-pic-a1.aliexpress-media.com/kf/S7ac6cd6121764b17852d4dc69a3ac3e5c.jpg",
       "name": "Topping DX5 II DAC & Headphone Amp",
-      "price_usd": 313.09,
-      "list_usd": 391.36,
-      "checked": "2026-12-11",
+      "price_usd": 312.89,
+      "list_usd": 391.11,
+      "checked": "2026-12-14",
       "store": "TOPPING Professional Audio Store"
     },
     {
       "id": "1005010292424889",
       "img": "https://ae-pic-a1.aliexpress-media.com/kf/S3168ba833a694aaf90964fd545e18308i.jpg",
       "name": "Topping Mini 300 Amplifier",
-      "price_usd": 149.19,
-      "list_usd": 181.94,
-      "checked": "2026-12-11",
+      "price_usd": 149.09,
+      "list_usd": 181.82,
+      "checked": "2026-12-14",
       "store": "TOPPING Professional Audio Store"
     },
     {
       "id": "1005007586588050",
       "img": "https://ae-pic-a1.aliexpress-media.com/kf/S70925cba496e4af88bd9e734172e1c3em.jpg",
       "name": "Topping E2x2 Audio Interface",
-      "price_usd": 154.09,
-      "list_usd": 208.23,
-      "checked": "2026-12-11",
+      "price_usd": 168.49,
+      "list_usd": 208.01,
+      "checked": "2026-12-14",
       "store": "TOPPING Professional Audio Store"
     },
     {
       "id": "1005010524142461",
       "img": "https://ae-pic-a1.aliexpress-media.com/kf/S4fa6dd76daab4a6a90a9a23af9d4de4b1.jpg",
       "name": "Topping E50 II Desktop DAC (AK4497S)",
-      "price_usd": 208.49,
-      "list_usd": 260.61,
-      "checked": "2026-12-11",
+      "price_usd": 208.29,
+      "list_usd": 260.36,
+      "checked": "2026-12-14",
       "store": "TOPPING Professional Audio Store"
     },
     {
       "id": "1005008358936038",
       "img": "https://ae-pic-a1.aliexpress-media.com/kf/Se7a74df456ef4965bdb98b5f6421c6f1y.jpg",
       "name": "Topping E70 Velvet DAC (AK4499EX)",
-      "price_usd": 356.39,
-      "list_usd": 456.91,
-      "checked": "2026-12-11",
+      "price_usd": 356.19,
+      "list_usd": 456.65,
+      "checked": "2026-12-14",
       "store": "TOPPING Professional Audio Store"
     },
     {
@@ -952,34 +995,34 @@
       "name": "Topping DX1 II DAC & Headphone Amp",
       "price_usd": 119.0,
       "list_usd": null,
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "store": "Shenzhenaudio Store"
     },
     {
       "id": "1005005438434497",
       "img": "https://ae-pic-a1.aliexpress-media.com/kf/S1b99fff5f7b54344a339b86010e14fa7V.jpg",
       "name": "SMSL SU-1 MQA DAC",
-      "price_usd": 67.99,
+      "price_usd": 71.99,
       "list_usd": 79.99,
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "store": "Shenzhenaudio Store"
     },
     {
       "id": "1005011630884152",
       "img": "https://ae-pic-a1.aliexpress-media.com/kf/Sf35bfe26c621415483a56605c5ffa250W.png",
       "name": "FiiO DISC Portable Music Player",
-      "price_usd": 82.89,
-      "list_usd": 88.18,
-      "checked": "2026-12-11",
+      "price_usd": 78.82,
+      "list_usd": 88.14,
+      "checked": "2026-12-14",
       "store": "FiiO Audio Store"
     },
     {
       "id": "1005010016597390",
       "img": "https://ae-pic-a1.aliexpress-media.com/kf/S3161e559bdbc4437ada26cd4eb4665d7F.jpg",
       "name": "Fosi Audio ZH3 Balanced DAC & Headphone Amp",
-      "price_usd": 165.23,
+      "price_usd": 189.99,
       "list_usd": 199.99,
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "store": "Fosi Audio Official Store"
     },
     {
@@ -988,25 +1031,25 @@
       "name": "Fosi Audio Phono Preamp for Turntables",
       "price_usd": 40.62,
       "list_usd": 91.99,
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "store": "Fosi Audio Official Store"
     },
     {
       "id": "1005005605031795",
       "img": "https://ae-pic-a1.aliexpress-media.com/kf/Sff60d24584c0498a891e3c6b737fd159G.jpg",
       "name": "Fosi Audio V3 TPA3255 Stereo Amplifier",
-      "price_usd": 51.47,
+      "price_usd": 52.25,
       "list_usd": 77.99,
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "store": "Fosi Audio Official Store"
     },
     {
       "id": "1005004727685206",
       "img": "https://ae-pic-a1.aliexpress-media.com/kf/S586e782de96b49f7ba12f424b22e0e0cv.jpg",
       "name": "Fosi Audio K5 Pro Gaming USB DAC & Amp",
-      "price_usd": 54.17,
+      "price_usd": 54.28,
       "list_usd": 103.79,
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "store": "Fosi Audio Official Store"
     },
     {
@@ -1015,7 +1058,7 @@
       "name": "Fosi Audio ZA3 Balanced Power Amplifier",
       "price_usd": 104.49,
       "list_usd": 109.99,
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "store": "Fosi Audio Official Store"
     },
     {
@@ -1024,7 +1067,7 @@
       "name": "AIYIMA A07 Pro TPA3255 Bluetooth Amplifier",
       "price_usd": 52.06,
       "list_usd": 80.25,
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "store": "Aiyima Audio Store"
     },
     {
@@ -1033,16 +1076,16 @@
       "name": "AIYIMA A07 MAX 300W×2 Amplifier",
       "price_usd": 50.49,
       "list_usd": 88.96,
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "store": "Aiyima Audio Store"
     },
     {
       "id": "1005012782221350",
       "img": "https://ae-pic-a1.aliexpress-media.com/kf/S10baad2b77124e6eb18e8d594611c2e1G.jpg",
       "name": "AIYIMA A20 Mono PFFB Power Amplifier",
-      "price_usd": 145.79,
+      "price_usd": 152.24,
       "list_usd": 202.13,
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "store": "AiyimaTechnology Store"
     },
     {
@@ -1051,25 +1094,16 @@
       "name": "HiBy R4 Android Hi-Res Music Player",
       "price_usd": 211.65,
       "list_usd": 311.25,
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "store": "HIBY Official Store"
-    },
-    {
-      "id": "1005009812747410",
-      "img": "https://ae-pic-a1.aliexpress-media.com/kf/S537b82148c0f40cda5ff170ec8d5f0b7D.jpg",
-      "name": "Moondrop Dawn Pro 2 USB DAC/Amp",
-      "price_usd": 50.99,
-      "list_usd": 59.99,
-      "checked": "2026-12-11",
-      "store": "MOONDROP Official Store"
     },
     {
       "id": "1005010139557180",
       "img": "https://ae-pic-a1.aliexpress-media.com/kf/Sfd2f783bd65247ab985b7c2457f6aafbG.jpg",
       "name": "Moondrop Space Travel 2 Ultra ANC Earbuds",
-      "price_usd": 33.99,
+      "price_usd": 32.43,
       "list_usd": 39.99,
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "store": "MOONDROP Official Store"
     },
     {
@@ -1078,134 +1112,62 @@
       "name": "Edifier ES60 Portable Bluetooth Speaker",
       "price_usd": 86.49,
       "list_usd": 149.99,
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "store": "Edifier Official Store"
     },
     {
       "id": "1005011688328267",
       "img": "https://ae-pic-a1.aliexpress-media.com/kf/Sf2c96bab53f54a18a3b19e64b0f09302f.jpg",
       "name": "DUNU Titan X Dynamic IEM",
-      "price_usd": 31.99,
+      "price_usd": 30.62,
       "list_usd": 39.99,
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "store": "HiFiGo Store"
-    },
-    {
-      "id": "1005007010116586",
-      "img": "https://ae-pic-a1.aliexpress-media.com/kf/S4547db67219340bd8fd66c9a9364865da.jpg",
-      "name": "SIMGOT SuperMix 4 Hybrid IEM",
-      "price_usd": 136.46,
-      "list_usd": 169.99,
-      "checked": "2026-12-11",
-      "store": "DD-Audio Store"
-    },
-    {
-      "id": "1005006468336042",
-      "img": "https://ae-pic-a1.aliexpress-media.com/kf/S00c443e3cfa14fc0a4929e7a122fa782E.jpg",
-      "name": "SIMGOT EA500 LM IEM",
-      "price_usd": 81.87,
-      "list_usd": 101.99,
-      "checked": "2026-12-11",
-      "store": "DD-Audio Store"
-    },
-    {
-      "id": "1005010804244226",
-      "img": "https://ae-pic-a1.aliexpress-media.com/kf/S6f69313001224e228f560c2127bb334cf.jpg",
-      "name": "Kiwi Ears Cadenza II IEM",
-      "price_usd": 44.84,
-      "list_usd": 57.49,
-      "checked": "2026-12-11",
-      "store": "DD-Audio Store"
     },
     {
       "id": "32908878529",
       "img": "https://ae-pic-a1.aliexpress-media.com/kf/Sf349129a1bd04f9ea2b1538e8310d9abj.jpg",
       "name": "Nobsound NS-10G PRO Mini Stereo Amplifier",
-      "price_usd": 21.11,
+      "price_usd": 23.09,
       "list_usd": 32.99,
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "store": "Nobsound Audio Store"
     },
     {
       "id": "1005010225390226",
       "img": "https://ae-pic-a1.aliexpress-media.com/kf/S37532840b49b49e7b22028b861a3ec9c5.jpg",
       "name": "Cayin RU3 USB DAC/Amp Dongle",
-      "price_usd": 88.18,
+      "price_usd": 92.82,
       "list_usd": 119.0,
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "store": "cayin Official Store"
-    },
-    {
-      "id": "1005005653010223",
-      "img": "https://ae-pic-a1.aliexpress-media.com/kf/S13090c695d6346489ba97ec4a91231efh.png",
-      "name": "Simgot EW200 Dual-Magnet IEM",
-      "price_usd": 47.01,
-      "list_usd": 58.19,
-      "checked": "2026-12-11",
-      "store": "DD-Audio Store"
-    },
-    {
-      "id": "1005005888398438",
-      "img": "https://ae-pic-a1.aliexpress-media.com/kf/S007d6a67dc4c440ab756e1e2dcc89de51.jpg",
-      "name": "Simgot EM6L 1DD+4BA Hybrid IEM",
-      "price_usd": 100.34,
-      "list_usd": 124.99,
-      "checked": "2026-12-11",
-      "store": "Linsoul Audio Store"
-    },
-    {
-      "id": "1005004979995502",
-      "img": "https://ae-pic-a1.aliexpress-media.com/kf/S40329e27c901452bb276f27c7592acdaK.jpg",
-      "name": "Kiwi Ears Cadenza Beryllium IEM",
-      "price_usd": 29.13,
-      "list_usd": 36.58,
-      "checked": "2026-12-11",
-      "store": "DD-Audio Store"
     },
     {
       "id": "1005010266131600",
       "img": "https://ae-pic-a1.aliexpress-media.com/kf/Sc07923ce84a54c78974240481386a92aC.jpg",
       "name": "Kiwi Ears Belle DLC IEM",
-      "price_usd": 25.29,
+      "price_usd": 28.65,
       "list_usd": 34.49,
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "store": "Linsoul Audio Store"
     },
     {
       "id": "1005007512367028",
       "img": "https://ae-pic-a1.aliexpress-media.com/kf/S136f2e40e7e646ee80025a8f4c41dfd1c.jpg",
       "name": "Douk Audio 50W Powered Subwoofer",
-      "price_usd": 63.99,
+      "price_usd": 69.99,
       "list_usd": 99.99,
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "store": "Douk Audio Official Store"
     },
     {
       "id": "1005012897094183",
       "img": "https://ae-pic-a1.aliexpress-media.com/kf/S9809521fda4e4970a87a7c1671464451B.jpg",
       "name": "HiBy M300 Android 13 Hi-Res Music Player",
-      "price_usd": 169.69,
+      "price_usd": 192.43,
       "list_usd": 223.75,
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "store": "HIBY Official Store"
-    },
-    {
-      "id": "1005012952689349",
-      "img": "https://ae-pic-a1.aliexpress-media.com/kf/Scb9f9e684dfc486489078c26f992198am.jpg",
-      "name": "Moondrop CHU III Dynamic IEM",
-      "price_usd": 21.24,
-      "list_usd": 24.99,
-      "checked": "2026-12-11",
-      "store": "MOONDROP Official Store"
-    },
-    {
-      "id": "1005010457140996",
-      "img": "https://ae-pic-a1.aliexpress-media.com/kf/Sc370fbedd4834ac0be7fb7d935792aa7L.jpg",
-      "name": "Moondrop Old Fashioned 40mm On-Ear Headphones",
-      "price_usd": 21.24,
-      "list_usd": 24.99,
-      "checked": "2026-12-11",
-      "store": "MOONDROP Official Store"
     },
     {
       "id": "1005009505453005",
@@ -1213,107 +1175,116 @@
       "name": "Edifier MP330 Hi-Res Bluetooth Speaker",
       "price_usd": 97.3,
       "list_usd": 149.99,
-      "checked": "2026-12-11",
-      "store": "Edifier Official Store"
-    },
-    {
-      "id": "1005008788440918",
-      "img": "https://ae-pic-a1.aliexpress-media.com/kf/Saabf92a4c84941d9bc90a95af6e91051f.jpg",
-      "name": "Edifier ES850NB ANC Wireless Headphones",
-      "price_usd": 80.51,
-      "list_usd": 151.5,
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "store": "Edifier Official Store"
     },
     {
       "id": "1005009629363739",
       "img": "https://ae-pic-a1.aliexpress-media.com/kf/S46a166a7e0c946feaac0d084b82b2342e.jpg",
       "name": "DUNU x KOTO ITO 2DD+2BA Hybrid IEM",
-      "price_usd": 167.99,
+      "price_usd": 169.99,
       "list_usd": 199.99,
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "store": "HiFiGo Store"
     },
     {
       "id": "1005010485813277",
       "img": "https://ae-pic-a1.aliexpress-media.com/kf/Sbf60ce4f150542e4ac14fc590ab87d82U.jpg",
       "name": "Simgot SuperMix 5 Hybrid IEM",
-      "price_usd": 185.59,
+      "price_usd": 220.1,
       "list_usd": 252.99,
-      "checked": "2026-12-11",
-      "store": "DD-Audio Store"
-    },
-    {
-      "id": "1005009605858840",
-      "img": "https://ae-pic-a1.aliexpress-media.com/kf/S4d2b05501ca8431ca54546c292c3a7f4A.jpg",
-      "name": "Simgot EW300 DSP 1DD+1Planar+1PZT IEM",
-      "price_usd": 73.04,
-      "list_usd": 90.99,
-      "checked": "2026-12-11",
-      "store": "Linsoul Audio Store"
-    },
-    {
-      "id": "1005008869764563",
-      "img": "https://ae-pic-a1.aliexpress-media.com/kf/S33cfde998e074efbb67cfee3f1553f52T.png",
-      "name": "Kiwi Ears Astral 1DD+6BA Hybrid IEM",
-      "price_usd": 253.08,
-      "list_usd": 299.0,
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "store": "DD-Audio Store"
     },
     {
       "id": "1005011939578482",
       "img": "https://ae-pic-a1.aliexpress-media.com/kf/Sec7f79355d7d423c977d5d25fa22ebedh.png",
       "name": "Kiwi Ears x B_Media Chorus DLC IEM",
-      "price_usd": 32.46,
+      "price_usd": 36.39,
       "list_usd": 51.99,
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "store": "DD-Audio Store"
     },
     {
       "id": "1005010210759504",
       "img": "https://ae-pic-a1.aliexpress-media.com/kf/Sa9727b7008a5467daa3b3722bf86d11av.jpg",
       "name": "Douk Audio U2 Pro XMOS XU316 USB Digital Interface",
-      "price_usd": 57.73,
+      "price_usd": 63.15,
       "list_usd": 90.21,
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "store": "Douk Audio Official Store"
     },
     {
       "id": "1005009605153631",
       "img": "https://ae-pic-a1.aliexpress-media.com/kf/S5c8e83b2272e4cd49a08c364cc06b0faU.jpg",
       "name": "Nobsound P7 Tube MM/MC Phono Preamp",
-      "price_usd": 89.59,
+      "price_usd": 97.99,
       "list_usd": 139.99,
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "store": "Nobsound Audio Store"
     },
     {
       "id": "1005005616045099",
       "img": "https://ae-pic-a1.aliexpress-media.com/kf/Sb7a39e63dbda42a6af34bfb3ecff83f4S.jpg",
       "name": "Nobsound Q10 Mini Bluetooth Amplifier",
-      "price_usd": 25.59,
+      "price_usd": 27.99,
       "list_usd": 39.99,
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "store": "Nobsound Audio Store"
     },
     {
-      "id": "1005010795287773",
-      "img": "https://ae-pic-a1.aliexpress-media.com/kf/S1e8aaf82b70a4c32becf6790c50329bbt.jpg",
-      "name": "SMSL SU-2 ES9039Q2M Balanced DAC",
-      "price_usd": 84.99,
-      "list_usd": 99.99,
-      "checked": "2026-12-11",
-      "store": "Shenzhenaudio Store"
+      "id": "1005010652027558",
+      "img": "https://ae-pic-a1.aliexpress-media.com/kf/S89a721a7424342f4b4e43148cce2e5a5K.jpg",
+      "name": "HiBy W4 Bluetooth USB DAC & Headphone Amp",
+      "price_usd": 93.6,
+      "list_usd": 109.0,
+      "checked": "2026-12-14",
+      "store": "HIBY Official Store"
     },
     {
-      "id": "1005011823202467",
-      "img": "https://ae-pic-a1.aliexpress-media.com/kf/S7a064fbb1a5442a3a3095f4482397b48Q.jpg",
-      "name": "xDuoo X2S Hi-Res Portable Music Player",
-      "price_usd": 50.15,
-      "list_usd": 59.0,
-      "checked": "2026-12-11",
-      "store": "Shenzhenaudio Store"
+      "id": "1005008551195344",
+      "img": "https://ae-pic-a1.aliexpress-media.com/kf/Sf122d5767e584a00bda72a00455ea18aI.jpg",
+      "name": "Edifier ES20 Portable Bluetooth Speaker IP67",
+      "price_usd": 40.36,
+      "list_usd": 69.99,
+      "checked": "2026-12-14",
+      "store": "Edifier Official Store"
+    },
+    {
+      "id": "1005001808569515",
+      "img": "https://ae-pic-a1.aliexpress-media.com/kf/Sa5b4e535805940e1b72e27e42252f741h.jpg",
+      "name": "Douk Audio M4 Mini 2/4-Channel Bluetooth Amplifier",
+      "price_usd": 47.59,
+      "list_usd": 67.99,
+      "checked": "2026-12-14",
+      "store": "Douk Audio Official Store"
+    },
+    {
+      "id": "32965650459",
+      "img": "https://ae-pic-a1.aliexpress-media.com/kf/Sa2098344159d4852b52f4f571a218e76q.jpg",
+      "name": "Nobsound G2 Pro Subwoofer / Mono Power Amplifier",
+      "price_usd": 45.49,
+      "list_usd": 64.99,
+      "checked": "2026-12-14",
+      "store": "Nobsound Audio Store"
+    },
+    {
+      "id": "1005009175621926",
+      "img": "https://ae-pic-a1.aliexpress-media.com/kf/Sebe25e520f2f4c068af0167e10b62443d.png",
+      "name": "Cayin RU9 Tube USB DAC/Amp Dongle",
+      "price_usd": 428.22,
+      "list_usd": 549.0,
+      "checked": "2026-12-14",
+      "store": "cayin Official Store"
+    },
+    {
+      "id": "1005009919865488",
+      "img": "https://ae-pic-a1.aliexpress-media.com/kf/Se27b58ccf123430d95197adec013302e8.jpg",
+      "name": "Simgot EG280 Gaming IEM with Mic",
+      "price_usd": 72.86,
+      "list_usd": 91.99,
+      "checked": "2026-12-14",
+      "store": "DD-Audio Store"
     }
   ],
   "max_price_usd_tools": 300,
