@@ -283,7 +283,12 @@ def picks_rail(lang: str) -> str:
     """Ash's audiophile picks (Zidoo, Aiyima, Fosi, Hidizs, Shanling...): official-store items that are not in
     the Admitad feed, so we have no price history -> no price or % is shown, only a link to the live price."""
     import urllib.parse
-    ps = sorted(SETTINGS.get("audiophile_picks", []),
+    # No commission = not shown (Ash). Manual picks skip the feed's commission check, so block here:
+    # listings/stores the AliExpress affiliate bar marked ineligible, or removed listings.
+    bad_ids = set(SETTINGS.get("audiophile_blocked_ids", []))
+    bad_stores = set(SETTINGS.get("audiophile_blocked_stores", []))
+    ps = sorted((x for x in SETTINGS.get("audiophile_picks", [])
+                 if x["id"] not in bad_ids and x.get("store") not in bad_stores),
                 key=lambda x: -(1 - x["price_usd"] / x["list_usd"]) if x.get("list_usd") and x.get("price_usd") else 0)
     if not ps:
         return ""

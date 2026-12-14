@@ -889,6 +889,8 @@
       "capture card"
     ]
   },
+  "audiophile_blocked_stores": ["BrightAudio Store"],
+  "audiophile_blocked_ids": ["1005008929073197", "1005010260034809", "1005004488147832", "1005006081773814", "1005006468787689", "1005006242723506", "1005010341030557", "1005007894706898", "1005012922841967", "1005010555410450", "1005012519329580", "1005009873858885"],
   "audiophile_picks": [
     {
       "id": "1005007510100112",
@@ -972,78 +974,6 @@
       "store": "FiiO Audio Store"
     },
     {
-      "id": "1005008929073197",
-      "img": "https://ae-pic-a1.aliexpress-media.com/kf/Sd675ee312d65438a96387472db9636dfw.jpg",
-      "name": "FiiO M21 Android Music Player",
-      "price_usd": 331.17,
-      "list_usd": 399.0,
-      "checked": "2026-12-11",
-      "store": "BrightAudio Store"
-    },
-    {
-      "id": "1005010260034809",
-      "img": "https://ae-pic-a1.aliexpress-media.com/kf/Seed834452c7c49529d1bc9003a49a660Y.jpg",
-      "name": "FiiO DM13 Portable CD Player",
-      "price_usd": 152.88,
-      "list_usd": 182.0,
-      "checked": "2026-12-11",
-      "store": "BrightAudio Store"
-    },
-    {
-      "id": "1005004488147832",
-      "img": "https://ae-pic-a1.aliexpress-media.com/kf/Sb18c950189184603aefa5c6a586e7deay.jpg",
-      "name": "FiiO BTR17 Bluetooth DAC & Headphone Amp",
-      "price_usd": 192.7,
-      "list_usd": 229.0,
-      "checked": "2026-12-11",
-      "store": "BrightAudio Store"
-    },
-    {
-      "id": "1005006081773814",
-      "img": "https://ae-pic-a1.aliexpress-media.com/kf/S27c60b765d3847eb90e103186a3dbc7fp.jpg",
-      "name": "FiiO K11 Desktop DAC & Headphone Amp",
-      "price_usd": 140.48,
-      "list_usd": 165.0,
-      "checked": "2026-12-11",
-      "store": "BrightAudio Store"
-    },
-    {
-      "id": "1005006468787689",
-      "img": "https://ae-pic-a1.aliexpress-media.com/kf/S90d2b6b4f83a4571aaa078e6b39671f2o.jpg",
-      "name": "FiiO KA17 Portable USB DAC & Amp",
-      "price_usd": 124.56,
-      "list_usd": 149.0,
-      "checked": "2026-12-11",
-      "store": "BrightAudio Store"
-    },
-    {
-      "id": "1005012922841967",
-      "img": "https://ae-pic-a1.aliexpress-media.com/kf/S76a99e6fd6b049c6b7f6996d61b3ef984.jpg",
-      "name": "Shanling Q2 Portable Music Player",
-      "price_usd": 230.75,
-      "list_usd": 287.75,
-      "checked": "2026-12-11",
-      "store": "SHANLING Official Store"
-    },
-    {
-      "id": "1005010555410450",
-      "img": "https://ae-pic-a1.aliexpress-media.com/kf/S74af5fd3457344539c1d2368b4066644s.jpg",
-      "name": "Shanling ONIX Tocata (XM2) Player / DAC",
-      "price_usd": 355.61,
-      "list_usd": 449.0,
-      "checked": "2026-12-11",
-      "store": "SHANLING Official Store"
-    },
-    {
-      "id": "1005012519329580",
-      "img": "https://ae-pic-a1.aliexpress-media.com/kf/S2c4d88bdfa154f5dbcc1bd116ad67ac64.jpg",
-      "name": "Shanling UA6 II USB DAC & Headphone Amp",
-      "price_usd": 177.39,
-      "list_usd": 219.0,
-      "checked": "2026-12-11",
-      "store": "SHANLING Official Store"
-    },
-    {
       "id": "1005010016597390",
       "img": "https://ae-pic-a1.aliexpress-media.com/kf/S3161e559bdbc4437ada26cd4eb4665d7F.jpg",
       "name": "Fosi Audio ZH3 Balanced DAC & Headphone Amp",
@@ -1114,33 +1044,6 @@
       "list_usd": 202.13,
       "checked": "2026-12-11",
       "store": "AiyimaTechnology Store"
-    },
-    {
-      "id": "1005006242723506",
-      "img": "https://ae-pic-a1.aliexpress-media.com/kf/S95e084d7028a475e85826e7284892199m.jpg",
-      "name": "Hidizs MP145 Planar IEM",
-      "price_usd": 110.27,
-      "list_usd": 159.0,
-      "checked": "2026-12-11",
-      "store": "BrightAudio Store"
-    },
-    {
-      "id": "1005010341030557",
-      "img": "https://ae-pic-a1.aliexpress-media.com/kf/S81de1fdebb1a440f946a347882a59947M.jpg",
-      "name": "Hidizs AP80 Pro Max Music Player",
-      "price_usd": 154.65,
-      "list_usd": 189.0,
-      "checked": "2026-12-11",
-      "store": "BrightAudio Store"
-    },
-    {
-      "id": "1005007894706898",
-      "img": "https://ae-pic-a1.aliexpress-media.com/kf/S21e241fa13944fc2a07eca8da5346c9fS.jpg",
-      "name": "Hidizs MP143 Salt Planar IEM",
-      "price_usd": 83.54,
-      "list_usd": 159.9,
-      "checked": "2026-12-11",
-      "store": "BrightAudio Store"
     },
     {
       "id": "1005007855326643",
@@ -1402,15 +1305,6 @@
       "list_usd": 99.99,
       "checked": "2026-12-11",
       "store": "Shenzhenaudio Store"
-    },
-    {
-      "id": "1005009873858885",
-      "img": "https://ae-pic-a1.aliexpress-media.com/kf/Sd35f65c3ecde4954b5f62924d205c806t.jpg",
-      "name": "iBasso Jr. Macaron Portable USB DAC/Amp",
-      "price_usd": 39.39,
-      "list_usd": 82.5,
-      "checked": "2026-12-11",
-      "store": "iBasso Official Store"
     },
     {
       "id": "1005011823202467",
