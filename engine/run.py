@@ -207,7 +207,7 @@ def update_archive(lang: str, new_deals, products, today: str):
         for d in sorted(archive, key=lambda a: a.get("day", today)):   # oldest first
             if d["pid"] in dead:
                 if not d.get("expired"):
-                    d["expired"] = True
+                    d["expired"], d["ended"] = True, today
                     live[d["niche"]] -= 1
                 continue
             if d.get("expired"):
@@ -227,11 +227,12 @@ def update_archive(lang: str, new_deals, products, today: str):
             elif full and d.get("store") in stores and d.setdefault("seen", today) < stale_cut:
                 gone, aged = True, aged + 1
             if gone:
-                d["expired"] = True
+                d["expired"], d["ended"] = True, today
                 live[d["niche"]] -= 1
             elif now is not None and now != d["price_usd"]:       # show today's price and discount
                 d.setdefault("entry_price", d["price_usd"])
                 d["price_usd"] = round(now, 2)
+                d["mod"] = today                       # sitemap lastmod
                 if d.get("discount", 0) > 0 and d.get("median_30d"):
                     d["discount"] = round(max(0.0, 1 - now / d["median_30d"]), 3)
                 else:
@@ -276,7 +277,9 @@ def retire(lang: str, dropped: list, archive: list):
     old = json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
     live = {a["pid"] for a in archive}
     seen, out = set(), []
-    for d in [dict(x, expired=True) for x in dropped] + old:
+    today = date.today().isoformat()
+    newly = [dict(x, expired=True) if x.get("expired") else dict(x, expired=True, ended=today) for x in dropped]
+    for d in newly + old:
         if d["pid"] in live or d["pid"] in seen:
             continue
         seen.add(d["pid"]); out.append(d)

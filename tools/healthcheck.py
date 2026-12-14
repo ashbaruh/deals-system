@@ -1,0 +1,46 @@
+"""Read-only check of the live site. Exit 1 on a problem, so GitHub emails the owner. Changes nothing."""
+import re
+import subprocess
+import sys
+import time
+import urllib.request
+
+sys.path.insert(0, ".")
+from webgen import coupons as C  # noqa: E402
+
+BASE = "https://dealim.net"
+problems = []
+
+
+def get(path: str) -> str:
+    for attempt in range(3):
+        try:
+            req = urllib.request.Request(BASE + path, headers={"User-Agent": "Mozilla/5.0 (dealim-healthcheck)"})
+            with urllib.request.urlopen(req, timeout=40) as r:
+                return r.read().decode("utf-8", "replace")
+        except Exception as e:  # noqa: BLE001
+            err = e
+            time.sleep(10)
+    problems.append(f"{path}: {type(err).__name__} {err}")
+    return ""
+
+
+cfg, today = C.cfg(), C.local_today()
+expired = {x["code"] for b in ("public", "new_user") if today > cfg[b]["valid_until"] for x in cfg[b]["codes"]}
+for lang in ("he", "es", "en"):
+    home = get(f"/{lang}/")
+    links = len(re.findall(r"(?:rzekl\.com|xnmik\.com)/g/", home))
+    if home and links < 20:
+        problems.append(f"/{lang}/: only {links} affiliate links")
+    shown = set(re.findall(r'class="cpc">([A-Z0-9]+)', get(f"/{lang}/coupons")))
+    if shown & expired:
+        problems.append(f"/{lang}/coupons: expired codes shown {sorted(shown & expired)}")
+urls = get("/sitemap.xml").count("<loc>")
+if urls < 500:
+    problems.append(f"sitemap has only {urls} urls")
+last = subprocess.run(["git", "log", "-1", "--format=%ct", "--grep=^Deals run"], capture_output=True, text=True).stdout.strip()
+if last and time.time() - int(last) > 26 * 3600:
+    problems.append(f"no Deals run commit for {int((time.time() - int(last)) / 3600)} hours")
+
+print("\n".join(problems) or f"OK: sitemap {urls} urls")
+sys.exit(1 if problems else 0)

@@ -1,0 +1,23 @@
+# Read-only check of the live site twice a day. A failure sends GitHub's standard email; nothing is changed.
+name: Health check
+
+on:
+  schedule:
+    - cron: "23 8,18 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 50
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python tools/healthcheck.py

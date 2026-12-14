@@ -185,7 +185,7 @@ def clean_urls(html_: str) -> str:
 
 def page(lang: str, path: str, title: str, desc: str, body: str, alt_paths: dict | None = None,
          schema: dict | None = None, active: str = "", top: str = "", og_image: str = "",
-         hreflang_self: bool = False) -> str:
+         hreflang_self: bool = False, robots: str = "max-image-preview:large") -> str:
     c = LANGS[lang]
     u = UI[lang]
     alts = alt_paths or {l: path.replace(f"/{lang}/", f"/{l}/", 1) for l in LANGS}
@@ -210,7 +210,7 @@ def page(lang: str, path: str, title: str, desc: str, body: str, alt_paths: dict
     ld = f'<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>' if schema else ""
     return clean_urls(f"""<!doctype html><html lang="{lang}" dir="{c['dir']}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="p:domain_verify" content="1e16ad74537698ca877e7bbcb5a11d91"/><title>{esc(title)}</title>
-<meta name="description" content="{esc(desc)}"><link rel="canonical" href="{BASE}{path}">{hreflang}
+<meta name="robots" content="{robots}"><meta name="description" content="{esc(desc)}"><link rel="canonical" href="{BASE}{path}">{hreflang}
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">{f'<meta property="og:image" content="{esc(og_image)}"><meta name="twitter:card" content="summary_large_image">' if og_image else ''}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
@@ -516,6 +516,12 @@ def load_archive(lang: str) -> list[dict]:
     return json.loads(f.read_text(encoding="utf-8")) if f.exists() else []
 
 
+def _long_ended(d: dict) -> bool:
+    """Ended more than 14 days ago (by "ended"; older records have only the day they were posted)."""
+    when = d.get("ended") or d.get("day")
+    return bool(d.get("expired") and when and when < (date.today() - timedelta(days=14)).isoformat())
+
+
 def load_retired(lang: str) -> list[dict]:
     """Ended deals trimmed from the archive: page kept (as ended), not listed, not in the sitemap."""
     f = DATA / f"retired_{lang}.json"
@@ -529,6 +535,7 @@ def build():
     if OUT.exists():
         shutil.rmtree(OUT)
     urls = []
+    lastmod = {}          # deal page -> day its content last changed; other pages use the build day
     archives = {l: load_archive(l) for l in LANGS}
 
     for lang, c in LANGS.items():
@@ -640,9 +647,13 @@ def build():
             alts = {l: (p_path if l == lang else f"/{l}/") for l in LANGS}
             (root / "deal" / f"{d['slug']}.html").write_text(
                 page(lang, p_path, title, desc, b, alt_paths=alts, schema=schema, og_image=d.get("image") or "",
-                     hreflang_self=True), encoding="utf-8")
+                     hreflang_self=True, robots="noindex,follow" if _long_ended(d) else "max-image-preview:large"),
+                encoding="utf-8")
             if not d.get("expired"):
                 urls.append(p_path)
+                changed = d.get("mod") or d.get("day")
+                if changed:
+                    lastmod[p_path] = changed
 
         if len(SETTINGS.get("talia_picks", [])) >= 4:
             T = TALIA[lang]
@@ -693,7 +704,8 @@ var l=['he','es','en'].indexOf(s)>-1?s:(['he','es'].indexOf(b)>-1?b:'en');locati
 <body>{script}<main class="wrap" style="max-width:560px;padding:40px 16px"><h1 style="text-align:center">🔥 Deals · דילים · Ofertas</h1>{picker}</main></body></html>"""
     (OUT / "index.html").write_text(root_html, encoding="utf-8")
 
-    sm = "".join(f"<url><loc>{BASE}{u.removesuffix('.html')}</loc></url>" for u in urls)
+    built = date.today().isoformat()
+    sm = "".join(f"<url><loc>{BASE}{u.removesuffix('.html')}</loc><lastmod>{lastmod.get(u, built)}</lastmod></url>" for u in urls)
     (OUT / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>',
         encoding="utf-8")

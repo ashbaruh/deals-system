@@ -1,6 +1,7 @@
 """AliExpress coupon codes page (/<lang>/coupons). Codes live in config/coupons.json (refresh weekly)."""
 import json
-from datetime import date
+from datetime import date, datetime
+from zoneinfo import ZoneInfo
 from pathlib import Path
 from html import escape as esc
 
@@ -52,6 +53,10 @@ def title(lang: str) -> str:
     return TITLE[lang].format(m=MONTHS[lang].split()[d.month - 1], y=d.year)
 
 
+def local_today() -> str:
+    return datetime.now(ZoneInfo("Asia/Jerusalem")).date().isoformat()
+
+
 def cfg() -> dict:
     return json.loads(CFG.read_text(encoding="utf-8"))
 
@@ -92,7 +97,7 @@ def picks(live: list, minimum: float, n: int = 4) -> list:
 
 def page_body(lang: str, live: list, card_fn) -> str:
     t, c = T[lang], cfg()
-    today = date.today().isoformat()
+    today = local_today()
     pub, nu = _active(c["public"], today, lang), _active(c["new_user"], today, lang)
 
     def tile(x, label=""):
