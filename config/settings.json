@@ -526,16 +526,28 @@
   "dead_pids": {
     "es": [
       "aliexpress:1005013657517028",
-      "aliexpress:1005013647722602"
+      "aliexpress:1005013647722602",
+      "aliexpress:1005013466124642",
+      "aliexpress:1005010027216818",
+      "aliexpress:1005013119297093",
+      "aliexpress:1005010114724237"
     ],
     "he": [
       "aliexpress:1005013308657783",
       "aliexpress:1005013784512980",
       "aliexpress:33000908458",
-      "aliexpress:1005013752607897"
+      "aliexpress:1005013752607897",
+      "aliexpress:1005013466124642",
+      "aliexpress:1005010027216818",
+      "aliexpress:1005013119297093",
+      "aliexpress:1005010114724237"
     ],
     "en": [
-      "aliexpress:1005013771567007"
+      "aliexpress:1005013771567007",
+      "aliexpress:1005013466124642",
+      "aliexpress:1005010027216818",
+      "aliexpress:1005013119297093",
+      "aliexpress:1005010114724237"
     ]
   },
   "single_feed": true,
@@ -1699,19 +1711,6 @@
       "live": true
     },
     {
-      "id": "1005010027216818",
-      "img": "https://ae-pic-a1.aliexpress-media.com/kf/S97e27543a23f4f95ba19efd334cb0260o.jpg",
-      "name": "Patchwork wool coat",
-      "name_he": "מעיל צמר פאצ'וורק",
-      "name_es": "Abrigo de lana patchwork",
-      "name_en": "Patchwork wool coat",
-      "price_usd": 37.75,
-      "list_usd": 75.5,
-      "checked": "2026-11-27",
-      "store": "Ivory Atelier Store",
-      "live": true
-    },
-    {
       "id": "1005013619383544",
       "img": "https://ae-pic-a1.aliexpress-media.com/kf/Sbc0dd7439e8649feac0a556c8c805853o.jpg",
       "name": "Sporty set: crop top + wide pants",
@@ -1850,19 +1849,6 @@
       "name_en": "Cropped vintage-style wool-blend coat",
       "price_usd": 23.16,
       "list_usd": 25.99,
-      "checked": "2026-12-10",
-      "store": "",
-      "live": true
-    },
-    {
-      "id": "1005013119297093",
-      "img": "https://ae-pic-a1.aliexpress-media.com/kf/Sf5878bac31b0431382cfc45772cf1824N.jpg",
-      "name": "Warm fur-lined snow boots",
-      "name_he": "מגפי שלג חמים עם בטנת פרווה",
-      "name_es": "Botas de nieve forradas de pelo",
-      "name_en": "Warm fur-lined snow boots",
-      "price_usd": 73.08,
-      "list_usd": 83.04,
       "checked": "2026-12-10",
       "store": "",
       "live": true
