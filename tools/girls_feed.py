@@ -43,11 +43,29 @@ def build():
                 seen.add(x["pid"]); items.append(x)
     items.sort(key=lambda x: (x["orders"] or 0), reverse=True)
     items = items[:600]
+    import base64, io, urllib.request
+    from concurrent.futures import ThreadPoolExecutor
+    from PIL import Image
+
+    def thumb(x):
+        for u in (x["img"],):
+            try:
+                raw = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=30).read()
+                im = Image.open(io.BytesIO(raw)).convert("RGB"); im.thumbnail((260, 260))
+                b = io.BytesIO(); im.save(b, "JPEG", quality=70)
+                return "data:image/jpeg;base64," + base64.b64encode(b.getvalue()).decode()
+            except Exception as e:
+                print("img fail", x["pid"], e)
+        return None
+    with ThreadPoolExecutor(16) as ex:
+        for x, d in zip(items, ex.map(thumb, items)):
+            x["data"] = d
+    items = [x for x in items if x["data"]]
     cards = ""
     for n, x in enumerate(items, 1):
         old = f"<s>${x['old']:.2f}</s> " if x["old"] and x["old"] > x["price"] else ""
         cards += (f'<label class="c"><input type="checkbox" data-id="{x["pid"]}" data-n="{html.escape(x["title"][:70])}">'
-                  f'<img loading="lazy" src="{html.escape(x["img"])}" alt=""><div class="t">{html.escape(x["title"][:70])}</div>'
+                  f'<img loading="lazy" src="{x["data"]}" alt=""><div class="t">{html.escape(x["title"][:70])}</div>'
                   f'<div class="p">{old}<b>${x["price"]:.2f}</b></div><div class="s">#{n} · עמלה {x["comm"]}%</div></label>\n')
     page = f'''<!doctype html><html lang="he" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>בחירת בגדים מהפיד</title>
 <style>body{{font-family:system-ui,Arial;margin:0;background:#faf7f5}}h1{{margin:12px;font-size:20px}}.g{{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;padding:10px 10px 90px}}.c{{background:#fff;border-radius:10px;padding:8px;display:block;position:relative;box-shadow:0 1px 4px #0002;cursor:pointer}}.c img{{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}}.c input{{position:absolute;top:12px;right:12px;width:24px;height:24px}}.c:has(input:checked){{outline:3px solid #e91e63}}.t{{font-size:12px;margin:6px 0;direction:ltr;text-align:left}}.p{{font-size:14px}}.s{{font-size:11px;color:#888}}.bar{{position:fixed;bottom:0;left:0;right:0;background:#fff;padding:10px;box-shadow:0 -2px 8px #0003;display:flex;gap:10px;align-items:center}}button{{font-size:16px;padding:10px 16px;border:0;border-radius:8px;background:#e91e63;color:#fff}}</style>
