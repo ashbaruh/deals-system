@@ -47,9 +47,16 @@ import json  # noqa: E402
 from datetime import date as _d  # noqa: E402
 _s = json.load(open("config/settings.json", encoding="utf-8"))
 for _k in ("talia_picks", "fashion_picks", "audiophile_picks"):
-    _bad = [x["id"] for x in _s.get(_k, []) if not x.get("comm_ok") or (_d.today() - _d.fromisoformat(x["comm_ok"])).days > 21]
+    _bad = [x["id"] for x in _s.get(_k, []) if not x.get("comm_ok") or (_d.today() - _d.fromisoformat(x["comm_ok"])).days > 10]
     if _bad:
-        problems.append(f"{_k}: no commission check in the last 21 days: {_bad[:8]}")
+        problems.append(f"{_k}: no commission check in the last 10 days: {_bad[:8]}")
+
+_mc = _s.get("manual_checks", {})
+_bad = [i for i, d in _mc.items() if not d or (_d.today() - _d.fromisoformat(d)).days > 10]
+if _bad:
+    problems.append(f"manual_checks: no commission/link check in the last 10 days: {_bad[:8]}")
+if not _mc:
+    problems.append("manual_checks is empty")
 
 print("\n".join(problems) or f"OK: sitemap {urls} urls")
 sys.exit(1 if problems else 0)

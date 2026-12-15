@@ -4,8 +4,9 @@
 Every product on dealim.net must earn commission. Every product Ash adds by hand too.
 - Feed products: `commission == 0` is excluded (engine/run.py). Do not weaken that.
 - Hand-picked products (`talia_picks`, `fashion_picks`, `audiophile_picks` in config/settings.json, manual deals in data/*): before adding, open `he.aliexpress.com/item/<id>.html` in Claude in Chrome (AliExpress blocks CI) and read the SiteStripe line: `עמלה מקישור ישיר: X%` = OK, `אינו כשיר` = NOT eligible, do not add.
-- After a successful check set `"comm_ok": "YYYY-MM-DD"` on the item. The build hides talia/fashion picks without `comm_ok`, and tools/healthcheck.py (runs after every deals run) fails if any pick has no check or one older than 21 days.
+- After a successful check set `"comm_ok": "YYYY-MM-DD"` on the item. The build hides talia/fashion picks without `comm_ok`, and tools/healthcheck.py (runs after every deals run) fails if any pick has no check or one older than 10 days.
 - To remove a product everywhere: delete it from the list in config/settings.json, delete its entries from data/deals_*.json and data/retired_*.json, add `aliexpress:<id>` to `dead_pids` for he/es/en, build locally, push to main.
 - Talia's Black Friday guide sections come from each pick's `guide` field (group index into GUIDE_GROUPS in webgen/build.py), not from position.
 - SiteStripe is AliExpress's program; the site is paid through Admitad, so this is a proxy. Open question to Admitad support: ticket #23194.
+- Manual Christmas/garden/forum products are listed in `manual_checks` (id -> last check date) in config/settings.json; healthcheck fails if one is older than 10 days; the scheduled task sets the date after each SiteStripe check and removes failing ones (also from manual_checks).
 - A scheduled task checks all hand-picked links Mon+Thu 12:23 (see Command Center, project dealim).
