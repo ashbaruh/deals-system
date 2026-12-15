@@ -323,7 +323,7 @@ TALIA = {   # "Talia's Closet": teen fashion hand-picked by Ash's daughter (firs
 
 def talia_cards(lang: str, limit: int = 0, key: str = "talia_picks", tag: str = "talia") -> str:
     import urllib.parse
-    ps = SETTINGS.get(key, [])
+    ps = [x for x in SETTINGS.get(key, []) if x.get("comm_ok")]   # COMMISSION RULE: only picks verified as commission-eligible are shown
     if limit:
         ps = ps[:limit]
     base = SETTINGS.get("affiliate_base", "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/")
@@ -415,8 +415,9 @@ def guide_page(lang: str) -> str:
     d = f"{ck[8:10]}.{ck[5:7]}" if ck else ""
     full = talia_cards(lang, tag="guide").split('</a>')[:-1]
     secs = ""
-    for rng, h in GUIDE_GROUPS:
-        cards = "".join(full[i] + "</a>" for i in rng if i < len(full)).replace('class="hcard"', 'class="hcard" style="flex:none"')
+    groups = [x.get("guide") for x in ps if x.get("comm_ok")]   # same order as talia_cards (unverified picks are hidden)
+    for gi, (rng, h) in enumerate(GUIDE_GROUPS):
+        cards = "".join(full[i] + "</a>" for i, g in enumerate(groups) if g == gi and i < len(full)).replace('class="hcard"', 'class="hcard" style="flex:none"')
         if cards:
             secs += f'<h2>{esc(h[lang])}</h2><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px">{cards}</div>'
     tips = "".join(f"<li>{esc(t.format(d=d))}</li>" for t in G["tips"])

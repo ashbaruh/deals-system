@@ -447,7 +447,7 @@ def main() -> int:
                 import urllib.parse
                 from webgen.build import TALIA
                 from .telegram import post_talia
-                picks = [x for x in SETTINGS.get("talia_picks", []) if x.get("live", True)]
+                picks = [x for x in SETTINGS.get("talia_picks", []) if x.get("live", True) and x.get("comm_ok")]
                 seen = {r[0] for r in hist.db.execute("SELECT pid FROM posted WHERE lang=? AND pid LIKE 'talia:%'", (lang,))}
                 picks = [x for x in picks if "talia:" + x["id"] not in seen] or picks
                 picks.sort(key=lambda x: x["price_usd"] / x["list_usd"] if x.get("list_usd") else 1)

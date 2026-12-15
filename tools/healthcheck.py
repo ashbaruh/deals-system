@@ -42,5 +42,14 @@ last = subprocess.run(["git", "log", "-1", "--format=%ct", "--grep=^Deals run"],
 if last and time.time() - int(last) > 26 * 3600:
     problems.append(f"no Deals run commit for {int((time.time() - int(last)) / 3600)} hours")
 
+# COMMISSION RULE: every hand-picked product must have a recent SiteStripe commission check ("comm_ok" date in config/settings.json).
+import json  # noqa: E402
+from datetime import date as _d  # noqa: E402
+_s = json.load(open("config/settings.json", encoding="utf-8"))
+for _k in ("talia_picks", "fashion_picks", "audiophile_picks"):
+    _bad = [x["id"] for x in _s.get(_k, []) if not x.get("comm_ok") or (_d.today() - _d.fromisoformat(x["comm_ok"])).days > 21]
+    if _bad:
+        problems.append(f"{_k}: no commission check in the last 21 days: {_bad[:8]}")
+
 print("\n".join(problems) or f"OK: sitemap {urls} urls")
 sys.exit(1 if problems else 0)
