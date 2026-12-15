@@ -47,7 +47,7 @@ def build():
         k = " ".join(re.sub(r"[^a-z ]", "", x["title"].lower()).split()[:4])
         if seen_t.get(k, 0) < 2:
             seen_t[k] = seen_t.get(k, 0) + 1; ded.append(x)
-    items = ded[:300]
+    items = ded[:320]
     import base64, io, urllib.request
     from concurrent.futures import ThreadPoolExecutor
     from PIL import Image
@@ -83,5 +83,19 @@ function cp(){{const t=q().map(i=>i.dataset.id+' | '+i.dataset.n).join('\\n');na
     print("built", len(items))
 
 
+def from_xml():
+    d = json.load(open(ROOT / "tools" / "girls_xml_picks.json"))
+    for f in (ROOT / "cache").glob("girls_*.json"):
+        f.unlink()
+    (ROOT / "cache").mkdir(exist_ok=True)
+    out = [dict(pid=x["pid"], title=x["t"], price=x["p"], old=x.get("o"), img=x["i"], orders=0, rating=None, comm=x["m"]) for x in d]
+    (ROOT / "cache" / "girls_xml.json").write_text(json.dumps(out, ensure_ascii=False))
+
+
 if __name__ == "__main__":
-    fetch(sys.argv[2]) if sys.argv[1] == "fetch" else build()
+    if sys.argv[1] == "xml":
+        from_xml(); build()
+    elif sys.argv[1] == "fetch":
+        fetch(sys.argv[2])
+    else:
+        build()

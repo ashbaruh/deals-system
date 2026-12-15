@@ -1,0 +1,16 @@
+name: girls-xml
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - run: pip install -q pillow && python -m tools.girls_feed xml
+      - uses: actions/upload-artifact@v4
+        with:
+          name: choose-girls-xml
+          path: out/choose-girls-feed.html
+          retention-days: 3
