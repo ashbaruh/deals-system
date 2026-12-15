@@ -11,9 +11,9 @@ from engine.core import stream_products
 from engine.run import feed_sources
 
 ROOT = Path(__file__).resolve().parent.parent
-WHO = re.compile(r"\b(women|woman|women's|ladies|lady|girls?|girl's|teen|teens|female)\b", re.I)
-WEAR = re.compile(r"\b(dress|dresses|skirt|top|tops|t-?shirt|shirt|blouse|jacket|coat|hoodie|sweatshirt|sweater|cardigan|jeans|pants|trousers|shorts|leggings|jumpsuit|bodysuit|vest|crop|cropped|corset|tracksuit|pajamas?|set|two-piece|trench|puffer|parka|knit|knitted)\b", re.I)
-NOT = re.compile(r"\b(men|men's|man|boys?|baby|infant|toddler|doll|plush|toy|phone|case|cable|charger|wig|bag|handbag|jewelry|necklace|ring|earrings?|glasses|sunglasses|watch|shoes?|sneakers?|boots?|heels?|sandals?|slippers?|socks?|underwear|bra|panties|lingerie|costume|cosplay)\b", re.I)
+WHO = re.compile(r"\b(women|woman|women's|ladies|lady|girls?|teen|teens|y2k|streetwear|unisex)\b", re.I)
+WEAR = re.compile(r"\b(dress|skirt|mini skirt|crop|cropped|hoodie|sweatshirt|sweater|cardigan|jeans|baggy|cargo|wide[- ]leg|pants|trousers|leggings|jumpsuit|bodysuit|corset|tracksuit|jacket|bomber|varsity|puffer|coat|trench|blazer|tee|t-?shirt|top|vest|set)\b", re.I)
+NOT = re.compile(r"(\b(men|men's|man|boys?|baby|infant|toddler|kids?|children'?s?|doll|plush|toy|phone|case|cable|charger|connector|adapter|pin|wig|bag|handbag|jewelry|necklace|ring|earrings?|glasses|sunglasses|watch|shoes?|sneakers?|boots?|heels?|sandals?|slippers?|socks?|underwear|bra|panties|lingerie|costume|cosplay|hats?|caps?|beanie|gloves?|hair\w*|scarf|cup|mug|tea|figure|statue|anime|pajamas?|pyjamas?|kawaii|cartoon|cute|sweet|elderly|sunscreen|yoga|scale|soldier|sexy|see[- ]through|sheer|maternity|wedding|belly dance|dress up|passport|wallet)\b|1/\d|\bages?\b|\b\d+\s?-\s?\d+\s?(y|years?)\b)", re.I)
 
 
 def keep(p):
@@ -42,7 +42,12 @@ def build():
             if x["pid"] not in seen:
                 seen.add(x["pid"]); items.append(x)
     items.sort(key=lambda x: (x["orders"] or 0), reverse=True)
-    items = items[:600]
+    seen_t, ded = {}, []
+    for x in items:
+        k = " ".join(re.sub(r"[^a-z ]", "", x["title"].lower()).split()[:4])
+        if seen_t.get(k, 0) < 2:
+            seen_t[k] = seen_t.get(k, 0) + 1; ded.append(x)
+    items = ded[:300]
     import base64, io, urllib.request
     from concurrent.futures import ThreadPoolExecutor
     from PIL import Image
