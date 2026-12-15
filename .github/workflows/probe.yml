@@ -2,23 +2,17 @@ name: probe
 on:
   workflow_dispatch:
     inputs:
-      feed: {description: "Admitad feed id", required: true}
-      rows: {description: "max rows", default: "300000"}
-      fmt: {description: "csv|xml", default: "csv"}
+      feed: {description: "unused", required: false}
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: {python-version: "3.12"}
-      - run: pip install -q -r requirements.txt || true
       - run: |
-          if [ "${{ inputs.feed }}" = "joom" ]; then
-            python -m engine.fetch joom && python -c "import gzip,json,collections;d=json.load(gzip.open('cache/products_24374.json.gz','rt'));from engine.core import assign_niche,Product;print('KEPT',len(d));print('NICHES',collections.Counter(assign_niche(Product(**r),'es') for r in d).most_common());import random;[print('EX',r['price_usd'],r['category'][-60:],'|',r['title'][:70]) for r in random.sample(d,25)]"
-          else
-            python -m engine.probe ${{ inputs.feed }} ${{ inputs.rows }} ${{ inputs.fmt }}
-          fi
-        env:
-          FEEDS_EN: ${{ secrets.FEEDS_EN }}
+          for id in 1005007510100112 1005013716394142 1005006854510039 1005000000000001 33000908458 1005013308657783 1005008929073197; do
+            for h in www he; do
+              echo "== $h $id $(curl -sL -m 30 -A 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36' -o p -w '%{http_code} %{size_download} %{url_effective}' https://$h.aliexpress.com/item/$id.html | cut -c1-200)"
+              echo "title: $(grep -oE '<title>[^<]*|og:title" content="[^"]*' p | head -2 | cut -c1-120 | tr '\n' ' ') punish:$(grep -c -E 'punish|captcha|_____tmd_____' p)"
+              sleep 2
+            done
+          done
