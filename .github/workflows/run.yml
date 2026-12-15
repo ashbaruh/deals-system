@@ -159,3 +159,6 @@ jobs:
           git add -A data public
           git diff --cached --quiet || git commit -q -m "Deals run $(date -u +%F_%H%M)"
           git push -q || (git fetch -q origin main && git rebase -X ours origin/main && git push -q)
+      # GitHub's own schedule for health.yml is unreliable, so the live site is also checked here (4 runs a day).
+      - name: Health check
+        run: python tools/healthcheck.py
