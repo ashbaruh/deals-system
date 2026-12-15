@@ -1,0 +1,40 @@
+name: girls-feed
+on:
+  workflow_dispatch:
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    strategy:
+      fail-fast: false
+      matrix:
+        feed: [14107, 14267, 14280, 14281, 14282, 14283, 14284, 14285, 15830]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - run: python -m tools.girls_feed fetch ${{ matrix.feed }}
+        env:
+          PYTHONUNBUFFERED: "1"
+          FEEDS_EN: ${{ secrets.FEEDS_EN }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: girls-${{ matrix.feed }}
+          path: cache/girls_*.json
+          retention-days: 1
+  build:
+    needs: fetch
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - uses: actions/download-artifact@v4
+        with: {pattern: "girls-*", path: cache, merge-multiple: true}
+      - run: python -m tools.girls_feed build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: choose-girls-feed
+          path: out/choose-girls-feed.html
+          retention-days: 3
