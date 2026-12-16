@@ -56,19 +56,56 @@
     ]
   },
   "admitad": {
-    "checked": "2026-12-15",
+    "checked": "2026-12-16",
     "by_lang": {
-      "he": [],
+      "he": [
+        {
+          "code": "SNIL06",
+          "title": "IL Snowfall Offers codes: Get US$6 off on orders over $50 with code SNIL06",
+          "off": 6.0,
+          "min": 50.0,
+          "until": "2026-12-18",
+          "cur": "$",
+          "link": "https://rzekl.com/g/g7rmg0hcz413a2dc498e16525dc3e8/?i=3"
+        },
+        {
+          "code": "SNIL10",
+          "title": "IL Snowfall Offers codes: Get US$10 off on orders over $83 with code SNIL10",
+          "off": 10.0,
+          "min": 83.0,
+          "until": "2026-12-18",
+          "cur": "$",
+          "link": "https://rzekl.com/g/xts0gxe1sc13a2dc498e16525dc3e8/?i=3"
+        },
+        {
+          "code": "SNIL22",
+          "title": "IL Snowfall Offers codes: Get US$22 off on orders over $209 with code SNIL22",
+          "off": 22.0,
+          "min": 209.0,
+          "until": "2026-12-18",
+          "cur": "$",
+          "link": "https://rzekl.com/g/rigc7g7kpx13a2dc498e16525dc3e8/?i=3"
+        },
+        {
+          "code": "SNIL12",
+          "title": "IL Snowfall Offers codes: Get US$12 off on orders over $109 with code SNIL12",
+          "off": 12.0,
+          "min": 109.0,
+          "until": "2026-12-18",
+          "cur": "$",
+          "link": "https://rzekl.com/g/ubeys32aoq13a2dc498e16525dc3e8/?i=3"
+        }
+      ],
       "es": [],
       "en": [
         {
-          "code": "0003NEWUSOFF",
-          "title": "US New User Code: Get $3 off on orders over $10 – 0003NEWUSOFF",
-          "off": 3.0,
-          "min": 10.0,
+          "code": "12NEWUSOFF",
+          "title": "US New User Code: Get $12 off on orders over $80 – 12NEWUSOFF",
+          "off": 12.0,
+          "min": 80.0,
           "until": "2026-12-31",
           "cur": "$",
-          "link": "https://rzekl.com/g/s5xp1aqlx913a2dc498e16525dc3e8/?i=3"
+          "link": "https://rzekl.com/g/bgea3k8z5f13a2dc498e16525dc3e8/?i=3"
         },
         {
           "code": "5NEWUSOFF",
@@ -80,13 +117,13 @@
           "link": "https://rzekl.com/g/skp4i7l4dy13a2dc498e16525dc3e8/?i=3"
         },
         {
-          "code": "12NEWUSOFF",
-          "title": "US New User Code: Get $12 off on orders over $80 – 12NEWUSOFF",
-          "off": 12.0,
-          "min": 80.0,
+          "code": "0003NEWUSOFF",
+          "title": "US New User Code: Get $3 off on orders over $10 – 0003NEWUSOFF",
+          "off": 3.0,
+          "min": 10.0,
           "until": "2026-12-31",
           "cur": "$",
-          "link": "https://rzekl.com/g/bgea3k8z5f13a2dc498e16525dc3e8/?i=3"
+          "link": "https://rzekl.com/g/s5xp1aqlx913a2dc498e16525dc3e8/?i=3"
         }
       ]
     }
