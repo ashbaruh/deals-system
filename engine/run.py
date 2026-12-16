@@ -177,6 +177,11 @@ def dead_pids(lang: str) -> set:
     return set(SETTINGS.get("dead_pids", {}).get(lang, []))
 
 
+def is_manual(a: dict) -> bool:
+    """Hand-added deals (settings "manual_checks"): never trimmed, expired or re-filtered. Only dead_pids removes them."""
+    return a["pid"].split(":")[-1] in SETTINGS.get("manual_checks", {})
+
+
 def update_archive(lang: str, new_deals, products, today: str):
     from webgen.build import slug  # local import keeps engine importable without site/
     path = DATA / f"deals_{lang}.json"
@@ -187,7 +192,7 @@ def update_archive(lang: str, new_deals, products, today: str):
             if _an(_P(pid=a["pid"], store=a.get("store", ""), title=a["title"], price_usd=a["price_usd"],
                       old_price_usd=None, url="", image="", category=a.get("category", "")), lang) == "christmas":
                 a["niche"] = "christmas"
-    archive = [a for a in archive if _still_valid(a, lang)]
+    archive = [a for a in archive if is_manual(a) or _still_valid(a, lang)]
     if products is not None:                # None = publishing a reviewed preview, no fresh prices
         current = {p.pid: p.price_usd for p in products}
         links = {p.pid: (p.url, p.commission) for p in products if p.url}
@@ -226,7 +231,7 @@ def update_archive(lang: str, new_deals, products, today: str):
                         d["commission"] = links[d["pid"]][1]
             elif full and d.get("store") in stores and d.setdefault("seen", today) < stale_cut:
                 gone, aged = True, aged + 1
-            if gone:
+            if gone and not is_manual(d):
                 d["expired"], d["ended"] = True, today
                 live[d["niche"]] -= 1
             elif now is not None and now != d["price_usd"]:       # show today's price and discount
@@ -262,7 +267,7 @@ def update_archive(lang: str, new_deals, products, today: str):
         for a in reversed(list(archive)):
             if len(archive) <= ARCHIVE_MAX:
                 break
-            if a.get("expired") or cnt[a["niche"]] > floor:
+            if a.get("expired") or (cnt[a["niche"]] > floor and not is_manual(a)):
                 archive.remove(a); cnt[a["niche"]] -= 1
                 dropped.append(a)
     retire(lang, dropped, archive)
