@@ -279,6 +279,15 @@ def _pick_price(x: dict, lang: str, cta: str) -> str:
     return out
 
 
+def audio_og_image() -> str:
+    """Link preview for niche/audio: a hand-checked amp/DAC photo, not whatever feed item happens to be first
+    (the Joom feed put a K-pop album cover there)."""
+    bad = set(SETTINGS.get("audiophile_blocked_ids", []))
+    ps = [x for x in SETTINGS.get("audiophile_picks", []) if x["id"] not in bad and x.get("img")]
+    main = [x for x in ps if any(b in x.get("name", "") for b in ("Fosi", "AIYIMA", "SMSL", "Topping"))]
+    return (main or ps)[0]["img"] if ps else ""
+
+
 def picks_rail(lang: str) -> str:
     """Ash's audiophile picks (Zidoo, Aiyima, Fosi, Hidizs, Shanling...): official-store items that are not in
     the Admitad feed, so we have no price history -> no price or % is shown, only a link to the live price."""
@@ -660,7 +669,7 @@ def build():
             b = f"""{hot_rail(hot_n, lang) if len(hot_n) >= 4 else ''}{picks_rail(lang) if key in ("brands", "audio") else ''}{talia_rail(lang) if key == "fashion" else ''}{fashion_picks_rail(lang) if key == "fashion" else ''}<div class="layout"><section><h1 style="font-size:1.3rem;margin:22px 0 4px">{ICONS.get(key, '')} {esc(n.get('h1') or n['title'])}</h1>
 {listing(items[:SETTINGS.get(f"list_max_{key}", 80)], lang)}</section>{sidebar(lang)}</div>"""
             (root / "niche" / f"{key}.html").write_text(
-                page(lang, f"/{lang}/niche/{key}.html", title, n.get('desc') or NICHE_DESC[lang].format(t=n['title']), b, active=key, og_image=next((d.get("image") for d in items if not d.get("expired") and d.get("image")), "")),
+                page(lang, f"/{lang}/niche/{key}.html", title, n.get('desc') or NICHE_DESC[lang].format(t=n['title']), b, active=key, og_image=(key == "audio" and audio_og_image()) or next((d.get("image") for d in items if not d.get("expired") and d.get("image")), "")),
                 encoding="utf-8")
             urls.append(f"/{lang}/niche/{key}.html")
 
