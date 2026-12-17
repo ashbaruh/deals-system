@@ -364,6 +364,10 @@ def _joom_niche(p: Product) -> str:
     return ""
 
 
+# Gaming stands/chargers that only mention a headset holder are not audio gear.
+_NOT_AUDIO_RE = _re.compile(r"wall mount|charging station|storage bracket", _re.I)
+
+
 def assign_niche(p: Product, lang: str) -> str:
     """A product belongs to a niche when its AliExpress category is one of the niche's
     categories (exact name) and, for niches with keywords, its title also matches one.
@@ -392,6 +396,8 @@ def assign_niche(p: Product, lang: str) -> str:
     if _EXCL_RE.search(p.title):
         return ""
     for key, cats, rx, _tb in _NICHE_RE[lang]:
+        if key == "audio" and _NOT_AUDIO_RE.search(p.title):
+            continue
         if (cats is None or p.category in cats) and (rx is None or rx.search(p.title)):
             return key
     return ""

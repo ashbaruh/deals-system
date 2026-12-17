@@ -726,6 +726,8 @@
   "revenue_full_usd": 2.0,
   "joom_feed_id": 24374,
   "joom_exclude_paths": [
+    "Álbumes de música",
+    "Mandos a distancia",
     "/Fundas",
     "Joyas",
     "Piezas de repuesto",
