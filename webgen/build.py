@@ -748,6 +748,16 @@ def build():
                 lang, gp, f"{G['title']} | dealim.net", G["meta"], guide_page(lang), active="talia", schema=schema,
                 og_image=SETTINGS["talia_picks"][0]["img"]), encoding="utf-8")
             urls.append(gp)
+        if lang in ("es", "en"):   # Chi-Fi anchor guide (Ash 18.12.2026)
+            from webgen import chifi_guide as CG
+            if CG.items(SETTINGS):
+                cp = f"/{lang}/guide/{CG.SLUG}.html"
+                (root / "guide").mkdir(exist_ok=True)
+                its = CG.items(SETTINGS)
+                (root / "guide" / f"{CG.SLUG}.html").write_text(page(
+                    lang, cp, f"{CG.T[lang]['title']} | dealim.net", CG.T[lang]["meta"], CG.body(lang, SETTINGS, money),
+                    active="audio", schema=CG.schema(lang, SETTINGS), og_image=its[0][2]["img"]), encoding="utf-8")
+                urls.append(cp)
         (root / "coupons.html").write_text(page(lang, f"/{lang}/coupons.html", f"{COUPONS.title(lang)} | dealim.net",
                                                 COUPONS.T[lang]["meta"], COUPONS.page_body(lang, live, card), active="coupons"), encoding="utf-8")
         urls.append(f"/{lang}/coupons.html")
