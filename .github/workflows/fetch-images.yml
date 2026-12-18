@@ -1,0 +1,32 @@
+name: Fetch promo images
+# Manual only (Ash approved 18.12.2026): downloads product images (AliExpress CDN is blocked in Claude's workspace) as an artifact.
+on:
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: "comma-separated audiophile_picks ids"
+        required: true
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir out
+          python3 - <<'PY'
+          import json, os, urllib.request
+          s = json.load(open("config/settings.json"))
+          m = {x["id"]: x["img"] for x in s.get("audiophile_picks", [])}
+          for i in os.environ["IDS"].split(","):
+              i = i.strip(); u = m.get(i)
+              if not u: print("missing", i); continue
+              r = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"})
+              open(f"out/{i}.img", "wb").write(urllib.request.urlopen(r, timeout=30).read()); print("ok", i)
+          PY
+        env:
+          IDS: ${{ inputs.ids }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: promo-images
+          path: out/
+          retention-days: 3
