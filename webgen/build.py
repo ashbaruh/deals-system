@@ -758,6 +758,12 @@ def build():
                     lang, cp, f"{CG.T[lang]['title']} | dealim.net", CG.T[lang]["meta"], CG.body(lang, SETTINGS, money),
                     active="audio", schema=CG.schema(lang, SETTINGS), og_image=its[0][2]["img"]), encoding="utf-8")
                 urls.append(cp)
+                # short address used in videos: /<lang>/guide -> the guide (Ash 18.12)
+                (root / "guide" / "index.html").write_text(
+                    f'<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex">'
+                    f'<link rel="canonical" href="https://dealim.net{cp}">'
+                    f'<meta http-equiv="refresh" content="0;url={cp}?ref=tt_guide">'
+                    f'<script>location.replace("{cp}?ref=tt_guide")</script><a href="{cp}">{cp}</a>', encoding="utf-8")
         (root / "coupons.html").write_text(page(lang, f"/{lang}/coupons.html", f"{COUPONS.title(lang)} | dealim.net",
                                                 COUPONS.T[lang]["meta"], COUPONS.page_body(lang, live, card), active="coupons"), encoding="utf-8")
         urls.append(f"/{lang}/coupons.html")
