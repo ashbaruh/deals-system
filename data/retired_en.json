@@ -1,5 +1,63 @@
 [
  {
+  "pid": "aliexpress:1005013603887661",
+  "store": "aliexpress",
+  "title": "Satin Appliques Mermaid Evening Dresses Luxurious Boat-neck Beading Sequins Prom Dress Strapless Leg Slit Christmas Party Gowns",
+  "price_usd": 112.08,
+  "old_price_usd": 234.13,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013603887661.html%253Fpdp_npi%253D6%252540dis%252521USD%252521233.50%252521112.08%252521%252521%2525211555.66%252521746.72%252521%2525402151fce817973771975527143e0d42%25252112000061597037919%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D1&i=5&f_id=50003",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/Sff29cda12dec4db58ba5dcd6f045f9cfY.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Special Occasion Dresses",
+  "niche": "christmas",
+  "ships_to": [],
+  "title_local": "Satin Appliques Mermaid Evening Prom Dress",
+  "commission": 0.061500000000000006,
+  "why": "Luxurious boat-neck beading sequins gown with leg slit",
+  "lang": "en",
+  "median_30d": 234.13,
+  "discount": 0.521,
+  "heat": 82.5,
+  "history": [
+   [
+    "2026-12-07",
+    114.95
+   ],
+   [
+    "2026-12-09",
+    114.88
+   ],
+   [
+    "2026-12-10",
+    114.72
+   ],
+   [
+    "2026-12-11",
+    114.88
+   ],
+   [
+    "2026-12-12",
+    114.72
+   ],
+   [
+    "2026-12-13",
+    114.72
+   ],
+   [
+    "2026-12-14",
+    81.95
+   ]
+  ],
+  "slug": "satin-appliques-mermaid-evening-dresses-luxurious-boat-neck--3603887661",
+  "day": "2026-12-14",
+  "seen": "2026-12-16",
+  "entry_price": 81.95,
+  "mod": "2026-12-16",
+  "expired": true,
+  "ended": "2026-12-18"
+ },
+ {
   "pid": "aliexpress:1005013503040289",
   "store": "aliexpress",
   "title": "Gold Metal Mini Christmas Trees for Home Decoration Tabletop Holiday Centerpiece Set of 2 pcs",
@@ -93186,36 +93244,6 @@
   ],
   "slug": "car-phone-holder-racing-seat-design-mount-stand-suction-cup--2510068241",
   "day": "2026-11-10",
-  "expired": true
- },
- {
-  "pid": "aliexpress:1005008341951216",
-  "store": "aliexpress",
-  "title": "ORICO 10GbE Ethernet Adapter Network Card Thunderbolt 4 to 10000Mbps USB C Heat Dissipation  for Mac Mini M4 NAS SAN iMac",
-  "price_usd": 94.24,
-  "old_price_usd": 266.65,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005008341951216.html%253Fpdp_npi%253D6%252540dis%252521USD%252521266.65%25252194.24%252521%252521%252521266.65%25252194.24%252521%2525402140da8b17942839701994201e104d%25252112000044661588338%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D1&i=5&f_id=50003",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S091a18cc9c144383b72b28d482483e53I.jpg",
-  "rating": null,
-  "orders": null,
-  "category": "Networking",
-  "niche": "brands",
-  "ships_to": [],
-  "title_local": "",
-  "commission": 0.09230000000000001,
-  "why": "",
-  "lang": "en",
-  "median_30d": 266.65,
-  "discount": 0.65,
-  "heat": 91.4,
-  "history": [
-   [
-    "2026-11-11",
-    94.24
-   ]
-  ],
-  "slug": "orico-10gbe-ethernet-adapter-network-card-thunderbolt-4-to-1-8341951216",
-  "day": "2026-11-11",
   "expired": true
  }
 ]
