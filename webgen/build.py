@@ -288,6 +288,18 @@ def audio_og_image() -> str:
     return (main or ps)[0]["img"] if ps else ""
 
 
+def chifi_banner(lang: str) -> str:
+    """Link from the audio category to the Chi-Fi anchor guide (es/en only, Ash 18.12)."""
+    if lang not in ("es", "en"):
+        return ""
+    from webgen import chifi_guide as CG
+    if not CG.items(SETTINGS):
+        return ""
+    t, c = CG.STRIP[lang]
+    return (f'<a href="/{lang}/guide/{CG.SLUG}.html?ref=niche_audio" style="display:block;margin:16px 0;padding:14px 18px;border-radius:14px;'
+            f'background:linear-gradient(90deg,#0d1b2a,#1b998b);color:#fff;font-weight:700;text-decoration:none">🎧 {esc(t)} → {esc(c)}</a>')
+
+
 def picks_rail(lang: str) -> str:
     """Ash's audiophile picks (Zidoo, Aiyima, Fosi, Hidizs, Shanling...): official-store items that are not in
     the Admitad feed, so we have no price history -> no price or % is shown, only a link to the live price."""
@@ -652,6 +664,12 @@ def build():
             strip += (f'<div class="event" style="background:linear-gradient(90deg,#ff7eb3,#a66cff)"><div class="wrap"><span>🖤 {esc(GUIDE[lang]["strip"])}</span>'
                       f'<a href="/{lang}/guide/{GUIDE_SLUG}.html">{esc(GUIDE[lang]["strip_cta"])}</a></div></div>')
 
+        if lang in ("es", "en"):   # Chi-Fi guide banner on the home page (Ash 18.12)
+            from webgen import chifi_guide as CG
+            if CG.items(SETTINGS):
+                strip += (f'<div class="event" style="background:linear-gradient(90deg,#0d1b2a,#1b998b)"><div class="wrap"><span>🎧 {esc(CG.STRIP[lang][0])}</span>'
+                          f'<a href="/{lang}/guide/{CG.SLUG}.html?ref=home">{esc(CG.STRIP[lang][1])}</a></div></div>')
+
         jm = [d for d in live if d.get("showcase")][:16]
         sn = " & ".join(sorted({store_name(d) for d in jm}))
         joom_rail = (f'<h2>🟣 {esc({"es": "Novedades en ", "en": "New on ", "he": "חדש ב-"}[lang] + sn)}</h2>'
@@ -666,7 +684,7 @@ def build():
             items = [d for d in ordered if d.get("niche") == key]
             title = f"{n.get('h1') or n['title'] + ' – ' + SEO_WORDS[lang][0]} | dealim.net"
             hot_n = [d for d in items if not d.get("expired")][:12]
-            b = f"""{hot_rail(hot_n, lang) if len(hot_n) >= 4 else ''}{picks_rail(lang) if key in ("brands", "audio") else ''}{talia_rail(lang) if key == "fashion" else ''}{fashion_picks_rail(lang) if key == "fashion" else ''}<div class="layout"><section><h1 style="font-size:1.3rem;margin:22px 0 4px">{ICONS.get(key, '')} {esc(n.get('h1') or n['title'])}</h1>
+            b = f"""{hot_rail(hot_n, lang) if len(hot_n) >= 4 else ''}{chifi_banner(lang) if key == "audio" else ''}{picks_rail(lang) if key in ("brands", "audio") else ''}{talia_rail(lang) if key == "fashion" else ''}{fashion_picks_rail(lang) if key == "fashion" else ''}<div class="layout"><section><h1 style="font-size:1.3rem;margin:22px 0 4px">{ICONS.get(key, '')} {esc(n.get('h1') or n['title'])}</h1>
 {listing(items[:SETTINGS.get(f"list_max_{key}", 80)], lang)}</section>{sidebar(lang)}</div>"""
             (root / "niche" / f"{key}.html").write_text(
                 page(lang, f"/{lang}/niche/{key}.html", title, n.get('desc') or NICHE_DESC[lang].format(t=n['title']), b, active=key, og_image=(key == "audio" and audio_og_image()) or next((d.get("image") for d in items if not d.get("expired") and d.get("image")), "")),

@@ -57,6 +57,9 @@ PICKS = [
      "AIYIMA A20 mono amp with PFFB: one per channel. For more control over demanding speakers."),
 ]
 
+STRIP = {"es": ("Guía: qué DAC o amplificador comprar en AliExpress según tu presupuesto", "Ver la guía"),
+         "en": ("Guide: which DAC or amplifier to buy on AliExpress for your budget", "Read the guide")}
+
 BANDS = {"es": ["Hasta 70 $", "70–150 $", "Más de 150 $"], "en": ["Under $70", "$70–150", "Over $150"]}
 
 T = {
