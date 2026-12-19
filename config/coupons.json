@@ -61,93 +61,10 @@
     ]
   },
   "admitad": {
-    "checked": "2026-12-18",
+    "checked": "2026-12-19",
     "by_lang": {
-      "he": [
-        {
-          "code": "SNIL06",
-          "title": "IL Snowfall Offers codes: Get US$6 off on orders over $50 with code SNIL06",
-          "off": 6.0,
-          "min": 50.0,
-          "until": "2026-12-18",
-          "cur": "$",
-          "link": "https://rzekl.com/g/g7rmg0hcz413a2dc498e16525dc3e8/?i=3"
-        },
-        {
-          "code": "SNIL10",
-          "title": "IL Snowfall Offers codes: Get US$10 off on orders over $83 with code SNIL10",
-          "off": 10.0,
-          "min": 83.0,
-          "until": "2026-12-18",
-          "cur": "$",
-          "link": "https://rzekl.com/g/xts0gxe1sc13a2dc498e16525dc3e8/?i=3"
-        },
-        {
-          "code": "SNIL12",
-          "title": "IL Snowfall Offers codes: Get US$12 off on orders over $109 with code SNIL12",
-          "off": 12.0,
-          "min": 109.0,
-          "until": "2026-12-18",
-          "cur": "$",
-          "link": "https://rzekl.com/g/ubeys32aoq13a2dc498e16525dc3e8/?i=3"
-        },
-        {
-          "code": "SNIL22",
-          "title": "IL Snowfall Offers codes: Get US$22 off on orders over $209 with code SNIL22",
-          "off": 22.0,
-          "min": 209.0,
-          "until": "2026-12-18",
-          "cur": "$",
-          "link": "https://rzekl.com/g/rigc7g7kpx13a2dc498e16525dc3e8/?i=3"
-        }
-      ],
-      "es": [
-        {
-          "code": "SNNES02",
-          "title": "ES Snowfall Offers codes: Get EUR €2 off on orders over €19 with code SNNES02",
-          "off": 2.0,
-          "min": 19.0,
-          "until": "2026-12-18",
-          "cur": "€",
-          "link": "https://rzekl.com/g/kf1rbc265c13a2dc498e16525dc3e8/?i=3"
-        },
-        {
-          "code": "SNNES07",
-          "title": "ES  Snowfall Offers codes: Get EUR €7 off on orders over €59 with code SNNES07",
-          "off": 7.0,
-          "min": 59.0,
-          "until": "2026-12-18",
-          "cur": "€",
-          "link": "https://rzekl.com/g/9yi2c2gbt513a2dc498e16525dc3e8/?i=3"
-        },
-        {
-          "code": "SNNES13",
-          "title": "ES  Snowfall Offers codes: Get EUR €13 off on orders over €109 with code SNNES13",
-          "off": 13.0,
-          "min": 109.0,
-          "until": "2026-12-18",
-          "cur": "€",
-          "link": "https://rzekl.com/g/9rdystoxfm13a2dc498e16525dc3e8/?i=3"
-        },
-        {
-          "code": "SNNES29",
-          "title": "ES  Snowfall Offers codes: Get EUR €29 off on orders over €239 with code SNNES29",
-          "off": 29.0,
-          "min": 239.0,
-          "until": "2026-12-18",
-          "cur": "€",
-          "link": "https://rzekl.com/g/vvilqmommg13a2dc498e16525dc3e8/?i=3"
-        },
-        {
-          "code": "SNNES39",
-          "title": "ES  Snowfall Offers codes: Get EUR €39 off on orders over €329 with code SNNES39",
-          "off": 39.0,
-          "min": 329.0,
-          "until": "2026-12-18",
-          "cur": "€",
-          "link": "https://rzekl.com/g/pa1criv1dt13a2dc498e16525dc3e8/?i=3"
-        }
-      ],
+      "he": [],
+      "es": [],
       "en": [
         {
           "code": "0003NEWUSOFF",
