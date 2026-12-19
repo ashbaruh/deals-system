@@ -1,5 +1,49 @@
 [
  {
+  "pid": "aliexpress:1005010250783969",
+  "store": "aliexpress",
+  "title": "4 Pcs Christmas Wreath Retractable Gel Pens Cartoon Wreath Elk Pens For Writing Note Journaling Drawing Annotating",
+  "price_usd": 1.99,
+  "old_price_usd": 6.22,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005010250783969.html%253Fpdp_npi%253D6%252540dis%252521USD%2525216.22%2525211.99%252521%252521%2525216.22%2525211.99%252521%2525402151fce817972111647602351e0e8e%25252112000051679541827%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/Sa75b90775d8642488d1d9df53c772afbP.png",
+  "rating": null,
+  "orders": null,
+  "category": "Pens, Pencils & Writing Supplies",
+  "niche": "dollar",
+  "ships_to": [],
+  "title_local": "מארז 4 עטי ג'ל לחיצים בדוגמת זר חג ואייל",
+  "commission": 0.0538,
+  "why": "עטי ג'ל נוחים לכתיבה, ציור, יומנים והערות",
+  "lang": "he",
+  "median_30d": 6.22,
+  "discount": 0.6801,
+  "heat": 75.3,
+  "history": [
+   [
+    "2026-12-12",
+    1.99
+   ],
+   [
+    "2026-12-13",
+    1.99
+   ],
+   [
+    "2026-12-14",
+    1.99
+   ],
+   [
+    "2026-12-15",
+    1.99
+   ]
+  ],
+  "slug": "4-pcs-christmas-wreath-retractable-gel-pens-cartoon-wreath-e-0250783969",
+  "day": "2026-12-15",
+  "seen": "2026-12-15",
+  "expired": true,
+  "ended": "2026-12-19"
+ },
+ {
   "pid": "aliexpress:1005013730523718",
   "store": "aliexpress",
   "title": "The Best 2321pcs Universe Defender Of The Model Education Building Block Moc Christmas Gifts Hot Toy Spot Balance",
@@ -93322,48 +93366,6 @@
    ]
   ],
   "slug": "fiio-kb1k-mini-keyboard-rgb-lighting-effects-aluminum-alloy--3410619712",
-  "day": "2026-11-16",
-  "expired": true
- },
- {
-  "pid": "aliexpress:1005013592370743",
-  "store": "aliexpress",
-  "title": "FiiO KB1K Mini Mechanical Keyboard Musical Knob Design Premium Keycap for PC Laptop Audio Control Accessories Durable Stable",
-  "price_usd": 20.24,
-  "old_price_usd": 50.59,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013592370743.html%253Fpdp_npi%253D6%252540dis%252521USD%25252150.59%25252120.24%252521%252521%252521335.48%252521134.19%252521%2525402140d36217947853290887852e0ea8%25252112000061582730892%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S1d50edba30bb4b4cb416770001d6ae03y.jpg",
-  "rating": null,
-  "orders": null,
-  "category": "Computer Peripherals",
-  "niche": "brands",
-  "ships_to": [],
-  "title_local": "מקדת מיני מכנית FiiO KB1K עם כפתור",
-  "commission": 0.023,
-  "why": "שליטה נוחה באודיו למחשב ולנייד",
-  "lang": "he",
-  "median_30d": 50.59,
-  "discount": 0.5999,
-  "heat": 72.0,
-  "history": [
-   [
-    "2026-11-12",
-    20.21
-   ],
-   [
-    "2026-11-13",
-    20.21
-   ],
-   [
-    "2026-11-14",
-    20.21
-   ],
-   [
-    "2026-11-16",
-    20.24
-   ]
-  ],
-  "slug": "fiio-kb1k-mini-mechanical-keyboard-musical-knob-design-premi-3592370743",
   "day": "2026-11-16",
   "expired": true
  }

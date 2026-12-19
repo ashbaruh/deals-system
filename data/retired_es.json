@@ -1,5 +1,61 @@
 [
  {
+  "pid": "aliexpress:1005013520319374",
+  "store": "aliexpress",
+  "title": "Goat Sheep Year Bracelet Chinese Style 2027 Fortune Bracelet Blessing Jewelry Accessories New Year Hand Rope",
+  "price_usd": 0.73,
+  "old_price_usd": 2.12,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013520319374.html%253Fpdp_npi%253D6%252540dis%252521USD%2525212.11%2525210.73%252521%252521%25252114.08%2525214.88%252521%252540214114e317975467958244477e0e10%25252112000061357915396%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D1&i=5&f_id=50003",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S8140980330794f7eaac1b2de7d8b24b8p.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Fashion Jewelry",
+  "niche": "dollar",
+  "ships_to": [],
+  "title_local": "Pulsera de la Suerte Año Chino",
+  "commission": 0.061500000000000006,
+  "why": "Accesorio dejoyeria de bendicion estilo chino para muñeca",
+  "lang": "es",
+  "median_30d": 2.12,
+  "discount": 0.6557,
+  "heat": 74.6,
+  "history": [
+   [
+    "2026-12-05",
+    0.73
+   ],
+   [
+    "2026-12-08",
+    0.73
+   ],
+   [
+    "2026-12-09",
+    0.73
+   ],
+   [
+    "2026-12-10",
+    0.73
+   ],
+   [
+    "2026-12-12",
+    0.73
+   ],
+   [
+    "2026-12-14",
+    0.73
+   ],
+   [
+    "2026-12-15",
+    0.73
+   ]
+  ],
+  "slug": "goat-sheep-year-bracelet-chinese-style-2027-fortune-bracelet-3520319374",
+  "day": "2026-12-15",
+  "seen": "2026-12-18",
+  "expired": true,
+  "ended": "2026-12-19"
+ },
+ {
   "pid": "aliexpress:1005013732379563",
   "store": "aliexpress",
   "title": "1079 PCS Modify Guitar Amplifier MOC Building Block Model Assembly Bricks Toy Education Home Collection Display Christmas Gift",
@@ -94436,60 +94492,6 @@
    ]
   ],
   "slug": "ajazz-akp01e-wired-desktop-diy-controller-mini-keyboard-dock-2055449216",
-  "day": "2026-11-18",
-  "expired": true
- },
- {
-  "pid": "aliexpress:1005012846657166",
-  "store": "aliexpress",
-  "title": "Ajazz AJ199 AI Intelligent Wireless Gaming Mouse Carbon Fiber AI Voice Interaction DPI24000 Tri Mode Intelligent Office Mouse",
-  "price_usd": 34.87,
-  "old_price_usd": 91.09,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005012846657166.html%253Fpdp_npi%253D6%252540dis%252521USD%25252191.09%25252134.87%252521%252521%252521604.07%252521231.24%252521%25254021013cc017947854416496127e0e15%25252112000059500461860%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S2009734f188d4e35af2316440fa135f4e.png",
-  "rating": null,
-  "orders": null,
-  "category": "Computer Peripherals",
-  "niche": "brands",
-  "ships_to": [],
-  "title_local": "Ajazz AJ199 AI Ratón Gaming Inalámbrico 24000 DPI",
-  "commission": 0.023,
-  "why": "Interactúa por voz con IA y tres modos de conexión.",
-  "lang": "es",
-  "median_30d": 91.09,
-  "discount": 0.6172,
-  "heat": 72.3,
-  "history": [
-   [
-    "2026-11-11",
-    40.03
-   ],
-   [
-    "2026-11-12",
-    40.03
-   ],
-   [
-    "2026-11-14",
-    34.87
-   ],
-   [
-    "2026-11-15",
-    34.87
-   ],
-   [
-    "2026-11-16",
-    34.87
-   ],
-   [
-    "2026-11-17",
-    34.87
-   ],
-   [
-    "2026-11-18",
-    34.87
-   ]
-  ],
-  "slug": "ajazz-aj199-ai-intelligent-wireless-gaming-mouse-carbon-fibe-2846657166",
   "day": "2026-11-18",
   "expired": true
  }
