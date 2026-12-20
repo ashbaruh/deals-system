@@ -1,4 +1,6 @@
 {
+  "bluesky_per_run": 0,
+  "pinterest_feed_off": true,
   "_tg_invites_note": "Measurement links (who joins from the site / coupons page). Delete tg_invites to go back to the public channel links.",
   "tg_invites": {
     "he": {

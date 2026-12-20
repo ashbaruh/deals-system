@@ -67,6 +67,9 @@ def main(target: str, source: str = "") -> None:
                 print("telegram", lang, e)
     try:
         from engine import bluesky
+        from engine.core import SETTINGS
+        if SETTINGS.get("bluesky_per_run", 2) == 0:
+            raise RuntimeError("bluesky off")
         link = YT if target == "youtube" else "https://www.twitch.tv/dealim1"
         t = texts[target]["en"].format(yt=YT).split("\n")[0] + " #AliExpress #deals" + (" #gaming" if target == "twitch" else "")
         print("bluesky", bluesky.post(t, link, "LIVE: real AliExpress price drops", "Every deal from the stream: dealim.net", None))

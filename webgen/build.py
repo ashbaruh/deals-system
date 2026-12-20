@@ -828,6 +828,8 @@ var l=['he','es','en'].indexOf(s)>-1?s:(['he','es'].indexOf(b)>-1?b:'en');locati
         s = c["strings"]
         live = sorted((d for d in archives[lang] if not d.get("expired") and d.get("image")),
                       key=lambda d: (d.get("day", ""), d["heat"]), reverse=True)[:10]   # few pins/day: bulk volume looked like spam to Pinterest
+        if SETTINGS.get("pinterest_feed_off"):   # Ash 20.12.2026: Pinterest stopped (0 outbound clicks)
+            live = []
         items, pin_meta = [], []
         for d in live:
             t = " ".join((d.get("title_local") or d["title"]).split())[:90]
