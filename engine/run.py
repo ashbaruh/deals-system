@@ -14,7 +14,7 @@ import os
 import sys
 import traceback
 
-from .core import DATA, LANGS, ROOT, SETTINGS, History, select_deals, stream_products, today_iso
+from .core import site_floor, DATA, LANGS, ROOT, SETTINGS, History, select_deals, stream_products, today_iso
 from .telegram import notify_owner, post_deal
 from .translate import localize
 from . import bot
@@ -196,7 +196,7 @@ def update_archive(lang: str, new_deals, products, today: str):
     if products is not None:                # None = publishing a reviewed preview, no fresh prices
         current = {p.pid: p.price_usd for p in products}
         links = {p.pid: (p.url, p.commission) for p in products if p.url}
-        floor = SETTINGS.get("site_per_niche", 12)
+        floor = site_floor()
         cutoff = (date.fromisoformat(today) - timedelta(days=3)).isoformat()
         live = {}
         for d in archive:
@@ -259,7 +259,7 @@ def update_archive(lang: str, new_deals, products, today: str):
         archive.insert(0, d)
     dropped = []
     if len(archive) > ARCHIVE_MAX:          # trim expired first, then the oldest of crowded niches
-        floor = SETTINGS.get("site_per_niche", 12)
+        floor = site_floor()
         archive = [a for a in archive if not a.get("expired")] + [a for a in archive if a.get("expired")]
         cnt = {}
         for a in archive:

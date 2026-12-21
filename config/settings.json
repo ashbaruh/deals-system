@@ -524,6 +524,7 @@
   "dollar_per_run": 3,
   "per_niche_per_day": 4,
   "site_per_niche": 12,
+  "site_per_niche_from": ["2027-01-03", 30],
   "expire_absent_days": 36500,
   "dead_pids": {
     "es": [

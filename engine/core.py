@@ -26,6 +26,14 @@ def load_json(path: Path) -> dict:
 
 
 SETTINGS = load_json(CONFIG / "settings.json")
+
+
+def site_floor() -> int:
+    """Live deals per category. "site_per_niche_from" = [date, n]: from that date the target is n (3.1.2027: the space
+    Christmas items free up after the holiday goes to the regular categories)."""
+    start, n = SETTINGS.get("site_per_niche_from", ["9999", 0])
+    return n if date.today().isoformat() >= start else SETTINGS.get("site_per_niche", 12)
+
 import os as _os
 if _os.environ.get("SEED") == "1":
     # One-time manual fill: allow the shop's old price as reference (strict heat
@@ -699,7 +707,7 @@ def select_deals(products: list[Product], lang: str, hist: History, today: str,
             seen.add(key)
             site.append(d)
             continue
-        if d.product.pid in chosen or key in seen or on_site.get(n, 0) >= SETTINGS.get(f"site_per_niche_{n}", SETTINGS.get("site_per_niche", 12)):
+        if d.product.pid in chosen or key in seen or on_site.get(n, 0) >= SETTINGS.get(f"site_per_niche_{n}", site_floor()):
             continue
         seen.add(key)
         on_site[n] = on_site.get(n, 0) + 1
