@@ -256,7 +256,7 @@ def body(lang: str, settings: dict, money) -> str:
                 continue
             bl = BANDS[lang][band]
             if lang == "es":   # bands are USD; es shows prices in euros, so the band labels follow (approx.)
-                bl = ["Hasta ~{a} €", "~{a}–{b} €", "Más de ~{b} €"][band].format(a=round(70 * (LANGS.get("es", {}).get("currency_rate_from_usd") or 0.92)), b=round(150 * (LANGS.get("es", {}).get("currency_rate_from_usd") or 0.92)))
+                bl = ["Hasta ~{a} €", "~{a}–{b} €", "Más de ~{b} €"][band].format(a=round(70 * (__import__("engine.core", fromlist=["LANGS"]).LANGS["es"]["currency_rate_from_usd"])), b=round(150 * (__import__("engine.core", fromlist=["LANGS"]).LANGS["es"]["currency_rate_from_usd"])))
             out += f'<h3>{esc(bl)}</h3>'
             for x, es, en in rows:
                 url = base + "?ulp=" + urllib.parse.quote("https://www.aliexpress.com/item/" + x["id"] + ".html", safe="") \
