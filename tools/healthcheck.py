@@ -3,6 +3,7 @@ import re
 import subprocess
 import sys
 import time
+import urllib.error
 import urllib.request
 
 sys.path.insert(0, ".")
@@ -35,6 +36,16 @@ for lang in ("he", "es", "en"):
     shown = set(re.findall(r'class="cpc">([A-Z0-9]+)', get(f"/{lang}/coupons")))
     if shown & expired:
         problems.append(f"/{lang}/coupons: expired codes shown {sorted(shown & expired)}")
+if "?ref=tt" not in get("/es/tt"):
+    problems.append("/es/tt: short link used in videos is missing (visits lose their source)")
+try:
+    with urllib.request.urlopen(urllib.request.Request(BASE + "/no-such-page-check", headers={"User-Agent": "Mozilla/5.0 (dealim-healthcheck)"}), timeout=40) as r:
+        problems.append(f"missing pages answer {r.status} instead of 404")
+except urllib.error.HTTPError as e:
+    if e.code != 404:
+        problems.append(f"missing pages answer {e.code} instead of 404")
+except Exception as e:  # noqa: BLE001
+    problems.append(f"404 check: {e}")
 urls = get("/sitemap.xml").count("<loc>")
 if urls < 500:
     problems.append(f"sitemap has only {urls} urls")
