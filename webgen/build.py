@@ -118,7 +118,6 @@ footer a{text-decoration:underline}
 SOURCES = ["tt", "yt", "ig", "pin", "tg", "fb", "wa", "rd", "qa"]   # tiktok youtube instagram pinterest telegram facebook whatsapp reddit
 # Visit source for Admitad subid1. External ?ref= wins; without it a known search/AI/social referrer is used.
 # Internal banners use ?slot= so they never overwrite where the visitor came from. A source expires after 7 days.
-from webgen.bot_page import P as BOTP  # noqa: E402
 REF_JS = """<script>(function(){var K="src2",now=Date.now(),ref=null;
 try{ref=new URLSearchParams(location.search).get("ref")}catch(e){}
 if(!ref){try{var h=document.referrer?new URL(document.referrer).hostname:"";
@@ -231,7 +230,7 @@ def page(lang: str, path: str, title: str, desc: str, body: str, alt_paths: dict
 <div class="tgfab" id="tgfab" hidden><a href="{tg}" class="tgfab-go">✈ <span>{esc(u['join_box'])}</span> <b>{esc(s['join_channel'])}</b></a><button type="button" aria-label="close" onclick="this.parentNode.hidden=true;try{{localStorage.setItem('tgfab','x')}}catch(e){{}}">×</button></div>
 <script>(function(){{var f=document.getElementById("tgfab");var x=null;try{{x=localStorage.getItem("tgfab")}}catch(e){{}}if(x)return;var shown=false;function on(){{if(!shown&&scrollY>500){{f.hidden=false;shown=true}}}}addEventListener("scroll",on,{{passive:true}});setTimeout(function(){{if(!shown){{f.hidden=false;shown=true}}}},12000)}})()</script>
 <footer><div class="wrap foot"><p><b>{esc(s.get('not_store', ''))}</b></p><p>{esc(s['disclosure'])}</p>
-<p><a href="/{lang}/about.html">{esc(s.get('about_title', 'About'))}</a> &nbsp; <a href="/{lang}/how.html">{esc(s['how_title'])}</a> &nbsp; <a href="{tg}">{esc(s['join_channel'])}</a> &nbsp; <a href="{bot}">🔔 {esc(s.get('alert_cta', 'Alerts'))}</a>{f' &nbsp; <a href="/{lang}/bot.html">🤖 {esc(BOTP[lang]["nav"])}</a>' if lang in BOTP else ''}</p></div></footer>
+<p><a href="/{lang}/about.html">{esc(s.get('about_title', 'About'))}</a> &nbsp; <a href="/{lang}/how.html">{esc(s['how_title'])}</a> &nbsp; <a href="{tg}">{esc(s['join_channel'])}</a> &nbsp; <a href="{bot}">🔔 {esc(s.get('alert_cta', 'Alerts'))}</a></p></div></footer>
 {JS}{REF_JS}<script>try{{localStorage.setItem("lang","{lang}")}}catch(e){{}}</script></body></html>""")
 
 
@@ -826,12 +825,6 @@ def build():
         urls.append(f"/{lang}/how.html")
         about = (f'<section class="hero"><h1>{esc(s["about_title"])}</h1><p>{esc(s["about_1"])}</p><p><b>{esc(s["about_2"])}</b></p>'
                  f'<p>{esc(s["disclosure"])}</p><p><a href="{c["channel_url"]}">{esc(s["about_contact"])}</a></p></section>')
-        from webgen import bot_page as BP
-        if lang in BP.P:                       # free deals bot for other people's communities (Ash 21.12.2026)
-            (root / "bot.html").write_text(page(lang, f"/{lang}/bot.html", f"{BP.P[lang]['title']} | dealim.net", BP.P[lang]["meta"],
-                                                BP.body(lang, c["niches"], ICONS, live, money), schema=BP.schema(lang),
-                                                alt_paths={l: f"/{l}/bot.html" if l in BP.P else f"/{l}/" for l in LANGS}), encoding="utf-8")
-            urls.append(f"/{lang}/bot.html")
         (root / "about.html").write_text(page(lang, f"/{lang}/about.html", s["about_title"], s["about_1"][:150], about),
                                          encoding="utf-8")
         urls.append(f"/{lang}/about.html")
@@ -901,7 +894,6 @@ var l=['he','es','en'].indexOf(s)>-1?s:(['he','es'].indexOf(b)>-1?b:'en');locati
         f"- [Spanish deals]({BASE}/es/): ofertas de AliExpress\n"
         f"- [English deals]({BASE}/en/): AliExpress deals\n"
         f"- [Audio picks (Hebrew)]({BASE}/he/niche/audio.html): DACs, amplifiers and players from official brand stores\n"
-        f"- [Free deals bot for Telegram groups]({BASE}/en/bot), [ES]({BASE}/es/bot)\n"
         f"- [How discounts are calculated]({BASE}/he/how.html)\n"
         f"- [Feeds]({BASE}/he/feed.xml), [ES]({BASE}/es/feed.xml), [EN]({BASE}/en/feed.xml)\n", encoding="utf-8")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n", encoding="utf-8")

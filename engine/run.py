@@ -376,10 +376,7 @@ def main() -> int:
         hist.db.commit()
         for l in LANGS:
             (DATA / f"deals_{l}.json").write_text("[]", encoding="utf-8")
-    try:
-        print("alert subscriptions moved to the private store:", bot.migrate_private(hist))
-    except Exception as e:  # noqa: BLE001
-        print(f"[bot] private store: {type(e).__name__}")
+    print("bot commands handled:", bot.process_commands(hist))
     bot.ensure_welcome(hist)
 
     bot.maintenance(hist)

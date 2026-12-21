@@ -47,7 +47,6 @@ on:
 
 permissions:
   contents: write
-  actions: write   # starts bot.yml: GitHub's own 15-minute schedule can lag
 
 concurrency:
   group: deals-run
@@ -131,8 +130,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           SITE_BASE_URL: ${{ vars.SITE_BASE_URL }}
           CLICK_BASE_URL: ${{ vars.CLICK_BASE_URL }}
-          GITHUB_TOKEN: ${{ github.token }}
-        run: pip install -q cryptography; python -m engine.run
+        run: python -m engine.run
       - name: Pinterest images
         continue-on-error: true   # on failure the feeds keep the original product photos
         run: pip install -q pillow python-bidi && python -m webgen.pins
@@ -161,12 +159,6 @@ jobs:
           git add -A data public
           git diff --cached --quiet || git commit -q -m "Deals run $(date -u +%F_%H%M)"
           git push -q || (git fetch -q origin main && git rebase -X ours origin/main && git push -q)
-      - name: Start community bot
-        if: always()
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh workflow run bot.yml --ref main -R "$GITHUB_REPOSITORY"
       # GitHub's own schedule for health.yml is unreliable, so the live site is also checked here (4 runs a day).
       - name: Health check
         run: python tools/healthcheck.py

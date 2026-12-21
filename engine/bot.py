@@ -117,50 +117,57 @@ def _send(chat, text, **extra):
 
 
 # ---------------------------------------------------------------- alerts ----
-# Commands (/alert, /stop, /deals ...) are read by engine/groups.py (workflow bot.yml, every ~15 minutes).
-def migrate_private(hist: History) -> int:
-    """Move alert subscribers out of history.sqlite (its Actions cache is public) into the encrypted store. Once."""
-    from . import private_store as store
-    if not store.ready():
+def process_commands(hist: History) -> int:
+    """Read pending private messages and answer /start /alert /alerts /stop."""
+    if not _token():
         return 0
     _setup(hist)
-    rows = [list(r) for r in hist.db.execute("SELECT chat, lang, kw FROM alerts").fetchall()]
-    if rows or not _get(hist, "private_moved"):
-        st, sha = store.load()
-        have = {(a[0], a[2]) for a in st["alerts"]}
-        st["alerts"] += [r for r in rows if (r[0], r[2]) not in have]
-        store.save(st, sha)
-        hist.db.execute("DELETE FROM alerts")
-        hist.db.commit()
-        hist.db.execute("PRAGMA secure_delete=ON")
-        hist.db.execute("VACUUM")
-        _set(hist, "private_moved", 1)
-    return len(rows)
-
-
-_subs = None
-
-
-def _subscribers() -> list:
-    global _subs
-    if _subs is None:
-        from . import private_store as store
-        try:
-            _subs = store.load()[0]["alerts"] if store.ready() else []
-        except Exception as e:                          # alerts must never break a deals run
-            print(f"[bot] alerts store unavailable: {type(e).__name__}")
-            _subs = []
-    return _subs
+    offset = int(_get(hist, "update_offset") or 0)
+    res = _call(_token(), "getUpdates", {"offset": offset, "timeout": 0,
+                                        "allowed_updates": json.dumps(["message"])})
+    handled = 0
+    for upd in res.get("result", []):
+        offset = max(offset, upd["update_id"] + 1)
+        msg = upd.get("message") or {}
+        chat = msg.get("chat", {})
+        if chat.get("type") != "private":
+            continue
+        cid, txt = str(chat["id"]), (msg.get("text") or "").strip()
+        lang = _lang_of(msg.get("from", {}))
+        t, c = TEXT[lang], LANGS[lang]
+        cmd, _, arg = txt.partition(" ")
+        cmd = cmd.split("@")[0].lower()
+        if cmd == "/alert" and arg.strip():
+            kw = arg.strip().lower()[:40]
+            n = hist.db.execute("SELECT COUNT(*) FROM alerts WHERE chat=?", (cid,)).fetchone()[0]
+            if n >= MAX_ALERTS_PER_USER:
+                _send(cid, t["limit"])
+            else:
+                hist.db.execute("INSERT OR IGNORE INTO alerts VALUES(?,?,?)", (cid, lang, kw))
+                hist.db.commit()
+                _send(cid, t["added"].format(kw=kw))
+        elif cmd == "/alerts":
+            kws = [r[0] for r in hist.db.execute("SELECT kw FROM alerts WHERE chat=?", (cid,))]
+            _send(cid, t["list"].format(kws=", ".join(kws)) if kws else t["none"])
+        elif cmd == "/stop":
+            hist.db.execute("DELETE FROM alerts WHERE chat=?", (cid,))
+            hist.db.commit()
+            _send(cid, t["stopped"])
+        else:
+            _send(cid, t["start"].format(title=c["site_title"], channel=c["channel_url"]))
+        handled += 1
+    _set(hist, "update_offset", offset)
+    return handled
 
 
 def send_alerts(hist: History, lang: str, deals: list, links: dict) -> int:
     """links: pid -> click url. Matches keywords against English and local titles."""
     if not _token() or not deals:
         return 0
+    _setup(hist)
+    subs = hist.db.execute("SELECT chat, kw FROM alerts WHERE lang=?", (lang,)).fetchall()
     sent, per_chat = 0, {}
-    for chat, l, kw in _subscribers():
-        if l != lang:
-            continue
+    for chat, kw in subs:
         for d in deals:
             hay = f"{d.product.title} {d.product.title_local}".lower()
             if kw in hay and per_chat.get(chat, 0) < MAX_ALERT_MSGS_PER_RUN:
@@ -215,7 +222,7 @@ def weekly(hist: History, today: str):
         members = "?"
         if _token() and _channel(lang):
             members = _call(_token(), "getChatMemberCount", {"chat_id": _channel(lang)}).get("result", "?")
-        alerts = len({a[0] for a in _subscribers() if a[1] == lang})
+        alerts = hist.db.execute("SELECT COUNT(DISTINCT chat) FROM alerts WHERE lang=?", (lang,)).fetchone()[0]
         report.append(f"{lang}: {members} subscribers · {len(week)} deals this week · {alerts} alert users")
     notify_owner("\n".join(report))
     _set(hist, "weekly_done", today)
