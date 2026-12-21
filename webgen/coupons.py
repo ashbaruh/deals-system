@@ -95,7 +95,58 @@ def picks(live: list, minimum: float, n: int = 4) -> list:
     return ok[:n]
 
 
-def page_body(lang: str, live: list, card_fn) -> str:
+CALC = {
+    "he": dict(h="🧮 איזה קופון מתאים לסל שלי?", p="מזינים את סכום המוצרים בסל ({c}) ורואים איזה קוד חוסך הכי הרבה, ואם כדאי להוסיף מוצר כדי לעבור לקוד הבא.",
+               l="סכום הסל ({c})", best="הקוד הטוב ביותר עכשיו: {code}. במקום {b} משלמים {n}.", nob="הסל עוד לא מגיע לסכום המינימלי של אף קוד.",
+               nxt="חסרים {g} לקוד {code}. אם מוסיפים מוצר בדיוק בסכום הזה, הסך הכול יהיה {n}.", up="זול יותר מהסל הנוכחי ב-{d}.", dn="יקר ב-{d} מהסל הנוכחי, אבל מקבלים עוד מוצר.", eq="אותו מחיר כמו עכשיו, עם עוד מוצר.",
+               add="מוצרים מהאתר שסוגרים את הפער:", top="זה כבר הקוד הגבוה ביותר.", note="החישוב לפי סכום המוצרים בלי משלוח. הקודים חלים רק על פריטים שמשתתפים במבצע; לבדוק בקופה לפני תשלום. קישורי המוצרים הם קישורי שותפים."),
+    "es": dict(h="🧮 ¿Qué cupón conviene a mi cesta?", p="Escribe el importe de los productos de tu cesta ({c}) y verás qué código ahorra más y si compensa añadir algo para llegar al siguiente.",
+               l="Importe de la cesta ({c})", best="Mejor código ahora: {code}. En vez de {b} pagas {n}.", nob="La cesta aún no llega al mínimo de ningún código.",
+               nxt="Te faltan {g} para {code}. Si añades un producto por ese importe exacto, el total será {n}.", up="Es {d} más barato que tu cesta actual.", dn="Es {d} más que ahora, pero te llevas otro producto.", eq="Pagas lo mismo que ahora, con un producto más.",
+               add="Productos de la web que cubren la diferencia:", top="Ya tienes el código más alto.", note="Cálculo sobre los productos, sin envío. Los códigos solo valen para artículos participantes; compruébalo al pagar. Los enlaces de productos son de afiliado."),
+}
+
+
+def calculator(lang: str, live: list, codes: list, click) -> str:
+    """Cart calculator: best code now, gap to the next one, site products that close the gap. Works on min spend (>=)."""
+    if lang not in CALC or not codes or not click:
+        return ""
+    from engine.core import LANGS
+    rate, t = LANGS[lang]["currency_rate_from_usd"], CALC[lang]
+    cur = codes[0].get("cur") or "$"
+    k = 1.0 if cur == "$" else rate      # page prices of suggested items, in the codes' currency
+    rows = [dict(c=x["code"], o=x["off"], m=x["min"], u=x.get("until", "")) for x in sorted(codes, key=lambda x: x["min"])]
+    items = [dict(t=(d.get("title_local") or d["title"])[:60], p=round(d["price_usd"] * k, 2), i=d["image"], h=click(d, "calc"))
+             for d in sorted(live, key=lambda d: -d["heat"]) if d.get("store") == "aliexpress" and d.get("price_usd") and d["price_usd"] * k <= 60]
+    # keep a spread over prices, not only the hottest ones
+    keep, seen = [], {}
+    for x in items:
+        b = int(x["p"] // 3)
+        if seen.get(b, 0) < 4:
+            seen[b] = seen.get(b, 0) + 1
+            keep.append(x)
+    data = json.dumps(dict(k=rows, i=keep, s=cur, t=t), ensure_ascii=False).replace("</", "<\\/")
+    return (f'<section class="box" id="calc" style="padding:16px 18px"><h2 style="margin-top:0">{esc(t["h"])}</h2><p>{esc(t["p"].format(c=cur))}</p>'
+            f'<label for="cs"><b>{esc(t["l"].format(c=cur))}</b></label><br><input id="cs" inputmode="decimal" type="number" min="0" step="0.01" '
+            f'style="font-size:1.2rem;padding:10px;width:10em;max-width:100%;margin:6px 0;border:1px solid var(--line);border-radius:10px">'
+            f'<div id="co" aria-live="polite"></div><p class="note">{esc(t["note"])}</p></section>'
+            '<script id="cd" type="application/json">' + data + '</script>'
+            """<script>(function(){var D=JSON.parse(document.getElementById('cd').textContent),T=D.t,o=document.getElementById('co'),n=document.getElementById('cs');
+var td=new Date(Date.now()+72e5).toISOString().slice(0,10),K=D.k.filter(function(x){return !x.u||x.u>=td});
+function m(v){return D.s+v.toFixed(2)}function f(s,d){return s.replace(/\\{(\\w+)\\}/g,function(_,k){return d[k]})}
+function el(t,x){var e=document.createElement(t);e.textContent=x;return e}
+function best(v){var b=null;K.forEach(function(x){if(v>=x.m&&(!b||x.o>b.o))b=x});return b}
+n.addEventListener('input',function(){o.textContent='';var v=parseFloat(n.value);if(!(v>0)||!K.length)return;
+var b=best(v),pay=v-(b?b.o:0);o.appendChild(el('p',b?f(T.best,{code:b.c,b:m(v),n:m(pay)}):T.nob));
+var x=K.filter(function(y){return y.m>v&&y.o>(b?b.o:0)})[0];if(!x){if(b)o.appendChild(el('p',T.top));return}
+var g=x.m-v,np=x.m-x.o,d=np-pay;o.appendChild(el('p',f(T.nxt,{g:m(g),code:x.c,n:m(np)})+' '+(Math.abs(d)<.005?T.eq:f(d<0?T.up:T.dn,{d:m(Math.abs(d))}))));
+var p=D.i.filter(function(y){return y.p>=g}).sort(function(a,c){return a.p-c.p}).slice(0,4);if(!p.length)return;
+o.appendChild(el('b',T.add));var r=document.createElement('div');r.style.cssText='display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));margin-top:8px';
+p.forEach(function(y){var a=document.createElement('a');a.href=y.h;a.rel='sponsored nofollow';a.target='_blank';var i=new Image();i.src=y.i;i.alt='';i.referrerPolicy='no-referrer';i.style.cssText='width:100%;border-radius:10px';
+a.appendChild(i);a.appendChild(el('div',y.t));a.appendChild(el('b',m(y.p)));r.appendChild(a)});o.appendChild(r)})})()</script>""")
+
+
+def page_body(lang: str, live: list, card_fn, click=None) -> str:
     t, c = T[lang], cfg()
     today = local_today()
     pub, nu = _active(c["public"], today, lang), _active(c["new_user"], today, lang)
@@ -109,6 +160,9 @@ def page_body(lang: str, live: list, card_fn) -> str:
     out = [f'<section class="hero"><h1>🎟️ {esc(title(lang))}</h1><p>{esc(lead.format(d=_fmt_date(c["checked"])))}</p></section>']
     if not pub and not nu and not admitad_codes(lang, c, today):
         out.append(f'<div class="box"><p>{esc(t["none_all"])}</p></div>')
+    allc = [dict(x, cur="$", until=c["public"]["valid_until"]) for x in pub] + [
+        x for x in admitad_codes(lang, c, today) if x.get("off") and x.get("min") and x.get("cur") == {"he": "$", "es": "€"}.get(lang)]
+    out.append(calculator(lang, live, allc, click))
     if pub:
         out.append(f'<h2>{esc(t["pub"])}</h2><p>{esc(t["pub_s"].format(u=c["public"]["until_label"]))}</p><div class="cpgrid">')
         for x in pub:

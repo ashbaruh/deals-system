@@ -202,6 +202,39 @@ def items(settings: dict) -> list:
     return [(sec, band, ok[pid], es, en) for sec, band, pid, es, en in PICKS if pid in ok]
 
 
+# Connection chooser (from the GPT plan, 21.12.2026): what is missing between the source and the speakers/headphones.
+# (from es, from en, to es, to en, answer es, answer en, example pick ids)
+ROUTES = [
+    ("PC o móvil por USB", "PC or phone over USB", "Altavoces pasivos", "Passive speakers",
+     "DAC USB + amplificador estéreo", "USB DAC + stereo amplifier", ["1005005438434497", "1005005605031795"]),
+    ("PC o móvil por USB", "PC or phone over USB", "Altavoces activos o amplificador con RCA", "Powered speakers or an amp with RCA in",
+     "Solo un DAC USB", "Just a USB DAC", ["1005005438434497"]),
+    ("PC o móvil por USB", "PC or phone over USB", "Auriculares por cable", "Wired headphones",
+     "Un DAC con salida de auriculares", "One DAC with a headphone output", ["1005004727685206"]),
+    ("Salida analógica (RCA o 3,5 mm)", "Analog output (RCA or 3.5 mm)", "Altavoces pasivos", "Passive speakers",
+     "Solo un amplificador; no hace falta DAC", "Just an amplifier; no DAC needed", ["1005006082895467"]),
+    ("Salida analógica (RCA o 3,5 mm)", "Analog output (RCA or 3.5 mm)", "Altavoces activos o amplificador con RCA", "Powered speakers or an amp with RCA in",
+     "Solo un cable; no compres nada más", "Just a cable; buy nothing else", []),
+]
+RT = {"es": ("🔌 ¿Qué te falta para conectar tu equipo?", ["Sale de", "Va a", "Necesitas", "Ejemplo"], "Comprueba los conectores de tu equipo antes de comprar."),
+      "en": ("🔌 What do you need to connect your gear?", ["From", "To", "You need", "Example"], "Check the connectors on your own gear before buying.")}
+
+
+def routes(lang: str, settings: dict, money) -> str:
+    esc, k, ok = html.escape, 0 if lang == "es" else 1, _ok(settings)
+    base = settings.get("affiliate_base", "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/")
+    h, cols, note = RT[lang]
+    cell = 'style="padding:7px 4px;border-bottom:1px solid #dfe7e5;text-align:start;vertical-align:top"'
+    trs = ""
+    for r in ROUTES:
+        ex = "<br>".join(
+            f'<a rel="sponsored nofollow" target="_blank" style="text-decoration:underline" href="{esc(base + "?ulp=" + urllib.parse.quote("https://www.aliexpress.com/item/" + i + ".html", safe="") + f"&subid={lang}_guide_route")}">'
+            f'{esc(ok[i]["name"])}</a>{" " + money(ok[i]["price_usd"], lang) if ok[i].get("price_usd") else ""}' for i in r[6] if i in ok)
+        trs += "<tr>" + "".join(f"<td {cell}>{v}</td>" for v in (esc(r[k]), esc(r[2 + k]), f"<b>{esc(r[4 + k])}</b>", ex or "–")) + "</tr>"
+    return (f'<h2 id="connect">{esc(h)}</h2><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:.9rem">'
+            f'<thead><tr>{"".join(f"<th {cell}>{esc(c)}</th>" for c in cols)}</tr></thead><tbody>{trs}</tbody></table></div><p class="note">{esc(note)}</p>')
+
+
 def body(lang: str, settings: dict, money) -> str:
     esc = html.escape
     L = T[lang]
@@ -214,7 +247,7 @@ def body(lang: str, settings: dict, money) -> str:
            f'<section style="margin:16px 0;padding:14px 18px;border-radius:14px;background:#eef8f6"><h2 style="margin-top:0">{esc(L["how_h"])}</h2>'
            f'<ul>{"".join(f"<li>{esc(t)}</li>" for t in L["how"])}</ul></section>')
     top, low = _extra(lang, its, money)
-    out += top
+    out += routes(lang, settings, money) + top
     for sec in ("dac", "amp"):
         out += f'<h2>{esc(L[sec])}</h2>'
         for band in range(3):

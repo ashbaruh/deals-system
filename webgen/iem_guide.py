@@ -111,7 +111,7 @@ def body(settings: dict, money) -> str:
     out += f'<h2>What to check before you buy</h2><ul>{"".join(f"<li>{esc(t)}</li>" for t in CHECK)}</ul>'
     out += "<h2>❓ Frequently asked questions</h2>" + "".join(f"<h3>{esc(q)}</h3><p>{esc(a)}</p>" for q, a in QA)
     out += (f'<p style="opacity:.75;font-size:.9rem">Prices checked {d}; they can change.</p>'
-            f'<p style="text-align:center;font-weight:700"><a href="/en/guide/{CG.SLUG}.html?ref=iem_dac">Need a DAC or amp? Read the guide</a><br>'
+            f'<p style="text-align:center;font-weight:700"><a href="/en/guide/{CG.SLUG}.html?slot=iem_dac">Need a DAC or amp? Read the guide</a><br>'
             f'<a href="/en/niche/audio.html">More audio deals →</a></p>')
     return out
 
@@ -124,5 +124,5 @@ def schema(settings: dict) -> dict:
 
 def banner() -> str:
     """Link from the English audio category."""
-    return (f'<a href="/en/guide/{SLUG}.html?ref=iem_niche" style="display:block;margin:16px 0;padding:14px 18px;border-radius:14px;'
+    return (f'<a href="/en/guide/{SLUG}.html?slot=iem_niche" style="display:block;margin:16px 0;padding:14px 18px;border-radius:14px;'
             f'background:linear-gradient(90deg,#1b263b,#415a77);color:#fff;font-weight:700;text-decoration:none">🎧 Best budget IEMs under $100 → Read the comparison</a>')

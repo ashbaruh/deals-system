@@ -115,9 +115,16 @@ footer a{text-decoration:underline}
 @media (prefers-reduced-motion:reduce){.rail{scroll-behavior:auto}}
 """
 
-SOURCES = ["tt", "yt", "ig", "pin", "tg", "fb", "wa", "rd"]   # tiktok youtube instagram pinterest telegram facebook whatsapp reddit
-REF_JS = """<script>try{var q=new URLSearchParams(location.search).get("ref");if(q)localStorage.setItem("ref",q.slice(0,8))}catch(e){}
-document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href");if(!/admitad|\\/g\\/|rzekl|aliexpress/.test(h)||/subid1=/.test(h))return;var r=null;try{r=localStorage.getItem("ref")}catch(x){}if(r)a.setAttribute("href",h+(h.indexOf("?")>-1?"&":"?")+"subid1="+encodeURIComponent(r))},true)</script>"""
+SOURCES = ["tt", "yt", "ig", "pin", "tg", "fb", "wa", "rd", "qa"]   # tiktok youtube instagram pinterest telegram facebook whatsapp reddit
+# Visit source for Admitad subid1. External ?ref= wins; without it a known search/AI/social referrer is used.
+# Internal banners use ?slot= so they never overwrite where the visitor came from. A source expires after 7 days.
+REF_JS = """<script>(function(){var K="src2",now=Date.now(),ref=null;
+try{ref=new URLSearchParams(location.search).get("ref")}catch(e){}
+if(!ref){try{var h=document.referrer?new URL(document.referrer).hostname:"";
+if(h&&!/(^|\\.)dealim\\.net$/.test(h)){var m=[[/(^|\\.)google\\./,"s_google"],[/(^|\\.)bing\\.com$/,"s_bing"],[/duckduckgo/,"s_ddg"],[/chatgpt\\.com$|openai\\.com$/,"ai_gpt"],[/perplexity\\.ai$/,"ai_pplx"],[/gemini\\.google/,"ai_gemini"],[/facebook\\.com$/,"r_fb"],[/quora\\.com$/,"r_quora"],[/youtube\\.com$/,"r_yt"],[/tiktok\\.com$/,"r_tt"],[/htmag\\.co\\.il$/,"r_htmag"],[/dtown\\.co\\.il$/,"r_dtown"]];
+if(/gemini\\.google/.test(h))ref="ai_gemini";else for(var i=0;i<m.length;i++)if(m[i][0].test(h)){ref=m[i][1];break}}}catch(e){}}
+try{if(ref)localStorage.setItem(K,JSON.stringify({r:ref.replace(/[^\\w-]/g,"").slice(0,24),t:now}))}catch(e){}
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href");if(!/admitad|\\/g\\/|rzekl|aliexpress/.test(h)||/subid1=/.test(h))return;var r=null;try{var o=JSON.parse(localStorage.getItem(K)||"null");if(o&&now-o.t<6048e5)r=o.r}catch(x){}if(r)a.setAttribute("href",h+(h.indexOf("?")>-1?"&":"?")+"subid1="+encodeURIComponent(r))},true)})()</script>"""
 JS = """<script>
 (function(){
 var q=document.getElementById('q'),f=document.querySelector('.search'),list=document.getElementById('list'),none=document.getElementById('none');
@@ -296,7 +303,7 @@ def chifi_banner(lang: str) -> str:
     if not CG.items(SETTINGS):
         return ""
     t, c = CG.STRIP[lang]
-    return (f'<a href="/{lang}/guide/{CG.SLUG}.html?ref=niche_audio" style="display:block;margin:16px 0;padding:14px 18px;border-radius:14px;'
+    return (f'<a href="/{lang}/guide/{CG.SLUG}.html?slot=niche_audio" style="display:block;margin:16px 0;padding:14px 18px;border-radius:14px;'
             f'background:linear-gradient(90deg,#0d1b2a,#1b998b);color:#fff;font-weight:700;text-decoration:none">🎧 {esc(t)} → {esc(c)}</a>')
 
 
@@ -685,7 +692,7 @@ def build():
             from webgen import chifi_guide as CG
             if CG.items(SETTINGS):
                 strip += (f'<div class="event" style="background:linear-gradient(90deg,#0d1b2a,#1b998b)"><div class="wrap"><span>🎧 {esc(CG.STRIP[lang][0])}</span>'
-                          f'<a href="/{lang}/guide/{CG.SLUG}.html?ref=home">{esc(CG.STRIP[lang][1])}</a></div></div>')
+                          f'<a href="/{lang}/guide/{CG.SLUG}.html?slot=home">{esc(CG.STRIP[lang][1])}</a></div></div>')
 
         jm = [d for d in live if d.get("showcase")][:16]
         sn = " & ".join(sorted({store_name(d) for d in jm}))
@@ -810,7 +817,7 @@ def build():
                     alt_paths={"en": ip, "es": "/es/niche/audio.html", "he": "/he/niche/audio.html"}), encoding="utf-8")
                 urls.append(ip)
         (root / "coupons.html").write_text(page(lang, f"/{lang}/coupons.html", f"{COUPONS.title(lang)} | dealim.net",
-                                                COUPONS.T[lang]["meta"], COUPONS.page_body(lang, live, card), active="coupons"), encoding="utf-8")
+                                                COUPONS.T[lang]["meta"], COUPONS.page_body(lang, live, card, click_url), active="coupons"), encoding="utf-8")
         urls.append(f"/{lang}/coupons.html")
         how =f'<section class="hero"><h1>{esc(s["how_title"])}</h1><p>{esc(s["how_body"])}</p><p>{esc(s["disclosure"])}</p></section>'
         (root / "how.html").write_text(page(lang, f"/{lang}/how.html", s["how_title"], s["how_body"][:150], how),
@@ -898,11 +905,26 @@ var l=['he','es','en'].indexOf(s)>-1?s:(['he','es'].indexOf(b)>-1?b:'en');locati
             f'<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex">'
             f'<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="p:domain_verify" content="1e16ad74537698ca877e7bbcb5a11d91"/><title>dealim.net</title></head>'
             f'<body style="font-family:sans-serif;text-align:center;padding:40px">🔥 dealim.net'
-            f'<script>try{{localStorage.setItem("ref","{code}")}}catch(e){{}}'
+            f'<script>'
             f'setTimeout(function(){{var s=null;try{{s=localStorage.getItem("lang")}}catch(e){{}}'
             f'var b=(navigator.languages&&navigator.languages[0]||navigator.language||"").toLowerCase().slice(0,2);if(b=="iw")b="he";'
             f'var l=["he","es","en"].indexOf(s)>-1?s:(["he","es"].indexOf(b)>-1?b:"en");'
             f'location.replace("/"+l+"/?ref={code}"+location.hash)}},700)</script></body></html>', encoding="utf-8")
+    # /<lang>/<source> (printed inside videos, e.g. dealim.net/es/tt): keeps both the language and the source
+    for lang in LANGS:
+        for code in SOURCES:
+            to = f"/{lang}/?ref={code}"
+            (OUT / lang / f"{code}.html").write_text(
+                f'<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex">'
+                f'<script>location.replace("{to}")</script><meta http-equiv="refresh" content="1;url={to}"><a href="{to}">dealim.net</a>',
+                encoding="utf-8")
+    # Without 404.html Cloudflare Pages answers every missing address with the root page and status 200 (soft 404)
+    (OUT / "404.html").write_text(
+        '<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex">'
+        '<meta name="viewport" content="width=device-width,initial-scale=1"><title>404 | dealim.net</title></head>'
+        '<body style="font-family:sans-serif;text-align:center;padding:40px"><h1>404</h1>'
+        + "".join(f'<p lang="{l}" dir="{c["dir"]}"><a href="/{l}/">{esc(c["site_title"])}</a></p>' for l, c in LANGS.items())
+        + '</body></html>', encoding="utf-8")
     # Live-stream short links dealim.net/l/N (written by video.live): kept alive across rebuilds
     for lf in sorted(DATA.glob("live_links*.json")):
         from video.live import redirect_html, index_html
