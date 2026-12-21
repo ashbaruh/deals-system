@@ -904,6 +904,8 @@ var l=['he','es','en'].indexOf(s)>-1?s:(['he','es'].indexOf(b)>-1?b:'en');locati
         f"- [Free deals bot for Telegram groups]({BASE}/en/bot), [ES]({BASE}/es/bot)\n"
         f"- [How discounts are calculated]({BASE}/he/how.html)\n"
         f"- [Feeds]({BASE}/he/feed.xml), [ES]({BASE}/es/feed.xml), [EN]({BASE}/en/feed.xml)\n", encoding="utf-8")
+    from webgen import check_data   # data for the "paste a link" Telegram bot (Cloudflare Worker)
+    print("check.json products:", check_data.build(OUT, archives, LANGS))
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n", encoding="utf-8")
     # Per-platform short links (dealim.net/tt, /yt, ...): typeable in a TikTok caption or a bio,
     # each a separate path in Cloudflare Web Analytics; the visitor's source then rides along
