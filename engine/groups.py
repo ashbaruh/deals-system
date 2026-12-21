@@ -367,14 +367,13 @@ def deliver(st: dict, due: list) -> int:
 def profile(st: dict):
     """The card people see before adding the bot. Applied once per change."""
     h = hashlib.sha1(json.dumps([T[l][k] for l in T for k in ("short", "desc")], ensure_ascii=False).encode()).hexdigest()[:12]
-    h += "v"  # temporary: DirectoryTG ownership code
     if st.get("meta") == h:
         return
     good = True
     for lang in T:
         code = {} if lang == "en" else {"language_code": lang}
-        good &= bool(api("setMyShortDescription", {"short_description": ("dtg-98eg5c " + T[lang]["short"])[:120], **code}).get("ok"))
-        good &= bool(api("setMyDescription", {"description": T[lang]["desc"] + "\n\ndtg-98eg5c", **code}).get("ok"))
+        good &= bool(api("setMyShortDescription", {"short_description": T[lang]["short"], **code}).get("ok"))
+        good &= bool(api("setMyDescription", {"description": T[lang]["desc"], **code}).get("ok"))
     cmds = [{"command": "deals", "description": "Deals in this group: /deals en audio 2 · /deals stop"}]
     good &= bool(api("setMyCommands", {"commands": json.dumps(cmds), "scope": json.dumps({"type": "all_group_chats"})}).get("ok"))
     if good:
