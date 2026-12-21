@@ -66,10 +66,120 @@
     ]
   },
   "admitad": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-21",
     "by_lang": {
-      "he": [],
-      "es": [],
+      "he": [
+        {
+          "code": "BDIL02",
+          "title": "IL Brand day: get $2 discount on orders from $18 with code BDIL02",
+          "off": 2.0,
+          "min": 18.0,
+          "until": "2026-12-23",
+          "cur": "$",
+          "link": "https://rzekl.com/g/xotr6rhww813a2dc498e16525dc3e8/?i=3"
+        },
+        {
+          "code": "BDIL04",
+          "title": "IL Brand day: get $4 discount on orders from $35 with code BDIL04",
+          "off": 4.0,
+          "min": 35.0,
+          "until": "2026-12-23",
+          "cur": "$",
+          "link": "https://rzekl.com/g/5ba0008j6m13a2dc498e16525dc3e8/?i=3"
+        },
+        {
+          "code": "BDIL06",
+          "title": "IL Brand day: get $6 discount on orders from $59 with code BDIL06",
+          "off": 6.0,
+          "min": 59.0,
+          "until": "2026-12-23",
+          "cur": "$",
+          "link": "https://rzekl.com/g/riab28tigt13a2dc498e16525dc3e8/?i=3"
+        },
+        {
+          "code": "BDIL10",
+          "title": "IL Brand day: get $10 discount on orders from $99 with code BDIL10",
+          "off": 10.0,
+          "min": 99.0,
+          "until": "2026-12-23",
+          "cur": "$",
+          "link": "https://rzekl.com/g/ynv20mvrvb13a2dc498e16525dc3e8/?i=3"
+        },
+        {
+          "code": "BDIL15",
+          "title": "IL Brand day: get $15 discount on orders from $139 with code BDIL15",
+          "off": 15.0,
+          "min": 139.0,
+          "until": "2026-12-23",
+          "cur": "$",
+          "link": "https://rzekl.com/g/2fnq5p9qs113a2dc498e16525dc3e8/?i=3"
+        },
+        {
+          "code": "BDIL30",
+          "title": "IL Brand day: get $30 discount on orders from $269 with code BDIL30",
+          "off": 30.0,
+          "min": 269.0,
+          "until": "2026-12-23",
+          "cur": "$",
+          "link": "https://rzekl.com/g/7pg0scecjt13a2dc498e16525dc3e8/?i=3"
+        }
+      ],
+      "es": [
+        {
+          "code": "BDES02",
+          "title": "ES Brand day: get €2 discount on orders from €18 with code BDES02",
+          "off": 2.0,
+          "min": 18.0,
+          "until": "2026-12-23",
+          "cur": "€",
+          "link": "https://rzekl.com/g/h6x983av0613a2dc498e16525dc3e8/?i=3"
+        },
+        {
+          "code": "BDES04",
+          "title": "ES Brand day: get €4 discount on orders from €35 with code BDES04",
+          "off": 4.0,
+          "min": 35.0,
+          "until": "2026-12-23",
+          "cur": "€",
+          "link": "https://rzekl.com/g/5tls32y38c13a2dc498e16525dc3e8/?i=3"
+        },
+        {
+          "code": "BDES06",
+          "title": "ES Brand day: get €6 discount on orders from €59 with code BDES06",
+          "off": 6.0,
+          "min": 59.0,
+          "until": "2026-12-23",
+          "cur": "€",
+          "link": "https://rzekl.com/g/ltcc0tt70513a2dc498e16525dc3e8/?i=3"
+        },
+        {
+          "code": "BDES10",
+          "title": "ES Brand day: get €10 discount on orders from €99 with code BDES10",
+          "off": 10.0,
+          "min": 99.0,
+          "until": "2026-12-23",
+          "cur": "€",
+          "link": "https://rzekl.com/g/cj0bujfvky13a2dc498e16525dc3e8/?i=3"
+        },
+        {
+          "code": "BDES15",
+          "title": "ES Brand day: get €15 discount on orders from €139 with code BDES15",
+          "off": 15.0,
+          "min": 139.0,
+          "until": "2026-12-23",
+          "cur": "€",
+          "link": "https://rzekl.com/g/1np0p5mtch13a2dc498e16525dc3e8/?i=3"
+        },
+        {
+          "code": "BDES30",
+          "title": "ES Brand day: get €30 discount on orders from €269 with code BDES30",
+          "off": 30.0,
+          "min": 269.0,
+          "until": "2026-12-23",
+          "cur": "€",
+          "link": "https://rzekl.com/g/ovdr7wk1s313a2dc498e16525dc3e8/?i=3"
+        }
+      ],
       "en": [
         {
           "code": "0003NEWUSOFF",
