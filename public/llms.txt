@@ -7,5 +7,6 @@
 - [Spanish deals](https://dealim.net/es/): ofertas de AliExpress
 - [English deals](https://dealim.net/en/): AliExpress deals
 - [Audio picks (Hebrew)](https://dealim.net/he/niche/audio.html): DACs, amplifiers and players from official brand stores
+- [Free deals bot for Telegram groups](https://dealim.net/en/bot), [ES](https://dealim.net/es/bot)
 - [How discounts are calculated](https://dealim.net/he/how.html)
 - [Feeds](https://dealim.net/he/feed.xml), [ES](https://dealim.net/es/feed.xml), [EN](https://dealim.net/en/feed.xml)
