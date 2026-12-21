@@ -150,7 +150,7 @@ def redirect_html(url: str) -> str:
 
 def index_html(links: list[dict], pfx: str) -> str:
     """dealim.net/<pfx>/ : every deal of the latest stream as a tappable list (stream chats/bios link here)."""
-    title = {"g": "Gaming gear deals from the live stream", "t": "Talia's Closet – picks from the live stream"}.get(pfx, "Deals from the live stream")
+    title = {"g": "Gaming gear deals from the live stream", "t": "Talia's Closet – picks from the live stream", "v": "Deals from our videos"}.get(pfx, "Deals from the live stream")
     rows = "".join(
         f'<a class="r" href="/{pfx}/{x["n"]}" rel="sponsored nofollow">'
         f'<b class="n">#{x["n"]}</b>'
