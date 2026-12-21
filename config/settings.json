@@ -1512,7 +1512,8 @@
       "store": "Matteobenni Store",
       "live": true,
       "guide": 0,
-      "comm_ok": "2026-12-21"
+      "comm_ok": "2026-12-21",
+      "ship_il_usd": 5.62
     },
     {
       "id": "1005012498851160",
@@ -1722,7 +1723,11 @@
       "store": "Shop1105463575 Store",
       "live": true,
       "guide": 1,
-      "comm_ok": "2026-12-21"
+      "comm_ok": "2026-12-21",
+      "ship_il_usd": 12.34,
+      "hide_langs": [
+        "he"
+      ]
     },
     {
       "id": "1005009699368291",
@@ -1857,7 +1862,11 @@
       "store": "Cozy Collective Store",
       "live": true,
       "guide": 4,
-      "comm_ok": "2026-12-21"
+      "comm_ok": "2026-12-21",
+      "ship_il_usd": 18.54,
+      "hide_langs": [
+        "he"
+      ]
     },
     {
       "id": "1005011749404390",
@@ -1872,7 +1881,8 @@
       "store": "The Minimalist Store",
       "live": true,
       "guide": 4,
-      "comm_ok": "2026-12-21"
+      "comm_ok": "2026-12-21",
+      "ship_il_usd": 17.65
     },
     {
       "id": "1005008120966011",
@@ -1887,7 +1897,8 @@
       "store": "Shopfull Store",
       "live": true,
       "guide": 4,
-      "comm_ok": "2026-12-21"
+      "comm_ok": "2026-12-21",
+      "ship_il_usd": 18.73
     },
     {
       "id": "1005012294075444",
@@ -1917,7 +1928,11 @@
       "store": "Shop1104740237 Store",
       "live": true,
       "guide": 5,
-      "comm_ok": "2026-12-21"
+      "comm_ok": "2026-12-21",
+      "ship_il_usd": 20.32,
+      "hide_langs": [
+        "he"
+      ]
     },
     {
       "id": "1005011796225735",
@@ -1947,7 +1962,8 @@
       "store": "Spirits Store",
       "live": true,
       "guide": 5,
-      "comm_ok": "2026-12-21"
+      "comm_ok": "2026-12-21",
+      "ship_il_usd": 1.99
     },
     {
       "id": "1005013647223101",
@@ -1962,7 +1978,8 @@
       "store": "Stedrou Fashion Store",
       "live": true,
       "guide": 5,
-      "comm_ok": "2026-12-21"
+      "comm_ok": "2026-12-21",
+      "ship_il_usd": 9.86
     },
     {
       "id": "1005011623135154",
@@ -1977,7 +1994,8 @@
       "store": "Rynara Studio Store",
       "live": true,
       "guide": 5,
-      "comm_ok": "2026-12-21"
+      "comm_ok": "2026-12-21",
+      "ship_il_usd": 12.75
     },
     {
       "id": "1005008252999733",
@@ -2036,7 +2054,8 @@
       "checked": "2026-12-10",
       "store": "",
       "live": true,
-      "comm_ok": "2026-12-21"
+      "comm_ok": "2026-12-21",
+      "ship_il_usd": 5.62
     },
     {
       "id": "1005007790629414",
@@ -2050,7 +2069,11 @@
       "checked": "2026-12-10",
       "store": "",
       "live": true,
-      "comm_ok": "2026-12-21"
+      "comm_ok": "2026-12-21",
+      "ship_il_usd": 14.03,
+      "hide_langs": [
+        "he"
+      ]
     },
     {
       "id": "1005013698876854",
@@ -2064,7 +2087,8 @@
       "checked": "2026-12-10",
       "store": "",
       "live": true,
-      "comm_ok": "2026-12-21"
+      "comm_ok": "2026-12-21",
+      "ship_il_usd": 8.42
     },
     {
       "id": "1005008092915359",
@@ -2078,7 +2102,11 @@
       "checked": "2026-12-10",
       "store": "",
       "live": true,
-      "comm_ok": "2026-12-21"
+      "comm_ok": "2026-12-21",
+      "ship_il_usd": 17.39,
+      "hide_langs": [
+        "he"
+      ]
     },
     {
       "id": "1005009770523699",
@@ -2092,7 +2120,8 @@
       "checked": "2026-12-10",
       "store": "",
       "live": true,
-      "comm_ok": "2026-12-21"
+      "comm_ok": "2026-12-21",
+      "ship_il_usd": 11.54
     },
     {
       "id": "1005005080634345",
@@ -2162,7 +2191,8 @@
       "checked": "2026-12-10",
       "store": "",
       "live": true,
-      "comm_ok": "2026-12-21"
+      "comm_ok": "2026-12-21",
+      "ship_il_usd": 8.99
     },
     {
       "id": "1005013191960466",
@@ -2218,7 +2248,11 @@
       "checked": "2026-12-10",
       "store": "",
       "live": true,
-      "comm_ok": "2026-12-21"
+      "comm_ok": "2026-12-21",
+      "ship_il_usd": 14.41,
+      "hide_langs": [
+        "he"
+      ]
     },
     {
       "id": "1005009503489535",
@@ -2232,7 +2266,11 @@
       "checked": "2026-12-10",
       "store": "",
       "live": true,
-      "comm_ok": "2026-12-21"
+      "comm_ok": "2026-12-21",
+      "ship_il_usd": 13.34,
+      "hide_langs": [
+        "he"
+      ]
     },
     {
       "id": "1005009615071759",
@@ -2246,7 +2284,11 @@
       "checked": "2026-12-19",
       "store": "",
       "live": true,
-      "comm_ok": "2026-12-19"
+      "comm_ok": "2026-12-19",
+      "ship_il_usd": 7.85,
+      "hide_langs": [
+        "he"
+      ]
     },
     {
       "id": "1005012466061199",
@@ -2260,21 +2302,26 @@
       "checked": "2026-12-19",
       "store": "",
       "live": true,
-      "comm_ok": "2026-12-19"
+      "comm_ok": "2026-12-19",
+      "ship_il_usd": 20.13,
+      "hide_langs": [
+        "he"
+      ]
     },
     {
       "id": "1005010430547695",
       "img": "https://ae-pic-a1.aliexpress-media.com/kf/S7a6af32c05c9433a9f1764e660652fa0M.jpeg",
-      "name": "Washed black wide-leg Y2K jeans",
-      "name_he": "ג'ינס שחור שטוף רחב Y2K",
-      "name_es": "Vaqueros negros lavados de pierna ancha Y2K",
-      "name_en": "Washed black wide-leg Y2K jeans",
+      "name": "Washed blue wide-leg Y2K jeans",
+      "name_he": "ג'ינס כחול שטוף רחב Y2K",
+      "name_es": "Vaqueros azules lavados de pierna ancha Y2K",
+      "name_en": "Washed blue wide-leg Y2K jeans",
       "price_usd": 24.89,
       "list_usd": 99.56,
       "checked": "2026-12-19",
       "store": "",
       "live": true,
-      "comm_ok": "2026-12-19"
+      "comm_ok": "2026-12-19",
+      "ship_il_usd": 15.62
     },
     {
       "id": "1005013555615294",
@@ -2288,7 +2335,8 @@
       "checked": "2026-12-19",
       "store": "",
       "live": true,
-      "comm_ok": "2026-12-19"
+      "comm_ok": "2026-12-19",
+      "ship_il_usd": 10.57
     },
     {
       "id": "1005012211827691",
@@ -2302,7 +2350,11 @@
       "checked": "2026-12-19",
       "store": "",
       "live": true,
-      "comm_ok": "2026-12-19"
+      "comm_ok": "2026-12-19",
+      "ship_il_usd": 15.62,
+      "hide_langs": [
+        "he"
+      ]
     },
     {
       "id": "1005013555886860",
@@ -2316,7 +2368,8 @@
       "checked": "2026-12-19",
       "store": "",
       "live": true,
-      "comm_ok": "2026-12-19"
+      "comm_ok": "2026-12-19",
+      "ship_il_usd": 13.22
     },
     {
       "id": "1005012910791562",
@@ -2330,7 +2383,11 @@
       "checked": "2026-12-19",
       "store": "",
       "live": true,
-      "comm_ok": "2026-12-19"
+      "comm_ok": "2026-12-19",
+      "ship_il_usd": 23.6,
+      "hide_langs": [
+        "he"
+      ]
     },
     {
       "id": "1005013558010552",
@@ -2344,7 +2401,11 @@
       "checked": "2026-12-19",
       "store": "",
       "live": true,
-      "comm_ok": "2026-12-19"
+      "comm_ok": "2026-12-19",
+      "ship_il_usd": 27.18,
+      "hide_langs": [
+        "he"
+      ]
     },
     {
       "id": "1005013196051048",
@@ -2358,7 +2419,8 @@
       "checked": "2026-12-19",
       "store": "",
       "live": true,
-      "comm_ok": "2026-12-19"
+      "comm_ok": "2026-12-19",
+      "ship_il_usd": 7.53
     },
     {
       "id": "1005012363886873",
@@ -2372,7 +2434,8 @@
       "checked": "2026-12-19",
       "store": "",
       "live": true,
-      "comm_ok": "2026-12-19"
+      "comm_ok": "2026-12-19",
+      "ship_il_usd": 9.68
     }
   ],
   "chicme_feed_id": 25178,

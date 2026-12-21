@@ -342,9 +342,21 @@ TALIA = {   # "Talia's Closet": teen fashion hand-picked by Ash's daughter (firs
 }
 
 
+def _visible(x: dict, lang: str) -> bool:
+    """COMMISSION RULE: only picks verified as commission-eligible are shown. hide_langs: Ash 21.12, shipping to Israel costs more than the item."""
+    return bool(x.get("comm_ok")) and lang not in x.get("hide_langs", [])
+
+
+def _ship_note(x: dict, lang: str) -> str:
+    """Hebrew site only: shipping price to Israel read by hand from the item page (ship_il_usd)."""
+    if lang != "he" or not x.get("ship_il_usd"):
+        return ""
+    return f'<div style="font-size:.8rem;opacity:.8;margin-top:4px">+ משלוח כ-{money(x["ship_il_usd"], lang)}</div>'
+
+
 def talia_cards(lang: str, limit: int = 0, key: str = "talia_picks", tag: str = "talia") -> str:
     import urllib.parse
-    ps = [x for x in SETTINGS.get(key, []) if x.get("comm_ok")]   # COMMISSION RULE: only picks verified as commission-eligible are shown
+    ps = [x for x in SETTINGS.get(key, []) if _visible(x, lang)]
     if limit:
         ps = ps[:limit]
     base = SETTINGS.get("affiliate_base", "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/")
@@ -352,7 +364,7 @@ def talia_cards(lang: str, limit: int = 0, key: str = "talia_picks", tag: str = 
     return "".join(
         f'<a class="hcard" rel="sponsored nofollow" target="_blank" href="{esc(base + "?ulp=" + urllib.parse.quote("https://www.aliexpress.com/item/" + x["id"] + ".html", safe="") + "&subid=" + lang + "_site_" + tag)}">'
         f'<img src="{esc(x["img"])}" alt="{esc((x.get("name_" + lang) or x["name"])[:90])}" loading="lazy" referrerpolicy="no-referrer" width="200" height="200">'
-        f'<div class="in"><div class="t">{esc(x.get("name_" + lang) or x["name"])}</div><div class="prices">{_pick_price(x, lang, cta)}</div></div></a>'
+        f'<div class="in"><div class="t">{esc(x.get("name_" + lang) or x["name"])}</div><div class="prices">{_pick_price(x, lang, cta)}</div>{_ship_note(x, lang)}</div></a>'
         for x in ps)
 
 
@@ -436,7 +448,7 @@ def guide_page(lang: str) -> str:
     d = f"{ck[8:10]}.{ck[5:7]}" if ck else ""
     full = talia_cards(lang, tag="guide").split('</a>')[:-1]
     secs = ""
-    groups = [x.get("guide") for x in ps if x.get("comm_ok")]   # same order as talia_cards (unverified picks are hidden)
+    groups = [x.get("guide") for x in ps if _visible(x, lang)]   # same order as talia_cards (unverified picks are hidden)
     for gi, (rng, h) in enumerate(GUIDE_GROUPS):
         cards = "".join(full[i] + "</a>" for i, g in enumerate(groups) if g == gi and i < len(full)).replace('class="hcard"', 'class="hcard" style="flex:none"')
         if cards:
