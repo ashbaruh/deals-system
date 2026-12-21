@@ -4,6 +4,7 @@ from datetime import date, datetime
 from zoneinfo import ZoneInfo
 from pathlib import Path
 from html import escape as esc
+import urllib.parse
 
 CFG = Path(__file__).resolve().parent.parent / "config" / "coupons.json"
 
@@ -99,11 +100,11 @@ CALC = {
     "he": dict(h="🧮 איזה קופון מתאים לסל שלי?", p="מזינים את סכום המוצרים בסל ({c}) ורואים איזה קוד חוסך הכי הרבה, ואם כדאי להוסיף מוצר כדי לעבור לקוד הבא.",
                l="סכום הסל ({c})", best="הקוד הטוב ביותר עכשיו: {code}. במקום {b} משלמים {n}.", nob="הסל עוד לא מגיע לסכום המינימלי של אף קוד.",
                nxt="חסרים {g} לקוד {code}. אם מוסיפים מוצר בדיוק בסכום הזה, הסך הכול יהיה {n}.", up="זול יותר מהסל הנוכחי ב-{d}.", dn="יקר ב-{d} מהסל הנוכחי, אבל מקבלים עוד מוצר.", eq="אותו מחיר כמו עכשיו, עם עוד מוצר.",
-               add="מוצרים מהאתר שסוגרים את הפער:", top="זה כבר הקוד הגבוה ביותר.", note="החישוב לפי סכום המוצרים בלי משלוח. הקודים חלים רק על פריטים שמשתתפים במבצע; לבדוק בקופה לפני תשלום. קישורי המוצרים הם קישורי שותפים."),
+               add="מוצרים מהאתר שסוגרים את הפער (קודם אלה שמשאירים את הסך הכול הנמוך ביותר):", ys="סך הכול {n}: חוסכים {d}", yd="סך הכול {n}: עוד {d}, ומקבלים את המוצר", top="זה כבר הקוד הגבוה ביותר.", note="החישוב לפי סכום המוצרים בלי משלוח. הקודים חלים רק על פריטים שמשתתפים במבצע; לבדוק בקופה לפני תשלום. קישורי המוצרים הם קישורי שותפים."),
     "es": dict(h="🧮 ¿Qué cupón conviene a mi cesta?", p="Escribe el importe de los productos de tu cesta ({c}) y verás qué código ahorra más y si compensa añadir algo para llegar al siguiente.",
                l="Importe de la cesta ({c})", best="Mejor código ahora: {code}. En vez de {b} pagas {n}.", nob="La cesta aún no llega al mínimo de ningún código.",
                nxt="Te faltan {g} para {code}. Si añades un producto por ese importe exacto, el total será {n}.", up="Es {d} más barato que tu cesta actual.", dn="Es {d} más que ahora, pero te llevas otro producto.", eq="Pagas lo mismo que ahora, con un producto más.",
-               add="Productos de la web que cubren la diferencia:", top="Ya tienes el código más alto.", note="Cálculo sobre los productos, sin envío. Los códigos solo valen para artículos participantes; compruébalo al pagar. Los enlaces de productos son de afiliado."),
+               add="Productos de la web que cubren la diferencia (primero los que dejan el total más bajo):", ys="Total {n}: ahorras {d}", yd="Total {n}: +{d} y te llevas el producto", top="Ya tienes el código más alto.", note="Cálculo sobre los productos, sin envío. Los códigos solo valen para artículos participantes; compruébalo al pagar. Los enlaces de productos son de afiliado."),
 }
 
 
@@ -140,10 +141,10 @@ n.addEventListener('input',function(){o.textContent='';var v=parseFloat(n.value)
 var b=best(v),pay=v-(b?b.o:0);o.appendChild(el('p',b?f(T.best,{code:b.c,b:m(v),n:m(pay)}):T.nob));
 var x=K.filter(function(y){return y.m>v&&y.o>(b?b.o:0)})[0];if(!x){if(b)o.appendChild(el('p',T.top));return}
 var g=x.m-v,np=x.m-x.o,d=np-pay;o.appendChild(el('p',f(T.nxt,{g:m(g),code:x.c,n:m(np)})+' '+(Math.abs(d)<.005?T.eq:f(d<0?T.up:T.dn,{d:m(Math.abs(d))}))));
-var p=D.i.filter(function(y){return y.p>=g}).sort(function(a,c){return a.p-c.p}).slice(0,4);if(!p.length)return;
+var p=D.i.filter(function(y){return y.p>=g}).map(function(y){var w=v+y.p,q=best(w);return {y:y,a:Math.round((w-(q?q.o:0))*100)/100}}).sort(function(a,c){return a.a-c.a||a.y.p-c.y.p}).slice(0,4);if(!p.length)return;
 o.appendChild(el('b',T.add));var r=document.createElement('div');r.style.cssText='display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));margin-top:8px';
-p.forEach(function(y){var a=document.createElement('a');a.href=y.h;a.rel='sponsored nofollow';a.target='_blank';var i=new Image();i.src=y.i;i.alt='';i.referrerPolicy='no-referrer';i.style.cssText='width:100%;border-radius:10px';
-a.appendChild(i);a.appendChild(el('div',y.t));a.appendChild(el('b',m(y.p)));r.appendChild(a)});o.appendChild(r)})})()</script>""")
+p.forEach(function(z){var y=z.y,dd=Math.round((z.a-pay)*100)/100,a=document.createElement('a');a.href=y.h;a.rel='sponsored nofollow';a.target='_blank';var i=new Image();i.src=y.i;i.alt='';i.referrerPolicy='no-referrer';i.style.cssText='width:100%;border-radius:10px';
+a.appendChild(i);a.appendChild(el('div',y.t));a.appendChild(el('b',m(y.p)));a.appendChild(el('div',f(dd<0?T.ys:T.yd,{n:m(z.a),d:m(Math.abs(dd))})));r.appendChild(a)});o.appendChild(r)})})()</script>""")
 
 
 def page_body(lang: str, live: list, card_fn, click=None) -> str:
@@ -178,11 +179,18 @@ def page_body(lang: str, live: list, card_fn, click=None) -> str:
     ad = admitad_codes(lang, c, today)
     if ad:
         h, until = AD_T[lang]
+        go = {"he": "לאליאקספרס", "es": "Ir a AliExpress", "en": "Go to AliExpress"}[lang]
+        def golink(x):
+            u = x.get("link") or ""
+            if not u.startswith("https://"):
+                return ""
+            u += ("&" if "?" in u else "?") + "subid=" + urllib.parse.quote(f"{lang}_coupon_{x['code']}")
+            return f' <a class="btn" href="{esc(u)}" rel="sponsored nofollow" target="_blank">{esc(go)}</a>'
         def adtile(x):
             sub = t["off"].replace("$", x.get("cur", "$")).format(o=int(x["off"]) if x["off"] == int(x["off"]) else x["off"], m=int(x["min"]) if x["min"] == int(x["min"]) else x["min"]) if x.get("off") and x.get("min") else x["title"]
             exp = f'<p><small>{esc(until.format(u=_fmt_date(x["until"])))}</small></p>' if x.get("until") else ""
             return (f'<div class="cpwrap"><div class="box cp"><div class="cpt"><b class="cpc">{esc(x["code"])}</b></div><p>{esc(sub)}</p>{exp}'
-                    f'<button class="btn" type="button" data-code="{esc(x["code"])}" data-ok="{esc(t["copied"])}">{esc(t["copy"])}</button></div></div>')
+                    f'<button class="btn" type="button" data-code="{esc(x["code"])}" data-ok="{esc(t["copied"])}">{esc(t["copy"])}</button>{golink(x)}</div></div>')
         out.append(f'<h2>{esc(h)}</h2><div class="cpgrid">' + "".join(adtile(x) for x in ad) + "</div>")
     out.append("<ul>" + "".join(f"<li>{esc(n)}</li>" for n in t["notes"]) + "</ul>")
     out.append("""<style>.cpgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}.cpwrap{min-width:0}

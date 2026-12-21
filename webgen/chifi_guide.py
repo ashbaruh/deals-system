@@ -254,7 +254,10 @@ def body(lang: str, settings: dict, money) -> str:
             rows = [(x, es, en) for s, b, x, es, en in its if s == sec and b == band]
             if not rows:
                 continue
-            out += f'<h3>{esc(BANDS[lang][band])}</h3>'
+            bl = BANDS[lang][band]
+            if lang == "es":   # bands are USD; es shows prices in euros, so the band labels follow (approx.)
+                bl = ["Hasta ~{a} €", "~{a}–{b} €", "Más de ~{b} €"][band].format(a=money(70, lang).replace("€", "").strip(), b=money(150, lang).replace("€", "").strip())
+            out += f'<h3>{esc(bl)}</h3>'
             for x, es, en in rows:
                 url = base + "?ulp=" + urllib.parse.quote("https://www.aliexpress.com/item/" + x["id"] + ".html", safe="") \
                     + f"&subid={lang}_guide_chifi"
