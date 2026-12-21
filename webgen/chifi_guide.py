@@ -262,9 +262,9 @@ def body(lang: str, settings: dict, money) -> str:
                 price = money(x["price_usd"], lang) if x.get("price_usd") else ""
                 out += (f'<article class="deal-row"><a class="pic" rel="sponsored nofollow" target="_blank" href="{esc(url)}">'
                         f'<img src="{esc(x["img"])}" alt="{esc(x["name"])}" loading="lazy" referrerpolicy="no-referrer" width="150" height="150"></a>'
-                        f'<div><a class="t" rel="sponsored nofollow" target="_blank" href="{esc(url)}">{esc(x["name"])}</a>'
+                        f'<div style="min-width:0"><a class="t" rel="sponsored nofollow" target="_blank" href="{esc(url)}">{esc(x["name"])}</a>'
                         f'<p style="margin:6px 0">{esc(why)}</p>'
-                        f'<div class="row-foot"><span class="meta">{esc(x.get("store", ""))}</span>'
+                        f'<div class="row-foot" style="flex-wrap:wrap;gap:8px"><span class="meta">{esc(x.get("store", ""))}</span>'
                         f'<span class="price">{price}</span>'
                         f'<a class="go-btn" rel="sponsored nofollow" target="_blank" href="{esc(url)}">{esc(L["cta"])}</a></div></div></article>')
     out += low
