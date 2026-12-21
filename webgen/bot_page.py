@@ -86,7 +86,7 @@ def body(lang: str, niches: dict, icons: dict, live: list, money) -> str:
     code = 'style="direction:ltr;background:#f1f3f8;padding:2px 8px;border-radius:6px"'
     out = (f'<section class="hero"><h1>{e(t["h1"])}</h1><p>{e(t["lead"])}</p></section>'
            f'<section class="box" style="padding:16px 18px"><h2 style="margin-top:0">{e(t["pick"])}</h2>'
-           f'<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px">{btn}</div><p class="note">{e(t["hint"])}</p></section>'
+           f'<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:8px">{btn}</div><p class="note">{e(t["hint"])}</p></section>'
            f'<h2>{e(t["how"])}</h2><ol>{"".join(f"<li>{e(s)}</li>" for s in t["steps"])}</ol>')
     d = next((x for x in sorted(live, key=lambda x: -x["heat"]) if x["niche"] in ("coffee", "audio", "home", "tools")
               and x.get("image") and x.get("discount", 0) >= .15), None)
