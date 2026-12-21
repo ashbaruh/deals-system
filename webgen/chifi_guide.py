@@ -92,6 +92,103 @@ T = {
 }
 
 
+# Extra guide content (21.12.2026): comparison table, setups, explainer, FAQ. Specs stay limited to what is generally true
+# of the product type or stated in the product name.
+# id -> (use es, use en, detail es, detail en). Detail = headphone output for DACs, channels for amps.
+COMPARE = {
+    "1005004727685206": ("PC y auriculares por cable", "PC and wired headphones", "Sí", "Yes"),
+    "1005005438434497": ("Añadir entrada digital a un amplificador o altavoces activos", "Digital input for an amp or powered speakers", "No", "No"),
+    "1005010225390226": ("Móvil o portátil", "Phone or laptop", "Sí", "Yes"),
+    "1005010652027558": ("Móvil por Bluetooth o PC por USB", "Phone over Bluetooth or PC over USB", "Sí", "Yes"),
+    "1005012303471280": ("Escritorio: auriculares y altavoces activos", "Desk: headphones and powered speakers", "Sí", "Yes"),
+    "1005010016597390": ("Auriculares con cable balanceado", "Headphones with a balanced cable", "Sí", "Yes"),
+    "1005010524142461": ("Fuente para un equipo que ya tiene amplificador", "Source for a system that already has an amp", "No", "No"),
+    "1005009227635103": ("Todo en uno de escritorio", "All-in-one desktop unit", "Sí", "Yes"),
+    "32908878529": ("Altavoces pequeños", "Small speakers", "Estéreo", "Stereo"),
+    "1005006082895467": ("Altavoces de estantería", "Bookshelf speakers", "Estéreo", "Stereo"),
+    "1005005605031795": ("Altavoces de estantería", "Bookshelf speakers", "Estéreo", "Stereo"),
+    "1005006345602998": ("Detrás de un DAC o previo balanceado", "After a balanced DAC or preamp", "Estéreo", "Stereo"),
+    "1005010292424889": ("Escritorio o salón", "Desk or living room", "Estéreo", "Stereo"),
+    "1005012782221350": ("Altavoces exigentes", "Demanding speakers", "Mono: hacen falta 2", "Mono: you need 2"),
+}
+# (title es, title en, text es, text en, ids)
+SETUPS = [
+    ("PC + auriculares por cable", "PC + wired headphones",
+     "Un solo aparato por USB que hace de DAC y de amplificador. No necesitas nada más.",
+     "One USB box that is both DAC and amplifier. Nothing else needed.", ["1005004727685206"]),
+    ("PC + altavoces pasivos", "PC + passive speakers",
+     "El DAC recibe la señal del PC y el amplificador mueve los altavoces. Se unen con un cable RCA.",
+     "The DAC takes the signal from the PC and the amplifier drives the speakers. An RCA cable joins them.",
+     ["1005005438434497", "1005005605031795"]),
+    ("Equipo de salón con más nivel", "A step up for the living room",
+     "Un DAC de sobremesa como fuente y una etapa de potencia detrás.",
+     "A desktop DAC as the source, with a power amp after it.", ["1005010524142461", "1005006345602998"]),
+]
+X = {
+    "es": {"cmp": "📊 Comparativa rápida", "cols_dac": ["Modelo", "Para qué", "Salida de auriculares", "Precio"],
+           "cols_amp": ["Modelo", "Para qué", "Canales", "Precio"],
+           "set": "🧩 Tres combinaciones que funcionan", "total": "Total aproximado",
+           "exp": [("¿Qué hace un DAC y qué hace un amplificador?",
+                    "El DAC convierte el audio digital del PC, el móvil o el streamer en una señal analógica. El amplificador da a esa señal la fuerza necesaria para mover unos auriculares o unos altavoces. Tu móvil y tu portátil ya llevan los dos dentro; un equipo externo tiene sentido cuando oyes ruido, cuando falta volumen o cuando quieres conectar altavoces pasivos."),
+                   ("¿Cuánta potencia necesitas para altavoces pasivos?",
+                    "Menos de lo que sugieren los anuncios. En una habitación normal y a volumen moderado, la mayoría de los altavoces de estantería usan pocos vatios. Mira dos datos de tus altavoces: la impedancia (4, 6 u 8 ohmios), que debe estar dentro de lo que admite el amplificador, y la sensibilidad, porque unos altavoces poco sensibles piden más potencia. Los vatios máximos del anuncio suelen medirse con la fuente más potente, con 4 ohmios y con más distorsión."),
+                   ("Qué comprobar antes de pagar",
+                    "Que el vendedor sea la tienda oficial de la marca o un distribuidor autorizado; que la opción elegida incluya la fuente de alimentación (a veces la más barata no la lleva); que el enchufe sea el de tu país; y si se añaden impuestos o envío al final de la compra.")],
+           "faq": "❓ Preguntas frecuentes",
+           "qa": [("¿Se nota un DAC externo?", "Depende de lo que tengas ahora. Si tu salida actual suena limpia y con volumen suficiente, el cambio será pequeño. Si oyes zumbidos o interferencias, o falta volumen, sí se nota."),
+                  ("¿Necesito un DAC si mis altavoces ya tienen USB?", "No. Unos altavoces con entrada USB ya llevan un DAC dentro."),
+                  ("¿Puedo conectar altavoces pasivos a un amplificador de auriculares?", "No. No tiene la potencia ni las salidas adecuadas. Hace falta un amplificador para altavoces."),
+                  ("¿Qué es una conexión balanceada?", "Una conexión que lleva la señal por conductores separados y reduce el ruido en cables largos. En auriculares suele dar más potencia, pero necesitas un cable compatible, normalmente de 4,4 mm."),
+                  ("¿DAC y amplificador juntos o por separado?", "Juntos si usas auriculares en el escritorio: menos cables y menos gasto. Por separado si tienes altavoces pasivos o quieres cambiar las piezas de una en una.")]},
+    "en": {"cmp": "📊 Quick comparison", "cols_dac": ["Model", "Best for", "Headphone output", "Price"],
+           "cols_amp": ["Model", "Best for", "Channels", "Price"],
+           "set": "🧩 Three setups that work", "total": "Approximate total",
+           "exp": [("What does a DAC do, and what does an amplifier do?",
+                    "A DAC turns the digital audio from your PC, phone or streamer into an analog signal. An amplifier gives that signal the strength to drive headphones or speakers. Your phone and laptop already have both inside; an external box makes sense when you hear noise, when the volume is too low, or when you want to connect passive speakers."),
+                   ("How much power do passive speakers need?",
+                    "Less than the listings suggest. In a normal room at moderate volume, most bookshelf speakers use only a few watts. Check two numbers on your speakers: impedance (4, 6 or 8 ohms), which must be within what the amplifier supports, and sensitivity, because less sensitive speakers need more power. The maximum watts in a listing are usually measured with the largest power supply, into 4 ohms and with more distortion."),
+                   ("What to check before you pay",
+                    "That the seller is the brand's official store or an authorized dealer; that the option you picked includes the power supply (the cheapest one sometimes doesn't); that the plug fits your country; and whether tax or shipping is added at checkout.")],
+           "faq": "❓ Frequently asked questions",
+           "qa": [("Will I hear a difference with an external DAC?", "It depends on what you have now. If your current output is clean and loud enough, the change will be small. If you hear hum or interference, or the volume is too low, you will notice it."),
+                  ("Do I need a DAC if my speakers already have USB?", "No. Speakers with a USB input already have a DAC inside."),
+                  ("Can I connect passive speakers to a headphone amp?", "No. It doesn't have the power or the right outputs. You need a speaker amplifier."),
+                  ("What is a balanced connection?", "One that carries the signal on separate conductors, which cuts noise over long cables. With headphones it often gives more power, but you need a matching cable, usually 4.4 mm."),
+                  ("Combined DAC and amp, or separate boxes?", "Combined if you use headphones at a desk: fewer cables and less money. Separate if you have passive speakers or want to upgrade one piece at a time.")]},
+}
+
+
+def _extra(lang: str, its: list, money) -> tuple:
+    """(comparison table + setups, explainer + FAQ) html."""
+    esc = html.escape
+    E, k = X[lang], 0 if lang == "es" else 1
+    by = {x["id"]: x for _, _, x, _, _ in its}
+    cell = 'style="padding:7px 4px;border-bottom:1px solid #dfe7e5;text-align:start"'
+    top = f'<h2>{esc(E["cmp"])}</h2>'
+    for sec in ("dac", "amp"):
+        rows = [x for s, _, x, _, _ in its if s == sec and x["id"] in COMPARE]
+        if not rows:
+            continue
+        head = "".join(f'<th {cell}>{esc(c)}</th>' for c in E["cols_" + sec])
+        trs = "".join("<tr>" + "".join(f"<td {cell}>{v}</td>" for v in
+                      (esc(x["name"]), esc(COMPARE[x["id"]][k]), esc(COMPARE[x["id"]][2 + k]), money(x["price_usd"], lang) if x.get("price_usd") else "")) + "</tr>"
+                      for x in rows)
+        top += (f'<h3>{esc(T[lang][sec])}</h3><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:.88rem">'
+                f'<thead><tr>{head}</tr></thead><tbody>{trs}</tbody></table></div>')
+    cards = ""
+    for tes, ten, des, den, ids in SETUPS:
+        if not all(i in by and by[i].get("price_usd") for i in ids):
+            continue
+        tot = money(round(sum(by[i]["price_usd"] for i in ids), 2), lang)
+        cards += (f'<li style="margin:10px 0"><strong>{esc(ten if k else tes)}</strong>: {esc(den if k else des)}<br>'
+                  f'{esc(" + ".join(by[i]["name"] for i in ids))}. {esc(E["total"])}: {tot}</li>')
+    if cards:
+        top += f'<h2>{esc(E["set"])}</h2><ul>{cards}</ul>'
+    low = "".join(f"<h2>{esc(h)}</h2><p>{esc(t)}</p>" for h, t in E["exp"])
+    low += f'<h2>{esc(E["faq"])}</h2>' + "".join(f"<h3>{esc(q)}</h3><p>{esc(a)}</p>" for q, a in E["qa"])
+    return top, low
+
+
 def _ok(settings: dict) -> dict:
     """id -> pick, only picks that may be shown (commission-checked, not blocked)."""
     bad = set(settings.get("audiophile_blocked_ids", []))
@@ -116,6 +213,8 @@ def body(lang: str, settings: dict, money) -> str:
            f'<p style="color:inherit;opacity:.95">{esc(L["lead"])}</p></section>'
            f'<section style="margin:16px 0;padding:14px 18px;border-radius:14px;background:#eef8f6"><h2 style="margin-top:0">{esc(L["how_h"])}</h2>'
            f'<ul>{"".join(f"<li>{esc(t)}</li>" for t in L["how"])}</ul></section>')
+    top, low = _extra(lang, its, money)
+    out += top
     for sec in ("dac", "amp"):
         out += f'<h2>{esc(L[sec])}</h2>'
         for band in range(3):
@@ -135,6 +234,7 @@ def body(lang: str, settings: dict, money) -> str:
                         f'<div class="row-foot"><span class="meta">{esc(x.get("store", ""))}</span>'
                         f'<span class="price">{price}</span>'
                         f'<a class="go-btn" rel="sponsored nofollow" target="_blank" href="{esc(url)}">{esc(L["cta"])}</a></div></div></article>')
+    out += low
     out += (f'<p style="opacity:.75;font-size:.9rem">{esc(L["note"].format(d=d))} {esc(L["disc"])}</p>'
             f'<p style="text-align:center;font-weight:700"><a href="/{lang}/niche/audio.html">{esc(L["more"])}</a></p>')
     return out
