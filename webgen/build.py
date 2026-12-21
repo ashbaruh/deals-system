@@ -300,6 +300,11 @@ def chifi_banner(lang: str) -> str:
             f'background:linear-gradient(90deg,#0d1b2a,#1b998b);color:#fff;font-weight:700;text-decoration:none">🎧 {esc(t)} → {esc(c)}</a>')
 
 
+def iem_banner(lang: str) -> str:
+    from webgen import iem_guide as IG
+    return IG.banner() if lang == "en" and len(IG.items(SETTINGS)) >= 3 else ""
+
+
 def picks_rail(lang: str) -> str:
     """Ash's audiophile picks (Zidoo, Aiyima, Fosi, Hidizs, Shanling...): official-store items that are not in
     the Admitad feed, so we have no price history -> no price or % is shown, only a link to the live price."""
@@ -696,7 +701,7 @@ def build():
             items = [d for d in ordered if d.get("niche") == key]
             title = f"{n.get('h1') or n['title'] + ' – ' + SEO_WORDS[lang][0]} | dealim.net"
             hot_n = [d for d in items if not d.get("expired")][:12]
-            b = f"""{hot_rail(hot_n, lang) if len(hot_n) >= 4 else ''}{chifi_banner(lang) if key == "audio" else ''}{picks_rail(lang) if key in ("brands", "audio") else ''}{talia_rail(lang) if key == "fashion" else ''}{fashion_picks_rail(lang) if key == "fashion" else ''}<div class="layout"><section><h1 style="font-size:1.3rem;margin:22px 0 4px">{ICONS.get(key, '')} {esc(n.get('h1') or n['title'])}</h1>
+            b = f"""{hot_rail(hot_n, lang) if len(hot_n) >= 4 else ''}{chifi_banner(lang) if key == "audio" else ''}{iem_banner(lang) if key == "audio" else ''}{picks_rail(lang) if key in ("brands", "audio") else ''}{talia_rail(lang) if key == "fashion" else ''}{fashion_picks_rail(lang) if key == "fashion" else ''}<div class="layout"><section><h1 style="font-size:1.3rem;margin:22px 0 4px">{ICONS.get(key, '')} {esc(n.get('h1') or n['title'])}</h1>
 {listing(items[:SETTINGS.get(f"list_max_{key}", 80)], lang)}</section>{sidebar(lang)}</div>"""
             (root / "niche" / f"{key}.html").write_text(
                 page(lang, f"/{lang}/niche/{key}.html", title, n.get('desc') or NICHE_DESC[lang].format(t=n['title']), b, active=key, og_image=(key == "audio" and audio_og_image()) or next((d.get("image") for d in items if not d.get("expired") and d.get("image")), "")),
@@ -794,6 +799,16 @@ def build():
                     f'<link rel="canonical" href="https://dealim.net{cp}">'
                     f'<meta http-equiv="refresh" content="0;url={cp}?ref=tt_guide">'
                     f'<script>location.replace("{cp}?ref=tt_guide")</script><a href="{cp}">{cp}</a>', encoding="utf-8")
+        if lang == "en":   # budget IEM guide (21.12.2026), English only
+            from webgen import iem_guide as IG
+            if len(IG.items(SETTINGS)) >= 3:
+                ip = f"/en/guide/{IG.SLUG}.html"
+                (root / "guide").mkdir(exist_ok=True)
+                (root / "guide" / f"{IG.SLUG}.html").write_text(page(
+                    lang, ip, f"{IG.TITLE} | dealim.net", IG.META, IG.body(SETTINGS, money), active="audio",
+                    schema=IG.schema(SETTINGS), og_image=IG.items(SETTINGS)[0][0]["img"], hreflang_self=True,
+                    alt_paths={"en": ip, "es": "/es/niche/audio.html", "he": "/he/niche/audio.html"}), encoding="utf-8")
+                urls.append(ip)
         (root / "coupons.html").write_text(page(lang, f"/{lang}/coupons.html", f"{COUPONS.title(lang)} | dealim.net",
                                                 COUPONS.T[lang]["meta"], COUPONS.page_body(lang, live, card), active="coupons"), encoding="utf-8")
         urls.append(f"/{lang}/coupons.html")
