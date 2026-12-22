@@ -1,4 +1,4 @@
-// dealim scheduler + "paste a link" bot. Secrets: GH_TOKEN; CHECK_BOT_TOKEN (the check bot); optional ADMITAD_CLIENT_ID + ADMITAD_B64 (API, scope aliexpress_commission).
+// dealim scheduler + "paste a link" bot. Secrets: GH_TOKEN; CHECK_BOT_TOKEN (the check bot); ADMITAD_CLIENT_ID + ADMITAD_B64 (API, scope aliexpress_commission). KV binding CHECK_KV: chat -> {lang, source} for 30 days.
 // Crons: "5 7,12,17,22 * * *" UTC = 4 deals runs a day (since 28.11); "*/15 * * * *" = community bot (since 21.12). Live only on request.
 // Bot: Telegram webhook POST /tg/check (secret header). GET /tg/check/setup points the webhook here. Buy links only with a known commission (CLAUDE.md).
 const dispatch = (env, wf, inputs) => fetch("https://api.github.com/repos/ashbaruh/deals-system/actions/workflows/" + wf + "/dispatches", { method: "POST", headers: { Authorization: "Bearer " + env.GH_TOKEN, Accept: "application/vnd.github+json", "User-Agent": "dealim-scheduler" }, body: JSON.stringify({ ref: "main", inputs: inputs }) }).then(r => console.log(wf, r.status));
@@ -21,10 +21,11 @@ async function itemId(text) {
   const m = String(text).match(/https?:\/\/[^\s<>"]+/); if (!m) return null;
   let url = m[0];
   for (let i = 0; i < 4; i++) {
-    const id = idOf(decodeURIComponent(url)); if (id) return id;
     let h; try { h = new URL(url).hostname; } catch (e) { return null; }
-    if (!ALI.test(h)) return null;                          // only follow AliExpress short links
-    const r = await fetch(url, { redirect: "manual", headers: { "User-Agent": "Mozilla/5.0" } });
+    if (!ALI.test(h)) return null;                          // AliExpress hosts only, checked before reading an id (22.12 QA)
+    let dec = url; try { dec = decodeURIComponent(url); } catch (e) {}
+    const id = idOf(dec); if (id) return id;
+    let r; try { r = await fetch(url, { redirect: "manual", headers: { "User-Agent": "Mozilla/5.0" } }); } catch (e) { return null; }
     const loc = r.headers.get("location"); if (!loc) { const t = await r.text(); return idOf(t); }
     url = new URL(loc, url).toString();
   }
@@ -43,11 +44,11 @@ async function apiRate(env, id) {          // Admitad: commission rate of any Al
     return v > 0 ? { v: v, name: x.product_name || "" } : 0;
   } catch (e) { return null; }
 }
-async function answer(env, id, lang) {
+async function answer(env, id, lang, src) {
   const D = await data(), t = TX[lang], p = id && D.p[id];
   const [sym, rate] = D.cur[lang];
   const money = usd => lang === "he" ? (usd * rate).toFixed(2) + " " + sym : sym + (usd * rate).toFixed(2);
-  const link = D.base + "?ulp=" + encodeURIComponent("https://www.aliexpress.com/item/" + id + ".html") + "&subid=" + lang + "_bot_check&subid1=chk";
+  const link = D.base + "?ulp=" + encodeURIComponent("https://www.aliexpress.com/item/" + id + ".html") + "&subid=" + lang + "_bot_check&subid1=" + encodeURIComponent(src ? ("chk_" + src).slice(0, 40) : "chk");
   const kb = { inline_keyboard: [[{ text: t.buy, url: link }], [{ text: t.more, url: "https://dealim.net/" + lang + "/?ref=chk" }]] };
   if (p) {
     let s = (p.t[lang] || p.t.en || p.t.es || p.t.he || "") + "\n\n" + fill(t.seen, { d: p.s.split("-").reverse().join("."), p: money(p.u) });
@@ -55,7 +56,7 @@ async function answer(env, id, lang) {
     const val = p.u * (D.codes[lang][0] && D.codes[lang][0][3] === "€" ? D.cur.es[1] : 1);
     const ok = D.codes[lang].filter(c => val >= c[2]).sort((a, b) => b[1] - a[1])[0];
     const cs = (c, i) => (c[3] === "€" ? c[i] + " €" : "$" + c[i]);
-    s += "\n" + (ok ? fill(t.cup, { c: ok[0], off: cs(ok, 1), min: cs(ok, 2) }) : t.cupn) + "\n\n" + t.aff;
+    s += (ok ? "\n" + fill(t.cup, { c: ok[0], off: cs(ok, 1), min: cs(ok, 2) }) : (D.codes[lang].length ? "\n" + t.cupn : "")) + "\n\n" + t.aff;   // no coupon line when the language has no codes
     return { text: s, kb, title: p.t[lang] || p.t.en || "", ok: true };
   }
   const r = await apiRate(env, id);
@@ -65,11 +66,20 @@ async function answer(env, id, lang) {
 async function onUpdate(env, u) {
   if (!ME) ME = (await tg(env, "getMe", {})).result || {};
   if (u.message && u.message.chat && u.message.chat.type === "private") {
-    const m = u.message, lang = lng(m.from), text = m.text || m.caption || "";
+    const m = u.message, text = m.text || m.caption || "";
+    let lang = lng(m.from), src = "";
+    const st = text.match(/^\/start\s+([A-Za-z0-9_]{1,40})/);
+    if (st) {                                               // deep link from the site / a post: t.me/<bot>?start=es_coupons, qa1222
+      src = st[1].toLowerCase(); const pl = src.slice(0, 3);
+      if (pl === "he_" || pl === "es_" || pl === "en_") lang = pl.slice(0, 2);
+      if (env.CHECK_KV) await env.CHECK_KV.put("c:" + m.chat.id, JSON.stringify({ l: lang, s: src }), { expirationTtl: 2592000 });
+    } else if (env.CHECK_KV) {
+      const v = await env.CHECK_KV.get("c:" + m.chat.id, "json"); if (v) { lang = v.l || lang; src = v.s || ""; }
+    }
     if (/^\/start|^\/help/.test(text) || !text) return tg(env, "sendMessage", { chat_id: m.chat.id, text: fill(TX[lang].start, { bot: ME.username || "" }) });
     const id = await itemId(text);
     if (!id) return tg(env, "sendMessage", { chat_id: m.chat.id, text: TX[lang].bad });
-    const a = await answer(env, id, lang);
+    const a = await answer(env, id, lang, src);
     return tg(env, "sendMessage", { chat_id: m.chat.id, text: a.text, reply_markup: a.kb || undefined, disable_web_page_preview: true });
   }
   if (u.inline_query) {
@@ -86,7 +96,9 @@ export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
     if (url.pathname === "/tg/check/setup" && env.CHECK_BOT_TOKEN) {
-      const r = await tg(env, "setWebhook", { url: url.origin + "/tg/check", secret_token: await hookSecret(env), allowed_updates: ["message", "inline_query"], drop_pending_updates: true });
+      const info = await tg(env, "getWebhookInfo", {});
+      if (info.result && info.result.url === url.origin + "/tg/check") return new Response(JSON.stringify({ ok: true, description: "already set" }), { headers: { "content-type": "application/json" } });
+      const r = await tg(env, "setWebhook", { url: url.origin + "/tg/check", secret_token: await hookSecret(env), allowed_updates: ["message", "inline_query"] });   // idempotent: anyone calling it cannot reset or drop updates (22.12 QA)
       return new Response(JSON.stringify({ ok: r.ok, description: r.description }), { headers: { "content-type": "application/json" } });
     }
     if (url.pathname === "/tg/check" && req.method === "POST" && env.CHECK_BOT_TOKEN) {
