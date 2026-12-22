@@ -2505,5 +2505,16 @@
     "1005006990413299": "2026-12-21",
     "1005007545635606": "2026-12-21",
     "1005006930619547": "2026-12-21"
+  },
+  "channel_meta": {
+    "es": {
+      "description": "Ofertas y cupones de AliExpress cada día. Descuento sobre el precio de la tienda, o sobre el historial si hay datos suficientes.\ndealim.net/es\nEnlaces de afiliado.\n🔎 ¿Ya tienes un producto? Pega su enlace en @dilim_check_bot: precio, cupón y enlace."
+    },
+    "en": {
+      "description": "Daily AliExpress deals and coupons. Discounts vs the store price, or our price history when we have enough data.\ndealim.net/en\nAffiliate links.\n🔎 Found a product? Paste its link into @dilim_check_bot: price, coupon and link."
+    },
+    "he": {
+      "description": "דילים וקופונים מאלי אקספרס ועוד, כל יום. ההנחה מחושבת מול מחיר החנות, או מול היסטוריית מחיר כשיש מספיק נתונים.\ndealim.net/he\nחלק מהקישורים הם קישורי שותפים.\n🔎 מצאתם מוצר? הדביקו את הקישור ב-@dilim_check_bot: מחיר, קופון וקישור."
+    }
   }
 }
