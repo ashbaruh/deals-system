@@ -77,7 +77,7 @@
 - בוט הבדיקה: כפתור שיתוף (switch_inline_query); כרטיס ששותף: subid1=chk_inl וכפתור חזרה לבוט (start=<lang>_inl).
 - rzekl.com הוא דומיין מעקב של Admitad. נבדקו ~23 קובצי חסימה: נמצא רק ב-1Hosts Lite (חסימת DNS), לא ב-EasyList/uBlock/AdGuard/Brave/HaGeZi. s.click.aliexpress.com נמצא ב-StevenBlack. לא משנים עכשיו; הפניה פנימית ב-/go/ לא עוקפת חסימת DNS. האפשרות הרשמית: Admitad Teleport (קריאת שרת, בלי מעבר ב-rzekl).
 - Worker: גרסה 155bdead נפרסה 22.12 20:31 (כפתור שיתוף), נבדק בטלגרם.
-- רישומים 22.12: TGIndex ו-BotoStore, שני הבוטים, בלי חשבון, ממתינים לבדיקה. TDirectory נפסל (רישומי SCAM בדף הבית). FindMini דורש אישור תנאים + צילומי מסך + אישור בטלגרם: ממתין ל-Ash.
+- רישומים 22.12: TGIndex ו-BotoStore, שני הבוטים, בלי חשבון, ממתינים לבדיקה. TDirectory נפסל (רישומי SCAM בדף הבית). FindMini (https://www.findmini.app): שני הבוטים הוגשו ואושרו בטלגרם של Ash (@findminiappbot) 22.12 20:49, מסלול חינמי, תשובה עד 5.1.2027; לא נרכשה בדיקה מהירה. בוט הבדיקה עם start=en_fm (subid1 chk_en_fm).
 - לא מאושר/לא עושים: X, Show HN/OpenAlternative, ברזיל/מקסיקו. "בנה מערכת" ממתין להחלטת Ash. העברת הקובץ הזה למקום פרטי: Ash אמר עדיין לא.
 
 ### הצעדים הבאים (לפי תאריך)
