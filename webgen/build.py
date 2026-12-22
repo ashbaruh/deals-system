@@ -309,6 +309,15 @@ def chifi_banner(lang: str) -> str:
             f'background:linear-gradient(90deg,#0d1b2a,#1b998b);color:#fff;font-weight:700;text-decoration:none">🎧 {esc(t)} → {esc(c)}</a>')
 
 
+def kb_banner(lang: str, deals: list) -> str:
+    """Link from the brands category to the Royal Kludge keyboard guide (es only, 22.12.2026)."""
+    from webgen import kb_guide as KG
+    if lang != "es" or len(KG.items(deals)) < 3:
+        return ""
+    return (f'<a href="/es/guide/{KG.SLUG}.html?slot=niche_brands" style="display:block;margin:16px 0;padding:14px 18px;border-radius:14px;'
+            f'background:linear-gradient(90deg,#1f2937,#6d28d9);color:#fff;font-weight:700;text-decoration:none">⌨️ Royal Kludge S85, RK84 y alternativas: guía de teclados mecánicos →</a>')
+
+
 def iem_banner(lang: str) -> str:
     from webgen import iem_guide as IG
     return IG.banner() if lang == "en" and len(IG.items(SETTINGS)) >= 3 else ""
@@ -710,7 +719,7 @@ def build():
             items = [d for d in ordered if d.get("niche") == key]
             title = f"{n.get('h1') or n['title'] + ' – ' + SEO_WORDS[lang][0]} | dealim.net"
             hot_n = [d for d in items if not d.get("expired")][:12]
-            b = f"""{hot_rail(hot_n, lang) if len(hot_n) >= 4 else ''}{chifi_banner(lang) if key == "audio" else ''}{iem_banner(lang) if key == "audio" else ''}{picks_rail(lang) if key in ("brands", "audio") else ''}{talia_rail(lang) if key == "fashion" else ''}{fashion_picks_rail(lang) if key == "fashion" else ''}<div class="layout"><section><h1 style="font-size:1.3rem;margin:22px 0 4px">{ICONS.get(key, '')} {esc(n.get('h1') or n['title'])}</h1>
+            b = f"""{hot_rail(hot_n, lang) if len(hot_n) >= 4 else ''}{chifi_banner(lang) if key == "audio" else ''}{iem_banner(lang) if key == "audio" else ''}{kb_banner(lang, deals) if key == "brands" else ''}{picks_rail(lang) if key in ("brands", "audio") else ''}{talia_rail(lang) if key == "fashion" else ''}{fashion_picks_rail(lang) if key == "fashion" else ''}<div class="layout"><section><h1 style="font-size:1.3rem;margin:22px 0 4px">{ICONS.get(key, '')} {esc(n.get('h1') or n['title'])}</h1>
 {listing(items[:SETTINGS.get(f"list_max_{key}", 80)], lang)}</section>{sidebar(lang)}</div>"""
             (root / "niche" / f"{key}.html").write_text(
                 page(lang, f"/{lang}/niche/{key}.html", title, n.get('desc') or NICHE_DESC[lang].format(t=n['title']), b, active=key, og_image=(key == "audio" and audio_og_image()) or next((d.get("image") for d in items if not d.get("expired") and d.get("image")), "")),
@@ -764,6 +773,9 @@ def build():
 <p class="note">{meta}</p>{go}{chart(d.get('history', []), lang)}
 {f'<p class="note">{esc(s["price_note"])}</p>' if _off(d) else ''}{share_buttons(d, p_path)}{tg_cta(lang)}</div></article>"""
             b += similar(d, rings)
+            if lang == "es":
+                from webgen import kb_guide as _KG
+                b += _KG.link_block(d)
             # A deal page only exists in its own language: the switcher links to the language homes.
             alts = {l: (p_path if l == lang else f"/{l}/") for l in LANGS}
             (root / "deal" / f"{d['slug']}.html").write_text(
@@ -808,6 +820,19 @@ def build():
                     f'<link rel="canonical" href="https://dealim.net{cp}">'
                     f'<meta http-equiv="refresh" content="0;url={cp}?ref=tt_guide">'
                     f'<script>location.replace("{cp}?ref=tt_guide")</script><a href="{cp}">{cp}</a>', encoding="utf-8")
+        if lang == "es":   # Royal Kludge S85 / RK84 keyboard guide (22.12.2026), Spanish only
+            from webgen import kb_guide as KG
+            if len(KG.items(deals)) >= 3:
+                kp = f"/es/guide/{KG.SLUG}.html"
+                (root / "guide").mkdir(exist_ok=True)
+                rate = c["currency_rate_from_usd"]
+                allk = deals + [r for r in load_retired(lang) if r["pid"] not in {d["pid"] for d in deals}]
+                h1k, ttk, mtk = KG.titles(deals, rate)
+                (root / "guide" / f"{KG.SLUG}.html").write_text(page(
+                    lang, kp, ttk, mtk, KG.body(allk, money, click_url, rate), active="brands",
+                    schema=KG.schema(deals, rate), og_image=KG.items(deals)[0][0]["image"], hreflang_self=True,
+                    alt_paths={"es": kp, "en": "/en/", "he": "/he/"}), encoding="utf-8")
+                urls.append(kp)
         if lang == "en":   # budget IEM guide (21.12.2026), English only
             from webgen import iem_guide as IG
             if len(IG.items(SETTINGS)) >= 3:
