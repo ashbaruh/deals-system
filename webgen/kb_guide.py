@@ -22,9 +22,7 @@ PICKS = [
      "Quieres Bluetooth: esta versión es de cable.", "Cable"),
     ("aliexpress:1005003122019465", "60 %, Bluetooth + cable", "El único de la lista con Bluetooth: un 60 % para escritorio y portátil.",
      "Usas mucho las flechas o las teclas de función: en un 60 % hay que combinarlas con Fn.", "Bluetooth / USB"),
-    ("aliexpress:1005013729449397", "96 %, cable, hot-swap", "Quien quiere un formato casi completo (98 teclas) con interruptores intercambiables.",
-     "Buscas teclado inalámbrico. Comprueba también la distribución: el título menciona versión rusa e inglesa.", "Cable"),
-    ("aliexpress:1005013798408963", "Cable, hot-swap, 8 kHz", "Quien juega a juegos competitivos y quiere una baja latencia anunciada.",
+    ("aliexpress:1005013798408963", "Cable, hot-swap, 8 kHz", "Quien juega en línea a nivel competitivo y quiere una baja latencia anunciada.",
      "No juegas: las cifras de latencia y de frecuencia (8000 Hz) son del anuncio y no las hemos medido.", "Cable"),
 ]
 
@@ -65,9 +63,9 @@ def from_price(deals, money, rate):
 
 def titles(deals, rate):
     n = from_price(deals, None, rate)
-    return (f"Royal Kludge S85 y RK84: qué teclado mecánico comprar en AliExpress (desde {n} €)",
-            f"Royal Kludge S85 y RK84 en AliExpress: qué comprar y 6 alternativas desde {n} € | dealim.net",
-            f"Qué se sabe de la Royal Kludge S85 y del RK84 según sus fichas y una reseña, y seis teclados mecánicos de AliExpress "
+    return (f"Royal Kludge S85 y RK84: qué se sabe y qué alternativas comprar en AliExpress (desde {n} €)",
+            f"Royal Kludge S85 y RK84 en AliExpress: qué comprar y {len(items(deals))} alternativas desde {n} € | dealim.net",
+            f"Qué se sabe de la Royal Kludge S85 y del RK84 según sus fichas y una reseña, y {len(items(deals))} teclados mecánicos de AliExpress "
             f"desde {n} € con una tabla para elegir según lo que necesitas.")
 
 
@@ -78,7 +76,7 @@ def body(deals: list, money, click_url, rate: float) -> str:
     link = lambda d: esc(click_url(d, SUBSRC))
     out = (f'<section class="hero" style="background:linear-gradient(135deg,#1f2937,#6d28d9);color:#fff"><h1>⌨️ {esc(h1)}</h1>'
            f'<p style="color:inherit;opacity:.95">La S85 y el RK84 son dos teclados de Royal Kludge que mucha gente busca en Google. '
-           f'Aquí resumimos lo que dicen sus fichas y una reseña, y comparamos seis teclados mecánicos que hoy están en nuestro catálogo '
+           f'Aquí resumimos lo que dicen sus fichas y una reseña, y comparamos {len(its)} teclados mecánicos que hoy están en nuestro catálogo '
            f'de AliExpress con precios en euros. No los hemos probado: la comparación se basa en el título del anuncio.</p></section>')
     out += ('<h2>🔎 Qué sabemos de la S85 y del RK84</h2>'
             '<p>Nuestras ofertas de estos dos modelos ya terminaron, así que no los recomendamos aquí con un precio. '
@@ -98,9 +96,9 @@ def body(deals: list, money, click_url, rate: float) -> str:
     # decision tool
     rows = [("Quiero Bluetooth", "Royal Kludge RK61 (60 %)", "1005003122019465"),
             ("Quiero el precio más bajo", "Ajazz NK68 (68 teclas)", "1005013767462167"),
-            ("Quiero teclado numérico", "Ajazz NK98 o Royal Kludge RK98Pro", "1005012043053006"),
+            ("Quiero teclado numérico", "Ajazz NK98 (98 teclas)", "1005012043053006"),
             ("Quiero cambiar interruptores sin soldar, con cable", "Ajazz AK820", "1005013794816542"),
-            ("Juego a juegos competitivos", "Attack Shark X65HE (magnético, cable)", "1005013798408963")]
+            ("Juego en línea a nivel competitivo", "Attack Shark X65HE (magnético, cable)", "1005013798408963")]
     byp = {i[0]["pid"].split(":")[1]: i[0] for i in its}
     cell = 'style="padding:7px 4px;border-bottom:1px solid #dfe7e5;text-align:start;vertical-align:top"'
     trs = ""

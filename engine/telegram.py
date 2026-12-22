@@ -16,6 +16,8 @@ API = "https://api.telegram.org/bot{token}/{method}"
 def fmt_price(usd: float, lang: str) -> str:
     cfg = LANGS[lang]
     v = usd * cfg["currency_rate_from_usd"]
+    if lang == "es":      # Spanish format: 1.234,56 €
+        return f"{v:,.2f}".translate(str.maketrans(",.", ".,")) + "\u00a0€"
     return f"{cfg['currency']}{v:,.2f}" if lang != "he" else f"{v:,.2f} {cfg['currency']}"
 
 
@@ -94,7 +96,8 @@ def post_deal(deal: Deal, click_url: str, site_url: str) -> bool:
     token = os.environ.get("TELEGRAM_BOT_TOKEN")
     chat = os.environ.get(LANGS[deal.lang]["channel_env"])
     s = LANGS[deal.lang]["strings"]
-    rows = [[{"text": f"🛒 {s['go']}", "url": click_url}]]
+    from webgen.build import store_label
+    rows = [[{"text": f"🛒 {store_label(s['go'], deal.product.store)}", "url": click_url}]]
     handle = SHARE.get(deal.lang)
     if handle:                       # one tap to forward the channel to a friend: free growth
         from urllib.parse import quote
@@ -156,11 +159,11 @@ def post_talia(item: dict, lang: str, click_url: str, site_url: str, title: str)
 
 COUPON_TXT = {
     "he": ("🎟️ <b>קופונים לאליאקספרס להיום</b>", "קודי הפלטפורמה (לכולם, עד {u}):", "משתמש חדש בלבד:",
-           "הנחה ${o} מעל ${m}", "לכל הקודים והמוצרים שעוברים את הסף", "חלים על פריטים נבחרים. קופון אחד להזמנה."),
+           "הנחה ${o} מ-${m}", "לכל הקודים והמוצרים שעוברים את הסף", "חלים על פריטים נבחרים. קופון אחד להזמנה."),
     "es": ("🎟️ <b>Cupones de AliExpress de hoy</b>", "Códigos de la plataforma (para todos, hasta {u}):", "Solo nuevos usuarios:",
-           "${o} de descuento desde ${m}", "Todos los códigos y productos que superan el mínimo", "Se aplican a artículos seleccionados. Un cupón por pedido."),
+           "{o} $ de descuento desde {m} $", "Todos los códigos y productos que superan el mínimo", "Se aplican a artículos seleccionados. Un cupón por pedido."),
     "en": ("🎟️ <b>Today's AliExpress coupons</b>", "Platform codes (for everyone, until {u}):", "New users only:",
-           "${o} off over ${m}", "All codes and products that clear the minimum", "Apply to selected items. One coupon per order."),
+           "${o} off from ${m}", "All codes and products that clear the minimum", "Apply to selected items. One coupon per order."),
 }
 
 
@@ -184,7 +187,7 @@ def post_coupons(lang: str, site_url: str) -> bool:
         out.append("")
     if ad:
         out.append(f"<b>{C.AD_T[lang][0]}</b>")
-        out += [f"<code>{x['code']}</code> – " + (line.replace("$", x.get("cur", "$")).format(o=x['off'], m=x['min']) if x.get('off') and x.get('min') else html.escape(x['title'])) for x in ad]
+        out += [f"<code>{x['code']}</code> – " + (line.replace("$", x.get("cur", "$")).format(o=f"{x['off']:g}", m=f"{x['min']:g}") if x.get('off') and x.get('min') else html.escape(x['title'])) for x in ad]
         out.append("")
     out += [f"👉 {site_url}", "", f"<i>{html.escape(note)}</i>"]
     rows = [[{"text": f"🎟️ {btn}", "url": site_url}]]

@@ -13,7 +13,7 @@ T = {
                meta="קודי קופון לאליאקספרס לפי סכום הזמנה, וקודים למשתמשים חדשים. נבדק ומתעדכן כל שבוע.",
                pub="קודים לכולם (פלטפורמה)", pub_s="תקפים עד {u}. הקוד מוזן בקופה או נבחר בחלון הקופונים בעמוד המוצר.",
                nu="קודים למשתמשים חדשים בלבד", nu_s="חלים רק על לקוחות חדשים באליאקספרס, תקפים עד {u}.",
-               off="הנחה של ${o} בהזמנה מעל ${m}", copy="העתקה", copied="הועתק ✓", new="משתמש חדש בלבד",
+               off="הנחה של ${o} בהזמנה מ-${m} ומעלה", copy="העתקה", copied="הועתק ✓", new="משתמש חדש בלבד",
                pick="מוצרים שעוברים את הסף:", none="חברו 2–3 מוצרים לסל כדי לעבור את הסף.",
                notes=["הקודים חלים על פריטים נבחרים ולא על כל מוצר. את התוקף על המוצר שלכם רואים בחלון הקופונים בעמוד המוצר באליאקספרס.",
                       "אפשר להשתמש בקופון אחד בלבד בכל הזמנה: או קוד או קופון מהעמוד, לא שניהם.",
@@ -23,7 +23,7 @@ T = {
                meta="Cupones y códigos promocionales de AliExpress, comprobados y actualizados cada semana. Incluye códigos para nuevos usuarios.",
                pub="Códigos para todos (plataforma)", pub_s="Válidos hasta {u}. Introduce el código al pagar o elígelo en la ventana de cupones del producto.",
                nu="Solo para nuevos usuarios", nu_s="Solo clientes nuevos de AliExpress, válidos hasta {u}.",
-               off="${o} de descuento en pedidos de más de ${m}", copy="Copiar", copied="Copiado ✓", new="Solo nuevos usuarios",
+               off="{o} $ de descuento en pedidos desde {m} $", copy="Copiar", copied="Copiado ✓", new="Solo nuevos usuarios",
                pick="Productos que superan el mínimo:", none="Combina 2–3 productos en el carrito para llegar al mínimo.",
                notes=["Los códigos se aplican a artículos seleccionados, no a todos los productos. Comprueba el cupón en la ventana de cupones de la página del producto.",
                       "Solo se puede usar un cupón por pedido: código o cupón de la página, no ambos.",
@@ -33,7 +33,7 @@ T = {
                meta="AliExpress coupon and promo codes, checked and refreshed weekly. Includes new-user codes.",
                pub="Codes for everyone (platform)", pub_s="Valid until {u}. Enter at checkout or pick it in the product page coupon window.",
                nu="New users only", nu_s="New AliExpress customers only, valid until {u}.",
-               off="${o} off orders over ${m}", copy="Copy", copied="Copied ✓", new="New users only",
+               off="${o} off orders from ${m}", copy="Copy", copied="Copied ✓", new="New users only",
                pick="Products that clear the minimum:", none="Combine 2–3 products in your cart to reach the minimum.",
                notes=["Codes apply to selected items, not every product. Check the coupon window on the product page.",
                       "Only one coupon per order: a code or a page coupon, not both.",
@@ -104,11 +104,11 @@ CALC = {
     "he": dict(h="🧮 איזה קופון מתאים לסל שלי?", p="מזינים את סכום המוצרים בסל ({c}) ורואים איזה קוד חוסך הכי הרבה, ואם כדאי להוסיף מוצר כדי לעבור לקוד הבא.",
                l="סכום הסל ({c})", best="הקוד הטוב ביותר עכשיו: {code}. במקום {b} משלמים {n}.", nob="הסל עוד לא מגיע לסכום המינימלי של אף קוד.",
                nxt="חסרים {g} לקוד {code}. אם מוסיפים מוצר בדיוק בסכום הזה, הסך הכול יהיה {n}.", up="זול יותר מהסל הנוכחי ב-{d}.", dn="יקר ב-{d} מהסל הנוכחי, אבל מקבלים עוד מוצר.", eq="אותו מחיר כמו עכשיו, עם עוד מוצר.",
-               add="מוצרים מהאתר שסוגרים את הפער (קודם אלה שמשאירים את הסך הכול הנמוך ביותר):", ys="סך הכול {n}: חוסכים {d}", yd="סך הכול {n}: עוד {d}, ומקבלים את המוצר", top="זה כבר הקוד הגבוה ביותר.", note="החישוב לפי סכום המוצרים בלי משלוח. הקודים חלים רק על פריטים שמשתתפים במבצע; לבדוק בקופה לפני תשלום. קישורי המוצרים הם קישורי שותפים."),
+               add="מוצרים מהאתר שסוגרים את הפער (קודם אלה שמשאירים את הסך הכול הנמוך ביותר):", ys="סך הכול {n}: חוסכים {d}", yd="סך הכול {n}: עוד {d}, ומקבלים את המוצר", top="זה כבר הקוד הגבוה ביותר.", bad="מזינים סכום גדול מ-0.", note="החישוב לפי סכום המוצרים בלי משלוח. הקודים חלים רק על פריטים שמשתתפים במבצע; לבדוק בקופה לפני תשלום. קישורי המוצרים הם קישורי שותפים."),
     "es": dict(h="🧮 ¿Qué cupón conviene a mi cesta?", p="Escribe el importe de los productos de tu cesta ({c}) y verás qué código ahorra más y si compensa añadir algo para llegar al siguiente.",
                l="Importe de la cesta ({c})", best="Mejor código ahora: {code}. En vez de {b} pagas {n}.", nob="La cesta aún no llega al mínimo de ningún código.",
                nxt="Te faltan {g} para {code}. Si añades un producto por ese importe exacto, el total será {n}.", up="Es {d} más barato que tu cesta actual.", dn="Es {d} más que ahora, pero te llevas otro producto.", eq="Pagas lo mismo que ahora, con un producto más.",
-               add="Productos de la web que cubren la diferencia (primero los que dejan el total más bajo):", ys="Total {n}: ahorras {d}", yd="Total {n}: +{d} y te llevas el producto", top="Ya tienes el código más alto.", note="Cálculo sobre los productos, sin envío. Los códigos solo valen para artículos participantes; compruébalo al pagar. Los enlaces de productos son de afiliado."),
+               add="Productos de la web que cubren la diferencia (primero los que dejan el total más bajo):", ys="Total {n}: ahorras {d}", yd="Total {n}: +{d} y te llevas el producto", top="Ya tienes el código más alto.", bad="Escribe un importe mayor que 0.", note="Cálculo sobre los productos, sin envío. Los códigos solo valen para artículos participantes; compruébalo al pagar. Los enlaces de productos son de afiliado."),
 }
 
 
@@ -131,7 +131,7 @@ def calculator(lang: str, live: list, codes: list, click) -> str:
             seen[b] = seen.get(b, 0) + 1
             keep.append(x)
     data = json.dumps(dict(k=rows, i=keep, s=cur, t=t), ensure_ascii=False).replace("</", "<\\/")
-    quick = "".join(f'<button class="btn" type="button" data-v="{v}" style="width:auto;flex:none;padding:8px 18px">{cur}{v}</button>' for v in (30, 60, 100))
+    quick = "".join(f'<button class="btn" type="button" data-v="{v}" style="width:auto;flex:none;padding:8px 18px">{f"{v} €" if cur == "€" else f"{cur}{v}"}</button>' for v in (30, 60, 100))
     return (f'<section class="box" id="calc" style="padding:16px 18px"><h2 style="margin-top:0">{esc(t["h"])}</h2><p>{esc(t["p"].format(c=cur))}</p>'
             f'<label for="cs"><b>{esc(t["l"].format(c=cur))}</b></label><br><input id="cs" inputmode="decimal" type="number" min="0" step="0.01" '
             f'style="font-size:1.2rem;padding:10px;width:10em;max-width:100%;margin:6px 0;border:1px solid var(--line);border-radius:10px">'
@@ -140,11 +140,11 @@ def calculator(lang: str, live: list, codes: list, click) -> str:
             '<script id="cd" type="application/json">' + data + '</script>'
             """<script>(function(){var D=JSON.parse(document.getElementById('cd').textContent),T=D.t,o=document.getElementById('co'),n=document.getElementById('cs');
 var td=new Date(Date.now()+72e5).toISOString().slice(0,10),K=D.k.filter(function(x){return !x.u||x.u>=td});
-function m(v){return D.s+v.toFixed(2)}function f(s,d){return s.replace(/\\{(\\w+)\\}/g,function(_,k){return d[k]})}
+function m(v){return D.s==='€'?v.toFixed(2).replace('.',',')+'\u00a0€':D.s+v.toFixed(2)}function f(s,d){return s.replace(/\\{(\\w+)\\}/g,function(_,k){return d[k]})}
 function el(t,x){var e=document.createElement(t);e.textContent=x;return e}
 function best(v){var b=null;K.forEach(function(x){if(v>=x.m&&(!b||x.o>b.o))b=x});return b}
 document.querySelectorAll('#cq [data-v]').forEach(function(b){b.addEventListener('click',function(){n.value=b.dataset.v;n.dispatchEvent(new Event('input'))})});
-n.addEventListener('input',function(){o.textContent='';var v=parseFloat(n.value);if(!(v>0)||!K.length)return;
+n.addEventListener('input',function(){o.textContent='';var v=parseFloat(n.value);if(!K.length)return;if(!(v>0)){if(n.value!==''||n.validity.badInput)o.appendChild(el('p',T.bad));return}
 var b=best(v),pay=v-(b?b.o:0);o.appendChild(el('p',b?f(T.best,{code:b.c,b:m(v),n:m(pay)}):T.nob));
 var x=K.filter(function(y){return y.m>v&&y.o>(b?b.o:0)})[0];if(!x){if(b)o.appendChild(el('p',T.top));return}
 var g=x.m-v,np=x.m-x.o,d=np-pay;o.appendChild(el('p',f(T.nxt,{g:m(g),code:x.c,n:m(np)})+' '+(Math.abs(d)<.005?T.eq:f(d<0?T.up:T.dn,{d:m(Math.abs(d))}))));
@@ -175,7 +175,8 @@ def page_body(lang: str, live: list, card_fn, click=None) -> str:
                 f'<button class="btn" type="button" data-code="{esc(x["code"])}" data-ok="{esc(t["copied"])}">{esc(t["copy"])}</button>{golink(x)}</div>')
 
     lead = t["sub_new"] if nu and not pub and not admitad_codes(lang, c, today) else t["sub"]
-    chk = c["checked"] if pub else max(c["checked"], c.get("admitad", {}).get("checked") or "")   # codes come from the Admitad export
+    ad_codes = {r["code"] for r in c.get("admitad", {}).get("by_lang", {}).get(lang, [])}
+    chk = c["checked"] if pub and not {x["code"] for x in pub} <= ad_codes else max(c["checked"], c.get("admitad", {}).get("checked") or "")   # codes come from the Admitad export
     where = f"<p><b>{esc(WHERE[lang])}</b></p>" if lang in WHERE and (pub or nu or admitad_codes(lang, c, today)) else ""
     out = [f'<section class="hero"><h1>🎟️ {esc(title(lang))}</h1><p>{esc(lead.format(d=_fmt_date(chk)))}</p>{where}</section>']
     if not pub and not nu and not admitad_codes(lang, c, today):

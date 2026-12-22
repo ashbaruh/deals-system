@@ -291,6 +291,9 @@ import re as _re
 _EXCL_RE = _re.compile(r"\b(" + "|".join(_re.escape(k) for k in SETTINGS.get("exclude_keywords", ["~none~"])) + r")\b", _re.I)
 
 
+# Seller test / top-up listings, never a product (seen 22.12: "test link, please don't place the orders" at -74%)
+_BAD_LISTING_RE = _re.compile(r"\btest\s*link\b|don.?t\s+(?:place|buy|order)|do\s+not\s+(?:place|buy|order)|(?:price|postage|freight|shipping)\s+(?:difference|make.?up)|dedicated\s+link|extra\s+(?:fee|shipping)", _re.I)
+
 _BRAND_RE = None
 _ACCESSORY_RE = None
 
@@ -391,6 +394,8 @@ def assign_niche(p: Product, lang: str) -> str:
                                   re.compile(r"\b(" + "|".join(re.escape(k) for k in r["keywords"]) + r")s?\b", re.I)
                                   if r.get("keywords") else None, bool(n.get("take_brands"))))
         _NICHE_RE[lang] = rules
+    if _BAD_LISTING_RE.search(p.title):
+        return ""
     if p.store == "joom":
         return _joom_niche(p)
     if p.store == "chicme":
@@ -561,7 +566,7 @@ def evaluate(p: Product, lang: str, hist: History, today: str,
     fav = is_fav_brand(p)
     if discount < (s.get("min_discount_fav", s["min_discount"]) if fav else s["min_discount"]):
         return _rej(p, "discount")
-    if discount >= s["suspicious_drop"]:          # likely a pricing error
+    if discount >= (s.get("joom_max_discount", 0.6) if p.store in HIST_STORES else s["suspicious_drop"]):   # likely a pricing error
         return _rej(p, "suspicious")
 
     w = s["weights"]

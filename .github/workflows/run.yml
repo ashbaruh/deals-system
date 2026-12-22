@@ -88,6 +88,8 @@ jobs:
     timeout-minutes: 110
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: main   # not the commit of the trigger: a queued run would miss the previous run's "already posted" marks
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"

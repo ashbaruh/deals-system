@@ -66,7 +66,7 @@ T = {
         q=["1. ¿De dónde sale el sonido?", "2. ¿Qué quieres conectar?", "3. Presupuesto máximo"],
         src=["💻 PC o portátil", "📱 Móvil por cable", "📶 Móvil por Bluetooth", "📺 Televisor", "💿 Tocadiscos", "🎚️ Salida RCA o AUX"],
         dst=["🎧 Auriculares por cable", "🎧 Auriculares balanceados (4,4 mm)", "🔈 Altavoces pasivos", "🔊 Altavoces activos o ampli con RCA"],
-        any="Sin límite", tier=["La más económica", "Intermedia", "La más cara de tu presupuesto"], one="Opción recomendada",
+        any="Sin límite", tier=["La más económica", "Intermedia", "La más cara de tu presupuesto", "Gama alta"], see="Ver resultado", from_="desde", one="Opción recomendada",
         total="Total aproximado", buy="Ver precio actual", cables="Cables que necesitas",
         cab=dict(usb="cable USB", usbc="cable USB-C (para un iPhone con Lightning, un adaptador)", bt="ninguno: Bluetooth", opt="cable óptico (Toslink)", rca="cable RCA", rcag="cable RCA y toma de tierra del tocadiscos",
                  aux="cable de 3,5 mm a RCA", line="cable RCA o AUX, según tu salida", spk="cable de altavoz", hp="", bal=""),
@@ -77,7 +77,8 @@ T = {
                    act="Comprueba que tus altavoces activos tengan entrada RCA o AUX. Si tienen USB o Bluetooth, quizá no necesites nada.",
                    phone="Un equipo de sobremesa puede pedir más corriente de la que da el móvil: usa su propia fuente si la trae.",
                    hp="Si la clavija de tus auriculares es de 6,35 mm y la salida de 3,5 mm (o al revés), hace falta un adaptador.",
-                   bal="Necesitas unos auriculares con cable balanceado de 4,4 mm."),
+                   bal="Necesitas unos auriculares con cable balanceado de 4,4 mm.",
+                   su1="El SMSL SU-1 no tiene control de volumen: si el mando del televisor no regula la salida óptica (lo habitual), el volumen se ajusta en los altavoces."),
         none="Con ese presupuesto no hay ninguna combinación de nuestra lista. La más económica cuesta {p}.",
         nothing="No necesitas comprar ningún aparato: basta un cable RCA o de 3,5 mm a RCA, según tus conectores.",
         copy="🔗 Copiar enlace", copied="Copiado ✓", img="🖼️ Descargar imagen", share="📤 Compartir",
@@ -97,7 +98,7 @@ T = {
         q=["1. Where does the sound come from?", "2. What do you want to connect?", "3. Maximum budget"],
         src=["💻 PC or laptop", "📱 Phone, wired", "📶 Phone, Bluetooth", "📺 TV", "💿 Turntable", "🎚️ RCA or AUX output"],
         dst=["🎧 Wired headphones", "🎧 Balanced headphones (4.4 mm)", "🔈 Passive speakers", "🔊 Powered speakers or an amp with RCA"],
-        any="No limit", tier=["Cheapest", "Middle", "Most expensive in your budget"], one="Recommended option",
+        any="No limit", tier=["Cheapest", "Middle", "Most expensive in your budget", "High end"], see="See result", from_="from", one="Recommended option",
         total="Approximate total", buy="See current price", cables="Cables you need",
         cab=dict(usb="USB cable", usbc="USB-C cable (an adapter for a Lightning iPhone)", bt="none: Bluetooth", opt="optical cable (Toslink)", rca="RCA cable", rcag="RCA cable plus the turntable's ground wire",
                  aux="3.5 mm to RCA cable", line="RCA or AUX cable, depending on your output", spk="speaker wire", hp="", bal=""),
@@ -108,7 +109,8 @@ T = {
                    act="Check that your powered speakers have an RCA or AUX input. If they have USB or Bluetooth, you may need nothing.",
                    phone="A desktop unit can draw more current than a phone supplies: use its own power supply if it has one.",
                    hp="If your headphone plug is 6.35 mm and the output is 3.5 mm (or the other way round), you need an adapter.",
-                   bal="You need headphones with a 4.4 mm balanced cable."),
+                   bal="You need headphones with a 4.4 mm balanced cable.",
+                   su1="The SMSL SU-1 has no volume control: if the TV remote doesn't change the optical output (usual), set the volume on the speakers."),
         none="No combination from our list fits that budget. The cheapest one is {p}.",
         nothing="You don't need to buy a box: an RCA cable, or 3.5 mm to RCA, is enough, depending on your connectors.",
         copy="🔗 Copy link", copied="Copied ✓", img="🖼️ Download image", share="📤 Share",
@@ -160,7 +162,8 @@ def body(lang: str, settings: dict) -> str:
     return (CSS + f'<section class="hero" style="background:linear-gradient(135deg,#0d1b2a,#1b998b);color:#fff;padding:22px 20px;border-radius:14px;margin:14px 0"><h1>{e(t["h1"])}</h1><p style="color:inherit;opacity:.95">{e(t["lead"])}</p></section>'
             f'<section class="box su" id="su"><h2>{e(t["q"][0])}</h2><div class="opt">{"".join(btn("s", s, x) for s, x in zip(SRC, t["src"]))}</div>'
             f'<h2>{e(t["q"][1])}</h2><div class="opt">{"".join(btn("d", s, x) for s, x in zip(DST, t["dst"]))}</div>'
-            f'<h2>{e(t["q"][2])}</h2><div class="opt">{btn("b", 0, t["any"])}{"".join(btn("b", v, cur + str(v)) for v in (50, 100, 200, 300))}</div></section>'
+            f'<h2>{e(t["q"][2])}</h2><div class="opt">{btn("b", 0, t["any"])}{"".join(btn("b", v, f"{v} €" if lang == "es" else cur + str(v)) for v in (50, 100, 200, 300))}</div>'
+            f'<button type="button" id="see" class="see" aria-controls="out"></button></section>'
             f'<div id="out" aria-live="polite"></div>'
             f'<p class="note">{e(t["note"].format(d=D["d"]))}</p>'
             f'<h2>{e(t["tab_h"])}</h2><div style="overflow-x:auto"><table class="sut"><thead><tr><th>{e(t["tab_from"])}</th>{"".join(f"<th>{e(x)}</th>" for x in t["dst"])}</tr></thead><tbody>{rows}</tbody></table></div>'
@@ -178,6 +181,7 @@ CSS = """<style>.su h2{font-size:1.05rem;margin:14px 0 8px}.su h2:first-child{ma
 .opt button,.sact button{font:inherit;cursor:pointer;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:inherit;text-align:start}
 .opt button[aria-pressed=true]{background:#1b7f74;border-color:#1b7f74;color:#fff;font-weight:600}
 .opt button:focus-visible,.sact button:focus-visible{outline:3px solid #ff6a00;outline-offset:2px}
+.see{display:none}@media(max-width:760px){.see{display:block;position:sticky;bottom:80px;z-index:5;width:100%;margin-top:16px;padding:13px;border:0;border-radius:999px;background:#cf4a00;color:#fff;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)}}
 .chain{margin:14px 0}.chain h3{margin:0 0 10px}.flow{display:flex;align-items:stretch;gap:6px;flex-wrap:wrap}.end{align-self:center;font-weight:600;max-width:150px}
 .cab{align-self:center;font-size:.8rem;opacity:.8;text-align:center;min-width:56px}.cab b{display:block;font-size:1.2rem;line-height:1}
 .bx{flex:1 1 210px;max-width:330px;border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;gap:10px}.bx img{width:76px;height:76px;object-fit:cover;border-radius:8px;flex:none}
@@ -188,7 +192,7 @@ CSS = """<style>.su h2{font-size:1.05rem;margin:14px 0 8px}.su h2:first-child{ma
 JS = r"""<script>(function(){var D=JSON.parse(document.getElementById('sud').textContent),T=D.t,out=document.getElementById('out'),q=new URLSearchParams(location.search);
 var S={s:D.src.indexOf(q.get('de'))>-1?q.get('de'):'pc',d:D.dst.indexOf(q.get('a'))>-1?q.get('a'):'pas',b:[50,100,200,300].indexOf(+q.get('p'))>-1?+q.get('p'):0};
 function el(t,x,c){var e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e}
-function m(v){return D.cur+v.toFixed(2)}function sum(c){return c.i.reduce(function(a,i){return a+D.p[i].p},0)}
+function m(v){return D.lang==='es'?v.toFixed(2).replace('.',',')+'\u00a0€':D.cur+v.toFixed(2)}function sum(c){return c.i.reduce(function(a,i){return a+D.p[i].p},0)}
 function lab(a,k,v){return a[k.indexOf(v)]}function plain(s){return s.replace(/^[^\p{L}\p{N}¿]+/u,'')}
 function link(){return D.url+'?de='+S.s+'&a='+S.d+(S.b?'&p='+S.b:'')+'&ref=setup_share'}
 function pick(){var all=(D.ch[S.s+'-'+S.d]||[]).slice().sort(function(a,b){return sum(a)-sum(b)}),f=all.filter(function(c){return !S.b||sum(c)<=S.b});
@@ -212,11 +216,12 @@ function image(c,share){var go=function(){draw(c).toBlob(function(b){var f=new F
 if(share&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],url:link()}).catch(function(){});return}
 var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='audio-setup-'+S.s+'-'+S.d+'.png';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},4000)},'image/png')};
 if(document.fonts&&document.fonts.load)Promise.all([document.fonts.load('800 20px Rubik'),document.fonts.load('400 20px Rubik')]).then(go,go);else go()}
-function render(){document.querySelectorAll('#su button').forEach(function(b){b.setAttribute('aria-pressed',String(S[b.dataset.g])===b.dataset.v)});out.textContent='';
-var P=pick(),notes=[T.notes[S.s],T.notes[S.d]].filter(Boolean);
+function render(){document.querySelectorAll('#su button[data-g]').forEach(function(b){b.setAttribute('aria-pressed',String(S[b.dataset.g])===b.dataset.v)});out.textContent='';
+var P=pick(),notes=[T.notes[S.s],T.notes[S.d],S.d==='act'&&P.r.some(function(c){return c.i.length===1&&D.p[c.i[0]].n==='SMSL SU-1'})&&S.s==='tv'?T.notes.su1:''].filter(Boolean),see=document.getElementById('see');
+see.textContent=P.r.length?T.see+': '+T.from_+' '+m(sum(P.r[0]))+' ↓':T.see+' ↓';
 if(!P.all.length){var bx=el('section',null,'box');bx.appendChild(el('p',T.nothing));out.appendChild(bx)}
 else if(!P.r.length){var bn=el('section',null,'box');bn.appendChild(el('p',T.none.replace('{p}',m(sum(P.all[0])))));out.appendChild(bn)}
-P.r.forEach(function(c,k){var s=el('section',null,'box chain'),n=P.r.length;s.appendChild(el('h3',n===1?T.one:k===0?T.tier[0]:k===n-1?T.tier[2]:T.tier[1]));
+P.r.forEach(function(c,k){var s=el('section',null,'box chain'),n=P.r.length;s.appendChild(el('h3',n===1?T.one:k===0?T.tier[0]:k===n-1?T.tier[S.b?2:3]:T.tier[1]));
 var f=el('div',null,'flow');f.appendChild(el('div',lab(T.src,D.src,S.s),'end'));
 c.i.forEach(function(i,j){var p=D.p[i];f.appendChild(cab(c.c[j]));var b=el('div',null,'bx'),im=new Image();im.src=p.g;im.alt=p.n;im.loading='lazy';im.referrerPolicy='no-referrer';b.appendChild(im);
 var x=el('div');x.appendChild(el('b',p.n));x.appendChild(el('small',p.w));x.appendChild(el('span',m(p.p)+' · '));var a=el('a',T.buy);a.href=p.u;a.rel='sponsored nofollow';a.target='_blank';x.appendChild(a);b.appendChild(x);f.appendChild(b)});
@@ -226,5 +231,6 @@ var cs=c.c.map(function(x){return T.cab[x]}).filter(Boolean);if(cs.length)s.appe
 var act=el('div',null,'sact'),b1=el('button',T.copy),b2=el('button',T.img);b1.type=b2.type='button';b1.onclick=function(){copy(b1)};b2.onclick=function(){image(c)};act.appendChild(b1);act.appendChild(b2);
 if(navigator.canShare){var b3=el('button',T.share);b3.type='button';b3.onclick=function(){image(c,true)};act.appendChild(b3)}s.appendChild(act);out.appendChild(s)});
 if(notes.length){var u=el('ul');notes.forEach(function(x){u.appendChild(el('li',x))});out.appendChild(u)}}
-document.getElementById('su').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;S[b.dataset.g]=b.dataset.g==='b'?+b.dataset.v:b.dataset.v;
+document.getElementById('see').addEventListener('click',function(){out.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})});
+document.getElementById('su').addEventListener('click',function(e){var b=e.target.closest('button[data-g]');if(!b)return;S[b.dataset.g]=b.dataset.g==='b'?+b.dataset.v:b.dataset.v;
 var z=new URLSearchParams(location.search);z.set('de',S.s);z.set('a',S.d);if(S.b)z.set('p',S.b);else z.delete('p');try{history.replaceState(null,'','?'+z)}catch(x){}render()});render()})()</script>"""

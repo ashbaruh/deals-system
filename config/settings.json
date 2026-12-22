@@ -555,6 +555,7 @@
       "aliexpress:1005010430547695"
     ],
     "en": [
+      "aliexpress:1005005810015723",
       "aliexpress:1005013771567007",
       "aliexpress:1005013466124642",
       "aliexpress:1005010027216818",
@@ -909,6 +910,7 @@
     "lencería",
     "erótic"
   ],
+  "joom_max_discount": 0.6,
   "joom_showcase": 24,
   "joom_showcase_per_niche": 3,
   "joom_showcase_price_usd": [

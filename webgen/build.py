@@ -36,10 +36,10 @@ UI = {
 ICONS = {"nails": "💅", "coffee": "☕", "fashion": "👗", "audio": "🎧", "home": "🏠", "tech": "📱", "tools": "🔧",
          "car": "🚗", "dashcam": "📹", "watch": "⌚", "power": "⚡", "pets": "🐾", "sports": "⛺", "kids": "🧸", "shoes": "👟", "appliances": "🔌", "dollar": "💲", "christmas": "🎄", "brands": "🏷️"}
 
-CSS = """.tgfab{position:fixed;bottom:14px;inset-inline:12px;margin:auto;max-width:560px;z-index:50;display:flex;align-items:center;gap:6px;background:#229ED9;color:#fff;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.25);padding:4px 6px 4px 4px}.tgfab[hidden]{display:none}.tgfab-go{flex:1;color:#fff;text-decoration:none;padding:10px 14px;font-size:15px;display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}.tgfab-go b{background:#fff;color:#229ED9;border-radius:999px;padding:4px 12px}.tgfab button{background:transparent;border:0;color:#fff;font-size:22px;cursor:pointer;padding:0 10px}
+CSS = """.tgfab{position:fixed;bottom:14px;inset-inline:12px;margin:auto;max-width:560px;z-index:50;display:flex;align-items:center;gap:6px;background:#177aa9;color:#fff;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.25);padding:4px 6px 4px 4px}.tgfab[hidden]{display:none}.tgfab-go{flex:1;color:#fff;text-decoration:none;padding:10px 14px;font-size:15px;display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}.tgfab-go b{background:#fff;color:#177aa9;border-radius:999px;padding:4px 12px}.tgfab button{background:transparent;border:0;color:#fff;font-size:22px;cursor:pointer;padding:0 10px}
 
 :root{--page:#eef0f4;--card:#fff;--ink:#1b1f26;--muted:#69707d;--line:#dfe3ea;--hot:#ff3b30;--hot2:#ff8a00;
---price:#e8590c;--save:#12804a;--save-bg:#e2f5ea;--btn:#ff6a00;--chip:#f4f5f8}
+--price:#e8590c;--save:#12804a;--save-bg:#e2f5ea;--btn:#cf4a00;--chip:#f4f5f8}
 @media (prefers-color-scheme:dark){:root{--page:#16181d;--card:#1f232a;--ink:#eef0f4;--muted:#9aa1ad;--line:#2e333c;--chip:#272c34;--save-bg:#173326}}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 Rubik,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
@@ -47,6 +47,8 @@ a{color:inherit;text-decoration:none}img{display:block}
 .wrap{max-width:1200px;margin:0 auto;padding:0 16px}
 :focus-visible{outline:3px solid var(--btn);outline-offset:2px}
 header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+@media(max-width:760px){header{position:static}}
+.ended{margin:18px 0 0;padding:14px 18px;border-radius:14px;background:var(--card);border:2px solid #d92d20}.ended b{font-size:1.1rem}.ended a{text-decoration:underline;font-weight:700}.price.old{color:var(--muted)}
 .top{display:flex;align-items:center;gap:14px;padding:10px 0}
 .brand{display:flex;align-items:center;gap:6px;font-weight:800;font-size:1.25rem;white-space:nowrap}
 .brand b{background:linear-gradient(90deg,var(--hot),var(--hot2));-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -90,11 +92,11 @@ h2{font-size:1.3rem;margin:22px 0 12px}
 .prices{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .price{color:var(--price);font-weight:800;font-size:1.35rem}.hcard .price{font-size:1.1rem}
 .was{color:var(--muted);text-decoration:line-through;font-size:.9rem}
-.pct.joom{background:#7B3FE4}.pct{background:var(--hot);color:#fff;font-weight:800;font-size:1.15rem;line-height:1.3;padding:2px 10px;border-radius:8px;letter-spacing:.01em}
+.pct.joom{background:#7B3FE4}.pct{background:#d92d20;color:#fff;font-weight:800;font-size:1.15rem;line-height:1.3;padding:2px 10px;border-radius:8px;letter-spacing:.01em}
 .row-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px}
 .go-btn{background:var(--btn);color:#fff;font-weight:700;padding:8px 18px;border-radius:999px;white-space:nowrap}
 .expired{opacity:.5}.expired .go-btn{display:none}
-@media(max-width:600px){.deal-row{grid-template-columns:96px minmax(0,1fr);gap:10px;padding:10px}.deal-row .t{font-size:.95rem}.price{font-size:1.15rem}
+@media(max-width:600px){.row-foot{flex-wrap:wrap}.deal-row{grid-template-columns:96px minmax(0,1fr);gap:10px;padding:10px}.deal-row .t{font-size:.95rem}.price{font-size:1.15rem}
 .top{flex-wrap:wrap}.brand{flex:1;font-size:1.05rem}.search{order:3;flex-basis:100%}.hcard{flex-basis:160px}.acts .btn:not(.main) .lbl{display:none}}
 .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
 .box h3{margin:0 0 6px;font-size:1rem}.box p{margin:0 0 10px;color:var(--muted);font-size:.9rem}
@@ -162,13 +164,19 @@ def slug(title: str, pid: str) -> str:
 def money(usd: float, lang: str) -> str:
     c = LANGS[lang]
     v = usd * c["currency_rate_from_usd"]
-    txt = f"{v:,.2f} {c['currency']}" if lang == "he" else f"{c['currency']}{v:,.2f}"
-    return f"<bdi>{txt}</bdi>"
+    return f"<bdi>{_fmt(v, lang) if lang != 'he' else f'{v:,.2f} ' + c['currency']}</bdi>"
+
+
+def _fmt(v: float, lang: str) -> str:
+    """€: Spanish format, 1.234,56 €."""
+    if lang == "es":
+        return f"{v:,.2f}".translate(str.maketrans(",.", ".,")) + "\u00a0€"
+    return f"{LANGS[lang]['currency']}{v:,.2f}"
 
 
 def plain(usd: float, lang: str) -> str:
     c = LANGS[lang]
-    return f"{c['currency']}{usd * c['currency_rate_from_usd']:,.2f}"
+    return _fmt(usd * c["currency_rate_from_usd"], lang)
 
 
 SEO_WORDS = {'he': ('דילים ומבצעים באלי אקספרס', 'מחיר באלי אקספרס'), 'es': ('ofertas y chollos de AliExpress', 'precio en AliExpress'), 'en': ('AliExpress deals & discounts', 'AliExpress price')}  # search words in <title>: what people type into Google
@@ -199,15 +207,16 @@ ALL_CATS = {"he": "כל הקטגוריות", "es": "Todas las categorías", "en"
 
 def page(lang: str, path: str, title: str, desc: str, body: str, alt_paths: dict | None = None,
          schema: dict | None = None, active: str = "", top: str = "", og_image: str = "",
-         hreflang_self: bool = False, robots: str = "max-image-preview:large", focus: tuple | None = None) -> str:
+         hreflang_self: bool = False, robots: str = "max-image-preview:large", focus: tuple | None = None, no_he: bool = False) -> str:
     """focus: tool/guide pages. Only the tabs named here stay visible; all other categories fold into one button (Ash 22.12.2026)."""
     c = LANGS[lang]
     u = UI[lang]
+    og_image = og_image or f"{BASE}/og/site-{lang}.png"      # every page has a share preview (22.12)
     alts = alt_paths or {l: path.replace(f"/{lang}/", f"/{l}/", 1) for l in LANGS}
     if hreflang_self:     # page exists in one language only (deal pages): no false equivalents
         hreflang = f'<link rel="alternate" hreflang="{lang}" href="{BASE}{path}">'
     else:
-        hreflang = "".join(f'<link rel="alternate" hreflang="{l}" href="{BASE}{p}">' for l, p in alts.items())
+        hreflang = "".join(f'<link rel="alternate" hreflang="{l}" href="{BASE}{p}">' for l, p in alts.items() if not (no_he and l == "he"))   # no_he: the Hebrew switch goes to a related page, not a translation
         hreflang += f'<link rel="alternate" hreflang="x-default" href="{BASE}{alts.get("en", path)}">'
     langs = "".join(
         f'<a class="{"on" if l == lang else ""}" href="{alts[l]}" hreflang="{l}">{esc(LANGS[l]["name"])}</a>'
@@ -262,12 +271,20 @@ def title_of(d: dict) -> str:
 
 
 def _off(d: dict) -> bool:
-    """Joom showcase items have no reference price: show the price only, never a fake %."""
-    return d.get("discount", 0) >= 0.05
+    """Joom showcase items have no reference price: show the price only, never a fake %.
+    Joom/ChicMe drops above 60% come from odd earlier feed prices (a €174 baby powder): price only too (22.12)."""
+    return 0.05 <= d.get("discount", 0) and not (d.get("store") in STORE_NAMES and d["discount"] > SETTINGS.get("joom_max_discount", 0.6))
 
 
 STORE_NAMES = {"joom": "Joom", "chicme": "ChicMe"}
 STORE_HE = {"joom": "ג׳ום", "chicme": "ChicMe"}
+
+
+def store_label(txt: str, store: str) -> str:
+    """Button/label text written for AliExpress, with the item's real store."""
+    if store not in STORE_NAMES:
+        return txt
+    return txt.replace("AliExpress", STORE_NAMES[store]).replace("אלי אקספרס", STORE_HE[store]).replace("אליאקספרס", STORE_HE[store])
 
 
 def store_name(d: dict) -> str:
@@ -458,7 +475,7 @@ GUIDE = {
     "es": {"title": "Black Friday para chicas adolescentes: 38 prendas de moda de AliExpress a precio real",
            "h1": "🖤 Black Friday para chicas adolescentes: 38 prendas que de verdad querrán, a precio real",
            "meta": "¿Buscas un regalo de Black Friday para tu hija adolescente? 38 prendas de moda juvenil de AliExpress – abrigos, chaquetas, conjuntos, zapatos y anillos – hasta 59% de descuento, precios verificados a mano.",
-           "lead": "¿Tienes una adolescente en casa y no sabes qué está de moda? No adivinamos: Talia eligió las 38 prendas que ella misma querría, y comprobamos que el precio de cada una bajó de verdad y no se infló antes de Black Friday. La mayoría tiene un 45%–59% de descuento, y hay detalles por menos de 10 $ ideales como sorpresa.",
+           "lead": "¿Tienes una adolescente en casa y no sabes qué está de moda? No adivinamos: Talia eligió las 38 prendas que ella misma querría, y comprobamos que el precio de cada una bajó de verdad y no se infló antes de Black Friday. La mayoría tiene un 45%–59% de descuento, y hay detalles por menos de 10 € ideales como sorpresa.",
            "tips_h": "💡 Antes de comprar – 4 consejos para padres",
            "tips": ["Tallas: la ropa de AliExpress suele ser más pequeña. Revisa la tabla de tallas en centímetros y, si dudas, elige una talla más.",
                     "Envío: el plazo aparece en la página del producto antes de pagar. Si es un regalo con fecha, pídelo ya.",
@@ -505,13 +522,13 @@ def row(d: dict) -> str:
     search = esc(f"{title_of(d)} {d['title']} {niche}".lower())
     exp = d.get("expired")
     tag = f'<span class="badge">{esc(s["expired"])}</span>' if exp else ""
-    return f"""<article class="deal-row{' expired' if exp else ''}" data-s="{search}" data-heat="{d['heat']}" data-new="{d.get('day', '').replace('-', '')}" data-off="{d['discount']}">
+    return f"""<article class="deal-row{' expired' if exp else ''}" data-s="{search}" data-heat="{d['heat']}" data-new="{d.get('day', '').replace('-', '')}" data-off="{d['discount'] if _off(d) else 0}">
 <a class="pic" href="{href}"><img src="{esc(d['image'])}" alt="{esc(title_of(d)[:80])}" loading="lazy" referrerpolicy="no-referrer" width="150" height="150"></a>
 <div><div class="meta"><span class="temp"><bdi>{round(d['heat'])}°</bdi></span><span>{esc(when(d, lang))}</span>{tag}</div>
 <a class="t" href="{href}">{esc(title_of(d))}</a>
 <div class="prices"><span class="price">{money(d['price_usd'], lang)}</span>{f'<span class="was">{money(d["median_30d"], lang)}</span>' if _off(d) else ''}{_pct_html(d)}</div>
-<div class="row-foot"><span class="meta">{ICONS.get(d.get('niche', ''), '')} {esc(niche)} · {esc(u['at'] if d.get('store') not in STORE_NAMES else u['at'].replace('AliExpress', STORE_NAMES[d['store']]).replace('אלי אקספרס', STORE_HE[d['store']]))}</span>
-<a class="go-btn" rel="sponsored nofollow" href="{esc(click_url(d))}">{esc(u['cta'])}</a></div></div></article>"""
+<div class="row-foot"><span class="meta">{ICONS.get(d.get('niche', ''), '')} {esc(niche)} · {esc(store_label(u['at'], d.get('store', '')))}</span>
+<a class="go-btn" rel="sponsored nofollow" href="{esc(click_url(d))}">{esc(store_label(u['cta'], d.get('store', '')))}</a></div></div></article>"""
 
 
 def hot_rail(items: list, lang: str) -> str:
@@ -574,8 +591,11 @@ REYES = dict(title="Regalos de Reyes en AliExpress 2027: ¿llegan a tiempo? | de
              strip="Ideas de regalo para Reyes", cta="Ver ideas")
 
 
+REYES_NOT = re.compile(r"lavado|detergente|polvo|talco|pañal|limpi|repuesto|recambio|cleaner|detergent|powder|spare part", re.I)   # household items are not gifts
+
+
 def reyes_body(live: list) -> str:
-    by = {k: sorted((d for d in live if d.get("niche") == k and not d.get("showcase")),
+    by = {k: sorted((d for d in live if d.get("niche") == k and not d.get("showcase") and not REYES_NOT.search(f"{title_of(d)} {d['title']}")),
                     key=lambda d: (d["heat"], d.get("orders") or 0), reverse=True)[:6] for k in REYES_NICHES}
     picks = [d for k in REYES_NICHES for d in by[k]]
     return (f'<section class="hero"><h1>🎁 {esc(REYES["h1"])}</h1><p>{esc(REYES["warn"])}</p></section>'
@@ -649,6 +669,13 @@ def load_retired(lang: str) -> list[dict]:
     return [dict(d, expired=True) for d in json.loads(f.read_text(encoding="utf-8"))] if f.exists() else []
 
 
+EV_OVER = {"he": ("המבצע הסתיים.", "הדילים של האירוע כבר לא בתוקף. הנה מה שחם עכשיו:", "כל הדילים"),
+           "es": ("La campaña ha terminado.", "Las ofertas de este evento ya no están activas. Esto es lo que hay ahora:", "Todas las ofertas"),
+           "en": ("This sale has ended.", "The deals from this event are over. Here is what is live now:", "All deals")}
+DEAL_OVER = {"he": ("הדיל הסתיים", "המחיר שמוצג הוא האחרון שראינו, ואולי כבר השתנה.", "מחיר אחרון שראינו", "חלופות פעילות", "הדיל הסתיים, חלופות פעילות"),
+             "es": ("Oferta terminada", "El precio que ves es el último que registramos; puede haber cambiado.", "Último precio visto", "Alternativas activas", "oferta terminada y alternativas"),
+             "en": ("Deal ended", "The price shown is the last one we saw; it may have changed.", "Last price seen", "Live alternatives", "deal ended, live alternatives")}
+
 ACTIVE: dict = {}   # lang -> niches that currently have live deals (empty ones are hidden from menus)
 
 
@@ -684,6 +711,7 @@ def build():
                 continue
             (root / "event").mkdir(exist_ok=True)
             t = ev["title"][lang]
+            over = today > ev["end"]
             ev_sorted = sorted(ev_deals, key=rank, reverse=True)
             sub = (ev.get("subtitle") or {}).get(lang) or c["site_tagline"]
             lst = listing(ev_sorted, lang)
@@ -692,9 +720,18 @@ def build():
             hero_css = ev.get("hero_css", "")
             eb = (f'<section class="hero" style="{hero_css}"><h1>{esc(t)}</h1><p style="color:inherit;opacity:.92">{esc(sub)}</p></section>'
                   + (hot_rail(ev_sorted[:12], lang) if len(ev_sorted) >= 4 else "") + lst)
+            if over:       # finished sale: say so, send people to what is live now, keep it out of Google
+                now_ev = next((e for e in SETTINGS.get("events", []) if e["start"] <= today <= e["end"]), None)
+                links_ = [(f"/{lang}/event/{now_ev['key']}.html", now_ev["title"][lang])] if now_ev else []
+                links_ += [(f"/{lang}/", EV_OVER[lang][2]), (f"/{lang}/coupons.html", COUPONS.tab_label(lang))]
+                fresh = [d for d in ordered[:len(live)] if not d.get("showcase")][:12]
+                eb = (f'<section class="ended"><b>{esc(EV_OVER[lang][0])}</b><p>{esc(EV_OVER[lang][1])}</p><p>'
+                      + " &nbsp; ".join(f'<a href="{a}">{esc(b_)}</a>' for a, b_ in links_) + "</p></section>"
+                      + f'<h1 style="font-size:1.3rem">{esc(t)}</h1>' + hot_rail(fresh, lang))
+                sub = EV_OVER[lang][0] + " " + EV_OVER[lang][1]
             (root / "event" / f"{ev['key']}.html").write_text(page(
-                lang, f"/{lang}/event/{ev['key']}.html", f"{t} | {c['site_title']}", sub, eb,
-                og_image=ev_sorted[0]["image"] if ev_sorted else ""), encoding="utf-8")
+                lang, f"/{lang}/event/{ev['key']}.html", f"{t}{' – ' + EV_OVER[lang][0].rstrip('.') if over else ''} | {c['site_title']}", sub, eb,
+                og_image=ev_sorted[0]["image"] if ev_sorted else "", **(dict(robots="noindex,follow", hreflang_self=True) if over else {})), encoding="utf-8")
             if today <= ev["end"]:
                 urls.append(f"/{lang}/event/{ev['key']}.html")
             if ev["start"] <= today <= ev["end"]:
@@ -704,7 +741,7 @@ def build():
         if rb:
             (root / "reyes.html").write_text(page(lang, "/es/reyes.html", REYES["title"], REYES["desc"], rb,
                                                   alt_paths={"es": "/es/reyes.html", "he": "/he/", "en": "/en/"},
-                                                  hreflang_self=True), encoding="utf-8")
+                                                  hreflang_self=True, og_image=next((d["image"] for d in ordered[:len(live)] if d.get("niche") == "kids" and d.get("store") == "aliexpress" and d.get("image")), "")), encoding="utf-8")
             urls.append("/es/reyes.html")
             strip += (f'<div class="event" style="background:linear-gradient(90deg,#5b2a86,#c8102e)"><div class="wrap"><span>👑 {esc(REYES["strip"])}</span>'
                       f'<a href="/es/reyes.html">{esc(REYES["cta"])}</a></div></div>')
@@ -762,6 +799,10 @@ def build():
                 desc = {"he": f"{t0} ב-{price} ב-{shop}. דילים חדשים כל יום בטלגרם.",
                         "es": f"{t0} por {price} en {shop}. Nuevas ofertas cada día en Telegram.",
                         "en": f"{t0} for {price} at {shop}. New deals daily on Telegram."}[lang]
+            if d.get("expired"):     # ended: no old price or % in Google results (22.12)
+                O = DEAL_OVER[lang]
+                title = f"{t0} – {O[4]} | {store_name(d)}"
+                desc = f"{t0}: {O[0]}. {O[1]}" + {"he": " דילים דומים שפעילים עכשיו בעמוד.", "es": " Ofertas similares activas en la página.", "en": " Similar live deals on the page."}[lang]
             if title in seen_titles:
                 title = f"{title} #{d['pid'][-4:]}"
             seen_titles.add(title)
@@ -779,14 +820,20 @@ def build():
             # price may still be good (the click and any sale stay attributed).
             cur = {"he": "לצפייה במחיר הנוכחי", "es": "Ver precio actual", "en": "See current price"}[lang]
             go = (f'<a class="go" rel="sponsored nofollow" href="{esc(click_url(d))}">🔎 {esc(cur)}</a>' if d.get("expired")
-                  else f'<a class="go" rel="sponsored nofollow" href="{esc(click_url(d))}">🛒 {esc(s["go"])}</a>')
+                  else f'<a class="go" rel="sponsored nofollow" href="{esc(click_url(d))}">🛒 {esc(store_label(s["go"], d.get("store", "")))}</a>')
             b = f"""<article class="deal"><img referrerpolicy="no-referrer" src="{esc(d['image'])}" alt="{esc(d['title'][:80])}">
 <div><h1>{esc(d.get('title_local') or d['title'])}</h1>
-<div><span class="price">{money(d['price_usd'], lang)}</span>{f'<span class="was">{money(d["median_30d"], lang)}</span>' if _off(d) else ''}</div>
-<div class="badges" style="margin:8px 0">{f'<span class="badge off">-{pct}%</span><span class="badge heat">{esc(s["heat"])} {round(d["heat"])}/100</span>' if _off(d) else f'<span class="badge">{store_name(d)}</span>'}</div>
-<p class="note">{meta}</p>{go}{chart(d.get('history', []), lang)}
+<div><span class="price">{money(d['price_usd'], lang)}</span>{f'<span class="was">{money(d["median_30d"], lang)}</span>' if _off(d) and not d.get("expired") else ''}</div>
+<div class="badges" style="margin:8px 0">{f'<span class="badge off">-{pct}%</span><span class="badge heat">{esc(s["heat"])} {round(d["heat"])}/100</span>' if _off(d) and not d.get("expired") else f'<span class="badge">{store_name(d)}</span>'}</div>
+<p class="note">{meta}</p>{go}{chart(d.get("history", []), lang) if _off(d) or d.get("store") not in STORE_NAMES else ""}
 {f'<p class="note">{esc(s["price_note"])}</p>' if _off(d) else ''}{share_buttons(d, p_path)}{tg_cta(lang)}</div></article>"""
-            b += similar(d, rings)
+            if d.get("expired"):
+                O, sim = DEAL_OVER[lang], similar(d, rings)
+                b = (f'<section class="ended"><b>⏱ {esc(O[0])}</b><p style="margin:4px 0 0">{esc(O[1])}</p></section>'
+                     + sim.replace(esc(SIMILAR[lang]), esc(O[3]), 1).replace('class="grid" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))"', 'class="rail"', 1)
+                     + b.replace('<span class="price">', f'<span class="note">{esc(O[2])}: </span><span class="price old">', 1))
+            else:
+                b += similar(d, rings)
             if lang == "es":
                 from webgen import kb_guide as _KG
                 b += _KG.link_block(d)
@@ -826,7 +873,8 @@ def build():
                 its = CG.items(SETTINGS)
                 (root / "guide" / f"{CG.SLUG}.html").write_text(page(
                     lang, cp, f"{CG.T[lang]['title']} | dealim.net", CG.T[lang]["meta"], CG.body(lang, SETTINGS, money),
-                    active="audio", focus=("audio",), schema=CG.schema(lang, SETTINGS), og_image=its[0][2]["img"]), encoding="utf-8")
+                    active="audio", focus=("audio",), schema=CG.schema(lang, SETTINGS), og_image=its[0][2]["img"], no_he=True,
+                    alt_paths={"en": f"/en/guide/{CG.SLUG}.html", "es": f"/es/guide/{CG.SLUG}.html", "he": "/he/niche/audio.html"}), encoding="utf-8")
                 urls.append(cp)
             from webgen import audio_setup as AS   # setup builder (Ash 22.12.2026)
             if AS.ready(SETTINGS):
@@ -867,7 +915,7 @@ def build():
                     alt_paths={"en": ip, "es": "/es/niche/audio.html", "he": "/he/niche/audio.html"}), encoding="utf-8")
                 urls.append(ip)
         (root / "coupons.html").write_text(page(lang, f"/{lang}/coupons.html", f"{COUPONS.title(lang)} | dealim.net",
-                                                COUPONS.T[lang]["meta"], COUPONS.page_body(lang, live, card, click_url), active="coupons", focus=()), encoding="utf-8")
+                                                COUPONS.T[lang]["meta"], COUPONS.page_body(lang, live, card, click_url), active="coupons", focus=(), og_image=f"{BASE}/og/coupons-{lang}.png"), encoding="utf-8")
         urls.append(f"/{lang}/coupons.html")
         how =f'<section class="hero"><h1>{esc(s["how_title"])}</h1><p>{esc(s["how_body"])}</p><p>{esc(s["disclosure"])}</p></section>'
         (root / "how.html").write_text(page(lang, f"/{lang}/how.html", s["how_title"], s["how_body"][:150], how),
@@ -878,7 +926,7 @@ def build():
         from webgen import bot_page as BP
         if lang in BP.P:                       # free deals bot for other people's communities (Ash 21.12.2026)
             (root / "bot.html").write_text(page(lang, f"/{lang}/bot.html", f"{BP.P[lang]['title']} | dealim.net", BP.P[lang]["meta"],
-                                                BP.body(lang, c["niches"], ICONS, live, money), schema=BP.schema(lang), focus=(),
+                                                BP.body(lang, c["niches"], ICONS, live, money), schema=BP.schema(lang), focus=(), og_image=f"{BASE}/og/bot-{lang}.png",
                                                 alt_paths={l: f"/{l}/bot.html" if l in BP.P else f"/{l}/" for l in LANGS}), encoding="utf-8")
             urls.append(f"/{lang}/bot.html")
         (root / "about.html").write_text(page(lang, f"/{lang}/about.html", s["about_title"], s["about_1"][:150], about),
@@ -943,15 +991,20 @@ var l=['he','es','en'].indexOf(s)>-1?s:(['he','es'].indexOf(b)>-1?b:'en');locati
         (OUT / lang / "pins.json").write_text(json.dumps(pin_meta, ensure_ascii=False), encoding="utf-8")   # webgen.pins renders own images
     (OUT / "_headers").write_text("/*/feed.xml\n  Content-Type: application/rss+xml; charset=utf-8\n  Access-Control-Allow-Origin: *\n/logo.png\n  Access-Control-Allow-Origin: *\n", encoding="utf-8")
     shutil.copy(ROOT / "webgen" / "logo.png", OUT / "logo.png")
+    shutil.copytree(ROOT / "webgen" / "og", OUT / "og", ignore=shutil.ignore_patterns("audio-setup*"))   # share previews
     (OUT / "llms.txt").write_text(   # short site map for AI assistants (ChatGPT, Perplexity, Meta AI...)
         "# dealim.net\n\n> AliExpress deals. Discounts are measured against the store's original price, or the product's price history when enough data exists. "
         "Updated several times a day in Hebrew, Spanish and English.\n\n## Pages\n"
         f"- [Hebrew deals]({BASE}/he/): דילים מאליאקספרס שבאמת ירדו במחיר\n"
         f"- [Spanish deals]({BASE}/es/): ofertas de AliExpress\n"
         f"- [English deals]({BASE}/en/): AliExpress deals\n"
-        f"- [Audio picks (Hebrew)]({BASE}/he/niche/audio.html): DACs, amplifiers and players from official brand stores\n"
+        f"- [Audio picks (Hebrew)]({BASE}/he/niche/audio): DACs, amplifiers and players from official brand stores\n"
+        f"- [Audio setup builder: which DAC or amp connects your gear]({BASE}/en/audio-setup), [ES]({BASE}/es/audio-setup)\n"
+        f"- [Coupon codes and cart calculator (Spain)]({BASE}/es/coupons), [Israel]({BASE}/he/coupons), [US new customers]({BASE}/en/coupons)\n"
+        f"- [Guide: DACs and amplifiers by budget]({BASE}/en/guide/aliexpress-dac-amplifier-guide), [ES]({BASE}/es/guide/aliexpress-dac-amplifier-guide)\n"
+        f"- [Guide: budget IEMs under $100]({BASE}/en/guide/best-budget-iems-under-100-aliexpress)\n"
         f"- [Free deals bot for Telegram groups]({BASE}/en/bot), [ES]({BASE}/es/bot)\n"
-        f"- [How discounts are calculated]({BASE}/he/how.html)\n"
+        f"- [How discounts are calculated]({BASE}/he/how)\n"
         f"- [Feeds]({BASE}/he/feed.xml), [ES]({BASE}/es/feed.xml), [EN]({BASE}/en/feed.xml)\n", encoding="utf-8")
     from webgen import check_data   # data for the "paste a link" Telegram bot (Cloudflare Worker)
     print("check.json products:", check_data.build(OUT, archives, LANGS))

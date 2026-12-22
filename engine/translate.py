@@ -24,7 +24,7 @@ def _cache(hist: History):
 
 
 import re as _re
-_FOREIGN = _re.compile(r"[\u0400-\u04FF\u0600-\u06FF\u4e00-\u9fff]")  # stray Cyrillic/Arabic/CJK = bad output
+_FOREIGN = _re.compile(r"[\u0400-\u04FF\u0600-\u06FF\u0900-\u0EFF\u3040-\u30FF\u4e00-\u9fff\uac00-\ud7af]")  # stray Cyrillic/Arabic/Indic/Thai/CJK = bad output
 
 
 def _norm(s) -> str:
@@ -37,8 +37,8 @@ def localize(deals, lang: str, hist: History) -> None:
     for d in deals:
         row = db.execute("SELECT title FROM titles WHERE pid=? AND lang=?", (d.product.pid, lang)).fetchone()
         w = db.execute("SELECT why FROM whys WHERE pid=? AND lang=?", (d.product.pid, lang)).fetchone()
-        if row and (w or not hasattr(d.product, "why")):
-            d.product.title_local = row[0] if not _FOREIGN.search(row[0] or "") else ""
+        if row and not _FOREIGN.search(row[0] or "") and (w or not hasattr(d.product, "why")):   # a bad cached title is translated again
+            d.product.title_local = row[0]
             if w:
                 d.product.why = w[0]
         else:

@@ -607,10 +607,10 @@
       "niches_title": "Categorías",
       "no_deals": "Ahora mismo ninguna oferta supera el umbral.",
       "alert_cta": "Aviso de producto",
-      "not_store": "dealim.net es un sitio de recomendaciones, no una tienda: no vendemos, no cobramos ni pedimos datos de pago. Toda compra se hace directamente en AliExpress.",
+      "not_store": "dealim.net es un sitio de recomendaciones, no una tienda: no vendemos, no cobramos ni pedimos datos de pago. Toda compra se hace directamente en la tienda (AliExpress, Joom o ChicMe).",
       "about_title": "Sobre dealim.net",
       "about_1": "dealim.net es un sitio independiente que busca ofertas en AliExpress. El descuento se calcula sobre el precio original de la tienda, o sobre el historial de precios cuando hay datos suficientes.",
-      "about_2": "No somos una tienda ni representantes de AliExpress. No hay carrito, pagos ni registro, y no pedimos datos personales. Al pulsar un producto vas a su página en AliExpress, donde compras directamente al vendedor con la protección al comprador de AliExpress.",
+      "about_2": "No somos una tienda ni representantes de AliExpress. No hay carrito, pagos ni registro, y no pedimos datos personales. Al pulsar un producto vas a su página en la tienda (AliExpress, Joom o ChicMe), donde compras directamente con las condiciones y la protección al comprador de esa tienda.",
       "about_contact": "Contacto: a través de nuestro canal de Telegram."
     },
     "niches": {
@@ -1179,10 +1179,10 @@
       "niches_title": "Categories",
       "no_deals": "No deal passes the bar right now.",
       "alert_cta": "Product alerts",
-      "not_store": "dealim.net is a recommendation site, not a store: we don't sell anything, take payments or ask for card details. Every purchase happens directly on AliExpress.",
+      "not_store": "dealim.net is a recommendation site, not a store: we don't sell anything, take payments or ask for card details. Every purchase happens directly at the store (AliExpress or ChicMe).",
       "about_title": "About dealim.net",
       "about_1": "dealim.net is an independent site that finds deals on AliExpress. Discounts are measured against the store's original price, or against price history when we have enough data.",
-      "about_2": "We are not a store and not affiliated with AliExpress. There is no cart, no payment and no sign-up, and we never ask for personal details. Clicking a product takes you to its page on AliExpress, where you buy directly from the seller with AliExpress buyer protection.",
+      "about_2": "We are not a store and not affiliated with AliExpress. There is no cart, no payment and no sign-up, and we never ask for personal details. Clicking a product takes you to its page at the store (AliExpress or ChicMe), where you buy directly under that store's terms and buyer protection.",
       "about_contact": "Contact: through our Telegram channel."
     },
     "niches": {
