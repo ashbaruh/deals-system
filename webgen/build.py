@@ -119,6 +119,7 @@ SOURCES = ["tt", "yt", "ig", "pin", "tg", "fb", "wa", "rd", "qa"]   # tiktok you
 # Visit source for Admitad subid1. External ?ref= wins; without it a known search/AI/social referrer is used.
 # Internal banners use ?slot= so they never overwrite where the visitor came from. A source expires after 7 days.
 from webgen.bot_page import P as BOTP  # noqa: E402
+from webgen import check_box as CHECKB  # noqa: E402
 REF_JS = """<script>(function(){var K="src2",now=Date.now(),ref=null;
 try{ref=new URLSearchParams(location.search).get("ref")}catch(e){}
 if(!ref){try{var h=document.referrer?new URL(document.referrer).hostname:"";
@@ -231,7 +232,7 @@ def page(lang: str, path: str, title: str, desc: str, body: str, alt_paths: dict
 <div class="tgfab" id="tgfab" hidden><a href="{tg}" class="tgfab-go">✈ <span>{esc(u['join_box'])}</span> <b>{esc(s['join_channel'])}</b></a><button type="button" aria-label="close" onclick="this.parentNode.hidden=true;try{{localStorage.setItem('tgfab','x')}}catch(e){{}}">×</button></div>
 <script>(function(){{var f=document.getElementById("tgfab");var x=null;try{{x=localStorage.getItem("tgfab")}}catch(e){{}}if(x)return;var shown=false;function on(){{if(!shown&&scrollY>500){{f.hidden=false;shown=true}}}}addEventListener("scroll",on,{{passive:true}});setTimeout(function(){{if(!shown){{f.hidden=false;shown=true}}}},12000)}})()</script>
 <footer><div class="wrap foot"><p><b>{esc(s.get('not_store', ''))}</b></p><p>{esc(s['disclosure'])}</p>
-<p><a href="/{lang}/about.html">{esc(s.get('about_title', 'About'))}</a> &nbsp; <a href="/{lang}/how.html">{esc(s['how_title'])}</a> &nbsp; <a href="{tg}">{esc(s['join_channel'])}</a> &nbsp; <a href="{bot}">🔔 {esc(s.get('alert_cta', 'Alerts'))}</a>{f' &nbsp; <a href="/{lang}/bot.html">🤖 {esc(BOTP[lang]["nav"])}</a>' if lang in BOTP else ''}</p></div></footer>
+<p><a href="/{lang}/about.html">{esc(s.get('about_title', 'About'))}</a> &nbsp; <a href="/{lang}/how.html">{esc(s['how_title'])}</a> &nbsp; <a href="{tg}">{esc(s['join_channel'])}</a> &nbsp; <a href="{bot}">🔔 {esc(s.get('alert_cta', 'Alerts'))}</a>{f' &nbsp; <a href="/{lang}/bot.html">🤖 {esc(BOTP[lang]["nav"])}</a>' if lang in BOTP else ''} &nbsp; <a href="{CHECKB.url(lang, 'footer')}" rel="noopener">🔎 {esc(CHECKB.T[lang]['f'])}</a></p></div></footer>
 {JS}{REF_JS}<script>try{{localStorage.setItem("lang","{lang}")}}catch(e){{}}</script></body></html>""")
 
 

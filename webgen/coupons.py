@@ -164,6 +164,8 @@ def page_body(lang: str, live: list, card_fn, click=None) -> str:
     allc = [dict(x, cur="$", until=c["public"]["valid_until"]) for x in pub] + [
         x for x in admitad_codes(lang, c, today) if x.get("off") and x.get("min") and x.get("cur") == {"he": "$", "es": "€"}.get(lang)]
     out.append(calculator(lang, live, allc, click))
+    from webgen import check_box
+    out.append(check_box.box(lang, "coupons"))   # paste-a-link bot (22.12)
     if pub:
         out.append(f'<h2>{esc(t["pub"])}</h2><p>{esc(t["pub_s"].format(u=c["public"]["until_label"]))}</p><div class="cpgrid">')
         for x in pub:
