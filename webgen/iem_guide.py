@@ -112,6 +112,7 @@ def body(settings: dict, money) -> str:
     out += "<h2>❓ Frequently asked questions</h2>" + "".join(f"<h3>{esc(q)}</h3><p>{esc(a)}</p>" for q, a in QA)
     out += (f'<p style="opacity:.75;font-size:.9rem">Prices checked {d}; they can change.</p>'
             f'<p style="text-align:center;font-weight:700"><a href="/en/guide/{CG.SLUG}.html?slot=iem_dac">Need a DAC or amp? Read the guide</a><br>'
+            f'<a href="/en/audio-setup.html?slot=guide_iem">What do you need to connect your headphones? Build it</a><br>'
             f'<a href="/en/niche/audio.html">More audio deals →</a></p>')
     return out
 

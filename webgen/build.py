@@ -318,7 +318,8 @@ def chifi_banner(lang: str) -> str:
     if not CG.items(SETTINGS):
         return ""
     t, c = CG.STRIP[lang]
-    return (f'<a href="/{lang}/guide/{CG.SLUG}.html?slot=niche_audio" style="display:block;margin:16px 0;padding:14px 18px;border-radius:14px;'
+    from webgen import audio_setup as AS
+    return (AS.strip(lang, "niche_audio") if AS.ready(SETTINGS) else "") + (f'<a href="/{lang}/guide/{CG.SLUG}.html?slot=niche_audio" style="display:block;margin:16px 0;padding:14px 18px;border-radius:14px;'
             f'background:linear-gradient(90deg,#0d1b2a,#1b998b);color:#fff;font-weight:700;text-decoration:none">🎧 {esc(t)} → {esc(c)}</a>')
 
 
@@ -827,6 +828,15 @@ def build():
                     lang, cp, f"{CG.T[lang]['title']} | dealim.net", CG.T[lang]["meta"], CG.body(lang, SETTINGS, money),
                     active="audio", focus=("audio",), schema=CG.schema(lang, SETTINGS), og_image=its[0][2]["img"]), encoding="utf-8")
                 urls.append(cp)
+            from webgen import audio_setup as AS   # setup builder (Ash 22.12.2026)
+            if AS.ready(SETTINGS):
+                ap = f"/{lang}/{AS.PATH}.html"
+                shutil.copy(ROOT / "webgen" / "og" / f"audio-setup-{lang}.png", root / "audio-setup.png")
+                h_ = page(lang, ap, f"{AS.T[lang]['title']} | dealim.net", AS.T[lang]["meta"], AS.body(lang, SETTINGS), active="audio", focus=("audio",),
+                          schema=AS.schema(lang), og_image=f"{BASE}/{lang}/audio-setup.png", alt_paths={"en": f"/en/{AS.PATH}.html", "es": f"/es/{AS.PATH}.html", "he": "/he/niche/audio.html"})
+                h_ = re.sub(r'<link rel="alternate" hreflang="he"[^>]*>', "", h_)   # no Hebrew version: language link only
+                (root / f"{AS.PATH}.html").write_text(h_, encoding="utf-8")
+                urls.append(ap)
                 # short address used in videos: /<lang>/guide -> the guide (Ash 18.12)
                 (root / "guide" / "index.html").write_text(
                     f'<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex">'
