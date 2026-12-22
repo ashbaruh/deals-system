@@ -40,7 +40,7 @@ async function apiRate(env, id) {          // Admitad: commission rate of any Al
     const r = await fetch("https://api.admitad.com/aliexpress/commission_rates/", { method: "POST", headers: { Authorization: "Bearer " + AT, "content-type": "application/json" }, body: JSON.stringify({ urls: ["https://aliexpress.com/item/" + id + ".html"] }) }).then(r => r.json());
     const x = (Array.isArray(r) ? r : (r.commission_rates || r.results || []))[0] || {};
     const v = Math.max(Number(x.commission_rate) || 0, Number(x.hot_commission_rate) || 0);
-    return v > 0 ? v : 0;
+    return v > 0 ? { v: v, name: x.product_name || "" } : 0;
   } catch (e) { return null; }
 }
 async function answer(env, id, lang) {
@@ -59,7 +59,7 @@ async function answer(env, id, lang) {
     return { text: s, kb, title: p.t[lang] || p.t.en || "", ok: true };
   }
   const r = await apiRate(env, id);
-  if (r > 0) return { text: t.ok + "\n\n" + t.aff, kb, title: "AliExpress " + id, ok: true };
+  if (r && r.v > 0) { const nm = (r.name || "").slice(0, 90); return { text: (nm ? nm + "\n\n" : "") + t.ok + "\n\n" + t.aff, kb, title: nm || ("AliExpress " + id), ok: true }; }
   return { text: t.no, kb: null, title: "", ok: false };
 }
 async function onUpdate(env, u) {
