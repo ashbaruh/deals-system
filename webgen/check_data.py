@@ -31,6 +31,7 @@ def build(out: Path, archives: dict, langs: dict) -> int:
                                    "s": seen, "t": {}})
             if seen > r["s"]:
                 r.update(u=float(d["price_usd"]), o=d.get("old_price_usd"), s=seen)
+            r["t"].setdefault("en", d["title"][:80])      # shop title: an English visitor never gets a Spanish name (22.12)
             r["t"][lang] = ((d.get("title_local") or d["title"]) if lang != "en" else d["title"])[:80]
     for key in ("audiophile_picks", "talia_picks", "fashion_picks"):
         for x in s.get(key, []):
@@ -43,7 +44,7 @@ def build(out: Path, archives: dict, langs: dict) -> int:
     for r in p.values():
         if r.get("o") is not None:
             try:
-                r["o"] = float(r["o"]) if float(r["o"]) > r["u"] else None
+                r["o"] = float(r["o"]) if r["u"] < float(r["o"]) <= r["u"] / (1 - s.get("max_shown_discount", 0.75)) else None
             except (TypeError, ValueError):
                 r["o"] = None
     from webgen import coupons as C

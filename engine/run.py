@@ -182,6 +182,16 @@ def is_manual(a: dict) -> bool:
     return a["pid"].split(":")[-1] in SETTINGS.get("manual_checks", {})
 
 
+def cap_was(d: dict, shop_old=None):
+    """Keep the shown "was" price at or below the shop's own original price, and the % in line with it."""
+    if shop_old:
+        d["old_price_usd"] = round(shop_old, 2)
+    old, was = d.get("old_price_usd"), d.get("median_30d")
+    if old and was and old < was:
+        d["median_30d"] = round(max(old, d["price_usd"]), 2)
+        d["discount"] = round(max(0.0, 1 - d["price_usd"] / d["median_30d"]), 3)
+
+
 def update_archive(lang: str, new_deals, products, today: str):
     from webgen.build import slug  # local import keeps engine importable without site/
     path = DATA / f"deals_{lang}.json"
@@ -196,6 +206,7 @@ def update_archive(lang: str, new_deals, products, today: str):
     if products is not None:                # None = publishing a reviewed preview, no fresh prices
         current = {p.pid: p.price_usd for p in products}
         links = {p.pid: (p.url, p.commission) for p in products if p.url}
+        shop_old = {p.pid: p.old_price_usd for p in products if p.old_price_usd}
         floor = site_floor()
         cutoff = (date.fromisoformat(today) - timedelta(days=3)).isoformat()
         live = {}
@@ -242,6 +253,9 @@ def update_archive(lang: str, new_deals, products, today: str):
                     d["discount"] = round(max(0.0, 1 - now / d["median_30d"]), 3)
                 else:
                     d["median_30d"] = round(now, 2)
+        for d in archive:                      # the "was" price follows the shop's current one, never above it (22.12)
+            if not d.get("expired") and d.get("store") == "aliexpress":
+                cap_was(d, shop_old.get(d["pid"]))
         if aged:
             print(f"[{lang}] expired {aged} deals absent {absent}+ days", flush=True)
     def same(x):   # same listing under another pid: identical title and price

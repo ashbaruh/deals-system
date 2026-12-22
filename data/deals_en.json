@@ -2539,8 +2539,8 @@
   "commission": 0.0538,
   "why": "Game console stand with RGB light",
   "lang": "en",
-  "median_30d": 46.73,
-  "discount": 0.7192,
+  "median_30d": 27.91,
+  "discount": 0.53,
   "heat": 63.9,
   "history": [
    [
@@ -2717,8 +2717,8 @@
   "commission": 0.0538,
   "why": "Includes headset holder for PS5 and PS5 Slim",
   "lang": "en",
-  "median_30d": 112.67,
-  "discount": 0.8292,
+  "median_30d": 45.8,
+  "discount": 0.58,
   "heat": 69.4,
   "history": [
    [
@@ -2850,8 +2850,8 @@
   "commission": 0.0538,
   "why": "Space-saving stand with gamepad and headphone holder",
   "lang": "en",
-  "median_30d": 132.61,
-  "discount": 0.8373,
+  "median_30d": 51.37,
+  "discount": 0.58,
   "heat": 71.5,
   "history": [
    [
@@ -12833,8 +12833,8 @@
   "commission": 0.07690000000000001,
   "why": "Vintage light up projection handheld lantern",
   "lang": "en",
-  "median_30d": 5.1,
-  "discount": 0.6157,
+  "median_30d": 2.95,
+  "discount": 0.336,
   "heat": 74.5,
   "history": [
    [
@@ -15651,8 +15651,8 @@
   "commission": 0.0538,
   "why": "Accessory dock stand with 3 USB ports",
   "lang": "en",
-  "median_30d": 64.52,
-  "discount": 0.7052,
+  "median_30d": 46.38,
+  "discount": 0.59,
   "heat": 69.2,
   "history": [
    [
@@ -16715,8 +16715,8 @@
   "commission": 0.0538,
   "why": "Hold your game console securely",
   "lang": "en",
-  "median_30d": 20.09,
-  "discount": 0.6709,
+  "median_30d": 17.87,
+  "discount": 0.63,
   "heat": 55.2,
   "history": [
    [
@@ -17844,8 +17844,8 @@
   "commission": 0.15380000000000002,
   "why": "",
   "lang": "en",
-  "median_30d": 35.38,
-  "discount": 0.6481,
+  "median_30d": 21.62,
+  "discount": 0.424,
   "heat": 88.0,
   "history": [
    [
@@ -20696,8 +20696,8 @@
   "commission": 0.0538,
   "why": "Charging dock for PS5 Pro Slim VR2 console",
   "lang": "en",
-  "median_30d": 155.87,
-  "discount": 0.8286,
+  "median_30d": 63.59,
+  "discount": 0.58,
   "heat": 76.1,
   "history": [
    [
@@ -20888,8 +20888,8 @@
   "commission": 0.0538,
   "why": "Universal multi-function charging dock with RGB",
   "lang": "en",
-  "median_30d": 172.95,
-  "discount": 0.8362,
+  "median_30d": 65.89,
+  "discount": 0.57,
   "heat": 77.5,
   "history": [
    [
@@ -21038,8 +21038,8 @@
   "commission": 0.0538,
   "why": "Double charging station with light and storage",
   "lang": "en",
-  "median_30d": 149.9,
-  "discount": 0.8109,
+  "median_30d": 65.91,
+  "discount": 0.57,
   "heat": 77.5,
   "history": [
    [
@@ -24071,8 +24071,8 @@
   "commission": 0.0538,
   "why": "Protect your wireless controller with soft silicone",
   "lang": "en",
-  "median_30d": 21.17,
-  "discount": 0.7969,
+  "median_30d": 10.01,
+  "discount": 0.57,
   "heat": 56.0,
   "history": [
    [
@@ -24976,8 +24976,8 @@
   "commission": 0.061500000000000006,
   "why": "Removable plates for easy cleaning and versatile cooking",
   "lang": "en",
-  "median_30d": 215.36,
-  "discount": 0.7183,
+  "median_30d": 116.67,
+  "discount": 0.48,
   "heat": 87.4,
   "history": [
    [
@@ -27410,7 +27410,7 @@
   "store": "aliexpress",
   "title": "SEMBO Blocks Knights of The Round Table Lancelot Achilles Movable Mecha Models Collectible Action Figure Blind Box Toy New Year",
   "price_usd": 11.95,
-  "old_price_usd": 98.19,
+  "old_price_usd": 23.84,
   "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013793657976.html%253Fpdp_npi%253D6%252540dis%252521USD%25252127.35%25252111.95%252521%252521%252521182.60%25252179.79%252521%2525402140f88817979078926374998e1177%25252112000062198663245%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
   "image": "https://ae-pic-a1.aliexpress-media.com/kf/Sf8a9e89c87404e768bc33a5f313a5d4dr.png",
   "rating": null,
@@ -27422,8 +27422,8 @@
   "commission": 0.0538,
   "why": "Collect movable mecha models and action figures",
   "lang": "en",
-  "median_30d": 98.19,
-  "discount": 0.878,
+  "median_30d": 23.84,
+  "discount": 0.499,
   "heat": 75.7,
   "history": [
    [
@@ -31478,8 +31478,8 @@
   "commission": 0.0538,
   "why": "Upgrade your vehicle with this power conversion kit accessories edition.",
   "lang": "en",
-  "median_30d": 229.32,
-  "discount": 0.693,
+  "median_30d": 128.0,
+  "discount": 0.45,
   "heat": 85.4,
   "history": [
    [
@@ -32820,8 +32820,8 @@
   "commission": 0.0538,
   "why": "Semi-permanent soak-off UV/LED gel with cat magnetic glitter",
   "lang": "en",
-  "median_30d": 472.64,
-  "discount": 0.8624,
+  "median_30d": 108.36,
+  "discount": 0.4,
   "heat": 85.4,
   "history": [
    [
@@ -32970,8 +32970,8 @@
   "commission": 0.0538,
   "why": "Shiny gold patent leather luxury business style",
   "lang": "en",
-  "median_30d": 211.9,
-  "discount": 0.7659,
+  "median_30d": 99.21,
+  "discount": 0.5,
   "heat": 85.4,
   "history": [
    [
@@ -33867,7 +33867,9 @@
   ],
   "slug": "for-epz-g20pro-in-ear-gaming-headset-wired-hifi-bass-noise-c-3752123138",
   "day": "2026-12-16",
-  "seen": "2026-12-17"
+  "seen": "2026-12-17",
+  "expired": true,
+  "ended": "2026-12-22"
  },
  {
   "pid": "aliexpress:1005013663388683",
@@ -36176,8 +36178,8 @@
   "commission": 0.0538,
   "why": "Poseable 1/8 scale collectible doll with electronic star theme",
   "lang": "en",
-  "median_30d": 141.09,
-  "discount": 0.694,
+  "median_30d": 86.84,
+  "discount": 0.502,
   "heat": 85.4,
   "history": [
    [
@@ -36396,8 +36398,8 @@
   "commission": 0.0538,
   "why": "Anxiety relief gadget for adults",
   "lang": "en",
-  "median_30d": 400.6,
-  "discount": 0.858,
+  "median_30d": 114.33,
+  "discount": 0.502,
   "heat": 85.4,
   "history": [
    [
@@ -36612,8 +36614,8 @@
   "commission": 0.0538,
   "why": "BT version OBD fault detector diesel engine diagnostic tool",
   "lang": "en",
-  "median_30d": 377.0,
-  "discount": 0.7707,
+  "median_30d": 133.0,
+  "discount": 0.35,
   "heat": 85.4,
   "history": [
    [
@@ -36711,7 +36713,9 @@
   ],
   "slug": "for-nexiq-3-usb-link-n3-heavy-duty-truck-obd2-for-nexiq-bt-v-9105373693",
   "day": "2026-12-11",
-  "seen": "2026-12-12"
+  "seen": "2026-12-12",
+  "expired": true,
+  "ended": "2026-12-22"
  },
  {
   "pid": "aliexpress:1005013714956133",
@@ -36842,38 +36846,6 @@
   "mod": "2026-12-20"
  },
  {
-  "pid": "aliexpress:1005013786812062",
-  "store": "aliexpress",
-  "title": "1 Replica with Logo Diamond Sand Paddle Face XPP Inner Core And Paddle Cover - Brand New Upgrade",
-  "price_usd": 51.51,
-  "old_price_usd": 129.37,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013786812062.html%253Fpdp_npi%253D6%252540dis%252521USD%252521128.77%25252151.51%252521%252521%252521859.60%252521343.84%252521%25254021013cc617979072163836993e0fa0%25252112000062205206639%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S82c9ac5bfd4d4ba0b114679b067c31c22.png",
-  "rating": null,
-  "orders": null,
-  "category": "Racquet Sports",
-  "niche": "sports",
-  "ships_to": [],
-  "title_local": "1 Replica Diamond Sand Paddle Face XPP Core",
-  "commission": 0.0538,
-  "why": "And paddle cover - Brand new upgrade",
-  "lang": "en",
-  "median_30d": 129.37,
-  "discount": 0.602,
-  "heat": 84.4,
-  "history": [
-   [
-    "2026-12-10",
-    40.16
-   ]
-  ],
-  "slug": "1-replica-with-logo-diamond-sand-paddle-face-xpp-inner-core--3786812062",
-  "day": "2026-12-10",
-  "seen": "2026-12-22",
-  "entry_price": 40.16,
-  "mod": "2026-12-20"
- },
- {
   "pid": "aliexpress:1005013754344280",
   "store": "aliexpress",
   "title": "Rechargeable WORX 20V Battery 6.0Ah 8.0Ah, Fit WA3553 WA3641 Cordless Tools, BMS Protection, Long Service Life",
@@ -36938,8 +36910,8 @@
   "commission": 0.0538,
   "why": "Measures S parameters, VHF, UHF, SWR, and phase delay",
   "lang": "en",
-  "median_30d": 228.83,
-  "discount": 0.6963,
+  "median_30d": 119.83,
+  "discount": 0.42,
   "heat": 85.1,
   "history": [
    [
@@ -37009,7 +36981,9 @@
   ],
   "slug": "a44m-nanovna-50khz-6-3ghz-vector-network-antenna-analyzer-4i-8607170242",
   "day": "2026-12-10",
-  "seen": "2026-12-12"
+  "seen": "2026-12-12",
+  "expired": true,
+  "ended": "2026-12-22"
  },
  {
   "pid": "aliexpress:1005009350539221",
@@ -37039,7 +37013,9 @@
   ],
   "slug": "household-water-pipes-crimping-pipe-fitting-tool-for-connect-9350539221",
   "day": "2026-12-10",
-  "seen": "2026-12-12"
+  "seen": "2026-12-12",
+  "expired": true,
+  "ended": "2026-12-22"
  },
  {
   "pid": "aliexpress:1005013759209590",
@@ -37219,7 +37195,9 @@
   ],
   "slug": "droma120mm-usb-5v-quiet-cooling-fan-3-speed-adjustable-metal-2933930546",
   "day": "2026-12-10",
-  "seen": "2026-12-12"
+  "seen": "2026-12-12",
+  "expired": true,
+  "ended": "2026-12-22"
  },
  {
   "pid": "aliexpress:1005013633610143",
@@ -37439,7 +37417,9 @@
   "day": "2026-12-09",
   "seen": "2026-12-15",
   "entry_price": 21.6,
-  "mod": "2026-12-15"
+  "mod": "2026-12-15",
+  "expired": true,
+  "ended": "2026-12-22"
  },
  {
   "pid": "aliexpress:1005013714113711",
@@ -37614,8 +37594,8 @@
   "commission": 0.0538,
   "why": "Track heart rate, SpO2, sleep and make Bluetooth calls",
   "lang": "en",
-  "median_30d": 189.05,
-  "discount": 0.771,
+  "median_30d": 124.26,
+  "discount": 0.652,
   "heat": 85.4,
   "history": [
    [
@@ -37898,8 +37878,8 @@
   "commission": 0.0538,
   "why": "Anxiety relief gadget for adults",
   "lang": "en",
-  "median_30d": 400.73,
-  "discount": 0.854,
+  "median_30d": 117.92,
+  "discount": 0.503,
   "heat": 85.4,
   "history": [
    [
@@ -38878,114 +38858,6 @@
   "mod": "2026-12-16"
  },
  {
-  "pid": "aliexpress:1005012879633666",
-  "store": "aliexpress",
-  "title": "Portable 650nm Laser Pendant Rechargeable for Cardiovascular Health & Blood Flow",
-  "price_usd": 45.0,
-  "old_price_usd": 150.0,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005012879633666.html%253Fpdp_npi%253D6%252540dis%252521USD%252521150.00%25252145.00%252521%252521%252521150.00%25252145.00%252521%252540214114e317979184109368404e0e52%25252112000059646886811%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/Sa48fb96f622e49d1881f003ff80cbd22v.jpg",
-  "rating": null,
-  "orders": null,
-  "category": "Massage & Relaxation",
-  "niche": "nails",
-  "ships_to": [],
-  "title_local": "Portable 650nm Laser Pendant Rechargeable",
-  "commission": 0.0538,
-  "why": "Rechargeable device for cardiovascular health",
-  "lang": "en",
-  "median_30d": 150.0,
-  "discount": 0.7,
-  "heat": 85.4,
-  "history": [
-   [
-    "2026-11-28",
-    45.0
-   ],
-   [
-    "2026-11-29",
-    45.0
-   ],
-   [
-    "2026-11-30",
-    45.0
-   ],
-   [
-    "2026-12-01",
-    45.0
-   ],
-   [
-    "2026-12-02",
-    45.0
-   ],
-   [
-    "2026-12-03",
-    45.0
-   ],
-   [
-    "2026-12-04",
-    45.0
-   ]
-  ],
-  "slug": "portable-650nm-laser-pendant-rechargeable-for-cardiovascular-2879633666",
-  "day": "2026-12-04",
-  "seen": "2026-12-22"
- },
- {
-  "pid": "aliexpress:1005012887034738",
-  "store": "aliexpress",
-  "title": "Portable 650nm Semiconductor Laser Device for Circulation Support & Heart Health",
-  "price_usd": 45.0,
-  "old_price_usd": 150.0,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005012887034738.html%253Fpdp_npi%253D6%252540dis%252521USD%252521150.00%25252145.00%252521%252521%252521150.00%25252145.00%252521%252540214114e317979183548907471e0e52%25252112000059646970446%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S0ee832feb1c143298074049002dee740Z.jpg",
-  "rating": null,
-  "orders": null,
-  "category": "Massage & Relaxation",
-  "niche": "nails",
-  "ships_to": [],
-  "title_local": "Portable 650nm Semiconductor Laser Device",
-  "commission": 0.0538,
-  "why": "Supports circulation and heart health",
-  "lang": "en",
-  "median_30d": 150.0,
-  "discount": 0.7,
-  "heat": 85.4,
-  "history": [
-   [
-    "2026-11-28",
-    45.0
-   ],
-   [
-    "2026-11-29",
-    45.0
-   ],
-   [
-    "2026-11-30",
-    45.0
-   ],
-   [
-    "2026-12-01",
-    45.0
-   ],
-   [
-    "2026-12-02",
-    45.0
-   ],
-   [
-    "2026-12-03",
-    45.0
-   ],
-   [
-    "2026-12-04",
-    45.0
-   ]
-  ],
-  "slug": "portable-650nm-semiconductor-laser-device-for-circulation-su-2887034738",
-  "day": "2026-12-04",
-  "seen": "2026-12-22"
- },
- {
   "pid": "aliexpress:1005013633447953",
   "store": "aliexpress",
   "title": "Rainbuvvy S998 4G LTE Smartwatch 3GB RAM 32GB ROM 2.64\" Android 11.0 MTK6765 Large Screen SIM WiFi 2MP/8MP 1200mAh Wrist Watch",
@@ -39085,7 +38957,9 @@
   ],
   "slug": "arylic-a30-wifi-and-bluetooth-5-0-sound-power-amplifier-30wx-7907135966",
   "day": "2026-12-04",
-  "seen": "2026-12-12"
+  "seen": "2026-12-12",
+  "expired": true,
+  "ended": "2026-12-22"
  },
  {
   "pid": "aliexpress:1005013691157239",
@@ -39183,7 +39057,9 @@
   ],
   "slug": "tlm102-professional-condenser-microphone-recording-live-sing-3162408825",
   "day": "2026-12-04",
-  "seen": "2026-12-12"
+  "seen": "2026-12-12",
+  "expired": true,
+  "ended": "2026-12-22"
  },
  {
   "pid": "aliexpress:1005013485764858",
@@ -39233,7 +39109,9 @@
   ],
   "slug": "auberon-4k-dual-lens-dash-cam-front-4k-rear-1080p-2-4g-wifi--3485764858",
   "day": "2026-12-04",
-  "seen": "2026-12-12"
+  "seen": "2026-12-12",
+  "expired": true,
+  "ended": "2026-12-22"
  },
  {
   "pid": "aliexpress:1005012639433683",
@@ -39395,7 +39273,9 @@
   ],
   "slug": "auberon-4k-3-channel-dash-cam-front-4k-rear-1080p-interior-1-3536508371",
   "day": "2026-12-04",
-  "seen": "2026-12-12"
+  "seen": "2026-12-12",
+  "expired": true,
+  "ended": "2026-12-22"
  },
  {
   "pid": "aliexpress:1005013721644380",
@@ -39505,7 +39385,9 @@
   ],
   "slug": "auberon-4k-dual-dash-cam-front-4k-rear-1080p-wifi-24h-parkin-3483143774",
   "day": "2026-12-04",
-  "seen": "2026-12-12"
+  "seen": "2026-12-12",
+  "expired": true,
+  "ended": "2026-12-22"
  },
  {
   "pid": "aliexpress:1005005401482236",
@@ -39915,7 +39797,9 @@
   ],
   "slug": "aneng-hd02-refrigerant-gas-leak-detection-air-conditioner-de-3088549538",
   "day": "2026-12-02",
-  "seen": "2026-12-12"
+  "seen": "2026-12-12",
+  "expired": true,
+  "ended": "2026-12-22"
  },
  {
   "pid": "aliexpress:1005013701354620",
@@ -39954,40 +39838,6 @@
   "mod": "2026-12-20"
  },
  {
-  "pid": "aliexpress:1005012887000006",
-  "store": "aliexpress",
-  "title": "Rechargeable 650nm Laser Health Pendant for Blood Flow Support & Cardiovascular Care",
-  "price_usd": 45.0,
-  "old_price_usd": 150.0,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005012887000006.html%253Fpdp_npi%253D6%252540dis%252521USD%252521150.00%25252145.00%252521%252521%252521150.00%25252145.00%252521%252540214114e317979184109368404e0e52%25252112000059646696291%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S3271cf0d574140f2b9c747c66fce3cd2d.jpg",
-  "rating": null,
-  "orders": null,
-  "category": "Massage & Relaxation",
-  "niche": "nails",
-  "ships_to": [],
-  "title_local": "Rechargeable 650nm Laser Health Pendant",
-  "commission": 0.0538,
-  "why": "For blood flow support and cardiovascular care",
-  "lang": "en",
-  "median_30d": 150.0,
-  "discount": 0.7,
-  "heat": 85.4,
-  "history": [
-   [
-    "2026-11-28",
-    45.0
-   ],
-   [
-    "2026-11-29",
-    45.0
-   ]
-  ],
-  "slug": "rechargeable-650nm-laser-health-pendant-for-blood-flow-suppo-2887000006",
-  "day": "2026-11-29",
-  "seen": "2026-12-22"
- },
- {
   "pid": "aliexpress:1005012950877626",
   "store": "aliexpress",
   "title": "20 Inch EC Motor Shutter Exhaust Fan, 4000 CFM Variable Speed Wall Mount Vent Fan with Touchscreen Temp Humidity Controller for Garage Attic Greenhouse Shed",
@@ -40019,7 +39869,9 @@
   ],
   "slug": "20-inch-ec-motor-shutter-exhaust-fan-4000-cfm-variable-speed-2950877626",
   "day": "2026-11-27",
-  "seen": "2026-12-12"
+  "seen": "2026-12-12",
+  "expired": true,
+  "ended": "2026-12-22"
  },
  {
   "pid": "aliexpress:1005013106207323",
@@ -40117,7 +39969,9 @@
   ],
   "slug": "launch-crp123x-v3-0-car-code-reader-automotive-scanner-obd2--2788938525",
   "day": "2026-11-27",
-  "seen": "2026-12-17"
+  "seen": "2026-12-17",
+  "expired": true,
+  "ended": "2026-12-22"
  },
  {
   "pid": "aliexpress:1005011578290902",
@@ -40929,7 +40783,9 @@
   ],
   "slug": "4k-dash-cam-with-parking-monitoring-night-vision-smart-voice-3263123812",
   "day": "2026-11-19",
-  "seen": "2026-12-12"
+  "seen": "2026-12-12",
+  "expired": true,
+  "ended": "2026-12-22"
  },
  {
   "pid": "aliexpress:1005009127640348",
@@ -40993,7 +40849,9 @@
   ],
   "slug": "triple-lens-1080p-dash-cam-140-wide-angle-car-dvr-ir-night-v-3607330906",
   "day": "2026-11-19",
-  "seen": "2026-12-12"
+  "seen": "2026-12-12",
+  "expired": true,
+  "ended": "2026-12-22"
  },
  {
   "pid": "aliexpress:1005013244404870",

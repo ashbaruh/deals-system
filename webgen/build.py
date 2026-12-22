@@ -273,6 +273,8 @@ def title_of(d: dict) -> str:
 def _off(d: dict) -> bool:
     """Joom showcase items have no reference price: show the price only, never a fake %.
     Joom/ChicMe drops above 60% come from odd earlier feed prices (a €174 baby powder): price only too (22.12)."""
+    if d.get("discount", 0) > SETTINGS.get("max_shown_discount", 0.75):
+        return False      # the shop's own "original price" is not believable: show the price alone (22.12)
     return 0.05 <= d.get("discount", 0) and not (d.get("store") in STORE_NAMES and d["discount"] > SETTINGS.get("joom_max_discount", 0.6))
 
 

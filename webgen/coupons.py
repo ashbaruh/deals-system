@@ -100,6 +100,9 @@ WHERE = {"es": "🇪🇸 Códigos para España, en euros. En otros países puede
          "en": "🇺🇸 New-customer codes for the United States, in dollars. They may not work in other countries."}
 
 
+# When a code's last day really ends, per market (the page is static: codes hide themselves in the browser, 22.12)
+ENDS = {"he": "T22:59:00+02:00", "es": "T23:59:00+01:00", "en": "T23:59:00-08:00"}
+
 CALC = {
     "he": dict(h="🧮 איזה קופון מתאים לסל שלי?", p="מזינים את סכום המוצרים בסל ({c}) ורואים איזה קוד חוסך הכי הרבה, ואם כדאי להוסיף מוצר כדי לעבור לקוד הבא.",
                l="סכום הסל ({c})", best="הקוד הטוב ביותר עכשיו: {code}. במקום {b} משלמים {n}.", nob="הסל עוד לא מגיע לסכום המינימלי של אף קוד.",
@@ -130,7 +133,7 @@ def calculator(lang: str, live: list, codes: list, click) -> str:
         if seen.get(b, 0) < 4:
             seen[b] = seen.get(b, 0) + 1
             keep.append(x)
-    data = json.dumps(dict(k=rows, i=keep, s=cur, t=t), ensure_ascii=False).replace("</", "<\\/")
+    data = json.dumps(dict(k=rows, i=keep, s=cur, t=t, z=ENDS[lang]), ensure_ascii=False).replace("</", "<\\/")
     quick = "".join(f'<button class="btn" type="button" data-v="{v}" style="width:auto;flex:none;padding:8px 18px">{f"{v} €" if cur == "€" else f"{cur}{v}"}</button>' for v in (30, 60, 100))
     return (f'<section class="box" id="calc" style="padding:16px 18px"><h2 style="margin-top:0">{esc(t["h"])}</h2><p>{esc(t["p"].format(c=cur))}</p>'
             f'<label for="cs"><b>{esc(t["l"].format(c=cur))}</b></label><br><input id="cs" inputmode="decimal" type="number" min="0" step="0.01" '
@@ -139,7 +142,7 @@ def calculator(lang: str, live: list, codes: list, click) -> str:
             f'<div id="co" aria-live="polite"></div><p class="note">{esc(t["note"])}</p></section>'
             '<script id="cd" type="application/json">' + data + '</script>'
             """<script>(function(){var D=JSON.parse(document.getElementById('cd').textContent),T=D.t,o=document.getElementById('co'),n=document.getElementById('cs');
-var td=new Date(Date.now()+72e5).toISOString().slice(0,10),K=D.k.filter(function(x){return !x.u||x.u>=td});
+var K=D.k.filter(function(x){return !x.u||Date.parse(x.u+D.z)>Date.now()});
 function m(v){return D.s==='€'?v.toFixed(2).replace('.',',')+'\u00a0€':D.s+v.toFixed(2)}function f(s,d){return s.replace(/\\{(\\w+)\\}/g,function(_,k){return d[k]})}
 function el(t,x){var e=document.createElement(t);e.textContent=x;return e}
 function best(v){var b=null;K.forEach(function(x){if(v>=x.m&&(!b||x.o>b.o))b=x});return b}
@@ -181,6 +184,8 @@ def page_body(lang: str, live: list, card_fn, click=None) -> str:
     out = [f'<section class="hero"><h1>🎟️ {esc(title(lang))}</h1><p>{esc(lead.format(d=_fmt_date(chk)))}</p>{where}</section>']
     if not pub and not nu and not admitad_codes(lang, c, today):
         out.append(f'<div class="box"><p>{esc(t["none_all"])}</p></div>')
+    else:
+        out.append(f'<div class="box" id="allout" hidden><p>{esc(t["none_all"])}</p></div>')
     allc = [dict(x, cur="$", until=c["public"]["valid_until"]) for x in pub] + [
         x for x in admitad_codes(lang, c, today) if x.get("off") and x.get("min") and x.get("cur") == {"he": "$", "es": "€"}.get(lang)]
     out.append(calculator(lang, live, allc, click))
@@ -193,24 +198,27 @@ def page_body(lang: str, live: list, card_fn, click=None) -> str:
             blk = tile(x)
             rail = (f'<p><b>{esc(t["pick"])}</b></p><div class="hotbar"><div class="rail">{"".join(card_fn(d) for d in ps)}</div></div>'
                     if ps else f'<p>{esc(t["none"])}</p>')
-            out.append(f'<div class="cpwrap">{blk}{rail}</div>')
+            out.append(f'<div class="cpwrap" data-until="{c["public"]["valid_until"]}{ENDS[lang]}">{blk}{rail}</div>')
         out.append("</div>")
     if nu:
         out.append(f'<h2>{esc(t["nu"])}</h2><p>{esc(t["nu_s"].format(u=c["new_user"]["until_label"]))}</p><div class="cpgrid">'
-                   + "".join(f'<div class="cpwrap">{tile(x, t["new"])}</div>' for x in nu) + "</div>")
+                   + "".join(f'<div class="cpwrap" data-until="{c["new_user"]["valid_until"]}{ENDS[lang]}">{tile(x, t["new"])}</div>' for x in nu) + "</div>")
     ad = admitad_codes(lang, c, today)
     if ad:
         h, until = AD_T[lang]
         def adtile(x):
             sub = t["off"].replace("$", x.get("cur", "$")).format(o=int(x["off"]) if x["off"] == int(x["off"]) else x["off"], m=int(x["min"]) if x["min"] == int(x["min"]) else x["min"]) if x.get("off") and x.get("min") else x["title"]
             exp = f'<p><small>{esc(until.format(u=_fmt_date(x["until"])))}</small></p>' if x.get("until") else ""
-            return (f'<div class="cpwrap"><div class="box cp"><div class="cpt"><b class="cpc">{esc(x["code"])}</b></div><p>{esc(sub)}</p>{exp}'
+            dl = f' data-until="{x["until"]}{ENDS[lang]}"' if x.get("until") else ""
+            return (f'<div class="cpwrap"{dl}><div class="box cp"><div class="cpt"><b class="cpc">{esc(x["code"])}</b></div><p>{esc(sub)}</p>{exp}'
                     f'<button class="btn" type="button" data-code="{esc(x["code"])}" data-ok="{esc(t["copied"])}">{esc(t["copy"])}</button>{golink(x)}</div></div>')
         out.append(f'<h2>{esc(h)}</h2><div class="cpgrid">' + "".join(adtile(x) for x in ad) + "</div>")
     out.append("<ul>" + "".join(f"<li>{esc(n)}</li>" for n in t["notes"]) + "</ul>")
     out.append("""<style>.cpgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}.cpwrap{min-width:0}
 .cp .cpt{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.cpc{font-size:1.4rem;letter-spacing:1px;direction:ltr}.cp p{margin:8px 0}</style>
-<script>document.querySelectorAll('[data-code]').forEach(function(b){b.addEventListener('click',function(){var c=b.dataset.code;
+<script>(function(){var w=[].slice.call(document.querySelectorAll('.cpwrap')),n=0;w.forEach(function(x){if(x.dataset.until&&Date.parse(x.dataset.until)<Date.now())x.hidden=true;else n++});
+if(w.length&&!n){var e=document.getElementById('allout'),c=document.getElementById('calc');if(e)e.hidden=false;if(c)c.hidden=true}})();
+document.querySelectorAll('[data-code]').forEach(function(b){b.addEventListener('click',function(){var c=b.dataset.code;
 function ok(){var o=b.textContent;b.textContent=b.dataset.ok;setTimeout(function(){b.textContent=o},1500)}
 if(navigator.clipboard){navigator.clipboard.writeText(c).then(ok,ok)}else{ok()}})})</script>""")
     return "".join(out)

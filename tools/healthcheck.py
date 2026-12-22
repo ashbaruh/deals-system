@@ -26,29 +26,42 @@ def get(path: str) -> str:
     return ""
 
 
-cfg, today = C.cfg(), C.local_today()
-expired = {x["code"] for b in ("public", "new_user") if today > cfg[b]["valid_until"] for x in cfg[b]["codes"]}
-for lang in ("he", "es", "en"):
-    home = get(f"/{lang}/")
-    links = len(re.findall(r"(?:rzekl\.com|xnmik\.com)/g/", home))
-    if home and links < 20:
-        problems.append(f"/{lang}/: only {links} affiliate links")
-    shown = set(re.findall(r'class="cpc">([A-Z0-9]+)', get(f"/{lang}/coupons")))
-    if shown & expired:
-        problems.append(f"/{lang}/coupons: expired codes shown {sorted(shown & expired)}")
-if "?ref=tt" not in get("/es/tt"):
-    problems.append("/es/tt: short link used in videos is missing (visits lose their source)")
-try:
-    with urllib.request.urlopen(urllib.request.Request(BASE + "/no-such-page-check", headers={"User-Agent": "Mozilla/5.0 (dealim-healthcheck)"}), timeout=40) as r:
-        problems.append(f"missing pages answer {r.status} instead of 404")
-except urllib.error.HTTPError as e:
-    if e.code != 404:
-        problems.append(f"missing pages answer {e.code} instead of 404")
-except Exception as e:  # noqa: BLE001
-    problems.append(f"404 check: {e}")
-urls = get("/sitemap.xml").count("<loc>")
-if urls < 500:
-    problems.append(f"sitemap has only {urls} urls")
+# The check runs right after the commit, while Cloudflare is still publishing the previous version (it failed for
+# that reason on 13.12, 18.12 and 21.12). A problem counts only if it is still there after 5 more minutes.
+def site_checks() -> int:
+    cfg, today = C.cfg(), C.local_today()
+    expired = {x["code"] for b in ("public", "new_user") if today > cfg[b]["valid_until"] for x in cfg[b]["codes"]}
+    for lang in ("he", "es", "en"):
+        home = get(f"/{lang}/")
+        links = len(re.findall(r"(?:rzekl\.com|xnmik\.com)/g/", home))
+        if home and links < 20:
+            problems.append(f"/{lang}/: only {links} affiliate links")
+        shown = set(re.findall(r'class="cpc">([A-Z0-9]+)', get(f"/{lang}/coupons")))
+        if shown & expired:
+            problems.append(f"/{lang}/coupons: expired codes shown {sorted(shown & expired)}")
+    if "?ref=tt" not in get("/es/tt"):
+        problems.append("/es/tt: short link used in videos is missing (visits lose their source)")
+    try:
+        with urllib.request.urlopen(urllib.request.Request(BASE + "/no-such-page-check", headers={"User-Agent": "Mozilla/5.0 (dealim-healthcheck)"}), timeout=40) as r:
+            problems.append(f"missing pages answer {r.status} instead of 404")
+    except urllib.error.HTTPError as e:
+        if e.code != 404:
+            problems.append(f"missing pages answer {e.code} instead of 404")
+    except Exception as e:  # noqa: BLE001
+        problems.append(f"404 check: {e}")
+    urls = get("/sitemap.xml").count("<loc>")
+    if urls < 500:
+        problems.append(f"sitemap has only {urls} urls")
+    return urls
+
+
+for _try in range(6):
+    problems.clear()
+    urls = site_checks()
+    if not problems:
+        break
+    if _try < 5:
+        time.sleep(60)
 last = subprocess.run(["git", "log", "-1", "--format=%ct", "--grep=^Deals run"], capture_output=True, text=True).stdout.strip()
 if last and time.time() - int(last) > 26 * 3600:
     problems.append(f"no Deals run commit for {int((time.time() - int(last)) / 3600)} hours")

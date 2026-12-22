@@ -291,8 +291,9 @@ import re as _re
 _EXCL_RE = _re.compile(r"\b(" + "|".join(_re.escape(k) for k in SETTINGS.get("exclude_keywords", ["~none~"])) + r")\b", _re.I)
 
 
-# Seller test / top-up listings, never a product (seen 22.12: "test link, please don't place the orders" at -74%)
-_BAD_LISTING_RE = _re.compile(r"\btest\s*link\b|don.?t\s+(?:place|buy|order)|do\s+not\s+(?:place|buy|order)|(?:price|postage|freight|shipping)\s+(?:difference|make.?up)|dedicated\s+link|extra\s+(?:fee|shipping)", _re.I)
+# Seller test / top-up listings, never a product (seen 22.12: "test link, please don't place the orders" at -74%), counterfeits, and devices sold on medical claims
+_BAD_LISTING_RE = _re.compile(r"\btest\s*link\b|don.?t\s+(?:place|buy|order)|do\s+not\s+(?:place|buy|order)|(?:price|postage|freight|shipping)\s+(?:difference|make.?up)|dedicated\s+link|extra\s+(?:fee|shipping)"
+                              r"|replica\s+with\s+logo|650\s?nm|semiconductor\s+laser|weight\s+loss|heart\s+health", _re.I)
 
 _BRAND_RE = None
 _ACCESSORY_RE = None
@@ -561,6 +562,9 @@ def evaluate(p: Product, lang: str, hist: History, today: str,
             return _rej(p, "boot_inflated")
     else:
         ref = statistics.median(past)
+        # Never claim more than the shop itself: a 12-pack of nail polish went out as "was $472" while its page said $100 (22.12).
+        if p.old_price_usd and p.price_usd < p.old_price_usd < ref:
+            ref = p.old_price_usd
 
     discount = 1 - p.price_usd / ref
     fav = is_fav_brand(p)
