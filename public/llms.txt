@@ -6,7 +6,11 @@
 - [Hebrew deals](https://dealim.net/he/): דילים מאליאקספרס שבאמת ירדו במחיר
 - [Spanish deals](https://dealim.net/es/): ofertas de AliExpress
 - [English deals](https://dealim.net/en/): AliExpress deals
-- [Audio picks (Hebrew)](https://dealim.net/he/niche/audio.html): DACs, amplifiers and players from official brand stores
+- [Audio picks (Hebrew)](https://dealim.net/he/niche/audio): DACs, amplifiers and players from official brand stores
+- [Audio setup builder: which DAC or amp connects your gear](https://dealim.net/en/audio-setup), [ES](https://dealim.net/es/audio-setup)
+- [Coupon codes and cart calculator (Spain)](https://dealim.net/es/coupons), [Israel](https://dealim.net/he/coupons), [US new customers](https://dealim.net/en/coupons)
+- [Guide: DACs and amplifiers by budget](https://dealim.net/en/guide/aliexpress-dac-amplifier-guide), [ES](https://dealim.net/es/guide/aliexpress-dac-amplifier-guide)
+- [Guide: budget IEMs under $100](https://dealim.net/en/guide/best-budget-iems-under-100-aliexpress)
 - [Free deals bot for Telegram groups](https://dealim.net/en/bot), [ES](https://dealim.net/es/bot)
-- [How discounts are calculated](https://dealim.net/he/how.html)
+- [How discounts are calculated](https://dealim.net/he/how)
 - [Feeds](https://dealim.net/he/feed.xml), [ES](https://dealim.net/es/feed.xml), [EN](https://dealim.net/en/feed.xml)
