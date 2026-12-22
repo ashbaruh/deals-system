@@ -189,7 +189,7 @@ JS = r"""<script>(function(){var D=JSON.parse(document.getElementById('sud').tex
 var S={s:D.src.indexOf(q.get('de'))>-1?q.get('de'):'pc',d:D.dst.indexOf(q.get('a'))>-1?q.get('a'):'pas',b:[50,100,200,300].indexOf(+q.get('p'))>-1?+q.get('p'):0};
 function el(t,x,c){var e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e}
 function m(v){return D.cur+v.toFixed(2)}function sum(c){return c.i.reduce(function(a,i){return a+D.p[i].p},0)}
-function lab(a,k,v){return a[k.indexOf(v)]}function plain(s){return s.replace(/^[^\p{L}\p{N}]+/u,'')}
+function lab(a,k,v){return a[k.indexOf(v)]}function plain(s){return s.replace(/^[^\p{L}\p{N}¿]+/u,'')}
 function link(){return D.url+'?de='+S.s+'&a='+S.d+(S.b?'&p='+S.b:'')+'&ref=setup_share'}
 function pick(){var all=(D.ch[S.s+'-'+S.d]||[]).slice().sort(function(a,b){return sum(a)-sum(b)}),f=all.filter(function(c){return !S.b||sum(c)<=S.b});
 var r=f.length<4?f:[f[0],f[Math.floor((f.length-1)/2)],f[f.length-1]];return {all:all,r:r}}
