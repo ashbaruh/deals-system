@@ -298,7 +298,7 @@ def candidates(lang: str, topic: str) -> list:
         bad = set(SETTINGS.get("audiophile_blocked_ids", []))
         ok = (date.today() - timedelta(days=5)).isoformat()
         for x in SETTINGS.get("audiophile_picks", []):
-            if x.get("comm_ok") and x["id"] not in bad and x.get("list_usd") and x.get("price_usd") and x.get("checked", "") >= ok:
+            if (x.get("comm_ok") or "") >= (date.today() - timedelta(days=10)).isoformat() and x["id"] not in bad and x.get("list_usd") and x.get("price_usd") and x.get("checked", "") >= ok:
                 off = 1 - x["price_usd"] / x["list_usd"]
                 if off >= 0.1:
                     link = base + "?ulp=" + urllib.parse.quote(f"https://www.aliexpress.com/item/{x['id']}.html", safe="")

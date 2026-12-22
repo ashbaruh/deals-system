@@ -21,9 +21,9 @@ def build(out: Path, archives: dict, langs: dict) -> int:
     p: dict = {}
     for lang, ds in archives.items():
         for d in ds:
-            if d.get("store") != "aliexpress" or not (d.get("commission") or 0) > 0 or not d.get("price_usd"):
+            if d.get("store") != "aliexpress" or d.get("expired") or not (d.get("commission") or 0) > 0 or not d.get("price_usd"):
                 continue
-            seen = d.get("day") or d.get("seen") or ""
+            seen = d.get("seen") or d.get("day") or ""
             if seen < fresh:
                 continue
             iid = str(d["pid"]).split(":")[-1]

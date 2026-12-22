@@ -1,8 +1,8 @@
 """Telegram bot features that run inside the scheduled job (no server needed):
 
 * keyword alerts  – users DM the bot "/alert earbuds"; new matching deals are sent to them
-                    (inspired by Slickdeals deal alerts). Commands are read with getUpdates
-                    on every run, so replies arrive within ~12 hours at most.
+                    (inspired by Slickdeals deal alerts). Commands are read by engine/groups.py
+                    (the only getUpdates reader, bot.yml every 15 min); subscribers live in the encrypted store.
 * welcome post    – one pinned intro message per channel, posted once.
 * weekly summary  – every Sunday morning: top 5 deals of the week in each channel,
                     and a private report to the owner.

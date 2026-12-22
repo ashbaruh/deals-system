@@ -152,10 +152,20 @@ def page_body(lang: str, live: list, card_fn, click=None) -> str:
     today = local_today()
     pub, nu = _active(c["public"], today, lang), _active(c["new_user"], today, lang)
 
+    go = {"he": "לאליאקספרס", "es": "Ir a AliExpress", "en": "Go to AliExpress"}[lang]
+    links = {r["code"]: r.get("link") or "" for r in c.get("admitad", {}).get("by_lang", {}).get(lang, [])}
+
+    def golink(x):                      # same Admitad coupon link for a code shown in the public block (22.12)
+        u = x.get("link") or links.get(x["code"], "")
+        if not u.startswith("https://"):
+            return ""
+        u += ("&" if "?" in u else "?") + "subid=" + urllib.parse.quote(f"{lang}_coupon_{x['code']}")
+        return f' <a class="btn" href="{esc(u)}" rel="sponsored nofollow" target="_blank">{esc(go)}</a>'
+
     def tile(x, label=""):
         return (f'<div class="box cp"><div class="cpt"><b class="cpc">{esc(x["code"])}</b>{f"<span class=badge>{esc(label)}</span>" if label else ""}</div>'
                 f'<p>{esc(t["off"].format(o=x["off"], m=x["min"]))}</p>'
-                f'<button class="btn" type="button" data-code="{esc(x["code"])}" data-ok="{esc(t["copied"])}">{esc(t["copy"])}</button></div>')
+                f'<button class="btn" type="button" data-code="{esc(x["code"])}" data-ok="{esc(t["copied"])}">{esc(t["copy"])}</button>{golink(x)}</div>')
 
     lead = t["sub_new"] if nu and not pub and not admitad_codes(lang, c, today) else t["sub"]
     out = [f'<section class="hero"><h1>🎟️ {esc(title(lang))}</h1><p>{esc(lead.format(d=_fmt_date(c["checked"])))}</p></section>']
@@ -181,13 +191,6 @@ def page_body(lang: str, live: list, card_fn, click=None) -> str:
     ad = admitad_codes(lang, c, today)
     if ad:
         h, until = AD_T[lang]
-        go = {"he": "לאליאקספרס", "es": "Ir a AliExpress", "en": "Go to AliExpress"}[lang]
-        def golink(x):
-            u = x.get("link") or ""
-            if not u.startswith("https://"):
-                return ""
-            u += ("&" if "?" in u else "?") + "subid=" + urllib.parse.quote(f"{lang}_coupon_{x['code']}")
-            return f' <a class="btn" href="{esc(u)}" rel="sponsored nofollow" target="_blank">{esc(go)}</a>'
         def adtile(x):
             sub = t["off"].replace("$", x.get("cur", "$")).format(o=int(x["off"]) if x["off"] == int(x["off"]) else x["off"], m=int(x["min"]) if x["min"] == int(x["min"]) else x["min"]) if x.get("off") and x.get("min") else x["title"]
             exp = f'<p><small>{esc(until.format(u=_fmt_date(x["until"])))}</small></p>' if x.get("until") else ""

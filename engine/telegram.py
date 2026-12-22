@@ -203,6 +203,6 @@ def notify_owner(text: str):
     """Private message to the owner (alerts + weekly report)."""
     token, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_OWNER_CHAT_ID")
     if not token or not chat:
-        print("[owner-alert]", text)
+        print("[owner-alert] skipped (TELEGRAM_OWNER_CHAT_ID not set)")   # text may name a community: never to the public log
         return
     _call(token, "sendMessage", {"chat_id": chat, "text": text})
