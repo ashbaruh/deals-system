@@ -19,7 +19,7 @@ T = {
                       "אפשר להשתמש בקופון אחד בלבד בכל הזמנה: או קוד או קופון מהעמוד, לא שניהם.",
                       "הקודים הם של אליאקספרס, לא שלנו. אנחנו מרכזים אותם ומעדכנים כשהם מתחלפים."],
                none_all="הקודים של השבוע הסתיימו. מתעדכנים בקרוב, הצטרפו לטלגרם כדי לקבל אותם ראשונים.", go="לדיל"),
-    "es": dict(tab="Cupones", h1="Cupones de AliExpress – códigos activos ahora", sub_new="Códigos de AliExpress para clientes nuevos. Actualizado {d}.", sub="Códigos de descuento de AliExpress válidos para todos. Actualizado {d}.",
+    "es": dict(tab="Cupones", h1="Cupones de AliExpress – códigos activos ahora", sub_new="Códigos de AliExpress para clientes nuevos. Actualizado {d}.", sub="Códigos de descuento de AliExpress España para cualquier cliente. Actualizado {d}.",
                meta="Cupones y códigos promocionales de AliExpress, comprobados y actualizados cada semana. Incluye códigos para nuevos usuarios.",
                pub="Códigos para todos (plataforma)", pub_s="Válidos hasta {u}. Introduce el código al pagar o elígelo en la ventana de cupones del producto.",
                nu="Solo para nuevos usuarios", nu_s="Solo clientes nuevos de AliExpress, válidos hasta {u}.",
@@ -96,6 +96,10 @@ def picks(live: list, minimum: float, n: int = 4) -> list:
     return ok[:n]
 
 
+WHERE = {"es": "🇪🇸 Códigos para España, en euros. En otros países pueden no funcionar.",
+         "en": "🇺🇸 New-customer codes for the United States, in dollars. They may not work in other countries."}
+
+
 CALC = {
     "he": dict(h="🧮 איזה קופון מתאים לסל שלי?", p="מזינים את סכום המוצרים בסל ({c}) ורואים איזה קוד חוסך הכי הרבה, ואם כדאי להוסיף מוצר כדי לעבור לקוד הבא.",
                l="סכום הסל ({c})", best="הקוד הטוב ביותר עכשיו: {code}. במקום {b} משלמים {n}.", nob="הסל עוד לא מגיע לסכום המינימלי של אף קוד.",
@@ -127,9 +131,11 @@ def calculator(lang: str, live: list, codes: list, click) -> str:
             seen[b] = seen.get(b, 0) + 1
             keep.append(x)
     data = json.dumps(dict(k=rows, i=keep, s=cur, t=t), ensure_ascii=False).replace("</", "<\\/")
+    quick = "".join(f'<button class="btn" type="button" data-v="{v}" style="width:auto;flex:none;padding:8px 18px">{cur}{v}</button>' for v in (30, 60, 100))
     return (f'<section class="box" id="calc" style="padding:16px 18px"><h2 style="margin-top:0">{esc(t["h"])}</h2><p>{esc(t["p"].format(c=cur))}</p>'
             f'<label for="cs"><b>{esc(t["l"].format(c=cur))}</b></label><br><input id="cs" inputmode="decimal" type="number" min="0" step="0.01" '
             f'style="font-size:1.2rem;padding:10px;width:10em;max-width:100%;margin:6px 0;border:1px solid var(--line);border-radius:10px">'
+            f'<div id="cq" style="display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 8px">{quick}</div>'
             f'<div id="co" aria-live="polite"></div><p class="note">{esc(t["note"])}</p></section>'
             '<script id="cd" type="application/json">' + data + '</script>'
             """<script>(function(){var D=JSON.parse(document.getElementById('cd').textContent),T=D.t,o=document.getElementById('co'),n=document.getElementById('cs');
@@ -137,6 +143,7 @@ var td=new Date(Date.now()+72e5).toISOString().slice(0,10),K=D.k.filter(function
 function m(v){return D.s+v.toFixed(2)}function f(s,d){return s.replace(/\\{(\\w+)\\}/g,function(_,k){return d[k]})}
 function el(t,x){var e=document.createElement(t);e.textContent=x;return e}
 function best(v){var b=null;K.forEach(function(x){if(v>=x.m&&(!b||x.o>b.o))b=x});return b}
+document.querySelectorAll('#cq [data-v]').forEach(function(b){b.addEventListener('click',function(){n.value=b.dataset.v;n.dispatchEvent(new Event('input'))})});
 n.addEventListener('input',function(){o.textContent='';var v=parseFloat(n.value);if(!(v>0)||!K.length)return;
 var b=best(v),pay=v-(b?b.o:0);o.appendChild(el('p',b?f(T.best,{code:b.c,b:m(v),n:m(pay)}):T.nob));
 var x=K.filter(function(y){return y.m>v&&y.o>(b?b.o:0)})[0];if(!x){if(b)o.appendChild(el('p',T.top));return}
@@ -168,7 +175,9 @@ def page_body(lang: str, live: list, card_fn, click=None) -> str:
                 f'<button class="btn" type="button" data-code="{esc(x["code"])}" data-ok="{esc(t["copied"])}">{esc(t["copy"])}</button>{golink(x)}</div>')
 
     lead = t["sub_new"] if nu and not pub and not admitad_codes(lang, c, today) else t["sub"]
-    out = [f'<section class="hero"><h1>🎟️ {esc(title(lang))}</h1><p>{esc(lead.format(d=_fmt_date(c["checked"])))}</p></section>']
+    chk = c["checked"] if pub else max(c["checked"], c.get("admitad", {}).get("checked") or "")   # codes come from the Admitad export
+    where = f"<p><b>{esc(WHERE[lang])}</b></p>" if lang in WHERE and (pub or nu or admitad_codes(lang, c, today)) else ""
+    out = [f'<section class="hero"><h1>🎟️ {esc(title(lang))}</h1><p>{esc(lead.format(d=_fmt_date(chk)))}</p>{where}</section>']
     if not pub and not nu and not admitad_codes(lang, c, today):
         out.append(f'<div class="box"><p>{esc(t["none_all"])}</p></div>')
     allc = [dict(x, cur="$", until=c["public"]["valid_until"]) for x in pub] + [

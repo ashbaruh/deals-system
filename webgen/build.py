@@ -60,6 +60,8 @@ header{background:var(--card);border-bottom:1px solid var(--line);position:stick
 @media(max-width:760px){.cats{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}}.cats::-webkit-scrollbar{display:none}
 .cats a{flex:none;padding:6px 14px;border-radius:999px;background:var(--chip);font-size:.9rem}
 .cats a.on{background:var(--ink);color:var(--card)}
+.catsf{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px}.catsf details[open]{flex-basis:100%}.catsf details .cats{flex-wrap:wrap;overflow:visible}
+.catsf summary{list-style:none;cursor:pointer;display:inline-block;padding:6px 14px;border-radius:999px;border:1px solid var(--line);font-size:.9rem}.catsf summary::-webkit-details-marker{display:none}
 .event{background:linear-gradient(100deg,#e5174f,#ff5a36);color:#fff}
 .event .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;font-weight:700;font-size:1.1rem}
 .event a{border:1.5px solid #fff;border-radius:999px;padding:6px 14px;font-size:.9rem;white-space:nowrap}
@@ -192,9 +194,13 @@ def clean_urls(html_: str) -> str:
     return _HTML_LINK.sub(r'\1"', html_)
 
 
+ALL_CATS = {"he": "כל הקטגוריות", "es": "Todas las categorías", "en": "All categories"}
+
+
 def page(lang: str, path: str, title: str, desc: str, body: str, alt_paths: dict | None = None,
          schema: dict | None = None, active: str = "", top: str = "", og_image: str = "",
-         hreflang_self: bool = False, robots: str = "max-image-preview:large") -> str:
+         hreflang_self: bool = False, robots: str = "max-image-preview:large", focus: tuple | None = None) -> str:
+    """focus: tool/guide pages. Only the tabs named here stay visible; all other categories fold into one button (Ash 22.12.2026)."""
     c = LANGS[lang]
     u = UI[lang]
     alts = alt_paths or {l: path.replace(f"/{lang}/", f"/{l}/", 1) for l in LANGS}
@@ -205,7 +211,7 @@ def page(lang: str, path: str, title: str, desc: str, body: str, alt_paths: dict
         hreflang += f'<link rel="alternate" hreflang="x-default" href="{BASE}{alts.get("en", path)}">'
     langs = "".join(
         f'<a class="{"on" if l == lang else ""}" href="{alts[l]}" hreflang="{l}">{esc(LANGS[l]["name"])}</a>'
-        for l in LANGS)
+        for l in (sorted(LANGS, key=lambda x: x != lang) if focus is not None else LANGS))
     s = c["strings"]
     tg = tg_url(lang, "coupons" if active == "coupons" else "site")
     bot = f"https://t.me/{SETTINGS.get('bot_username', 'dilim_deals_bot')}"
@@ -216,6 +222,13 @@ def page(lang: str, path: str, title: str, desc: str, body: str, alt_paths: dict
     cats += "".join(
         f'<a class="{"on" if active == k else ""}" href="/{lang}/niche/{k}.html">{ICONS.get(k, "")} {esc(n["title"])}</a>'
         for k, n in c["niches"].items() if k != "brands" or k in ACTIVE.get(lang, ()))   # brands: shown once filled
+    catnav = f'<nav class="cats" aria-label="{esc(u["cats"])}">{cats}</nav>'
+    if focus is not None:
+        links = re.findall(r"<a class=.*?</a>", cats, re.S)
+        keep = [a for a in links if any(f'href="/{lang}/{x}"' in a for x in ("", "coupons.html", *(f"niche/{k}.html" for k in focus)))]
+        rest = [a for a in links if a not in keep]
+        catnav = (f'<div class="catsf"><nav class="cats" aria-label="{esc(u["cats"])}">{"".join(keep)}</nav>'
+                  f'<details><summary>☰ {esc(ALL_CATS[lang])}</summary><nav class="cats">{"".join(rest)}</nav></details></div>')
     ld = f'<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>' if schema else ""
     return clean_urls(f"""<!doctype html><html lang="{lang}" dir="{c['dir']}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="p:domain_verify" content="1e16ad74537698ca877e7bbcb5a11d91"/><title>{esc(title)}</title>
@@ -227,7 +240,7 @@ def page(lang: str, path: str, title: str, desc: str, body: str, alt_paths: dict
 <header><div class="wrap"><nav class="langs langbar" aria-label="Language">{langs}</nav><div class="top"><a class="brand" href="/{lang}/">🔥 <b>{esc(c['site_title'].split('|')[0].strip())}</b></a>
 <form class="search" action="/{lang}/" role="search"><input id="q" name="q" type="search" placeholder="{esc(u['search'])}" aria-label="{esc(u['search'])}"></form>
 <div class="acts"><a class="btn main" href="{tg}">✈ Telegram</a></div></div>
-<nav class="cats" aria-label="{esc(u['cats'])}">{cats}</nav></div></header>
+{catnav}</div></header>
 {top}<main class="wrap">{body}</main>
 <div class="tgfab" id="tgfab" hidden><a href="{tg}" class="tgfab-go">✈ <span>{esc(u['join_box'])}</span> <b>{esc(s['join_channel'])}</b></a><button type="button" aria-label="close" onclick="this.parentNode.hidden=true;try{{localStorage.setItem('tgfab','x')}}catch(e){{}}">×</button></div>
 <script>(function(){{var f=document.getElementById("tgfab");var x=null;try{{x=localStorage.getItem("tgfab")}}catch(e){{}}if(x)return;var shown=false;function on(){{if(!shown&&scrollY>500){{f.hidden=false;shown=true}}}}addEventListener("scroll",on,{{passive:true}});setTimeout(function(){{if(!shown){{f.hidden=false;shown=true}}}},12000)}})()</script>
@@ -812,7 +825,7 @@ def build():
                 its = CG.items(SETTINGS)
                 (root / "guide" / f"{CG.SLUG}.html").write_text(page(
                     lang, cp, f"{CG.T[lang]['title']} | dealim.net", CG.T[lang]["meta"], CG.body(lang, SETTINGS, money),
-                    active="audio", schema=CG.schema(lang, SETTINGS), og_image=its[0][2]["img"]), encoding="utf-8")
+                    active="audio", focus=("audio",), schema=CG.schema(lang, SETTINGS), og_image=its[0][2]["img"]), encoding="utf-8")
                 urls.append(cp)
                 # short address used in videos: /<lang>/guide -> the guide (Ash 18.12)
                 (root / "guide" / "index.html").write_text(
@@ -829,7 +842,7 @@ def build():
                 allk = deals + [r for r in load_retired(lang) if r["pid"] not in {d["pid"] for d in deals}]
                 h1k, ttk, mtk = KG.titles(deals, rate)
                 (root / "guide" / f"{KG.SLUG}.html").write_text(page(
-                    lang, kp, ttk, mtk, KG.body(allk, money, click_url, rate), active="brands",
+                    lang, kp, ttk, mtk, KG.body(allk, money, click_url, rate), active="brands", focus=("brands", "tech"),
                     schema=KG.schema(deals, rate), og_image=KG.items(deals)[0][0]["image"], hreflang_self=True,
                     alt_paths={"es": kp, "en": "/en/", "he": "/he/"}), encoding="utf-8")
                 urls.append(kp)
@@ -839,12 +852,12 @@ def build():
                 ip = f"/en/guide/{IG.SLUG}.html"
                 (root / "guide").mkdir(exist_ok=True)
                 (root / "guide" / f"{IG.SLUG}.html").write_text(page(
-                    lang, ip, f"{IG.TITLE} | dealim.net", IG.META, IG.body(SETTINGS, money), active="audio",
+                    lang, ip, f"{IG.TITLE} | dealim.net", IG.META, IG.body(SETTINGS, money), active="audio", focus=("audio",),
                     schema=IG.schema(SETTINGS), og_image=IG.items(SETTINGS)[0][0]["img"], hreflang_self=True,
                     alt_paths={"en": ip, "es": "/es/niche/audio.html", "he": "/he/niche/audio.html"}), encoding="utf-8")
                 urls.append(ip)
         (root / "coupons.html").write_text(page(lang, f"/{lang}/coupons.html", f"{COUPONS.title(lang)} | dealim.net",
-                                                COUPONS.T[lang]["meta"], COUPONS.page_body(lang, live, card, click_url), active="coupons"), encoding="utf-8")
+                                                COUPONS.T[lang]["meta"], COUPONS.page_body(lang, live, card, click_url), active="coupons", focus=()), encoding="utf-8")
         urls.append(f"/{lang}/coupons.html")
         how =f'<section class="hero"><h1>{esc(s["how_title"])}</h1><p>{esc(s["how_body"])}</p><p>{esc(s["disclosure"])}</p></section>'
         (root / "how.html").write_text(page(lang, f"/{lang}/how.html", s["how_title"], s["how_body"][:150], how),
@@ -855,7 +868,7 @@ def build():
         from webgen import bot_page as BP
         if lang in BP.P:                       # free deals bot for other people's communities (Ash 21.12.2026)
             (root / "bot.html").write_text(page(lang, f"/{lang}/bot.html", f"{BP.P[lang]['title']} | dealim.net", BP.P[lang]["meta"],
-                                                BP.body(lang, c["niches"], ICONS, live, money), schema=BP.schema(lang),
+                                                BP.body(lang, c["niches"], ICONS, live, money), schema=BP.schema(lang), focus=(),
                                                 alt_paths={l: f"/{l}/bot.html" if l in BP.P else f"/{l}/" for l in LANGS}), encoding="utf-8")
             urls.append(f"/{lang}/bot.html")
         (root / "about.html").write_text(page(lang, f"/{lang}/about.html", s["about_title"], s["about_1"][:150], about),
