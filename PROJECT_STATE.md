@@ -67,7 +67,7 @@
 
 ### בוט "הדבק קישור" וקישורי סרטונים (21.12, באישור Ash)
 - **בוט בדיקת קישור:** הקוד ב-Worker bitter-block-44f2 (cloudflare/scheduler-worker.js, נפרס 21.12, גרסה d95c9a6e). Webhook מטלגרם ל-POST /tg/check, ובדיקת header סודי שנגזר מהטוקן. צ'אט פרטי וגם inline: קישור (כולל a.aliexpress.com מהאפליקציה) -> מחיר שראינו, קופון מתאים וכפתור קנייה; subid `<lang>_bot_check`, subid1 `chk`. נותן קישור רק כשהעמלה ידועה: public/check.json (webgen/check_data.py, כ-1,060 מוצרים: עמלה מהפיד, או ליקוט עם comm_ok בתוך 10 ימים), או Admitad API (`aliexpress_commission`) אם הוגדרו ADMITAD_CLIENT_ID ו-ADMITAD_B64. בלי אלה מוצר לא מוכר מקבל "לא יכול לוודא", בלי קישור.
-- **ממתין ל-Ash:** (1) ב-@BotFather: `/newbot`, ואחר כך `/setinline`. (2) ב-Cloudflare, ב-Worker: להוסיף Secret בשם CHECK_BOT_TOKEN עם הטוקן. (3) אחר כך Claude פותח את https://bitter-block-44f2.ashbaruh.workers.dev/tg/check/setup ובודק. מומלץ גם להוסיף את מפתחות ה-API של Admitad, כדי שכל מוצר ייבדק.
+- **חי מ-22.12 04:44:** @dilim_check_bot (שם: "Dilim: precio y cupón AliExpress"; נוצר ב-BotFather בחשבון הטלגרם של Ash; inline פעיל; הטוקן כ-Secret בשם CHECK_BOT_TOKEN ב-Worker). Webhook הוגדר דרך /tg/check/setup. נבדק: קישור HiBy FC4 החזיר מחיר, קופון וכפתור קנייה תוך שניות. קודים לחדשים בלבד (NEW) הוצאו מ-check.json כי הוצגו כקופון כללי. אם מחליפים טוקן: לעדכן את ה-Secret ולפתוח שוב את /tg/check/setup. מומלץ גם להוסיף את מפתחות ה-API של Admitad, כדי שכל מוצר ייבדק.
 - **קישורי סרטון:** `python3 -m tools.video_link --id <id> --lang es --src tt` יוצר dealim.net/v/N שמפנה ישר למוצר באליאקספרס (subid `<lang>_tt_video`, subid1 `tt`) ומסרב למוצר בלי עמלה ידועה. משימת הסרטון עודכנה. /v/1 = HiBy FC4 (ES).
 - **משימת המדריכים** עודכנה: הנושא נבחר משאילתות ב-Search Console במיקומים 8–40, עדיפות לספרדית.
 

@@ -51,8 +51,8 @@ def build(out: Path, archives: dict, langs: dict) -> int:
     tl = C.local_today()
     codes = {}
     for lang in langs:
-        rows = [dict(x, cur="$") for b in ("public", "new_user") for x in C._active(c[b], tl, lang)] + C.admitad_codes(lang, c, tl)
-        codes[lang] = [[x["code"], x["off"], x["min"], x.get("cur") or "$"] for x in rows if x.get("off") and x.get("min")]
+        rows = [dict(x, cur="$") for b in ("public",) for x in C._active(c[b], tl, lang)] + C.admitad_codes(lang, c, tl)
+        codes[lang] = [[x["code"], x["off"], x["min"], x.get("cur") or "$"] for x in rows if x.get("off") and x.get("min") and "NEW" not in x["code"].upper()]  # new-user-only codes would mislead most people
     data = {"base": s.get("affiliate_base") or BASE, "day": today.isoformat(), "codes": codes,
             "cur": {l: [v["currency"], v["currency_rate_from_usd"]] for l, v in langs.items()}, "p": p}
     (out / "check.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
