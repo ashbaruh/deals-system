@@ -524,7 +524,10 @@
   "dollar_per_run": 3,
   "per_niche_per_day": 4,
   "site_per_niche": 12,
-  "site_per_niche_from": ["2027-01-03", 30],
+  "site_per_niche_from": [
+    "2027-01-03",
+    30
+  ],
   "expire_absent_days": 36500,
   "dead_pids": {
     "es": [
@@ -535,7 +538,8 @@
       "aliexpress:1005013119297093",
       "aliexpress:1005010114724237",
       "aliexpress:1005006002365384",
-      "aliexpress:1005013223510409"
+      "aliexpress:1005013223510409",
+      "aliexpress:1005010430547695"
     ],
     "he": [
       "aliexpress:1005013308657783",
@@ -547,7 +551,8 @@
       "aliexpress:1005013119297093",
       "aliexpress:1005010114724237",
       "aliexpress:1005006002365384",
-      "aliexpress:1005013223510409"
+      "aliexpress:1005013223510409",
+      "aliexpress:1005010430547695"
     ],
     "en": [
       "aliexpress:1005013771567007",
@@ -556,7 +561,8 @@
       "aliexpress:1005013119297093",
       "aliexpress:1005010114724237",
       "aliexpress:1005006002365384",
-      "aliexpress:1005013223510409"
+      "aliexpress:1005013223510409",
+      "aliexpress:1005010430547695"
     ]
   },
   "single_feed": true,
@@ -2285,7 +2291,7 @@
       "checked": "2026-12-19",
       "store": "",
       "live": true,
-      "comm_ok": "2026-12-19",
+      "comm_ok": "2026-12-22",
       "ship_il_usd": 7.85,
       "hide_langs": [
         "he"
@@ -2303,26 +2309,11 @@
       "checked": "2026-12-19",
       "store": "",
       "live": true,
-      "comm_ok": "2026-12-19",
+      "comm_ok": "2026-12-22",
       "ship_il_usd": 20.13,
       "hide_langs": [
         "he"
       ]
-    },
-    {
-      "id": "1005010430547695",
-      "img": "https://ae-pic-a1.aliexpress-media.com/kf/S7a6af32c05c9433a9f1764e660652fa0M.jpeg",
-      "name": "Washed blue wide-leg Y2K jeans",
-      "name_he": "ג'ינס כחול שטוף רחב Y2K",
-      "name_es": "Vaqueros azules lavados de pierna ancha Y2K",
-      "name_en": "Washed blue wide-leg Y2K jeans",
-      "price_usd": 24.89,
-      "list_usd": 99.56,
-      "checked": "2026-12-19",
-      "store": "",
-      "live": true,
-      "comm_ok": "2026-12-19",
-      "ship_il_usd": 15.62
     },
     {
       "id": "1005013555615294",
@@ -2336,7 +2327,7 @@
       "checked": "2026-12-19",
       "store": "",
       "live": true,
-      "comm_ok": "2026-12-19",
+      "comm_ok": "2026-12-22",
       "ship_il_usd": 10.57
     },
     {
@@ -2351,7 +2342,7 @@
       "checked": "2026-12-19",
       "store": "",
       "live": true,
-      "comm_ok": "2026-12-19",
+      "comm_ok": "2026-12-22",
       "ship_il_usd": 15.62,
       "hide_langs": [
         "he"
@@ -2369,7 +2360,7 @@
       "checked": "2026-12-19",
       "store": "",
       "live": true,
-      "comm_ok": "2026-12-19",
+      "comm_ok": "2026-12-22",
       "ship_il_usd": 13.22
     },
     {
@@ -2384,7 +2375,7 @@
       "checked": "2026-12-19",
       "store": "",
       "live": true,
-      "comm_ok": "2026-12-19",
+      "comm_ok": "2026-12-22",
       "ship_il_usd": 23.6,
       "hide_langs": [
         "he"
@@ -2402,7 +2393,7 @@
       "checked": "2026-12-19",
       "store": "",
       "live": true,
-      "comm_ok": "2026-12-19",
+      "comm_ok": "2026-12-22",
       "ship_il_usd": 27.18,
       "hide_langs": [
         "he"
@@ -2420,7 +2411,7 @@
       "checked": "2026-12-19",
       "store": "",
       "live": true,
-      "comm_ok": "2026-12-19",
+      "comm_ok": "2026-12-22",
       "ship_il_usd": 7.53
     },
     {
@@ -2435,7 +2426,7 @@
       "checked": "2026-12-19",
       "store": "",
       "live": true,
-      "comm_ok": "2026-12-19",
+      "comm_ok": "2026-12-22",
       "ship_il_usd": 9.68
     }
   ],
