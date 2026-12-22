@@ -1,5 +1,49 @@
 [
  {
+  "pid": "aliexpress:1005013285670482",
+  "store": "aliexpress",
+  "title": "UGREEN 80129 USB C Hub with HDMI USB 3.0 SD TF Card Reader Type C Multiport Docking Station Adapter",
+  "price_usd": 45.89,
+  "old_price_usd": 69.53,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013285670482.html%253Fpdp_npi%253D6%252540dis%252521USD%25252169.53%25252145.89%252521%252521%252521463.25%252521305.74%252521%2525402151fd3a17973785666985279e1043%25252112000060748886908%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S79d28783d9be48c6ac12ca9b903fff68m.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Laptop Parts & Accessories",
+  "niche": "brands",
+  "ships_to": [],
+  "title_local": "UGREEN 80129 USB C Hub with HDMI",
+  "commission": 0.0538,
+  "why": "SD TF card reader docking station",
+  "lang": "en",
+  "median_30d": 69.53,
+  "discount": 0.34,
+  "heat": 66.8,
+  "history": [
+   [
+    "2026-12-10",
+    46.01
+   ],
+   [
+    "2026-12-11",
+    46.01
+   ],
+   [
+    "2026-12-16",
+    45.89
+   ],
+   [
+    "2026-12-17",
+    45.89
+   ]
+  ],
+  "slug": "ugreen-80129-usb-c-hub-with-hdmi-usb-3-0-sd-tf-card-reader-t-3285670482",
+  "day": "2026-12-17",
+  "seen": "2026-12-18",
+  "expired": true,
+  "ended": "2026-12-21"
+ },
+ {
   "pid": "aliexpress:1005013583712597",
   "store": "aliexpress",
   "title": "UGREEN CM131-40965 SDI to HDMI Converter 1080P 3G HD SD SDI Input BNC Video Adapter for Camera TV Monitor Projector",
@@ -93928,60 +93972,6 @@
   ],
   "slug": "shanling-ua6-hifi-portable-usb-dac-headphone-amplifier-ergon-0596334525",
   "day": "2026-11-20",
-  "expired": true
- },
- {
-  "pid": "aliexpress:1005012539438995",
-  "store": "aliexpress",
-  "title": "ATTACK SHARK C01ULTIMATE Coiled USB-C Mechanical Gaming Keyboard Cable, RGB 8K Type-C to USB-A with Detachable Metal Aviator",
-  "price_usd": 17.66,
-  "old_price_usd": 42.66,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005012539438995.html%253Fpdp_npi%253D6%252540dis%252521USD%25252142.66%25252117.66%252521%252521%252521282.90%252521117.13%252521%2525402101611117949583708934269e108b%25252112000058659610432%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/Sbd4a4d104e71437cae1c20ee2debd4948.jpg",
-  "rating": null,
-  "orders": null,
-  "category": "Computer Peripherals",
-  "niche": "brands",
-  "ships_to": [],
-  "title_local": "ATTACK SHARK C01ULTIMATE Coiled Cable",
-  "commission": 0.023,
-  "why": "RGB Type-C to USB-A with detachable metal aviator",
-  "lang": "en",
-  "median_30d": 42.66,
-  "discount": 0.586,
-  "heat": 71.7,
-  "history": [
-   [
-    "2026-11-12",
-    19.59
-   ],
-   [
-    "2026-11-13",
-    19.59
-   ],
-   [
-    "2026-11-14",
-    19.59
-   ],
-   [
-    "2026-11-16",
-    17.66
-   ],
-   [
-    "2026-11-17",
-    17.66
-   ],
-   [
-    "2026-11-18",
-    17.66
-   ],
-   [
-    "2026-11-19",
-    17.66
-   ]
-  ],
-  "slug": "attack-shark-c01ultimate-coiled-usb-c-mechanical-gaming-keyb-2539438995",
-  "day": "2026-11-19",
   "expired": true
  }
 ]

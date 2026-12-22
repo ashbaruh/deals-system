@@ -1,5 +1,115 @@
 [
  {
+  "pid": "aliexpress:1005013108013841",
+  "store": "aliexpress",
+  "title": "UGREEN CM630 15390 4K 60Hz HDMI Video Capture Card 1080P 60fps USB C Recording Loop Out with Mic Headset",
+  "price_usd": 49.11,
+  "old_price_usd": 74.61,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013108013841.html%253Fpdp_npi%253D6%252540dis%252521USD%25252174.41%25252149.11%252521%252521%252521497.09%252521328.08%252521%2525402141315917975510977648108e107a%25252112000060311688800%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/Sb7476ea328ba480688fd11afd8e3f3d4I.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Laptop Parts & Accessories",
+  "niche": "brands",
+  "ships_to": [],
+  "title_local": "UGREEN CM630 Capturadora Video HDMI 4K 60Hz",
+  "commission": 0.0538,
+  "why": "Captura de video 4K 60Hz con grabacion USB C",
+  "lang": "es",
+  "median_30d": 74.61,
+  "discount": 0.342,
+  "heat": 66.8,
+  "history": [
+   [
+    "2026-12-16",
+    49.24
+   ],
+   [
+    "2026-12-17",
+    49.24
+   ]
+  ],
+  "slug": "ugreen-cm630-15390-4k-60hz-hdmi-video-capture-card-1080p-60f-3108013841",
+  "day": "2026-12-17",
+  "seen": "2026-12-19",
+  "entry_price": 49.24,
+  "mod": "2026-12-18",
+  "expired": true,
+  "ended": "2026-12-21"
+ },
+ {
+  "pid": "aliexpress:1005013417631729",
+  "store": "aliexpress",
+  "title": "UGREEN 35869 Video Capture Card UG705 Dual HDMI 4K60Hz Input Recording for Camera PS4 PS5 Xbox Multi Camera Live Streaming",
+  "price_usd": 162.58,
+  "old_price_usd": 246.33,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013417631729.html%253Fpdp_npi%253D6%252540dis%252521USD%252521246.33%252521162.58%252521%252521%2525211641.11%2525211083.13%252521%2525400b8ded7b17973784522682905e0f64%25252112000061075127409%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S7e2783c4bf2543709e32b55b3486e97bJ.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Laptop Parts & Accessories",
+  "niche": "brands",
+  "ships_to": [],
+  "title_local": "Tarjeta capturadora de video UG705 Dual HDMI",
+  "commission": 0.0538,
+  "why": "Entrada 4K60Hz para transmisión en directo",
+  "lang": "es",
+  "median_30d": 246.33,
+  "discount": 0.34,
+  "heat": 66.8,
+  "history": [
+   [
+    "2026-12-16",
+    162.58
+   ],
+   [
+    "2026-12-17",
+    162.58
+   ]
+  ],
+  "slug": "ugreen-35869-video-capture-card-ug705-dual-hdmi-4k60hz-input-3417631729",
+  "day": "2026-12-17",
+  "seen": "2026-12-18",
+  "expired": true,
+  "ended": "2026-12-21"
+ },
+ {
+  "pid": "aliexpress:1005013798469265",
+  "store": "aliexpress",
+  "title": "For CM5 HD Video Capture Card For Raspberry Pi CM5_USB3.0 HD",
+  "price_usd": 68.74,
+  "old_price_usd": 167.66,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013798469265.html%253Fpdp_npi%253D6%252540dis%252521USD%252521167.66%25252168.74%252521%252521%2525211119.22%252521458.88%252521%25254021013cc617975631496054899e0e98%25252112000062211239038%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S10e3106f18214700ba5b43c5a8238bbcc.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Smart Electronics",
+  "niche": "tech",
+  "ships_to": [],
+  "title_local": "Tarjeta Captura Video CM5 USB3.0 HD para Raspberry Pi",
+  "commission": 0.0538,
+  "why": "Captura vídeo en alta definición para Raspberry Pi",
+  "lang": "es",
+  "median_30d": 167.66,
+  "discount": 0.59,
+  "heat": 74.7,
+  "history": [
+   [
+    "2026-12-16",
+    68.74
+   ],
+   [
+    "2026-12-17",
+    68.74
+   ]
+  ],
+  "slug": "for-cm5-hd-video-capture-card-for-raspberry-pi-cm5-usb3-0-hd-3798469265",
+  "day": "2026-12-17",
+  "seen": "2026-12-19",
+  "expired": true,
+  "ended": "2026-12-21"
+ },
+ {
   "pid": "aliexpress:1005013778324699",
   "store": "aliexpress",
   "title": "2026new In stock MOC Diy 3745pcs Suitable for adult puzzle building, constructing toy blocks, Christmas holiday gifts",
@@ -94618,168 +94728,6 @@
    ]
   ],
   "slug": "1-6-gaming-chair-model-soldier-doll-house-furniture-props-of-7590763642",
-  "day": "2026-11-20",
-  "expired": true
- },
- {
-  "pid": "aliexpress:1005012668306378",
-  "store": "aliexpress",
-  "title": "Flight simulator joystick throttle desk stand suitable for Logitech X56 Gamepad TCA WingWin material clamp",
-  "price_usd": 43.81,
-  "old_price_usd": 104.31,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005012668306378.html%253Fpdp_npi%253D6%252540dis%252521USD%252521104.31%25252143.81%252521%252521%252521692.16%252521290.71%252521%2525402151fce817950402265413219e0e09%25252112000059028498857%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D1&i=5&f_id=50003",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S732968e4a7af4974b4f492449175b76ct.jpg",
-  "rating": null,
-  "orders": null,
-  "category": "Home Decor",
-  "niche": "home",
-  "ships_to": [],
-  "title_local": "Soporte de mesa para joystick Logitech X56 TCA",
-  "commission": 0.061500000000000006,
-  "why": "",
-  "lang": "es",
-  "median_30d": 104.31,
-  "discount": 0.58,
-  "heat": 75.7,
-  "history": [
-   [
-    "2026-11-10",
-    43.78
-   ],
-   [
-    "2026-11-15",
-    43.84
-   ],
-   [
-    "2026-11-16",
-    43.84
-   ],
-   [
-    "2026-11-17",
-    43.81
-   ],
-   [
-    "2026-11-18",
-    43.84
-   ],
-   [
-    "2026-11-19",
-    43.81
-   ],
-   [
-    "2026-11-20",
-    43.81
-   ]
-  ],
-  "slug": "flight-simulator-joystick-throttle-desk-stand-suitable-for-l-2668306378",
-  "day": "2026-11-20",
-  "expired": true
- },
- {
-  "pid": "aliexpress:1005013457218707",
-  "store": "aliexpress",
-  "title": "UGREEN 80688 Dual HDMI Video Capture Card 4K Input 1080P Loop Out Recording Box for PC Streaming",
-  "price_usd": 138.11,
-  "old_price_usd": 209.26,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013457218707.html%253Fpdp_npi%253D6%252540dis%252521USD%252521209.26%252521138.11%252521%252521%2525211387.69%252521915.88%252521%2525402151fd3a17949589362071849e1052%25252112000061141553555%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/Sd321b97e94d642ffba0021638bde42e6J.jpg",
-  "rating": null,
-  "orders": null,
-  "category": "Laptop Parts & Accessories",
-  "niche": "brands",
-  "ships_to": [],
-  "title_local": "Capturadora doble HDMI UGREEN 80688 4K",
-  "commission": 0.0538,
-  "why": "",
-  "lang": "es",
-  "median_30d": 209.26,
-  "discount": 0.34,
-  "heat": 66.8,
-  "history": [
-   [
-    "2026-11-14",
-    138.11
-   ],
-   [
-    "2026-11-15",
-    138.11
-   ],
-   [
-    "2026-11-16",
-    138.11
-   ],
-   [
-    "2026-11-17",
-    138.11
-   ],
-   [
-    "2026-11-18",
-    138.11
-   ],
-   [
-    "2026-11-19",
-    138.11
-   ],
-   [
-    "2026-11-20",
-    138.11
-   ]
-  ],
-  "slug": "ugreen-80688-dual-hdmi-video-capture-card-4k-input-1080p-loo-3457218707",
-  "day": "2026-11-20",
-  "expired": true
- },
- {
-  "pid": "aliexpress:1005013583614786",
-  "store": "aliexpress",
-  "title": "UGREEN 80396 CABLE DP 1.4 to HDMI 2.1 1.5m 8K DisplayPort Male to Male for Monitor TV Laptop PC",
-  "price_usd": 33.29,
-  "old_price_usd": 50.44,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013583614786.html%253Fpdp_npi%253D6%252540dis%252521USD%25252150.44%25252133.29%252521%252521%252521334.47%252521220.75%252521%2525402102f1cd17949585896275401e10e4%25252112000061555120179%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S9950c53aef8746c2868a3fb27e2a13dax.jpg",
-  "rating": null,
-  "orders": null,
-  "category": "Laptop Parts & Accessories",
-  "niche": "brands",
-  "ships_to": [],
-  "title_local": "Cable DisplayPort 1.4 a HDMI 2.1 UGREEN 1,5 m",
-  "commission": 0.0538,
-  "why": "",
-  "lang": "es",
-  "median_30d": 50.44,
-  "discount": 0.34,
-  "heat": 66.8,
-  "history": [
-   [
-    "2026-11-14",
-    33.29
-   ],
-   [
-    "2026-11-15",
-    33.29
-   ],
-   [
-    "2026-11-16",
-    33.29
-   ],
-   [
-    "2026-11-17",
-    33.29
-   ],
-   [
-    "2026-11-18",
-    33.29
-   ],
-   [
-    "2026-11-19",
-    33.29
-   ],
-   [
-    "2026-11-20",
-    33.29
-   ]
-  ],
-  "slug": "ugreen-80396-cable-dp-1-4-to-hdmi-2-1-1-5m-8k-displayport-ma-3583614786",
   "day": "2026-11-20",
   "expired": true
  }
