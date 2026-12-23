@@ -314,6 +314,9 @@ def _pick_price(x: dict, lang: str, cta: str) -> str:
     if not x.get("price_usd"):
         return f'<span class="pct joom">{esc(cta)}</span>'
     out = f'<span class="price">{money(x["price_usd"], lang)}</span>'
+    if x.get("psu_usd"):   # the shop's preselected option has no power supply: say so and give the price with one
+        t = {"he": "בלי ספק כוח. עם ספק: {p}", "es": "sin fuente. Con fuente: {p}", "en": "no power supply. With one: {p}"}[lang]
+        out += f'<small style="flex-basis:100%">{t.format(p='<span style="white-space:nowrap">' + money(x["psu_usd"], lang) + "</span>")}</small>'
     lst = x.get("list_usd")
     if lst and lst > x["price_usd"] * 1.05:
         out += f'<span class="pct"><bdi>-{round((1 - x["price_usd"] / lst) * 100)}%</bdi></span>'
@@ -371,7 +374,7 @@ def picks_rail(lang: str) -> str:
         return ""
     base = SETTINGS.get("affiliate_base", "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/")
     h = {"es": "🎧 Selección audiófila", "en": "🎧 Audiophile picks", "he": "🎧 בחירות לאודיופילים"}[lang]
-    ck = max((x.get("checked", "") for x in ps), default="")
+    ck = min((x["checked"] for x in ps if x.get("checked")), default="")
     ckd = f"{ck[8:10]}.{ck[5:7]}" if ck else ""
     note = {"es": f"Tiendas oficiales. Precio comprobado el {ckd}; el descuento es frente al precio de lista de la tienda. Puede cambiar.",
             "en": f"Official stores. Price checked {ckd}; discount is vs the store's list price. Prices can change.",

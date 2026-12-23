@@ -171,7 +171,7 @@ def _extra(lang: str, its: list, money) -> tuple:
             continue
         head = "".join(f'<th {cell}>{esc(c)}</th>' for c in E["cols_" + sec])
         trs = "".join("<tr>" + "".join(f"<td {cell}>{v}</td>" for v in
-                      (esc(x["name"]), esc(COMPARE[x["id"]][k]), esc(COMPARE[x["id"]][2 + k]), money(x["price_usd"], lang) if x.get("price_usd") else "")) + "</tr>"
+                      (esc(x["name"]), esc(COMPARE[x["id"]][k]), esc(COMPARE[x["id"]][2 + k]), price_txt(x, lang, money))) + "</tr>"
                       for x in rows)
         top += (f'<h3>{esc(T[lang][sec])}</h3><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:.88rem">'
                 f'<thead><tr>{head}</tr></thead><tbody>{trs}</tbody></table></div>')
@@ -189,17 +189,34 @@ def _extra(lang: str, its: list, money) -> tuple:
     return top, low
 
 
+PSU = {"es": "con fuente de {v}", "en": "with {v} power supply"}
+
+
+def with_psu(x: dict) -> dict:
+    """Amps are listed at the price of the option WITHOUT a power supply, which does not work out of the box. Guides and the setup
+    tool must show the cheapest option in stock WITH one: psu_usd / psu_list_usd / psu (voltage) on the pick (23.12.2026)."""
+    return {**x, "price_usd": x["psu_usd"], "list_usd": x.get("psu_list_usd"), "psu_shown": x["psu"]} if x.get("psu_usd") else x
+
+
+def price_txt(x: dict, lang: str, money) -> str:
+    if not x.get("price_usd"):
+        return ""
+    return money(x["price_usd"], lang) + (f' <small>({PSU[lang].format(v=x["psu_shown"])})</small>' if x.get("psu_shown") else "")
+
+
 def _ok(settings: dict) -> dict:
     """id -> pick, only picks that may be shown (commission-checked, not blocked)."""
     bad = set(settings.get("audiophile_blocked_ids", []))
     bad_stores = set(settings.get("audiophile_blocked_stores", []))
-    return {x["id"]: x for x in settings.get("audiophile_picks", [])
+    return {x["id"]: with_psu(x) for x in settings.get("audiophile_picks", [])
             if x.get("comm_ok") and x["id"] not in bad and x.get("store") not in bad_stores and x.get("img")}
 
 
 def items(settings: dict) -> list:
     ok = _ok(settings)
-    return [(sec, band, ok[pid], es, en) for sec, band, pid, es, en in PICKS if pid in ok]
+    # The budget band follows the price shown, so a price change cannot leave a product under the wrong heading.
+    band = lambda b, p: b if not p else 0 if p <= 70 else 1 if p <= 150 else 2
+    return [(sec, band(b, ok[pid].get("price_usd")), ok[pid], es, en) for sec, b, pid, es, en in PICKS if pid in ok]
 
 
 # Connection chooser (from the GPT plan, 21.12.2026): what is missing between the source and the speakers/headphones.
@@ -229,7 +246,7 @@ def routes(lang: str, settings: dict, money) -> str:
     for r in ROUTES:
         ex = "<br>".join(
             f'<a rel="sponsored nofollow" target="_blank" style="text-decoration:underline" href="{esc(base + "?ulp=" + urllib.parse.quote("https://www.aliexpress.com/item/" + i + ".html", safe="") + f"&subid={lang}_guide_route")}">'
-            f'{esc(ok[i]["name"])}</a>{" " + money(ok[i]["price_usd"], lang) if ok[i].get("price_usd") else ""}' for i in r[6] if i in ok)
+            f'{esc(ok[i]["name"])}</a>{" " + price_txt(ok[i], lang, money)}' for i in r[6] if i in ok)
         trs += "<tr>" + "".join(f"<td {cell}>{v}</td>" for v in (esc(r[k]), esc(r[2 + k]), f"<b>{esc(r[4 + k])}</b>", ex or "–")) + "</tr>"
     return (f'<h2 id="connect">{esc(h)}</h2><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:.9rem">'
             f'<thead><tr>{"".join(f"<th {cell}>{esc(c)}</th>" for c in cols)}</tr></thead><tbody>{trs}</tbody></table></div><p class="note">{esc(note)}</p>')
@@ -240,7 +257,7 @@ def body(lang: str, settings: dict, money) -> str:
     L = T[lang]
     its = items(settings)
     base = settings.get("affiliate_base", "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/")
-    ck = max((x.get("checked", "") for _, _, x, _, _ in its), default="")
+    ck = min((x["checked"] for _, _, x, _, _ in its if x.get("checked")), default="")
     d = f"{ck[8:10]}.{ck[5:7]}.{ck[:4]}" if ck else ""
     out = (f'<section class="hero" style="background:linear-gradient(135deg,#0d1b2a,#1b998b);color:#fff"><h1>{esc(L["h1"])}</h1>'
            f'<p style="color:inherit;opacity:.95">{esc(L["lead"])}</p></section>'
@@ -263,7 +280,7 @@ def body(lang: str, settings: dict, money) -> str:
                 url = base + "?ulp=" + urllib.parse.quote("https://www.aliexpress.com/item/" + x["id"] + ".html", safe="") \
                     + f"&subid={lang}_guide_chifi"
                 why = es if lang == "es" else en
-                price = money(x["price_usd"], lang) if x.get("price_usd") else ""
+                price = price_txt(x, lang, money)
                 out += (f'<article class="deal-row"><a class="pic" rel="sponsored nofollow" target="_blank" href="{esc(url)}">'
                         f'<img src="{esc(x["img"])}" alt="{esc(x["name"])}" loading="lazy" referrerpolicy="no-referrer" width="150" height="150"></a>'
                         f'<div style="min-width:0"><a class="t" rel="sponsored nofollow" target="_blank" href="{esc(url)}">{esc(x["name"])}</a>'

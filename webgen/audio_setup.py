@@ -66,6 +66,7 @@ T = {
         q=["1. ¿De dónde sale el sonido?", "2. ¿Qué quieres conectar?", "3. Presupuesto máximo"],
         src=["💻 PC o portátil", "📱 Móvil por cable", "📶 Móvil por Bluetooth", "📺 Televisor", "💿 Tocadiscos", "🎚️ Salida RCA o AUX"],
         dst=["🎧 Auriculares por cable", "🎧 Auriculares balanceados (4,4 mm)", "🔈 Altavoces pasivos", "🔊 Altavoces activos o ampli con RCA"],
+        psu=". Precio con fuente de {v}",
         any="Sin límite", tier=["La más económica", "Intermedia", "La más cara de tu presupuesto", "Gama alta"], see="Ver resultado", from_="desde", one="Opción recomendada",
         total="Total aproximado", buy="Ver precio actual", cables="Cables que necesitas",
         cab=dict(usb="cable USB", usbc="cable USB-C (para un iPhone con Lightning, un adaptador)", bt="ninguno: Bluetooth", opt="cable óptico (Toslink)", rca="cable RCA", rcag="cable RCA y toma de tierra del tocadiscos",
@@ -73,7 +74,7 @@ T = {
         short=dict(usb="USB", usbc="USB-C", bt="Bluetooth", opt="óptico", rca="RCA", rcag="RCA + tierra", aux="3,5 mm–RCA", line="RCA o AUX", spk="cable de altavoz", hp="jack", bal="4,4 mm"),
         notes=dict(tv="Tu televisor necesita salida óptica. En sus ajustes de sonido, elige PCM estéreo.",
                    tt="Vale para cápsulas MM, las más comunes. Si tu tocadiscos ya lleva previo (interruptor PHONO/LINE), elige «Salida RCA o AUX».",
-                   pas="Comprueba la impedancia de tus altavoces y qué fuente de alimentación incluye la opción que elijas.",
+                   pas="El precio de los amplificadores incluye la fuente de alimentación: en la tienda elige esa opción y el enchufe de tu país, porque la que sale marcada suele venir sin fuente. Comprueba también la impedancia de tus altavoces.",
                    act="Comprueba que tus altavoces activos tengan entrada RCA o AUX. Si tienen USB o Bluetooth, quizá no necesites nada.",
                    phone="Un equipo de sobremesa puede pedir más corriente de la que da el móvil: usa su propia fuente si la trae.",
                    hp="Si la clavija de tus auriculares es de 6,35 mm y la salida de 3,5 mm (o al revés), hace falta un adaptador.",
@@ -98,6 +99,7 @@ T = {
         q=["1. Where does the sound come from?", "2. What do you want to connect?", "3. Maximum budget"],
         src=["💻 PC or laptop", "📱 Phone, wired", "📶 Phone, Bluetooth", "📺 TV", "💿 Turntable", "🎚️ RCA or AUX output"],
         dst=["🎧 Wired headphones", "🎧 Balanced headphones (4.4 mm)", "🔈 Passive speakers", "🔊 Powered speakers or an amp with RCA"],
+        psu=". Price with {v} power supply",
         any="No limit", tier=["Cheapest", "Middle", "Most expensive in your budget", "High end"], see="See result", from_="from", one="Recommended option",
         total="Approximate total", buy="See current price", cables="Cables you need",
         cab=dict(usb="USB cable", usbc="USB-C cable (an adapter for a Lightning iPhone)", bt="none: Bluetooth", opt="optical cable (Toslink)", rca="RCA cable", rcag="RCA cable plus the turntable's ground wire",
@@ -105,7 +107,7 @@ T = {
         short=dict(usb="USB", usbc="USB-C", bt="Bluetooth", opt="optical", rca="RCA", rcag="RCA + ground", aux="3.5 mm–RCA", line="RCA or AUX", spk="speaker wire", hp="jack", bal="4.4 mm"),
         notes=dict(tv="Your TV needs an optical output. In its sound settings, choose stereo PCM.",
                    tt="For MM cartridges, the most common type. If your turntable has a built-in preamp (PHONO/LINE switch), pick “RCA or AUX output”.",
-                   pas="Check your speakers' impedance and which power supply comes with the option you choose.",
+                   pas="Amplifier prices include the power supply: in the store, pick that option and your country's plug, because the preselected one usually comes without it. Also check your speakers' impedance.",
                    act="Check that your powered speakers have an RCA or AUX input. If they have USB or Bluetooth, you may need nothing.",
                    phone="A desktop unit can draw more current than a phone supplies: use its own power supply if it has one.",
                    hp="If your headphone plug is 6.35 mm and the output is 3.5 mm (or the other way round), you need an adapter.",
@@ -136,10 +138,10 @@ def data(lang: str, settings: dict) -> dict:
     from engine.core import LANGS
     ok, rate, k = CG._ok(settings), LANGS[lang]["currency_rate_from_usd"], 1 if lang == "es" else 2
     base = settings.get("affiliate_base", "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/")
-    ps = {i: dict(n=v[0], w=v[k], p=round(ok[i]["price_usd"] * rate, 2), g=ok[i]["img"], u=base + "?ulp=" + urllib.parse.quote(
+    ps = {i: dict(n=v[0], w=v[k] + (T[lang]["psu"].format(v=ok[i]["psu_shown"]) if ok[i].get("psu_shown") else ""), p=round(ok[i]["price_usd"] * rate, 2), g=ok[i]["img"], u=base + "?ulp=" + urllib.parse.quote(
         f"https://www.aliexpress.com/item/{i}.html", safe="") + f"&subid={lang}_guide_setup") for i, v in INFO.items() if i in ok and ok[i].get("price_usd")}
     ch = {f"{s}-{d}": [dict(i=c, c=_cables(s, d, c)) for c in v if all(i in ps for i in c)] for (s, d), v in CHAINS.items()}
-    ck = max((ok[i].get("checked", "") for i in ps), default="")
+    ck = min((ok[i]["checked"] for i in ps if ok[i].get("checked")), default="")
     return dict(p=ps, ch=ch, cur=LANGS[lang]["currency"], d=".".join(reversed(ck.split("-"))), src=SRC, dst=DST, t=T[lang], lang=lang,
                 url=f"https://dealim.net/{lang}/{PATH}")
 
@@ -204,10 +206,10 @@ function wrap(g,t,x,y,w,h,max){var a=t.split(' '),l='',n=0;for(var i=0;i<a.lengt
 function draw(c,og){var W=1200,H=630,cv=document.createElement('canvas');cv.width=W;cv.height=H;var g=cv.getContext('2d'),F='Rubik,Arial,sans-serif';
 var bg=g.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#0d1b2a');bg.addColorStop(1,'#14766b');g.fillStyle=bg;g.fillRect(0,0,W,H);
 var from=plain(lab(T.src,D.src,S.s)),to=plain(lab(T.dst,D.dst,S.d));g.fillStyle='#fff';g.font='800 42px '+F;wrap(g,from+' → '+to,50,84,W-100,48,2);
-var nodes=[{t:from}].concat(c.i.map(function(i){return D.p[i]}),[{t:to}]),n=nodes.length,gap=n>3?104:130,w=(W-100-gap*(n-1))/n,y=190,h=230;
+var nodes=[{t:from}].concat(c.i.map(function(i){return D.p[i]}),[{t:to}]),n=nodes.length,gap=n>3?104:130,w=(W-100-gap*(n-1))/n,y=186,h=258;
 nodes.forEach(function(o,i){var x=50+i*(w+gap);g.fillStyle=o.n?'#fff':'rgba(255,255,255,.14)';g.beginPath();if(g.roundRect)g.roundRect(x,y,w,h,18);else g.rect(x,y,w,h);g.fill();
 g.fillStyle=o.n?'#0d1b2a':'#fff';g.font='800 '+(n>3?23:27)+'px '+F;var yy=wrap(g,o.n||o.t,x+16,y+42,w-32,30,3);
-if(o.n){g.font='400 '+(n>3?16:18)+'px '+F;g.fillStyle='#41525f';wrap(g,o.w,x+16,yy+2,w-32,22,4);g.font='800 26px '+F;g.fillStyle='#14766b';if(!og)g.fillText(m(o.p),x+16,y+h-18)}
+if(o.n){g.font='400 '+(n>3?16:18)+'px '+F;g.fillStyle='#41525f';wrap(g,o.w,x+16,yy+2,w-32,22,5);g.font='800 26px '+F;g.fillStyle='#14766b';if(!og)g.fillText(m(o.p),x+16,y+h-18)}
 if(i<n-1){var cx=x+w+gap/2;g.fillStyle='#ffb066';g.textAlign='center';g.font='800 40px '+F;g.fillText('→',cx,y+h/2+6);g.font='600 15px '+F;g.fillStyle='#fff';T.short[c.c[i]].split(' ').reduce(function(yy,s){g.fillText(s,cx,yy);return yy+18},y+h/2+32);g.textAlign='left'}});
 g.fillStyle='#fff';g.font='800 36px '+F;g.fillText(og?plain(T.h1):T.total+': '+m(sum(c)),50,490);g.font='400 20px '+F;g.globalAlpha=.85;g.fillText(og?T.lead:T.img_note.replace('{d}',D.d),50,526);g.globalAlpha=1;
 g.fillStyle='#ffb066';g.font='800 28px '+F;g.fillText(D.url.replace('https://',''),50,590);return cv}

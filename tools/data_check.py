@@ -78,12 +78,20 @@ def coupon_repeats(lang: str) -> list:
     return [f"{lang}: coupons post sent {c} times on {d}" for d, c in n.items() if c > 1 and d >= since]
 
 
+def amp_prices() -> list:
+    """Setup tool amps must carry the price WITH a power supply (it showed the price without one until 23.12.2026)."""
+    from webgen import audio_setup as AS
+    amps = {AS.NS10, AS.NS01, AS.A07P, AS.A07M, AS.V3, AS.ZA3}   # Topping Mini 300 always ships with one
+    bad = [x["name"] for x in S.get("audiophile_picks", []) if x["id"] in amps and (x.get("psu_usd") or 0) <= (x.get("price_usd") or 0)]
+    return [f"amps without a valid power-supply price: {', '.join(bad)}"] if bad else []
+
+
 def run() -> list:
     today, out = date.today(), []
     for lang in CHANNELS:
         deals = json.loads((ROOT / f"data/deals_{lang}.json").read_text(encoding="utf-8"))
         out += data_problems(lang, deals, today) + page_problems(lang, today.isoformat()) + coupon_repeats(lang)
-    return out + broken_links()
+    return out + amp_prices() + broken_links()
 
 
 if __name__ == "__main__":

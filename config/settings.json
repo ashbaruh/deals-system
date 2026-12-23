@@ -935,9 +935,9 @@
       "name": "Topping Mini 300 Amplifier",
       "price_usd": 146.69,
       "list_usd": 181.1,
-      "checked": "2026-12-21",
+      "checked": "2026-12-23",
       "store": "TOPPING Professional Audio Store",
-      "comm_ok": "2026-12-21"
+      "comm_ok": "2026-12-23"
     },
     {
       "id": "1005007586588050",
@@ -1003,11 +1003,11 @@
       "id": "1005010016597390",
       "img": "https://ae-pic-a1.aliexpress-media.com/kf/S3161e559bdbc4437ada26cd4eb4665d7F.jpg",
       "name": "Fosi Audio ZH3 Balanced DAC & Headphone Amp",
-      "price_usd": 166.08,
+      "price_usd": 168.63,
       "list_usd": 199.99,
-      "checked": "2026-12-21",
+      "checked": "2026-12-23",
       "store": "Fosi Audio Official Store",
-      "comm_ok": "2026-12-21"
+      "comm_ok": "2026-12-23"
     },
     {
       "id": "1005003008890205",
@@ -1015,9 +1015,9 @@
       "name": "Fosi Audio Phono Preamp for Turntables",
       "price_usd": 40.62,
       "list_usd": 91.99,
-      "checked": "2026-12-21",
+      "checked": "2026-12-23",
       "store": "Fosi Audio Official Store",
-      "comm_ok": "2026-12-21"
+      "comm_ok": "2026-12-23"
     },
     {
       "id": "1005005605031795",
@@ -1025,19 +1025,22 @@
       "name": "Fosi Audio V3 TPA3255 Stereo Amplifier",
       "price_usd": 49.91,
       "list_usd": 77.99,
-      "checked": "2026-12-21",
+      "psu_usd": 70.39,
+      "psu_list_usd": 109.99,
+      "psu": "32 V",
+      "checked": "2026-12-23",
       "store": "Fosi Audio Official Store",
-      "comm_ok": "2026-12-21"
+      "comm_ok": "2026-12-23"
     },
     {
       "id": "1005004727685206",
       "img": "https://ae-pic-a1.aliexpress-media.com/kf/S586e782de96b49f7ba12f424b22e0e0cv.jpg",
       "name": "Fosi Audio K5 Pro Gaming USB DAC & Amp",
-      "price_usd": 54.23,
+      "price_usd": 56.11,
       "list_usd": 103.79,
-      "checked": "2026-12-21",
+      "checked": "2026-12-23",
       "store": "Fosi Audio Official Store",
-      "comm_ok": "2026-12-21"
+      "comm_ok": "2026-12-23"
     },
     {
       "id": "1005006345602998",
@@ -1045,9 +1048,12 @@
       "name": "Fosi Audio ZA3 Balanced Power Amplifier",
       "price_usd": 84.23,
       "list_usd": 109.99,
-      "checked": "2026-12-21",
+      "psu_usd": 126.64,
+      "psu_list_usd": 159.99,
+      "psu": "48 V",
+      "checked": "2026-12-23",
       "store": "Fosi Audio Official Store",
-      "comm_ok": "2026-12-21"
+      "comm_ok": "2026-12-23"
     },
     {
       "id": "1005008652004939",
@@ -1055,9 +1061,12 @@
       "name": "AIYIMA A07 Pro TPA3255 Bluetooth Amplifier",
       "price_usd": 64.2,
       "list_usd": 80.25,
-      "checked": "2026-12-21",
+      "psu_usd": 84.0,
+      "psu_list_usd": 105.0,
+      "psu": "36 V",
+      "checked": "2026-12-23",
       "store": "Aiyima Audio Store",
-      "comm_ok": "2026-12-21"
+      "comm_ok": "2026-12-23"
     },
     {
       "id": "1005006082895467",
@@ -1065,17 +1074,23 @@
       "name": "AIYIMA A07 MAX 300W×2 Amplifier",
       "price_usd": 62.27,
       "list_usd": 88.96,
-      "checked": "2026-12-21",
+      "psu_usd": 82.73,
+      "psu_list_usd": 118.19,
+      "psu": "32 V",
+      "checked": "2026-12-23",
       "store": "Aiyima Audio Store",
-      "comm_ok": "2026-12-21"
+      "comm_ok": "2026-12-23"
     },
     {
       "id": "1005012782221350",
       "img": "https://ae-pic-a1.aliexpress-media.com/kf/S10baad2b77124e6eb18e8d594611c2e1G.jpg",
       "name": "AIYIMA A20 Mono PFFB Power Amplifier",
-      "price_usd": 145.94,
+      "price_usd": 152.39,
       "list_usd": 202.13,
-      "checked": "2026-12-21",
+      "psu_usd": 168.59,
+      "psu_list_usd": 223.47,
+      "psu": "48 V",
+      "checked": "2026-12-23",
       "store": "AiyimaTechnology Store",
       "comm_ok": "2026-12-21"
     },
@@ -1125,9 +1140,12 @@
       "name": "Nobsound NS-10G PRO Mini Stereo Amplifier",
       "price_usd": 23.09,
       "list_usd": 32.99,
-      "checked": "2026-12-21",
+      "psu_usd": 30.09,
+      "psu_list_usd": 42.99,
+      "psu": "19 V",
+      "checked": "2026-12-23",
       "store": "Nobsound Audio Store",
-      "comm_ok": "2026-12-21"
+      "comm_ok": "2026-12-23"
     },
     {
       "id": "1005010225390226",
@@ -1225,9 +1243,9 @@
       "name": "Nobsound P7 Tube MM Phono Preamp",
       "price_usd": 97.99,
       "list_usd": 139.99,
-      "checked": "2026-12-21",
+      "checked": "2026-12-23",
       "store": "Nobsound Audio Store",
-      "comm_ok": "2026-12-21"
+      "comm_ok": "2026-12-23"
     },
     {
       "id": "1005010652027558",
@@ -1375,9 +1393,12 @@
       "name": "Nobsound NS-01G MAX Mini Bluetooth Amplifier",
       "price_usd": 30.09,
       "list_usd": 42.99,
-      "checked": "2026-12-21",
+      "psu_usd": 36.39,
+      "psu_list_usd": 51.99,
+      "psu": "19 V",
+      "checked": "2026-12-23",
       "store": "Nobsound Audio Store",
-      "comm_ok": "2026-12-21"
+      "comm_ok": "2026-12-23"
     },
     {
       "id": "1005012129626510",
