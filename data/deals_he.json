@@ -10,7 +10,7 @@
   "rating": null,
   "orders": null,
   "category": "Smart Electronics",
-  "niche": "audio",
+  "niche": "watch",
   "ships_to": [],
   "title_local": "שעון חכם LIGE 2 in 1 עם אוזניות 2.01 אינץ'",
   "commission": 0.0538,
@@ -47,7 +47,7 @@
   "rating": null,
   "orders": null,
   "category": "Smart Electronics",
-  "niche": "audio",
+  "niche": "watch",
   "ships_to": [],
   "title_local": "שעון חכם NFC לגברים עם אוזניות מובנות ובלוטות'",
   "commission": 0.0538,
@@ -84,7 +84,7 @@
   "rating": null,
   "orders": null,
   "category": "Smart Electronics",
-  "niche": "audio",
+  "niche": "watch",
   "ships_to": [],
   "title_local": "שעון חכם 1.85 אינץ' משולב אוזניות TWS",
   "commission": 0.0538,
@@ -879,7 +879,7 @@
   "rating": null,
   "orders": null,
   "category": "Smart Electronics",
-  "niche": "power",
+  "niche": "watch",
   "ships_to": [],
   "title_local": "שעון חכם צבאי 1.7 אינץ' סוללה 1100mAh ועמידות 5ATM",
   "commission": 0.0538,
@@ -944,7 +944,9 @@
    ]
   ],
   "slug": "2x-equine-red-light-therapy-wrap-with-660nm-modes-wavelength-3780433928",
-  "day": "2026-12-22"
+  "day": "2026-12-22",
+  "expired": true,
+  "ended": "2026-12-23"
  },
  {
   "pid": "aliexpress:1005013812922500",
@@ -3929,7 +3931,9 @@
    ]
   ],
   "slug": "990-evo-m-2-2280-nvme-ssd-tlc-3d-nand-500-4tb-solid-state-st-3848274429",
-  "day": "2026-12-22"
+  "day": "2026-12-22",
+  "expired": true,
+  "ended": "2026-12-23"
  },
  {
   "pid": "aliexpress:1005013865018204",
@@ -12394,7 +12398,7 @@
   "rating": null,
   "orders": null,
   "category": "Remote Control Toys",
-  "niche": "kids",
+  "niche": "tech",
   "ships_to": [],
   "title_local": "הגה מירוצים מעור 320 מ\"מ של SIMUBE",
   "commission": 0.15380000000000002,
@@ -32247,7 +32251,9 @@
   ],
   "slug": "super-salefor-rf-300mhz-60w-power-amplifier-range-extender-p-2840890908",
   "day": "2026-12-17",
-  "seen": "2026-12-22"
+  "seen": "2026-12-22",
+  "expired": true,
+  "ended": "2026-12-23"
  },
  {
   "pid": "aliexpress:1005013794031501",
@@ -34931,7 +34937,9 @@
   ],
   "slug": "floor-mats-and-cargo-liner-full-coverage-for-2025-2026-3755669428",
   "day": "2026-12-14",
-  "seen": "2026-12-19"
+  "seen": "2026-12-19",
+  "expired": true,
+  "ended": "2026-12-23"
  },
  {
   "pid": "aliexpress:1005013774622603",
@@ -36411,7 +36419,9 @@
   "day": "2026-12-09",
   "seen": "2026-12-22",
   "entry_price": 110.92,
-  "mod": "2026-12-22"
+  "mod": "2026-12-22",
+  "expired": true,
+  "ended": "2026-12-23"
  },
  {
   "pid": "aliexpress:1005013678565067",
@@ -37122,7 +37132,7 @@
   "rating": null,
   "orders": null,
   "category": "Remote Control Toys",
-  "niche": "kids",
+  "niche": "tech",
   "ships_to": [],
   "title_local": "מעמד הגהה מירוצים מתכוונן SIHAO",
   "commission": 0.0538,
@@ -37957,7 +37967,9 @@
   "day": "2026-12-06",
   "seen": "2026-12-19",
   "entry_price": 52.07,
-  "mod": "2026-12-18"
+  "mod": "2026-12-18",
+  "expired": true,
+  "ended": "2026-12-23"
  },
  {
   "pid": "aliexpress:1005013404345706",
@@ -38250,7 +38262,7 @@
   "rating": null,
   "orders": null,
   "category": "Household Appliances",
-  "niche": "appliances",
+  "niche": "pets",
   "ships_to": [],
   "title_local": "מערכת ערפול לזוחלים עם מיכל 4 ליטר וצינור 40-160 ס\"מ",
   "commission": 0.0538,
@@ -39653,7 +39665,9 @@
   "day": "2026-11-27",
   "seen": "2026-12-21",
   "entry_price": 75.35,
-  "mod": "2026-12-20"
+  "mod": "2026-12-20",
+  "expired": true,
+  "ended": "2026-12-23"
  },
  {
   "pid": "aliexpress:1005013671076331",
@@ -40497,7 +40511,9 @@
   "day": "2026-11-10",
   "seen": "2026-12-22",
   "entry_price": 47.59,
-  "mod": "2026-12-19"
+  "mod": "2026-12-19",
+  "expired": true,
+  "ended": "2026-12-23"
  },
  {
   "pid": "aliexpress:1005007288239328",

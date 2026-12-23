@@ -196,8 +196,11 @@ def update_archive(lang: str, new_deals, products, today: str):
     from webgen.build import slug  # local import keeps engine importable without site/
     path = DATA / f"deals_{lang}.json"
     archive = json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
-    from .core import Product as _P, assign_niche as _an
+    from .core import Product as _P, assign_niche as _an, refile as _rf
     for a in archive:                       # seasonal niche takes over matching items that were filed elsewhere
+        if is_manual(a):
+            continue
+        a["niche"] = _rf(a["title"], a.get("niche", ""))    # items the shop filed in the wrong category (23.12)
         if a.get("niche") not in ("christmas", "dollar") and a.get("store") not in ("joom", "chicme"):
             if _an(_P(pid=a["pid"], store=a.get("store", ""), title=a["title"], price_usd=a["price_usd"],
                       old_price_usd=None, url="", image="", category=a.get("category", "")), lang) == "christmas":

@@ -293,7 +293,11 @@ _EXCL_RE = _re.compile(r"\b(" + "|".join(_re.escape(k) for k in SETTINGS.get("ex
 
 # Seller test / top-up listings, never a product (seen 22.12: "test link, please don't place the orders" at -74%), counterfeits, and devices sold on medical claims
 _BAD_LISTING_RE = _re.compile(r"\btest\s*link\b|don.?t\s+(?:place|buy|order)|do\s+not\s+(?:place|buy|order)|(?:price|postage|freight|shipping)\s+(?:difference|make.?up)|dedicated\s+link|extra\s+(?:fee|shipping)"
-                              r"|replica\s+with\s+logo|650\s?nm|semiconductor\s+laser|weight\s+loss|heart\s+health", _re.I)
+                              r"|replica\s+with\s+logo|650\s?nm|semiconductor\s+laser|weight\s+loss|heart\s+health"
+                              # 23.12: more medical devices, a reversed brand name, no-name "990 EVO" SSDs, titles that never say what the item is
+                              r"|red\s+light\s+therapy|(?:infrared|led)\s+light\s+scalp|ultrasound\s+massage|\bPRF\s+extraction|\barmour\s+under\b"
+                              r"|^(?!.*samsung).*\b9[6-9]0\s+(?:evo|pro)\b|\bhot\s+selling\s+product\b|\btop\s+selling\s+for\s+men\b"
+                              r"|floor\s+mats(?:(?!\bfor\b).)*\bfor\s+20\d\d\s*-\s*20\d\d\s*$|salon\s+sign\s+light", _re.I)
 
 _BRAND_RE = None
 _ACCESSORY_RE = None
@@ -377,10 +381,29 @@ def _joom_niche(p: Product) -> str:
 
 
 # Gaming stands/chargers that only mention a headset holder are not audio gear.
-_NOT_AUDIO_RE = _re.compile(r"wall mount|charging station|storage bracket", _re.I)
+_NOT_AUDIO_RE = _re.compile(r"wall mount|charging station|storage bracket|\brf\s+\d+\s*mhz", _re.I)
+
+# The shop's category puts these in the wrong niche: (title, niches it lands in, right niche). Found 23.12.
+_REFILE = [
+    (_re.compile(r"^(?!.*\b(?:charger|charging|battery\s+for|power\s+bank)\b).*\bsmart\s?watch", _re.I), ("audio", "power"), "watch"),
+    (_re.compile(r"\bracing\s+wheel\b|\bsim\s+racing\b", _re.I), ("kids",), "tech"),
+    (_re.compile(r"\breptile|\baquarium", _re.I), ("appliances", "home"), "pets"),
+    (_re.compile(r"\bskin\s+(?:care|beaut)", _re.I), ("appliances",), "nails"),
+]
+
+
+def refile(title: str, niche: str) -> str:
+    for rx, wrong, right in _REFILE:
+        if niche in wrong and rx.search(title):
+            return right
+    return niche
 
 
 def assign_niche(p: Product, lang: str) -> str:
+    return refile(p.title, _assign_niche(p, lang))
+
+
+def _assign_niche(p: Product, lang: str) -> str:
     """A product belongs to a niche when its AliExpress category is one of the niche's
     categories (exact name) and, for niches with keywords, its title also matches one.
     Niches are checked in config order (specific ones like coffee/audio first)."""

@@ -38,7 +38,7 @@
   "rating": null,
   "orders": null,
   "category": "Smart Electronics",
-  "niche": "audio",
+  "niche": "watch",
   "ships_to": [],
   "title_local": "LIGE TWS 2 in 1 Clip-on Headphones Smart Watch",
   "commission": 0.0538,
@@ -75,7 +75,7 @@
   "rating": null,
   "orders": null,
   "category": "Smart Electronics",
-  "niche": "audio",
+  "niche": "watch",
   "ships_to": [],
   "title_local": "NFC Smart Watch with Built-in Earbuds",
   "commission": 0.0538,
@@ -112,7 +112,7 @@
   "rating": null,
   "orders": null,
   "category": "Smart Electronics",
-  "niche": "audio",
+  "niche": "watch",
   "ships_to": [],
   "title_local": "TWS Earbuds Fitness Tracker Smart Watch",
   "commission": 0.0538,
@@ -603,7 +603,9 @@
    ]
   ],
   "slug": "2x-equine-red-light-therapy-wrap-with-660nm-modes-wavelength-3780433928",
-  "day": "2026-12-22"
+  "day": "2026-12-22",
+  "expired": true,
+  "ended": "2026-12-23"
  },
  {
   "pid": "aliexpress:1005013812922500",
@@ -3474,7 +3476,9 @@
    ]
   ],
   "slug": "990-evo-m-2-2280-nvme-ssd-tlc-3d-nand-500-4tb-solid-state-st-3848274429",
-  "day": "2026-12-22"
+  "day": "2026-12-22",
+  "expired": true,
+  "ended": "2026-12-23"
  },
  {
   "pid": "aliexpress:1005013797741151",
@@ -12244,7 +12248,7 @@
   "rating": null,
   "orders": null,
   "category": "Remote Control Toys",
-  "niche": "kids",
+  "niche": "tech",
   "ships_to": [],
   "title_local": "SIMUBE 320mm Round Leather Racing Wheel Rim",
   "commission": 0.15380000000000002,
@@ -30752,7 +30756,9 @@
   ],
   "slug": "a-hot-selling-product-designed-specifically-for-men-and-also-2179430333",
   "day": "2026-12-19",
-  "seen": "2026-12-21"
+  "seen": "2026-12-21",
+  "expired": true,
+  "ended": "2026-12-23"
  },
  {
   "pid": "aliexpress:1005013800239921",
@@ -32584,7 +32590,9 @@
   ],
   "slug": "floor-mats-and-cargo-liner-full-coverage-for-2025-2026-3755669428",
   "day": "2026-12-18",
-  "seen": "2026-12-19"
+  "seen": "2026-12-19",
+  "expired": true,
+  "ended": "2026-12-23"
  },
  {
   "pid": "aliexpress:1005013787585320",
@@ -34458,7 +34466,9 @@
   ],
   "slug": "super-salefor-rf-300mhz-60w-power-amplifier-range-extender-p-2840890908",
   "day": "2026-12-17",
-  "seen": "2026-12-22"
+  "seen": "2026-12-22",
+  "expired": true,
+  "ended": "2026-12-23"
  },
  {
   "pid": "aliexpress:1005013794031501",
@@ -34737,7 +34747,7 @@
   "rating": null,
   "orders": null,
   "category": "Remote Control Toys",
-  "niche": "kids",
+  "niche": "tech",
   "ships_to": [],
   "title_local": "SIHAO Adjustable Racing Wheel Stand",
   "commission": 0.0538,
@@ -38288,7 +38298,9 @@
   "day": "2026-12-08",
   "seen": "2026-12-22",
   "entry_price": 110.92,
-  "mod": "2026-12-22"
+  "mod": "2026-12-22",
+  "expired": true,
+  "ended": "2026-12-23"
  },
  {
   "pid": "aliexpress:1005013657027626",
@@ -38584,7 +38596,9 @@
   "day": "2026-12-07",
   "seen": "2026-12-22",
   "entry_price": 58.25,
-  "mod": "2026-12-20"
+  "mod": "2026-12-20",
+  "expired": true,
+  "ended": "2026-12-23"
  },
  {
   "pid": "aliexpress:1005013727290773",
@@ -38956,7 +38970,9 @@
   "day": "2026-12-06",
   "seen": "2026-12-19",
   "entry_price": 52.07,
-  "mod": "2026-12-18"
+  "mod": "2026-12-18",
+  "expired": true,
+  "ended": "2026-12-23"
  },
  {
   "pid": "aliexpress:1005008796287429",
@@ -40060,7 +40076,9 @@
   "day": "2026-11-27",
   "seen": "2026-12-21",
   "entry_price": 75.35,
-  "mod": "2026-12-20"
+  "mod": "2026-12-20",
+  "expired": true,
+  "ended": "2026-12-23"
  },
  {
   "pid": "aliexpress:1005011578290902",

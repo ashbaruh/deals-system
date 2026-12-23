@@ -10,7 +10,7 @@ from datetime import date, datetime, timedelta
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from engine.core import _BAD_LISTING_RE  # noqa: E402
+from engine.core import _BAD_LISTING_RE, refile  # noqa: E402
 from engine.run import is_manual  # noqa: E402
 from engine.translate import _FOREIGN  # noqa: E402
 
@@ -30,6 +30,7 @@ def data_problems(lang: str, deals: list, today: date) -> list:
         out.append(f"{lang}: only {len(live)} live deals")
     add("'was' price above the shop's own", [d for d in ali if d.get("old_price_usd") and d["old_price_usd"] > d["price_usd"] and d["median_30d"] > d["old_price_usd"] * 1.01])
     add("test, fake or medical-claim listing", [d for d in live if not is_manual(d) and _BAD_LISTING_RE.search(d["title"])])
+    add("filed in the wrong category", [d for d in live if not is_manual(d) and refile(d["title"], d.get("niche", "")) != d.get("niche", "")])
     add("gone from the feed but still live", [d for d in ali if not is_manual(d) and d.get("seen") and d["seen"] < limit])
     add("no commission", [d for d in ali if not is_manual(d) and not d.get("commission")])
     add("foreign letters in title", [d for d in live if _FOREIGN.search(d.get("title_local") or "")])
