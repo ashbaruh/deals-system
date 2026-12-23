@@ -82,5 +82,10 @@ if _bad:
 if not _mc:
     problems.append("manual_checks is empty")
 
+# Is the content true? (prices, dead products, store names, ended events, links): tools/data_check.py
+sys.path.insert(0, ".")
+from tools.data_check import run as data_check  # noqa: E402
+problems += data_check()
+
 print("\n".join(problems) or f"OK: sitemap {urls} urls")
 sys.exit(1 if problems else 0)

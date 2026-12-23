@@ -1,0 +1,91 @@
+"""Automatic checks on what the site really says (added 23.12.2026 after the scan of 22.12).
+healthcheck.py checks that pages answer; this one checks that the content is true. Runs inside healthcheck, after every
+Deals run, without a computer or a browser. Each check stands for a fault that really happened."""
+import json
+import pathlib
+import re
+import sys
+import urllib.request
+from datetime import date, datetime, timedelta
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from engine.core import _BAD_LISTING_RE  # noqa: E402
+from engine.run import is_manual  # noqa: E402
+from engine.translate import _FOREIGN  # noqa: E402
+
+S = json.loads((ROOT / "config/settings.json").read_text(encoding="utf-8"))
+CHANNELS = {"he": "mivtzaim_kuponim", "es": "ofertas_descuentos_es", "en": "discount_deals_promo"}
+
+
+def data_problems(lang: str, deals: list, today: date) -> list:
+    out, live = [], [d for d in deals if not d.get("expired")]
+    ali = [d for d in live if d.get("store") == "aliexpress"]
+    limit = (today - timedelta(days=S.get("expire_absent_days", 4) + 3)).isoformat()
+
+    def add(name, rows):
+        if rows:
+            out.append(f"{lang}: {name}: {len(rows)} ({', '.join(d['pid'].split(':')[-1] for d in rows[:4])})")
+    if len(live) < 600:
+        out.append(f"{lang}: only {len(live)} live deals")
+    add("'was' price above the shop's own", [d for d in ali if d.get("old_price_usd") and d["old_price_usd"] > d["price_usd"] and d["median_30d"] > d["old_price_usd"] * 1.01])
+    add("test, fake or medical-claim listing", [d for d in live if not is_manual(d) and _BAD_LISTING_RE.search(d["title"])])
+    add("gone from the feed but still live", [d for d in ali if not is_manual(d) and d.get("seen") and d["seen"] < limit])
+    add("no commission", [d for d in ali if not is_manual(d) and not d.get("commission")])
+    add("foreign letters in title", [d for d in live if _FOREIGN.search(d.get("title_local") or "")])
+    return out
+
+
+def page_problems(lang: str, today: str) -> list:
+    out, pub = [], ROOT / "public" / lang
+    for f in [pub / "index.html", *sorted((pub / "niche").glob("*.html"))]:
+        for href, txt in re.findall(r'<a class="go-btn"[^>]*href="([^"]+)"[^>]*>([^<]+)</a>', f.read_text(encoding="utf-8")):
+            if re.search(r"joom\.com|chicme\.com", href) and re.search("AliExpress|אליאקספרס", txt):
+                out.append(f"{lang}/{f.name}: button says AliExpress but goes to another store")
+                break
+    for ev in S.get("events", []):
+        f = pub / "event" / f"{ev['key']}.html"
+        if today > ev["end"] and f.exists() and 'class="ended"' not in f.read_text(encoding="utf-8"):
+            out.append(f"{lang}: event {ev['key']} is over but shown as active")
+    return out
+
+
+def broken_links() -> list:
+    pub, bad = ROOT / "public", set()
+    for f in pub.glob("**/*.html"):
+        for h in set(re.findall(r'href="(/[^/"][^"]*)"', f.read_text(encoding="utf-8"))):
+            p = pub / h.split("?")[0].split("#")[0].strip("/")
+            if not (p.is_file() or p.with_name(p.name + ".html").is_file() or (p / "index.html").is_file()):
+                bad.add(h.split("?")[0])
+    return [f"broken internal links: {len(bad)} ({', '.join(sorted(bad)[:4])})"] if bad else []
+
+
+def coupon_repeats(lang: str) -> list:
+    """The coupons post must go out once a day per channel (it went out twice on 22.12)."""
+    try:
+        req = urllib.request.Request(f"https://t.me/s/{CHANNELS[lang]}", headers={"User-Agent": "Mozilla/5.0"})
+        html = urllib.request.urlopen(req, timeout=30).read().decode("utf-8", "replace")
+    except Exception as e:  # noqa: BLE001
+        print(f"telegram {lang}: not checked ({e})")
+        return []
+    n: dict = {}
+    for m in html.split('class="tgme_widget_message_wrap')[1:]:
+        t = re.search(r'<time[^>]*datetime="(\d{4}-\d\d-\d\d)', m)
+        if t and "🎟" in m and re.search(r"(?:BD|SN|IL)[A-Z]*\d\d", m):
+            n[t[1]] = n.get(t[1], 0) + 1
+    since = max("2026-12-23", (date.today() - timedelta(days=1)).isoformat())
+    return [f"{lang}: coupons post sent {c} times on {d}" for d, c in n.items() if c > 1 and d >= since]
+
+
+def run() -> list:
+    today, out = date.today(), []
+    for lang in CHANNELS:
+        deals = json.loads((ROOT / f"data/deals_{lang}.json").read_text(encoding="utf-8"))
+        out += data_problems(lang, deals, today) + page_problems(lang, today.isoformat()) + coupon_repeats(lang)
+    return out + broken_links()
+
+
+if __name__ == "__main__":
+    p = run()
+    print("\n".join(p) or f"OK: content checks {datetime.now():%Y-%m-%d %H:%M}")
+    sys.exit(1 if p else 0)
