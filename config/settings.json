@@ -459,6 +459,8 @@
   "max_shown_discount": 0.75,
   "dead_pids": {
     "es": [
+      "aliexpress:1005013716343115",
+      "aliexpress:1005013762296630",
       "aliexpress:1005013707103891",
       "aliexpress:1005009105373693",
       "aliexpress:1005013662922936",
@@ -474,6 +476,8 @@
       "aliexpress:1005010430547695"
     ],
     "he": [
+      "aliexpress:1005013716343115",
+      "aliexpress:1005013762296630",
       "aliexpress:1005013707103891",
       "aliexpress:1005009105373693",
       "aliexpress:1005013662922936",
@@ -492,6 +496,8 @@
       "aliexpress:1005010430547695"
     ],
     "en": [
+      "aliexpress:1005013716343115",
+      "aliexpress:1005013762296630",
       "aliexpress:1005013707103891",
       "aliexpress:1005009105373693",
       "aliexpress:1005013662922936",
