@@ -1,5 +1,61 @@
 [
  {
+  "pid": "aliexpress:1005013807844502",
+  "store": "aliexpress",
+  "title": "Christmas Gift Boxes 17 Pcs Fuzzy Green With Red Bow Ribbons",
+  "price_usd": 81.9,
+  "old_price_usd": 243.33,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013807844502.html%253Fpdp_npi%253D6%252540dis%252521USD%252521243.33%25252181.90%252521%252521%252521243.33%25252181.90%252521%2525402140d36117980824490354464e0e34%25252112000062201729331%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/Sad70a0f51ea84280afbd63aa677add83y.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Arts,Crafts & Sewing",
+  "niche": "christmas",
+  "ships_to": [],
+  "title_local": "17 cajas de regalo verdes difusas",
+  "commission": 0.0538,
+  "why": "Con cintas y lazos rojos",
+  "lang": "es",
+  "median_30d": 243.33,
+  "discount": 0.6634,
+  "heat": 81.9,
+  "history": [
+   [
+    "2026-12-14",
+    81.9
+   ],
+   [
+    "2026-12-15",
+    81.9
+   ],
+   [
+    "2026-12-16",
+    81.9
+   ],
+   [
+    "2026-12-17",
+    81.9
+   ],
+   [
+    "2026-12-18",
+    81.9
+   ],
+   [
+    "2026-12-19",
+    81.9
+   ],
+   [
+    "2026-12-20",
+    81.9
+   ]
+  ],
+  "slug": "christmas-gift-boxes-17-pcs-fuzzy-green-with-red-bow-ribbons-3807844502",
+  "day": "2026-12-20",
+  "seen": "2026-12-24",
+  "expired": true,
+  "ended": "2026-12-24"
+ },
+ {
   "pid": "aliexpress:1005013704762840",
   "store": "aliexpress",
   "title": "Genuine POP MART Tinytiny Hiberna Program Sugar Glue Pendant Trendy Removable Bunny Hat Figure Charm Collectible Fans Xmas Gift",
@@ -96346,60 +96402,6 @@
    ]
   ],
   "slug": "uperfect-2k-portable-monitor-16-qhd-110-srgb-16-10-hdr-trave-3632862847",
-  "day": "2026-11-22",
-  "expired": true
- },
- {
-  "pid": "aliexpress:1005008389248377",
-  "store": "aliexpress",
-  "title": "Redragon EISA P047 Anime Gaming Mouse Pad - Smooth Lycra Surface, Anti-Slip Rubber Base, Spill-Resistant, Durable 5mm Thick",
-  "price_usd": 9.14,
-  "old_price_usd": 21.98,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005008389248377.html%253Fpdp_npi%253D6%252540dis%252521USD%25252121.98%2525219.14%252521%252521%25252121.98%2525219.14%252521%252540214114e317953127084546282e0d9f%25252112000044820431265%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D1&i=5&f_id=50003",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S8b57786bd9754f41b43f662b6189d150p.png",
-  "rating": null,
-  "orders": null,
-  "category": "Computer Peripherals",
-  "niche": "brands",
-  "ships_to": [],
-  "title_local": "Alfombrilla Gaming Redragon EISA P047 Anime",
-  "commission": 0.061500000000000006,
-  "why": "Superficie de licra suave y base de goma antideslizante.",
-  "lang": "es",
-  "median_30d": 21.98,
-  "discount": 0.5842,
-  "heat": 71.7,
-  "history": [
-   [
-    "2026-11-16",
-    9.14
-   ],
-   [
-    "2026-11-17",
-    9.14
-   ],
-   [
-    "2026-11-18",
-    9.14
-   ],
-   [
-    "2026-11-19",
-    9.14
-   ],
-   [
-    "2026-11-20",
-    9.14
-   ],
-   [
-    "2026-11-21",
-    9.14
-   ],
-   [
-    "2026-11-22",
-    9.14
-   ]
-  ],
-  "slug": "redragon-eisa-p047-anime-gaming-mouse-pad-smooth-lycra-surfa-8389248377",
   "day": "2026-11-22",
   "expired": true
  }
