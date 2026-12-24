@@ -76,9 +76,9 @@ async function onUpdate(env, u) {
     } else if (env.CHECK_KV) {
       const v = await env.CHECK_KV.get("c:" + m.chat.id, "json"); if (v) { lang = v.l || lang; src = v.s || ""; }
     }
-    if (/^\/start|^\/help/.test(text) || !text) return tg(env, "sendMessage", { chat_id: m.chat.id, text: fill(TX[lang].start, { bot: ME.username || "" }) });
+    if (/^\/start|^\/help/.test(text) || !text) return tg(env, "sendMessage", { chat_id: m.chat.id, text: fill(TX[lang].start, { bot: ME.username || "" }), disable_web_page_preview: true });
     const id = await itemId(text);
-    if (!id) return tg(env, "sendMessage", { chat_id: m.chat.id, text: TX[lang].bad });
+    if (!id) return tg(env, "sendMessage", { chat_id: m.chat.id, text: TX[lang].bad, disable_web_page_preview: true });
     const a = await answer(env, id, lang, src);
     if (a.kb) a.kb.inline_keyboard.splice(1, 0, [{ text: TX[lang].share, switch_inline_query: "https://www.aliexpress.com/item/" + id + ".html" }]);   // share the card in any chat (22.12)
     return tg(env, "sendMessage", { chat_id: m.chat.id, text: a.text, reply_markup: a.kb || undefined, disable_web_page_preview: true });

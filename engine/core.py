@@ -46,6 +46,7 @@ if _os.environ.get("PREVIEW") == "1":
 LANGS = load_json(CONFIG / "languages.json")
 try:                                   # daily shekel rate saved by engine/fx.py; languages.json holds the fallback
     LANGS["he"]["currency_rate_from_usd"] = float(load_json(DATA / "fx.json")["ILS"])
+    LANGS["es"]["currency_rate_from_usd"] = float(load_json(DATA / "fx.json")["EUR"])
 except (OSError, KeyError, ValueError):
     pass
 
@@ -195,13 +196,13 @@ def _row_to_product(row: dict, store: str) -> Product | None:
     orders = _num(_pick(row, "orders"))
     ships = _pick(row, "ships_to")
     if store == "joom":                       # Joom ES feed: prices in EUR, Spain only
-        rate = LANGS.get("es", {}).get("currency_rate_from_usd") or 0.92
+        rate = LANGS["es"]["currency_rate_from_usd"]
         price = round(price / rate, 2)
         return Product(pid=f"joom:{pid}", store="joom", title=title, price_usd=price,
                        old_price_usd=None, url=url, image=image or "",
                        category=_pick(row, "category") or "", ships_to=["ES"])
     if store == "chicme":                     # ChicMe feed: prices in EUR; checkout has no Israel (checked 1.12)
-        rate = LANGS.get("es", {}).get("currency_rate_from_usd") or 0.92
+        rate = LANGS["es"]["currency_rate_from_usd"]
         price = round(price / rate, 2)
         return Product(pid=f"chicme:{pid}", store="chicme", title=title, price_usd=price,
                        old_price_usd=None, url=url, image=image or "",
@@ -639,6 +640,35 @@ def evaluate(p: Product, lang: str, hist: History, today: str,
                 heat=heat, history=series)
 
 
+AFFILIATE = _re.compile(r"^https://[^/]+/g/")
+
+
+def missing_image(url: str) -> bool:
+    """True only for a definite "not there" answer; a timeout or a block proves nothing."""
+    import urllib.error
+    try:
+        urllib.request.urlopen(urllib.request.Request(url, method="HEAD", headers={"User-Agent": "Mozilla/5.0"}), timeout=12).close()
+    except urllib.error.HTTPError as e:
+        return e.code in (404, 410)
+    except Exception:  # noqa: BLE001
+        return False
+    return False
+
+
+_POSTABLE: dict = {}
+
+
+def postable(p: Product) -> bool:
+    """Last look before a deal goes to Telegram, where a mistake stays (24.12.2026). A product that fails is skipped and
+    the next one takes its place."""
+    if p.pid not in _POSTABLE:
+        _POSTABLE[p.pid] = bool(p.title.strip() and p.image.startswith("http") and AFFILIATE.search(p.url)
+                                and (p.store != "aliexpress" or p.commission) and not missing_image(p.image))
+        if not _POSTABLE[p.pid]:
+            print(f"[telegram] skipped before posting: {p.pid} {p.title[:50]}", flush=True)
+    return _POSTABLE[p.pid]
+
+
 def active_keyword_events(today: str) -> list:
     """Events from settings that carry keywords and are running today (regexes compiled once)."""
     import re
@@ -696,6 +726,8 @@ def select_deals(products: list[Product], lang: str, hist: History, today: str,
         # one per niche and one per leaf category in a run: never three near-identical blouses in a row
         if n in run_niches or d.product.category in run_cats:
             continue
+        if not postable(d.product):
+            continue
         per_niche[n] = per_niche.get(n, 0) + 1
         run_niches.add(n); run_cats.add(d.product.category)
         seen.add(key)
@@ -709,7 +741,7 @@ def select_deals(products: list[Product], lang: str, hist: History, today: str,
             if extra <= 0:
                 break
             key = " ".join(d.product.title.lower().split()[:4])
-            if key in seen or d.discount < SETTINGS.get("audio_extra_min_discount", 0.3) or not arx.search(d.product.title):
+            if key in seen or d.discount < SETTINGS.get("audio_extra_min_discount", 0.3) or not arx.search(d.product.title) or not postable(d.product):
                 continue
             seen.add(key); picked.append(d); extra -= 1
             print(f"[{lang}] audio-brand extra post: {d.product.title[:60]}", flush=True)
@@ -726,7 +758,7 @@ def select_deals(products: list[Product], lang: str, hist: History, today: str,
             key = " ".join(t.lower().split()[:4])
             if key in seen:
                 continue
-            if extra > 0:
+            if extra > 0 and postable(d.product):
                 seen.add(key); picked.append(d); extra -= 1
                 print(f"[{lang}] event {ev['key']} extra post: {t[:60]}", flush=True)
             elif site_left > 0:

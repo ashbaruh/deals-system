@@ -576,7 +576,7 @@
     "dir": "ltr",
     "country": "ES",
     "currency": "€",
-    "currency_rate_from_usd": 0.92,
+    "currency_rate_from_usd": 0.937,
     "channel_env": "TELEGRAM_CHANNEL_ES",
     "channel_url": "https://t.me/ofertas_descuentos_es",
     "site_title": "Ofertas y Descuentos",

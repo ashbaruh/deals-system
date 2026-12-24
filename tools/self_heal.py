@@ -3,21 +3,17 @@ Runs after the engine on every Deals run. A single bad product never blocks the 
 the site is rebuilt, and every action is written to data/heal_log.json. Hand-picked items (manual_checks) are never touched.
 If a rule wants to take down more than MAX_SHARE of a language, the rule itself is suspect: nothing is removed and the run reports it."""
 import json
-import re
 import sys
-import urllib.error
-import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, timedelta
 
 sys.path.insert(0, ".")
-from engine.core import DATA, LANGS, SETTINGS, _BAD_LISTING_RE, refile, today_iso  # noqa: E402
+from engine.core import AFFILIATE, DATA, LANGS, SETTINGS, _BAD_LISTING_RE, missing_image, refile, today_iso  # noqa: E402
 from engine.run import cap_was, dead_pids, is_manual  # noqa: E402
 from engine.translate import _FOREIGN, wrong_language  # noqa: E402
 
 MAX_SHARE = 0.10
 LOG = DATA / "heal_log.json"
-AFFILIATE = re.compile(r"^https://[^/]+/g/")
 
 
 def bad_reason(d: dict, dead: set, limit: str) -> str:
@@ -59,18 +55,6 @@ def correct(d: dict, lang: str) -> list:
     return done
 
 
-def missing_image(d: dict) -> bool:
-    """True only for a definite "not there" answer; a timeout or a block proves nothing."""
-    try:
-        req = urllib.request.Request(d["image"], method="HEAD", headers={"User-Agent": "Mozilla/5.0"})
-        urllib.request.urlopen(req, timeout=12).close()
-    except urllib.error.HTTPError as e:
-        return e.code in (404, 410)
-    except Exception:  # noqa: BLE001
-        return False
-    return False
-
-
 def heal(lang: str, deals: list, images: bool = True) -> tuple:
     """-> (log rows, problems). Changes deals in place."""
     today, rows, problems = today_iso(), [], []
@@ -88,7 +72,7 @@ def heal(lang: str, deals: list, images: bool = True) -> tuple:
     if images:                                  # what visitors see first
         top = sorted((d for d in live if d["pid"] not in out and not is_manual(d)), key=lambda d: -d.get("heat", 0))[:80]
         with ThreadPoolExecutor(12) as ex:
-            gone = [d for d, m in zip(top, ex.map(missing_image, top)) if m]
+            gone = [d for d, m in zip(top, ex.map(missing_image, [d["image"] for d in top])) if m]
         if len(gone) <= 10:                     # more than that = the image host refuses this machine
             out.update({d["pid"]: "picture is gone" for d in gone})
     if len(out) > MAX_SHARE * max(len(live), 1):
