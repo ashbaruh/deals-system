@@ -29,6 +29,8 @@ jobs:
       - name: Check
         if: ${{ !inputs.test_alert }}
         shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: python tools/healthcheck.py 2>&1 | tee -a "$RUNNER_TEMP/alert.txt"
       - name: Alert Ash
         if: ${{ failure() || inputs.test_alert }}

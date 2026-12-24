@@ -23,5 +23,5 @@ jobs:
           git diff --quiet config/coupons.json && { echo "no change"; exit 0; }
           git config user.name "deals-bot"; git config user.email "deals-bot@users.noreply.github.com"
           git add config/coupons.json
-          git commit -m "coupons: Admitad auto-refresh $(date -u +%F)"
+          git commit -m "[CF-Pages-Skip] coupons: Admitad auto-refresh $(date -u +%F)"
           for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done

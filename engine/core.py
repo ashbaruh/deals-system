@@ -34,6 +34,13 @@ def site_floor() -> int:
     start, n = SETTINGS.get("site_per_niche_from", ["9999", 0])
     return n if date.today().isoformat() >= start else SETTINGS.get("site_per_niche", 12)
 
+def out_of_season(niche: str) -> bool:
+    """settings "season_end": {"christmas": "2027-01-02"}. After that date nothing new is picked or posted from the category, its
+    deals sink to the bottom and are the first to make room. (24.12: 55% of the site was Christmas and nothing ended it.)"""
+    end = SETTINGS.get("season_end", {}).get(niche)
+    return bool(end) and date.today().isoformat() > end
+
+
 import os as _os
 if _os.environ.get("SEED") == "1":
     # One-time manual fill: allow the shop's old price as reference (strict heat
@@ -693,6 +700,8 @@ def select_deals(products: list[Product], lang: str, hist: History, today: str,
         p.niche = assign_niche(p, lang)
         p.title_local = ""          # titles are per language; never carry one over
         p.why = ""
+        if out_of_season(p.niche):
+            continue
         d = evaluate(p, lang, hist, today, trend)
         if d:
             deals.append(d)

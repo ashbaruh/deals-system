@@ -523,6 +523,9 @@
   "dollar_per_run": 3,
   "per_niche_per_day": 4,
   "site_per_niche": 12,
+  "season_end": {
+    "christmas": "2027-01-02"
+  },
   "site_per_niche_from": [
     "2027-01-03",
     30
@@ -617,11 +620,6 @@
     "es": [
       106
     ]
-  },
-  "promo_video": {
-    "key": "1111",
-    "url": "https://raw.githubusercontent.com/ashbaruh/deals-system/media/video_{lang}.mp4",
-    "path": "event/singles-day.html"
   },
   "brands": [
     "361 Degrees",

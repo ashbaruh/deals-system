@@ -14,7 +14,7 @@ import os
 import sys
 import traceback
 
-from .core import site_floor, DATA, LANGS, ROOT, SETTINGS, History, select_deals, stream_products, today_iso
+from .core import out_of_season, site_floor, DATA, LANGS, ROOT, SETTINGS, History, select_deals, stream_products, today_iso
 from .telegram import notify_owner, post_deal
 from .translate import localize
 from . import bot
@@ -220,7 +220,7 @@ def update_archive(lang: str, new_deals, products, today: str):
         stores = {p.store for p in products}
         absent = SETTINGS.get("expire_absent_days", 10)
         # Age by absence only on a full feed: not in delta mode or a single-niche fill.
-        full = not SETTINGS.get("feed_delta_hours") and not os.environ.get("ONLY_NICHE")
+        full = not SETTINGS.get("feed_delta_hours") and not os.environ.get("ONLY_NICHE") and not os.environ.get("FEED_MISSING")
         stale_cut = (date.fromisoformat(today) - timedelta(days=absent)).isoformat()
         aged = 0
         for d in sorted(archive, key=lambda a: a.get("day", today)):   # oldest first
@@ -281,10 +281,10 @@ def update_archive(lang: str, new_deals, products, today: str):
         cnt = {}
         for a in archive:
             cnt[a["niche"]] = cnt.get(a["niche"], 0) + 1
-        for a in reversed(list(archive)):
+        for a in sorted(reversed(list(archive)), key=lambda a: not (a.get("expired") or out_of_season(a["niche"]))):   # stable: ended and past-season first, then the oldest
             if len(archive) <= ARCHIVE_MAX:
                 break
-            if a.get("expired") or (cnt[a["niche"]] > floor and not is_manual(a)):
+            if a.get("expired") or ((cnt[a["niche"]] > floor or out_of_season(a["niche"])) and not is_manual(a)):
                 archive.remove(a); cnt[a["niche"]] -= 1
                 dropped.append(a)
     retire(lang, dropped, archive)
@@ -577,6 +577,11 @@ def main() -> int:
     except Exception:
         errors.append("weekly summary failed\n" + traceback.format_exc(limit=2))
     hist.prune(SETTINGS["history_retention_days"], today)
+    try:
+        from . import private_store
+        print("posting memory backed up:", private_store.backup_memory(hist.db))
+    except Exception as e:  # noqa: BLE001 - a backup must never break a run
+        print(f"[backup] failed: {type(e).__name__}")
     if errors:
         notify_owner("⚠️ Deals run issues:\n" + "\n".join(errors))
     print(f"done: {posted_total} posts, {len(errors)} issues")

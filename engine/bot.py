@@ -12,6 +12,7 @@ from __future__ import annotations
 import html
 import json
 import os
+import textwrap
 import urllib.parse
 from datetime import date, datetime, timedelta, timezone
 
@@ -191,6 +192,23 @@ def ensure_welcome(hist: History):
                 notify_owner(f"ℹ️ Welcome message posted in {lang} channel; pin it manually (bot has post-only rights).")
 
 
+def _summary_top(deals: list, n: int = 5) -> list:
+    """Top deals for a summary post: still discounted, in season, commission and picture checked (24.12: ended deals could get in)."""
+    from types import SimpleNamespace
+    from .core import out_of_season, postable
+    out, seen = [], set()
+    for d in sorted(deals, key=lambda d: d["heat"], reverse=True):
+        key = " ".join(d["title"].lower().split()[:4])
+        if key in seen or (d.get("discount") or 0) < 0.15 or out_of_season(d.get("niche", "")):
+            continue
+        if postable(SimpleNamespace(**{"commission": None, "image": "", "url": "", "store": "", **d})):
+            seen.add(key)
+            out.append(d)
+        if len(out) == n:
+            break
+    return out
+
+
 def weekly(hist: History, today: str):
     """Sunday morning: top-5 summary per channel + private owner report."""
     now = datetime.now(timezone.utc)
@@ -203,12 +221,12 @@ def weekly(hist: History, today: str):
         f = DATA / f"deals_{lang}.json"
         archive = json.loads(f.read_text(encoding="utf-8")) if f.exists() else []
         week = [d for d in archive if d.get("day", "") >= week_ago]
-        top = sorted(week, key=lambda d: d["heat"], reverse=True)[:5]
+        top = _summary_top([d for d in week if not d.get("expired")])
         if top and _token() and _channel(lang):
             base = (os.environ.get("SITE_BASE_URL") or SETTINGS["site_base_url"]).rstrip("/")
             lines = [f"<b>{TEXT[lang]['weekly']}</b>", ""]
             for i, d in enumerate(top, 1):
-                t = html.escape((d.get("title_local") or d["title"])[:70])
+                t = html.escape(textwrap.shorten(d.get("title_local") or d["title"], 70, placeholder="…"))
                 lines.append(f"{i}. <a href=\"{base}/{lang}/deal/{d['slug']}.html\">{t}</a> (-{round(d['discount'] * 100)}%)")
             _call(_token(), "sendMessage", {"chat_id": _channel(lang), "text": "\n".join(lines),
                                             "parse_mode": "HTML", "disable_web_page_preview": "true"})
@@ -266,12 +284,12 @@ def event_posts(hist: History, today: str):
                 continue
             f = DATA / f"deals_{lang}.json"
             live = [d for d in (json.loads(f.read_text(encoding="utf-8")) if f.exists() else []) if not d.get("expired")]
-            top = sorted(live, key=lambda d: d["heat"], reverse=True)[:5]
+            top = _summary_top(live)
             if not top:
                 continue
             lines = [f"<b>{html.escape(EVENT_TEXT[lang].format(t=ev['title'][lang]))}</b>", ""]
             for i, d in enumerate(top, 1):
-                t = html.escape((d.get("title_local") or d["title"])[:70])
+                t = html.escape(textwrap.shorten(d.get("title_local") or d["title"], 70, placeholder="…"))
                 lines.append(f"{i}. <a href=\"{base}/{lang}/deal/{d['slug']}.html\">{t}</a> (-{round(d['discount'] * 100)}%)")
             lines += ["", f"👉 <a href=\"{base}/{lang}/event/{ev['key']}.html\">{EVENT_ALL[lang]}</a>"]
             res = _call(_token(), "sendMessage", {"chat_id": _channel(lang), "text": "\n".join(lines),

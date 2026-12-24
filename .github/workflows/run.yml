@@ -40,6 +40,10 @@ on:
         description: "Post to Telegram even outside 08:00-23:00 local (owner asked for an immediate run)"
         type: boolean
         default: false
+      new_history:
+        description: "Only after the price history was really lost: start a new one, keep the memory of what was posted"
+        type: boolean
+        default: false
       cleanup:
         description: "Delete the bot's channel posts after the welcome message (48h limit) and reset the archive"
         type: boolean
@@ -108,6 +112,16 @@ jobs:
           path: data/history.sqlite
           key: history-${{ github.run_id }}
           restore-keys: history-
+      # No history = stop, instead of starting from zero and posting old deals again (24.12.2026).
+      - name: Preflight
+        id: pre
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          pip install -q cryptography
+          python -m tools.preflight ${{ inputs.new_history && '--new-history' || '' }} ${{ needs.fetch.result != 'skipped' && '--feeds' || '' }} 2>&1 | tee -a "$RUNNER_TEMP/alert.txt"
       - name: Run engine
         env:
           PYTHONUNBUFFERED: "1"
@@ -149,7 +163,7 @@ jobs:
         continue-on-error: true   # on failure the feeds keep the original product photos
         run: pip install -q pillow python-bidi && python -m webgen.pins
       - name: Save price history
-        if: always()
+        if: ${{ always() && steps.pre.outcome == 'success' }}   # never save an empty history over a good one
         uses: actions/cache/save@v4
         with:
           path: data/history.sqlite
@@ -204,7 +218,7 @@ jobs:
           HEAL: ${{ steps.heal.outcome }}
         run: |
           echo "gate=$GATE heal=$HEAL"
-          [ "$GATE" = "success/true" ] && [ "$HEAL" = "success" ]
+          [ "$GATE" = "success/true" ] && [ "$HEAL" = "success" ] && [ -z "$FEED_MISSING" ]
       # GitHub's failure emails do not reach Ash (24.12.2026): a private Telegram message does.
       - name: Alert Ash
         if: failure()

@@ -9,7 +9,7 @@ import shutil
 from datetime import date, timedelta
 from pathlib import Path
 
-from engine.core import DATA, LANGS, ROOT, SETTINGS
+from engine.core import DATA, LANGS, ROOT, SETTINGS, out_of_season
 from webgen import coupons as COUPONS
 
 OUT = ROOT / "public"
@@ -552,7 +552,10 @@ def row(d: dict) -> str:
 
 
 def rank_heat(d: dict) -> float:
-    """Heat for ordering. A deal whose price went back up (no real discount left) stays on the site, but never among the hottest (24.12)."""
+    """Heat for ordering. A deal whose price went back up (no real discount left) stays on the site, but never among the hottest (24.12).
+    Past-season deals (settings "season_end") go under everything else."""
+    if out_of_season(d.get("niche", "")):
+        return min(d["heat"], 10.0)
     return d["heat"] if d.get("showcase") or d.get("discount", 0) >= 0.15 else min(d["heat"], 35.0)
 
 

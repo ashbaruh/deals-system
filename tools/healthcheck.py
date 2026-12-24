@@ -1,4 +1,6 @@
 """Read-only check of the live site. Exit 1 on a problem, so GitHub emails the owner. Changes nothing."""
+import json
+import os
 import re
 import subprocess
 import sys
@@ -63,8 +65,32 @@ for _try in range(6):
     if _try < 5:
         time.sleep(60)
 last = subprocess.run(["git", "log", "-1", "--format=%ct", "--grep=^Deals run"], capture_output=True, text=True).stdout.strip()
-if last and time.time() - int(last) > 26 * 3600:
+if last and time.time() - int(last) > 13 * 3600:      # 4 runs a day, longest gap 9 h (was 26 h: a stopped scheduler was hidden by the nightly backup run)
     problems.append(f"no Deals run commit for {int((time.time() - int(last)) / 3600)} hours")
+
+# Cloudflare Pages (free) publishes 500 times a month; past that the site freezes until the 1st (24.12: 324 used, over half for nothing).
+def builds_this_month() -> int:
+    n, since = 0, time.strftime("%Y-%m-01T00:00:00Z", time.gmtime())
+    for page in range(1, 12):
+        req = urllib.request.Request(f"https://api.github.com/repos/ashbaruh/deals-system/commits?since={since}&per_page=100&page={page}", headers={"User-Agent": "dealim"})
+        if os.environ.get("GH_TOKEN"):
+            req.add_header("Authorization", "Bearer " + os.environ["GH_TOKEN"])
+        with urllib.request.urlopen(req, timeout=30) as r:
+            rows = json.loads(r.read())
+        n += sum(not c["commit"]["message"].startswith("[CF-Pages-Skip]") for c in rows)
+        if len(rows) < 100:
+            break
+    return n
+
+
+if os.environ.get("GITHUB_WORKFLOW") == "Health check":       # twice a day is enough
+    try:
+        _n = builds_this_month()
+        print(f"site builds this month: {_n} of 500")
+        if _n > 440:
+            problems.append(f"{_n} of Cloudflare's 500 monthly site builds are used; at 500 the site stops updating until the 1st. Push less often and use [CF-Pages-Skip].")
+    except Exception as e:  # noqa: BLE001
+        print("build count not checked:", type(e).__name__)
 
 # COMMISSION RULE: every hand-picked product must have a recent SiteStripe commission check ("comm_ok" date in config/settings.json).
 import json  # noqa: E402
