@@ -2428,7 +2428,67 @@
     "XGIMI",
     "Dangbei"
   ],
+  "mouse_guide_picks": [
+    {
+      "id": "1005011606708570",
+      "key": "r5",
+      "name": "Attack Shark R5 Ultra",
+      "price_usd": 65.78,
+      "img": "https://ae-pic-a1.aliexpress-media.com/kf/Sd0cd2360e7bf4ebfba4e893b5e768b64N.jpg",
+      "store": "Ez-3C Store",
+      "note_es": "El más barato de los dos anuncios que incluimos. Tiene pocas ventas (50) y el 24.12 quedaban 4 unidades.",
+      "checked": "2026-12-24",
+      "comm_ok": "2026-12-24"
+    },
+    {
+      "id": "1005009695672690",
+      "key": "r5",
+      "second": true,
+      "name": "Attack Shark R5 Ultra (anuncio con más ventas)",
+      "price_usd": 79.59,
+      "img": "https://ae-pic-a1.aliexpress-media.com/kf/Sd0cd2360e7bf4ebfba4e893b5e768b64N.jpg",
+      "store": "AliExpress Choice",
+      "note_es": "Más caro, pero con más historial: más de 1.000 ventas y 4,9 de valoración con 289 opiniones el 24.12. Comprueba que envía a tu dirección.",
+      "checked": "2026-12-24",
+      "comm_ok": "2026-12-24"
+    },
+    {
+      "id": "1005008740551369",
+      "key": "l7",
+      "name": "MCHOSE L7 Ultra",
+      "price_usd": 67.39,
+      "img": "https://ae-pic-a1.aliexpress-media.com/kf/Sb1dc1346ed0f4ca0b3c3c19415c152621.jpg",
+      "store": "MCHOSE Official Store",
+      "checked": "2026-12-24",
+      "comm_ok": "2026-12-24"
+    },
+    {
+      "id": "1005012524162015",
+      "key": "kysona",
+      "name": "KYSONA Jupiter X Ultra",
+      "price_usd": 48.39,
+      "img": "https://ae-pic-a1.aliexpress-media.com/kf/Se7affb1aa47f4a53a0062e5a5cdd8a31G.jpg",
+      "store": "AliExpress Choice",
+      "checked": "2026-12-24",
+      "comm_ok": "2026-12-24"
+    },
+    {
+      "id": "1005007038591161",
+      "key": "x3",
+      "name": "Attack Shark X3 / X3 Pro",
+      "price_usd": 32.89,
+      "img": "https://ae-pic-a1.aliexpress-media.com/kf/S9a4c3f94a2c540a9a953159df6fb64e1y.jpg",
+      "store": "",
+      "checked": "2026-12-24",
+      "comm_ok": "2026-12-24"
+    }
+  ],
   "manual_checks": {
+    "1005011606708570": "2026-12-24",
+    "1005009695672690": "2026-12-24",
+    "1005008740551369": "2026-12-24",
+    "1005012524162015": "2026-12-24",
+    "1005007038591161": "2026-12-24",
     "1005006065239417": "2026-12-24",
     "1005006105854379": "2026-12-24",
     "1005006428356793": "2026-12-24",

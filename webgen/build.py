@@ -354,6 +354,11 @@ def kb_banner(lang: str, deals: list) -> str:
             f'background:linear-gradient(90deg,#1f2937,#6d28d9);color:#fff;font-weight:700;text-decoration:none">⌨️ Royal Kludge S85, RK84 y alternativas: guía de teclados mecánicos →</a>')
 
 
+def mouse_banner(lang: str) -> str:
+    from webgen import mouse_guide as MG
+    return MG.banner(SETTINGS) if lang == "es" else ""
+
+
 def iem_banner(lang: str) -> str:
     from webgen import iem_guide as IG
     return IG.banner() if lang == "en" and len(IG.items(SETTINGS)) >= 3 else ""
@@ -775,7 +780,7 @@ def build():
             items = [d for d in ordered if d.get("niche") == key]
             title = f"{n.get('h1') or n['title'] + ' – ' + SEO_WORDS[lang][0]} | dealim.net"
             hot_n = [d for d in items if not d.get("expired")][:12]
-            b = f"""{hot_rail(hot_n, lang) if len(hot_n) >= 4 else ''}{chifi_banner(lang) if key == "audio" else ''}{iem_banner(lang) if key == "audio" else ''}{kb_banner(lang, deals) if key == "brands" else ''}{picks_rail(lang) if key in ("brands", "audio") else ''}{talia_rail(lang) if key == "fashion" else ''}{fashion_picks_rail(lang) if key == "fashion" else ''}<div class="layout"><section><h1 style="font-size:1.3rem;margin:22px 0 4px">{ICONS.get(key, '')} {esc(n.get('h1') or n['title'])}</h1>
+            b = f"""{hot_rail(hot_n, lang) if len(hot_n) >= 4 else ''}{chifi_banner(lang) if key == "audio" else ''}{iem_banner(lang) if key == "audio" else ''}{kb_banner(lang, deals) + mouse_banner(lang) if key == "brands" else ''}{picks_rail(lang) if key in ("brands", "audio") else ''}{talia_rail(lang) if key == "fashion" else ''}{fashion_picks_rail(lang) if key == "fashion" else ''}<div class="layout"><section><h1 style="font-size:1.3rem;margin:22px 0 4px">{ICONS.get(key, '')} {esc(n.get('h1') or n['title'])}</h1>
 {listing(items[:SETTINGS.get(f"list_max_{key}", 80)], lang)}</section>{sidebar(lang)}</div>"""
             (root / "niche" / f"{key}.html").write_text(
                 page(lang, f"/{lang}/niche/{key}.html", title, n.get('desc') or NICHE_DESC[lang].format(t=n['title']), b, active=key, og_image=(key == "audio" and audio_og_image()) or next((d.get("image") for d in items if not d.get("expired") and d.get("image")), "")),
@@ -841,7 +846,8 @@ def build():
                 b += similar(d, rings)
             if lang == "es":
                 from webgen import kb_guide as _KG
-                b += _KG.link_block(d)
+                from webgen import mouse_guide as _MG
+                b += _KG.link_block(d) + _MG.link_block(d, SETTINGS)
             # A deal page only exists in its own language: the switcher links to the language homes.
             alts = {l: (p_path if l == lang else f"/{l}/") for l in LANGS}
             (root / "deal" / f"{d['slug']}.html").write_text(
@@ -909,6 +915,18 @@ def build():
                     schema=KG.schema(deals, rate), og_image=KG.items(deals)[0][0]["image"], hreflang_self=True,
                     alt_paths={"es": kp, "en": "/en/", "he": "/he/"}), encoding="utf-8")
                 urls.append(kp)
+        if lang == "es":   # Attack Shark R5 Ultra mouse guide (24.12.2026), Spanish only
+            from webgen import mouse_guide as MG
+            if MG.ready(SETTINGS):
+                mp = f"/es/guide/{MG.SLUG}.html"
+                (root / "guide").mkdir(exist_ok=True)
+                _, mt, mm = MG.titles(SETTINGS)
+                (root / "guide" / f"{MG.SLUG}.html").write_text(page(
+                    lang, mp, f"{mt} | dealim.net", mm, MG.body(SETTINGS, money), active="brands", focus=("brands", "tech"),
+                    schema=MG.schema(SETTINGS), og_image=MG.items(SETTINGS)[0]["img"], hreflang_self=True,
+                    alt_paths={"es": mp, "en": "/en/", "he": "/he/"}), encoding="utf-8")
+                urls.append(mp)
+                (OUT / "_redirects").write_text(MG.REDIRECTS, encoding="utf-8")   # old deal address Google still shows
         if lang == "en":   # budget IEM guide (21.12.2026), English only
             from webgen import iem_guide as IG
             if len(IG.items(SETTINGS)) >= 3:
@@ -1008,6 +1026,7 @@ var l=['he','es','en'].indexOf(s)>-1?s:(['he','es'].indexOf(b)>-1?b:'en');locati
         f"- [Coupon codes and cart calculator (Spain)]({BASE}/es/coupons), [Israel]({BASE}/he/coupons), [US new customers]({BASE}/en/coupons)\n"
         f"- [Guide: DACs and amplifiers by budget]({BASE}/en/guide/aliexpress-dac-amplifier-guide), [ES]({BASE}/es/guide/aliexpress-dac-amplifier-guide)\n"
         f"- [Guide: budget IEMs under $100]({BASE}/en/guide/best-budget-iems-under-100-aliexpress)\n"
+        f"- [Guía: Attack Shark R5 Ultra y ratones ligeros]({BASE}/es/guide/attack-shark-r5-ultra-merece-la-pena-alternativas)\n"
         f"- [Free deals bot for Telegram groups]({BASE}/en/bot), [ES]({BASE}/es/bot)\n"
         f"- [How discounts are calculated]({BASE}/he/how)\n"
         f"- [Feeds]({BASE}/he/feed.xml), [ES]({BASE}/es/feed.xml), [EN]({BASE}/en/feed.xml)\n", encoding="utf-8")
