@@ -1,7 +1,7 @@
 """Publish or keep the previous version? (24.12.2026: until now the site went live first and was checked after.)
 Checks the freshly built public/. New faults -> the previous version stays online; data is still saved, so nothing is posted twice.
 A fault that the live version already has does not block: holding the update back would not help, and the site must not freeze.
-Writes "publish=true|false" for the workflow; faults always end the run as failed, so GitHub emails Ash."""
+Writes "publish=true|false" for the workflow; faults always end the run as failed, and tools/alert.py tells Ash."""
 import os
 import pathlib
 import re

@@ -1,13 +1,19 @@
-# Read-only check of the live site twice a day. A failure sends GitHub's standard email; nothing is changed.
+# Read-only check of the live site twice a day. A failure is sent to Ash privately on Telegram (tools/alert.py); nothing is changed.
 name: Health check
 
 on:
   schedule:
     - cron: "23 8,18 * * *"
   workflow_dispatch:
+    inputs:
+      test_alert:
+        description: "Send Ash a test alert and stop"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
+  issues: write
 
 jobs:
   check:
@@ -20,4 +26,15 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - run: python tools/healthcheck.py
+      - name: Check
+        if: ${{ !inputs.test_alert }}
+        shell: bash
+        run: python tools/healthcheck.py 2>&1 | tee -a "$RUNNER_TEMP/alert.txt"
+      - name: Alert Ash
+        if: ${{ failure() || inputs.test_alert }}
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL_HE: "@mivtzaim_kuponim"
+          TELEGRAM_OWNER_CHAT_ID: ${{ secrets.TELEGRAM_OWNER_CHAT_ID }}
+          GH_TOKEN: ${{ github.token }}
+        run: python -m tools.alert ${{ inputs.test_alert && '--test' || '"$RUNNER_TEMP/alert.txt"' }}

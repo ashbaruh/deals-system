@@ -46,6 +46,7 @@ on:
         default: false
 
 permissions:
+  issues: write
   contents: write
   actions: write   # starts bot.yml: GitHub's own 15-minute schedule can lag
 
@@ -142,7 +143,8 @@ jobs:
         env:
           SITE_BASE_URL: ${{ vars.SITE_BASE_URL }}
           CLICK_BASE_URL: ${{ vars.CLICK_BASE_URL }}
-        run: python -m tools.self_heal
+        shell: bash
+        run: python -m tools.self_heal 2>&1 | tee -a "$RUNNER_TEMP/alert.txt"
       - name: Pinterest images
         continue-on-error: true   # on failure the feeds keep the original product photos
         run: pip install -q pillow python-bidi && python -m webgen.pins
@@ -161,7 +163,8 @@ jobs:
         id: gate
         continue-on-error: true
         timeout-minutes: 20
-        run: python -m tools.gate
+        shell: bash
+        run: python -m tools.gate 2>&1 | tee -a "$RUNNER_TEMP/alert.txt"
       - name: Commit site
         env:
           PUBLISH: ${{ steps.gate.outputs.publish }}
@@ -192,8 +195,8 @@ jobs:
         run: gh workflow run bot.yml --ref main -R "$GITHUB_REPOSITORY"
       # GitHub's own schedule for health.yml is unreliable, so the live site is also checked here (4 runs a day).
       - name: Health check
-        run: python tools/healthcheck.py
-      # Marks the run as failed, so GitHub emails Ash. The site itself is fine: the previous version is online.
+        shell: bash
+        run: python tools/healthcheck.py 2>&1 | tee -a "$RUNNER_TEMP/alert.txt"
       - name: Report
         if: always()
         env:
@@ -202,3 +205,12 @@ jobs:
         run: |
           echo "gate=$GATE heal=$HEAL"
           [ "$GATE" = "success/true" ] && [ "$HEAL" = "success" ]
+      # GitHub's failure emails do not reach Ash (24.12.2026): a private Telegram message does.
+      - name: Alert Ash
+        if: failure()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL_HE: "@mivtzaim_kuponim"
+          TELEGRAM_OWNER_CHAT_ID: ${{ secrets.TELEGRAM_OWNER_CHAT_ID }}
+          GH_TOKEN: ${{ github.token }}
+        run: python -m tools.alert "$RUNNER_TEMP/alert.txt"
