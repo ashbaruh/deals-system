@@ -451,6 +451,11 @@ def main() -> int:
             prev = json.loads(arch_path.read_text(encoding="utf-8")) if arch_path.exists() else []
             from collections import Counter
             posted_today = Counter(a.get("niche") for a in prev if a.get("day") == today)
+            if SETTINGS.get("posts_per_run_total", {}).get(lang):
+                # Posts are spread over the day's runs: only what really went to the channel counts toward
+                # the niche cap. Site-only deals added earlier today would otherwise block the later runs.
+                sent = {r[0] for r in hist.db.execute("SELECT pid FROM posted WHERE lang=? AND day=?", (lang, today))}
+                posted_today = Counter(a.get("niche") for a in prev if a["pid"] in sent)
             live_on_site = Counter(a.get("niche") for a in prev if not a.get("expired"))
             # Daily cap per channel (several scheduled runs a day, incl. backups GitHub may or may not fire)
             done_today = hist.db.execute("SELECT COUNT(*) FROM posted WHERE lang=? AND day=?", (lang, today)).fetchone()[0]

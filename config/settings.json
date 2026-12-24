@@ -746,6 +746,7 @@
   "site_per_niche_brands": 24,
   "max_price_usd_brands": 600,
   "max_posts_per_day": 10,
+  "posts_per_run_total": {"es": 4},
   "telegram_talia_only": "2026-11-30",
   "audio_brands": [
     "FiiO",

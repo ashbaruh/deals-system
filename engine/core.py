@@ -690,6 +690,14 @@ def active_keyword_events(today: str) -> list:
     return out
 
 
+def spread_run(regular: list, audio: list, event: list, total: int) -> list:
+    """One run's share: at most one audio and one event extra, the rest regular deals; unused places go to extras."""
+    extras = audio[:1] + event[:1]
+    kept = regular[:max(0, total - len(extras))] + extras
+    kept += (audio[1:] + event[1:])[:max(0, total - len(kept))]
+    return kept[:total]
+
+
 def select_deals(products: list[Product], lang: str, hist: History, today: str,
                  posted_today: dict | None = None, live_on_site: dict | None = None):
     """Returns (to_post, site_only): Telegram gets a capped selection; the rest of the
@@ -741,6 +749,7 @@ def select_deals(products: list[Product], lang: str, hist: History, today: str,
         run_niches.add(n); run_cats.add(d.product.category)
         seen.add(key)
         picked.append(d)
+    n_regular = len(picked)
     # Ash: good deals from his audio brands go to Telegram even past the daily caps
     if SETTINGS.get("_audio_extra_ok"):
         import re
@@ -754,6 +763,7 @@ def select_deals(products: list[Product], lang: str, hist: History, today: str,
                 continue
             seen.add(key); picked.append(d); extra -= 1
             print(f"[{lang}] audio-brand extra post: {d.product.title[:60]}", flush=True)
+    n_audio = len(picked) - n_regular
     # live keyword events (e.g. GTA 6 launch): a few extra Telegram posts per run + extra site slots
     ev_site = []
     for ev in active_keyword_events(today):
@@ -772,6 +782,15 @@ def select_deals(products: list[Product], lang: str, hist: History, today: str,
                 print(f"[{lang}] event {ev['key']} extra post: {t[:60]}", flush=True)
             elif site_left > 0:
                 seen.add(key); ev_site.append(d); site_left -= 1
+    # Spread the day's posts over the runs instead of sending all 10 at once (Ash 24.12): same daily total.
+    total = SETTINGS.get("posts_per_run_total", {}).get(lang)
+    if total and len(picked) > total:
+        kept = spread_run(picked[:n_regular], picked[n_regular:n_regular + n_audio], picked[n_regular + n_audio:], total)
+        left = {id(d) for d in kept}
+        for d in picked:                      # not posted now: still allowed on the site and in the next run
+            if id(d) not in left:
+                seen.discard(" ".join(d.product.title.lower().split()[:4]))
+        picked = kept
     # hard daily cap per channel (Ash 28.11: 10 a day), extras included
     if "_daily_left" in SETTINGS:
         picked = picked[:max(0, SETTINGS["_daily_left"])]
