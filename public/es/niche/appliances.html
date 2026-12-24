@@ -9,7 +9,7 @@
 :root{--page:#eef0f4;--card:#fff;--ink:#1b1f26;--muted:#69707d;--line:#dfe3ea;--hot:#ff3b30;--hot2:#ff8a00;
 --price:#e8590c;--save:#12804a;--save-bg:#e2f5ea;--btn:#cf4a00;--chip:#f4f5f8}
 @media (prefers-color-scheme:dark){:root{--page:#16181d;--card:#1f232a;--ink:#eef0f4;--muted:#9aa1ad;--line:#2e333c;--chip:#272c34;--save-bg:#173326}}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 Rubik,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
 a{color:inherit;text-decoration:none}img{display:block}
 .wrap{max-width:1200px;margin:0 auto;padding:0 16px}
@@ -79,7 +79,7 @@ h2{font-size:1.3rem;margin:22px 0 12px}
 .go{display:block;text-align:center;background:var(--btn);color:#fff;padding:14px;border-radius:999px;font-weight:800;font-size:1.1rem;margin:16px 0}
 .note,.foot{color:var(--muted);font-size:.85rem}
 .chart{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
-.hero{padding:22px 0 6px}.hero h1{margin:0 0 6px;font-size:1.6rem}.hero p{margin:0;color:var(--muted)}
+.hero{padding:22px 0 6px}.hero[style*="gradient"]{padding:22px 18px 18px;border-radius:14px;margin-top:14px}.hero h1{margin:0 0 6px;font-size:1.6rem}.hero p{margin:0;color:var(--muted)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;padding:6px 0 30px}
 .empty{padding:40px 0;color:var(--muted)}
 footer{background:var(--card);border-top:1px solid var(--line);padding:20px 0 40px}
@@ -117,10 +117,7 @@ footer a{text-decoration:underline}
 <div class="prices"><span class="price"><bdi>61,61 €</bdi></span><span class="pct"><bdi>-70%</bdi></span></div></div></a><a class="hcard" href="/es/deal/2026-robot-window-vacuum-cleaner-liectroux-s9-2-roller-brush-7288239328"><span class="deg"><bdi>80°</bdi></span>
 <img src="https://ae-pic-a1.aliexpress-media.com/kf/S5da7d5d3dc6244b3a04be744d4ae1e15B.jpg" alt="Robot limpiacristales Liectroux S9" loading="lazy" referrerpolicy="no-referrer" width="200" height="200">
 <div class="in"><div class="t">Robot limpiacristales Liectroux S9</div>
-<div class="prices"><span class="price"><bdi>136,62 €</bdi></span><span class="pct"><bdi>-67%</bdi></span></div></div></a><a class="hcard" href="/es/deal/tel-fono-m-vil-nokia-original-nokia-c3-00-refurbished-con-1--01b1cd26d0">
-<img src="https://img.joomcdn.net/7fa88a3eac83f7b675021e2bcf64da8f057712e6_original.jpeg" alt="Teléfono móvil Nokia C3-00 reacondicionado" loading="lazy" referrerpolicy="no-referrer" width="200" height="200">
-<div class="in"><div class="t">Teléfono móvil Nokia C3-00 reacondicionado</div>
-<div class="prices"><span class="price"><bdi>24,34 €</bdi></span><span class="pct joom">Joom</span></div></div></a><a class="hcard" href="/es/deal/control-remoto-pr-ctico-blanco-para-aire-acondicionado-para--01f65244db">
+<div class="prices"><span class="price"><bdi>136,62 €</bdi></span><span class="pct"><bdi>-67%</bdi></span></div></div></a><a class="hcard" href="/es/deal/control-remoto-pr-ctico-blanco-para-aire-acondicionado-para--01f65244db">
 <img src="https://img.joomcdn.net/f5d13dd6f4556e1d5f810f3069e26e2b42681745_original.jpeg" alt="Mando Aire Acondicionado LG 6711A90032L" loading="lazy" referrerpolicy="no-referrer" width="200" height="200">
 <div class="in"><div class="t">Mando Aire Acondicionado LG 6711A90032L</div>
 <div class="prices"><span class="price"><bdi>7,37 €</bdi></span><span class="pct joom">Joom</span></div></div></a><a class="hcard" href="/es/deal/dispensador-autom-tico-de-bomba-de-agua-el-ctrica-botella-de-0101b8e018">
@@ -184,13 +181,7 @@ footer a{text-decoration:underline}
 <a class="t" href="/es/deal/2026-robot-window-vacuum-cleaner-liectroux-s9-2-roller-brush-7288239328">Robot limpiacristales Liectroux S9</a>
 <div class="prices"><span class="price"><bdi>136,62 €</bdi></span><span class="was"><bdi>414,00 €</bdi></span><span class="pct"><bdi>-67%</bdi></span></div>
 <div class="row-foot"><span class="meta">🔌 Pequeño electrodoméstico · en AliExpress</span>
-<a class="go-btn" rel="sponsored nofollow" href="https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005007288239328.html%253Fpdp_npi%253D6%252540dis%252521USD%252521450.00%252521148.50%252521%252521%252521450.00%252521148.50%252521%2525402102f1cd17977339554862947e106e%25252112000059053373865%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D1&amp;i=5&amp;f_id=50003&amp;subid=es_site_appliances">Ver en AliExpress</a></div></div></article><article class="deal-row" data-s="teléfono móvil nokia c3-00 reacondicionado teléfono móvil nokia original nokia c3-00 refurbished con 1 sim no charger azul pequeño electrodoméstico" data-heat="40.0" data-new="20261223" data-off="0">
-<a class="pic" href="/es/deal/tel-fono-m-vil-nokia-original-nokia-c3-00-refurbished-con-1--01b1cd26d0"><img src="https://img.joomcdn.net/7fa88a3eac83f7b675021e2bcf64da8f057712e6_original.jpeg" alt="Teléfono móvil Nokia C3-00 reacondicionado" loading="lazy" referrerpolicy="no-referrer" width="150" height="150"></a>
-<div><div class="meta"><span class="temp"><bdi>40°</bdi></span><span>Ayer</span></div>
-<a class="t" href="/es/deal/tel-fono-m-vil-nokia-original-nokia-c3-00-refurbished-con-1--01b1cd26d0">Teléfono móvil Nokia C3-00 reacondicionado</a>
-<div class="prices"><span class="price"><bdi>24,34 €</bdi></span><span class="pct joom">Joom</span></div>
-<div class="row-foot"><span class="meta">🔌 Pequeño electrodoméstico · en Joom</span>
-<a class="go-btn" rel="sponsored nofollow" href="https://xnmik.com/g/k1grq9wd9g13a2dc498ebe0d510ed1/?f_id=24374&amp;ulp=https%3A%2F%2Fwww.joom.com%2Fes%2Fproducts%2F62788bd31923ea01b1cd26d0%3Fcurrency%3DEUR%26utm_productid%3D62788bd31923ea01b1cd26d0%26utm_freeze_token%3DeyJraWQiOiJ2MSIsInR5cCI6IkpXVCIsImFsZyI6IkVTMjU2In0.eyJleHAiOjE3OTkyMDAxMDcsInIiOiJFUyIsImMiOiJFVVIiLCJ2Ijp0cnVlLCJwcyI6W3sicCI6IjYyNzg4YmQzMTkyM2VhMDFiMWNkMjZkMCIsInYiOiI2ODg4Njc1NjZhZDRiZGFjNjliY2Y1ODYiLCJjIjoyNC4zNH1dfQ.vS-2jo4f4Csa04yXBmTdCyms_gjNI1bWt3_wpyh2W0tealccD6_glFHi8ueQLEvdM2W9VkPk9A1JChBVQ4TFfA%26variant_id%3D688867566ad4bdac69bcf586%26gsAttrs%3DeyJyZWdpb24iOiJFUyJ9%26country%3DES%26utm_audienceid%3Dadvertising_web_admitad_2d%26utm_feed_id%3D935622805573705349%26utm_feed_date%3D2026-12-23&amp;subid=es_site_appliances">Ver en Joom</a></div></div></article><article class="deal-row" data-s="mando aire acondicionado lg 6711a90032l control remoto práctico blanco para aire acondicionado para lg 6711a90032l luxury remote control blanco pequeño electrodoméstico" data-heat="40.0" data-new="20261119" data-off="0">
+<a class="go-btn" rel="sponsored nofollow" href="https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005007288239328.html%253Fpdp_npi%253D6%252540dis%252521USD%252521450.00%252521148.50%252521%252521%252521450.00%252521148.50%252521%2525402102f1cd17977339554862947e106e%25252112000059053373865%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D1&amp;i=5&amp;f_id=50003&amp;subid=es_site_appliances">Ver en AliExpress</a></div></div></article><article class="deal-row" data-s="mando aire acondicionado lg 6711a90032l control remoto práctico blanco para aire acondicionado para lg 6711a90032l luxury remote control blanco pequeño electrodoméstico" data-heat="40.0" data-new="20261119" data-off="0">
 <a class="pic" href="/es/deal/control-remoto-pr-ctico-blanco-para-aire-acondicionado-para--01f65244db"><img src="https://img.joomcdn.net/f5d13dd6f4556e1d5f810f3069e26e2b42681745_original.jpeg" alt="Mando Aire Acondicionado LG 6711A90032L" loading="lazy" referrerpolicy="no-referrer" width="150" height="150"></a>
 <div><div class="meta"><span class="temp"><bdi>40°</bdi></span><span>19/11</span></div>
 <a class="t" href="/es/deal/control-remoto-pr-ctico-blanco-para-aire-acondicionado-para--01f65244db">Mando Aire Acondicionado LG 6711A90032L</a>
@@ -213,9 +204,19 @@ footer a{text-decoration:underline}
 <script>
 (function(){
 var q=document.getElementById('q'),f=document.querySelector('.search'),list=document.getElementById('list'),none=document.getElementById('none');
-function filt(){if(!list)return;var v=(q.value||'').trim().toLowerCase(),n=0;
- list.querySelectorAll('.deal-row').forEach(function(r){var ok=!v||r.dataset.s.indexOf(v)>-1;r.hidden=!ok;if(ok)n++});
- if(none)none.hidden=n>0;}
+var L=document.documentElement.lang,idx=null,busy=false,res=null,tabs=document.querySelector('.tabs');
+function filt(){if(!list)return;var v=(q.value||'').trim().toLowerCase();
+ if(!v){list.hidden=false;if(tabs)tabs.hidden=false;if(res)res.hidden=true;if(none)none.hidden=true;return}
+ if(!idx){if(!busy){busy=true;fetch('/'+L+'/search.json').then(function(r){return r.json()}).then(function(j){idx=j;busy=false;filt()}).catch(function(){busy=false})}return}
+ var w=v.split(/\s+/),hit=idx.filter(function(x){var s=(x[0]+' '+x[5]).toLowerCase();return w.every(function(k){return s.indexOf(k)>-1})}).slice(0,60);
+ if(!res){res=document.createElement('div');res.className='grid';res.id='found';list.parentNode.insertBefore(res,list)}
+ res.textContent='';hit.forEach(function(x){var a=document.createElement('a');a.className='hcard';a.href=x[1].charAt(0)=='/'?x[1]:'/'+L+'/deal/'+x[1];
+  var i=document.createElement('img');i.src=x[3];i.alt=x[0].slice(0,80);i.loading='lazy';i.referrerPolicy='no-referrer';a.appendChild(i);
+  var d=document.createElement('div');d.className='in';var t=document.createElement('div');t.className='t';t.textContent=x[0];d.appendChild(t);
+  var p=document.createElement('div');p.className='prices';var s=document.createElement('span');s.className='price';var b=document.createElement('bdi');b.textContent=x[2];s.appendChild(b);p.appendChild(s);
+  if(x[4]){var c=document.createElement('span');c.className='pct';var e=document.createElement('bdi');e.textContent='-'+x[4]+'%';c.appendChild(e);p.appendChild(c)}
+  d.appendChild(p);a.appendChild(d);res.appendChild(a)});
+ res.hidden=!hit.length;list.hidden=true;if(tabs)tabs.hidden=true;if(none)none.hidden=hit.length>0;}
 if(f&&document.getElementById('list'))f.addEventListener('submit',function(e){e.preventDefault()});
 if(q){q.addEventListener('input',filt);var p=new URLSearchParams(location.search).get('q');if(p&&list){q.value=p;filt();}}
 document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){

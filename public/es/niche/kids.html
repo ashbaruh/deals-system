@@ -9,7 +9,7 @@
 :root{--page:#eef0f4;--card:#fff;--ink:#1b1f26;--muted:#69707d;--line:#dfe3ea;--hot:#ff3b30;--hot2:#ff8a00;
 --price:#e8590c;--save:#12804a;--save-bg:#e2f5ea;--btn:#cf4a00;--chip:#f4f5f8}
 @media (prefers-color-scheme:dark){:root{--page:#16181d;--card:#1f232a;--ink:#eef0f4;--muted:#9aa1ad;--line:#2e333c;--chip:#272c34;--save-bg:#173326}}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 Rubik,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
 a{color:inherit;text-decoration:none}img{display:block}
 .wrap{max-width:1200px;margin:0 auto;padding:0 16px}
@@ -79,7 +79,7 @@ h2{font-size:1.3rem;margin:22px 0 12px}
 .go{display:block;text-align:center;background:var(--btn);color:#fff;padding:14px;border-radius:999px;font-weight:800;font-size:1.1rem;margin:16px 0}
 .note,.foot{color:var(--muted);font-size:.85rem}
 .chart{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
-.hero{padding:22px 0 6px}.hero h1{margin:0 0 6px;font-size:1.6rem}.hero p{margin:0;color:var(--muted)}
+.hero{padding:22px 0 6px}.hero[style*="gradient"]{padding:22px 18px 18px;border-radius:14px;margin-top:14px}.hero h1{margin:0 0 6px;font-size:1.6rem}.hero p{margin:0;color:var(--muted)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;padding:6px 0 30px}
 .empty{padding:40px 0;color:var(--muted)}
 footer{background:var(--card);border-top:1px solid var(--line);padding:20px 0 40px}
@@ -96,13 +96,7 @@ footer a{text-decoration:underline}
 <div class="prices"><span class="price"><bdi>60,00 €</bdi></span><span class="pct"><bdi>-36%</bdi></span></div></div></a><a class="hcard" href="/es/deal/mesa-de-actividades-infantil-multifuncional-6-en-1-de-doble--0199cbeaa5">
 <img src="https://img.joomcdn.net/a4990ab8b40be445a342576f4459f1b4ba2fd2b9_original.jpeg" alt="Mesa de actividades infantil multifuncional 6 en 1" loading="lazy" referrerpolicy="no-referrer" width="200" height="200">
 <div class="in"><div class="t">Mesa de actividades infantil multifuncional 6 en 1</div>
-<div class="prices"><span class="price"><bdi>36,00 €</bdi></span><span class="pct joom">Joom</span></div></div></a><a class="hcard" href="/es/deal/l-quido-de-lavado-delicado-chicco-para-la-ropa-de-ni-os-27-l-0182db197f">
-<img src="https://img.joomcdn.net/5c51d7b062fcbf2b94caee57b616a0d658cf3281_original.jpeg" alt="Detergente Líquido Chicco Ropa Niños" loading="lazy" referrerpolicy="no-referrer" width="200" height="200">
-<div class="in"><div class="t">Detergente Líquido Chicco Ropa Niños</div>
-<div class="prices"><span class="price"><bdi>26,59 €</bdi></span><span class="pct joom">Joom</span></div></div></a><a class="hcard" href="/es/deal/chicco-baby-moments-polvo-delicado-para-beb-130-0182db1de3">
-<img src="https://img.joomcdn.net/353a0489ee2d5ebc5197537535b656796efd0be8_original.jpeg" alt="Polvo delicado para bebé Chicco Baby Moments 130" loading="lazy" referrerpolicy="no-referrer" width="200" height="200">
-<div class="in"><div class="t">Polvo delicado para bebé Chicco Baby Moments 130</div>
-<div class="prices"><span class="price"><bdi>23,90 €</bdi></span><span class="pct joom">Joom</span></div></div></a><a class="hcard" href="/es/deal/dream-fairy-1-6-28cm-bjd-little-angel-body-1st-generation-ma-4897116701"><span class="deg"><bdi>85°</bdi></span>
+<div class="prices"><span class="price"><bdi>36,00 €</bdi></span><span class="pct joom">Joom</span></div></div></a><a class="hcard" href="/es/deal/dream-fairy-1-6-28cm-bjd-little-angel-body-1st-generation-ma-4897116701"><span class="deg"><bdi>85°</bdi></span>
 <img src="https://ae-pic-a1.aliexpress-media.com/kf/S095af35eacd14987b67858aa64e27b43N.jpg" alt="Muñeca BJD Angel Dream Fairy 1/6 28cm" loading="lazy" referrerpolicy="no-referrer" width="200" height="200">
 <div class="in"><div class="t">Muñeca BJD Angel Dream Fairy 1/6 28cm</div>
 <div class="prices"><span class="price"><bdi>43,06 €</bdi></span><span class="pct"><bdi>-70%</bdi></span></div></div></a><a class="hcard" href="/es/deal/dream-fairy-1-6-bjd-dolls-1st-generation-head-various-style--4689932296"><span class="deg"><bdi>85°</bdi></span>
@@ -114,10 +108,7 @@ footer a{text-decoration:underline}
 <div class="prices"><span class="price"><bdi>35,63 €</bdi></span><span class="pct"><bdi>-70%</bdi></span></div></div></a><a class="hcard" href="/es/deal/robot-arm-kit-keyestudio-4dof-programmable-mechanical-claw-f-2705889523"><span class="deg"><bdi>66°</bdi></span>
 <img src="https://ae-pic-a1.aliexpress-media.com/kf/S9e966726977c4a81966749886142f9735.jpg" alt="Kit de brazo robótico Keyestudio 4DOF" loading="lazy" referrerpolicy="no-referrer" width="200" height="200">
 <div class="in"><div class="t">Kit de brazo robótico Keyestudio 4DOF</div>
-<div class="prices"><span class="price"><bdi>73,62 €</bdi></span><span class="pct"><bdi>-50%</bdi></span></div></div></a><a class="hcard" href="/es/deal/26-27-nuevo-mestalla-camiseta-deportiva-casual-de-secado-r-p-01ca79c82c">
-<img src="https://img.joomcdn.net/7e1e93d4bc7f553f62ba4d675e6743816585951a_original.jpeg" alt="Camiseta Deportiva 26-27 Nuevo Mestalla Estampada 3D Rosa 110" loading="lazy" referrerpolicy="no-referrer" width="200" height="200">
-<div class="in"><div class="t">Camiseta Deportiva 26-27 Nuevo Mestalla Estampada 3D Rosa 110</div>
-<div class="prices"><span class="price"><bdi>9,11 €</bdi></span><span class="pct joom">Joom</span></div></div></a><a class="hcard" href="/es/deal/camiseta-infantil-estilo-juego-de-aventura-super-oso-estampa-01e1990e35">
+<div class="prices"><span class="price"><bdi>73,62 €</bdi></span><span class="pct"><bdi>-50%</bdi></span></div></div></a><a class="hcard" href="/es/deal/camiseta-infantil-estilo-juego-de-aventura-super-oso-estampa-01e1990e35">
 <img src="https://img.joomcdn.net/21329293ebeb90fbe928666e5456aaa32aaf020e_original.jpeg" alt="Camiseta Infantil Estilo Juego de Aventura Super Oso" loading="lazy" referrerpolicy="no-referrer" width="200" height="200">
 <div class="in"><div class="t">Camiseta Infantil Estilo Juego de Aventura Super Oso</div>
 <div class="prices"><span class="price"><bdi>8,26 €</bdi></span><span class="pct joom">Joom</span></div></div></a></div>
@@ -136,19 +127,7 @@ footer a{text-decoration:underline}
 <a class="t" href="/es/deal/mesa-de-actividades-infantil-multifuncional-6-en-1-de-doble--0199cbeaa5">Mesa de actividades infantil multifuncional 6 en 1</a>
 <div class="prices"><span class="price"><bdi>36,00 €</bdi></span><span class="pct joom">Joom</span></div>
 <div class="row-foot"><span class="meta">🧸 Niños y juguetes · en Joom</span>
-<a class="go-btn" rel="sponsored nofollow" href="https://xnmik.com/g/k1grq9wd9g13a2dc498ebe0d510ed1/?f_id=24374&amp;ulp=https%3A%2F%2Fwww.joom.com%2Fes%2Fproducts%2F6a60ac4060416b0199cbeaa5%3Fcurrency%3DEUR%26utm_productid%3D6a60ac4060416b0199cbeaa5%26utm_freeze_token%3DeyJraWQiOiJ2MSIsInR5cCI6IkpXVCIsImFsZyI6IkVTMjU2In0.eyJleHAiOjE3OTkwMzAwNTksInIiOiJFUyIsImMiOiJFVVIiLCJ2Ijp0cnVlLCJwcyI6W3sicCI6IjZhNjBhYzQwNjA0MTZiMDE5OWNiZWFhNSIsInYiOiI2YTYwYWM0MDYwNDE2YmVkOTljYmVhYTkiLCJjIjozNi4wfV19.8g-MML3W5F9a_Vlh-LJGbSPGYoRG91oHZRpVvftVa7o2E6ZqfiAOSuXmJGtR5tQmr4TT5LjwzBeWu-T4QONa9A%26variant_id%3D6a60ac4060416bed99cbeaa9%26gsAttrs%3DeyJyZWdpb24iOiJFUyJ9%26country%3DES%26utm_audienceid%3Dadvertising_web_admitad_2d%26utm_feed_id%3D935622805573705349%26utm_feed_date%3D2026-12-21&amp;subid=es_site_kids">Ver en Joom</a></div></div></article><article class="deal-row" data-s="detergente líquido chicco ropa niños líquido de lavado delicado chicco para la ropa de niños 27 lavados niños y juguetes" data-heat="89.5" data-new="20261212" data-off="0">
-<a class="pic" href="/es/deal/l-quido-de-lavado-delicado-chicco-para-la-ropa-de-ni-os-27-l-0182db197f"><img src="https://img.joomcdn.net/5c51d7b062fcbf2b94caee57b616a0d658cf3281_original.jpeg" alt="Detergente Líquido Chicco Ropa Niños" loading="lazy" referrerpolicy="no-referrer" width="150" height="150"></a>
-<div><div class="meta"><span class="temp"><bdi>90°</bdi></span><span>12/12</span></div>
-<a class="t" href="/es/deal/l-quido-de-lavado-delicado-chicco-para-la-ropa-de-ni-os-27-l-0182db197f">Detergente Líquido Chicco Ropa Niños</a>
-<div class="prices"><span class="price"><bdi>26,59 €</bdi></span><span class="pct joom">Joom</span></div>
-<div class="row-foot"><span class="meta">🧸 Niños y juguetes · en Joom</span>
-<a class="go-btn" rel="sponsored nofollow" href="https://xnmik.com/g/k1grq9wd9g13a2dc498ebe0d510ed1/?f_id=24374&amp;ulp=https%3A%2F%2Fwww.joom.com%2Fes%2Fproducts%2F6aace2b9bb497b0182db197f%3Fcurrency%3DEUR%26utm_productid%3D6aace2b9bb497b0182db197f%26utm_freeze_token%3DeyJraWQiOiJ2MSIsInR5cCI6IkpXVCIsImFsZyI6IkVTMjU2In0.eyJleHAiOjE3OTkyMDAxMDcsInIiOiJFUyIsImMiOiJFVVIiLCJ2Ijp0cnVlLCJwcyI6W3sicCI6IjZhYWNlMmI5YmI0OTdiMDE4MmRiMTk3ZiIsInYiOiI2YWFjZTJiOWJiNDk3YmM1ODJkYjE5ODIiLCJjIjoyNi41OSwibyI6MzcuMH1dfQ.UWolA9vyiowjSEHL6j_4VR4EGqux3u6gItZuq6CYrlcFwn1prFqF_-8rxWQYmBGdhHgigwktA1yntBatqB55Jg%26variant_id%3D6aace2b9bb497bc582db1982%26gsAttrs%3DeyJyZWdpb24iOiJFUyJ9%26country%3DES%26utm_audienceid%3Dadvertising_web_admitad_premium_2d%26utm_feed_id%3D935622805573705349%26utm_feed_date%3D2026-12-23&amp;subid=es_site_kids">Ver en Joom</a></div></div></article><article class="deal-row" data-s="polvo delicado para bebé chicco baby moments 130 chicco baby moments polvo delicado para bebé 130 niños y juguetes" data-heat="89.5" data-new="20261211" data-off="0">
-<a class="pic" href="/es/deal/chicco-baby-moments-polvo-delicado-para-beb-130-0182db1de3"><img src="https://img.joomcdn.net/353a0489ee2d5ebc5197537535b656796efd0be8_original.jpeg" alt="Polvo delicado para bebé Chicco Baby Moments 130" loading="lazy" referrerpolicy="no-referrer" width="150" height="150"></a>
-<div><div class="meta"><span class="temp"><bdi>90°</bdi></span><span>11/12</span></div>
-<a class="t" href="/es/deal/chicco-baby-moments-polvo-delicado-para-beb-130-0182db1de3">Polvo delicado para bebé Chicco Baby Moments 130</a>
-<div class="prices"><span class="price"><bdi>23,90 €</bdi></span><span class="pct joom">Joom</span></div>
-<div class="row-foot"><span class="meta">🧸 Niños y juguetes · en Joom</span>
-<a class="go-btn" rel="sponsored nofollow" href="https://xnmik.com/g/k1grq9wd9g13a2dc498ebe0d510ed1/?f_id=24374&amp;ulp=https%3A%2F%2Fwww.joom.com%2Fes%2Fproducts%2F6aace2c8bb497b0182db1de3%3Fcurrency%3DEUR%26utm_productid%3D6aace2c8bb497b0182db1de3%26utm_freeze_token%3DeyJraWQiOiJ2MSIsInR5cCI6IkpXVCIsImFsZyI6IkVTMjU2In0.eyJleHAiOjE3OTkyMDAxMDgsInIiOiJFUyIsImMiOiJFVVIiLCJ2Ijp0cnVlLCJwcyI6W3sicCI6IjZhYWNlMmM4YmI0OTdiMDE4MmRiMWRlMyIsInYiOiI2YWFjZTJjOGJiNDk3YmM1ODJkYjFkZTYiLCJjIjoyMy45LCJvIjozNi4wfV19.uKhfwTFOCg8Qrafb8carvh_LcnjKEJxuRRjH4c6EHhocW8CkJe6JYTyTwOsLzHFh2HXpZgKQKcfyWRzFtEhgxA%26variant_id%3D6aace2c8bb497bc582db1de6%26gsAttrs%3DeyJyZWdpb24iOiJFUyJ9%26country%3DES%26utm_audienceid%3Dadvertising_web_admitad_premium_2d%26utm_feed_id%3D935622805573705349%26utm_feed_date%3D2026-12-23&amp;subid=es_site_kids">Ver en Joom</a></div></div></article><article class="deal-row" data-s="muñeca bjd angel dream fairy 1/6 28cm dream fairy 1/6 28cm bjd little angel body, 1st generation match head, full set includes clothes and shoes toy dolls for girls niños y juguetes" data-heat="85.4" data-new="20261223" data-off="0.7">
+<a class="go-btn" rel="sponsored nofollow" href="https://xnmik.com/g/k1grq9wd9g13a2dc498ebe0d510ed1/?f_id=24374&amp;ulp=https%3A%2F%2Fwww.joom.com%2Fes%2Fproducts%2F6a60ac4060416b0199cbeaa5%3Fcurrency%3DEUR%26utm_productid%3D6a60ac4060416b0199cbeaa5%26utm_freeze_token%3DeyJraWQiOiJ2MSIsInR5cCI6IkpXVCIsImFsZyI6IkVTMjU2In0.eyJleHAiOjE3OTkwMzAwNTksInIiOiJFUyIsImMiOiJFVVIiLCJ2Ijp0cnVlLCJwcyI6W3sicCI6IjZhNjBhYzQwNjA0MTZiMDE5OWNiZWFhNSIsInYiOiI2YTYwYWM0MDYwNDE2YmVkOTljYmVhYTkiLCJjIjozNi4wfV19.8g-MML3W5F9a_Vlh-LJGbSPGYoRG91oHZRpVvftVa7o2E6ZqfiAOSuXmJGtR5tQmr4TT5LjwzBeWu-T4QONa9A%26variant_id%3D6a60ac4060416bed99cbeaa9%26gsAttrs%3DeyJyZWdpb24iOiJFUyJ9%26country%3DES%26utm_audienceid%3Dadvertising_web_admitad_2d%26utm_feed_id%3D935622805573705349%26utm_feed_date%3D2026-12-21&amp;subid=es_site_kids">Ver en Joom</a></div></div></article><article class="deal-row" data-s="muñeca bjd angel dream fairy 1/6 28cm dream fairy 1/6 28cm bjd little angel body, 1st generation match head, full set includes clothes and shoes toy dolls for girls niños y juguetes" data-heat="85.4" data-new="20261223" data-off="0.7">
 <a class="pic" href="/es/deal/dream-fairy-1-6-28cm-bjd-little-angel-body-1st-generation-ma-4897116701"><img src="https://ae-pic-a1.aliexpress-media.com/kf/S095af35eacd14987b67858aa64e27b43N.jpg" alt="Muñeca BJD Angel Dream Fairy 1/6 28cm" loading="lazy" referrerpolicy="no-referrer" width="150" height="150"></a>
 <div><div class="meta"><span class="temp"><bdi>85°</bdi></span><span>Ayer</span></div>
 <a class="t" href="/es/deal/dream-fairy-1-6-28cm-bjd-little-angel-body-1st-generation-ma-4897116701">Muñeca BJD Angel Dream Fairy 1/6 28cm</a>
@@ -172,13 +151,7 @@ footer a{text-decoration:underline}
 <a class="t" href="/es/deal/robot-arm-kit-keyestudio-4dof-programmable-mechanical-claw-f-2705889523">Kit de brazo robótico Keyestudio 4DOF</a>
 <div class="prices"><span class="price"><bdi>73,62 €</bdi></span><span class="was"><bdi>147,24 €</bdi></span><span class="pct"><bdi>-50%</bdi></span></div>
 <div class="row-foot"><span class="meta">🧸 Niños y juguetes · en AliExpress</span>
-<a class="go-btn" rel="sponsored nofollow" href="https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005012705889523.html%253Fpdp_npi%253D6%252540dis%252521USD%252521160.04%25252180.02%252521%252521%252521160.04%25252180.02%252521%2525402140d36117975725931721617e0e55%25252112000059102611207%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&amp;i=5&amp;f_id=50002&amp;subid=es_site_kids">Ver en AliExpress</a></div></div></article><div class="box midcta" style="margin-top:14px"><p style="margin:0 0 8px">¿Quieres la próxima oferta a tiempo? Nuevas ofertas directas en Telegram.</p><a class="btn main" href="https://t.me/+YpvGNanqpuYwMGJk">✈ Unirme al canal</a></div><article class="deal-row" data-s="camiseta deportiva 26-27 nuevo mestalla estampada 3d rosa 110 26-27 nuevo mestalla camiseta deportiva casual de secado rápido transpirable estampada en 3d para familia y niños 110 pink niños y juguetes" data-heat="40.0" data-new="20261218" data-off="0">
-<a class="pic" href="/es/deal/26-27-nuevo-mestalla-camiseta-deportiva-casual-de-secado-r-p-01ca79c82c"><img src="https://img.joomcdn.net/7e1e93d4bc7f553f62ba4d675e6743816585951a_original.jpeg" alt="Camiseta Deportiva 26-27 Nuevo Mestalla Estampada 3D Rosa 110" loading="lazy" referrerpolicy="no-referrer" width="150" height="150"></a>
-<div><div class="meta"><span class="temp"><bdi>40°</bdi></span><span>18/12</span></div>
-<a class="t" href="/es/deal/26-27-nuevo-mestalla-camiseta-deportiva-casual-de-secado-r-p-01ca79c82c">Camiseta Deportiva 26-27 Nuevo Mestalla Estampada 3D Rosa 110</a>
-<div class="prices"><span class="price"><bdi>9,11 €</bdi></span><span class="pct joom">Joom</span></div>
-<div class="row-foot"><span class="meta">🧸 Niños y juguetes · en Joom</span>
-<a class="go-btn" rel="sponsored nofollow" href="https://xnmik.com/g/k1grq9wd9g13a2dc498ebe0d510ed1/?f_id=24374&amp;ulp=https%3A%2F%2Fwww.joom.com%2Fes%2Fproducts%2F6ac0d2566079a001ca79c82c%3Fcurrency%3DEUR%26utm_productid%3D6ac0d2566079a001ca79c82c%26utm_freeze_token%3DeyJraWQiOiJ2MSIsInR5cCI6IkpXVCIsImFsZyI6IkVTMjU2In0.eyJleHAiOjE3OTkyMDAxMDgsInIiOiJFUyIsImMiOiJFVVIiLCJ2Ijp0cnVlLCJwcyI6W3sicCI6IjZhYzBkMjU2NjA3OWEwMDFjYTc5YzgyYyIsInYiOiI2YWMwZDI1NjYwNzlhMGI2Y2E3OWM4MmUiLCJjIjo5LjExfV19.QrjuSAOgfj2fU2fovK6Bu2mPbjwAoNNdjnwV_0jDl08Z5g1vkw2t7hKOGPs0nLOWOAjsTe6LTk2Ww4NKjWehBQ%26variant_id%3D6ac0d2566079a0b6ca79c82e%26gsAttrs%3DeyJyZWdpb24iOiJFUyJ9%26country%3DES%26utm_audienceid%3Dadvertising_web_admitad_2d%26utm_feed_id%3D935622805573705349%26utm_feed_date%3D2026-12-23&amp;subid=es_site_kids">Ver en Joom</a></div></div></article><article class="deal-row" data-s="camiseta infantil estilo juego de aventura super oso camiseta infantil estilo juego de aventura super oso estampada para niños y niñas camisa casual de moda multiusos de manga corta 100 black niños y juguetes" data-heat="40.0" data-new="20261211" data-off="0">
+<a class="go-btn" rel="sponsored nofollow" href="https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005012705889523.html%253Fpdp_npi%253D6%252540dis%252521USD%252521160.04%25252180.02%252521%252521%252521160.04%25252180.02%252521%2525402140d36117975725931721617e0e55%25252112000059102611207%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&amp;i=5&amp;f_id=50002&amp;subid=es_site_kids">Ver en AliExpress</a></div></div></article><article class="deal-row" data-s="camiseta infantil estilo juego de aventura super oso camiseta infantil estilo juego de aventura super oso estampada para niños y niñas camisa casual de moda multiusos de manga corta 100 black niños y juguetes" data-heat="40.0" data-new="20261211" data-off="0">
 <a class="pic" href="/es/deal/camiseta-infantil-estilo-juego-de-aventura-super-oso-estampa-01e1990e35"><img src="https://img.joomcdn.net/21329293ebeb90fbe928666e5456aaa32aaf020e_original.jpeg" alt="Camiseta Infantil Estilo Juego de Aventura Super Oso" loading="lazy" referrerpolicy="no-referrer" width="150" height="150"></a>
 <div><div class="meta"><span class="temp"><bdi>40°</bdi></span><span>11/12</span></div>
 <a class="t" href="/es/deal/camiseta-infantil-estilo-juego-de-aventura-super-oso-estampa-01e1990e35">Camiseta Infantil Estilo Juego de Aventura Super Oso</a>
@@ -195,9 +168,19 @@ footer a{text-decoration:underline}
 <script>
 (function(){
 var q=document.getElementById('q'),f=document.querySelector('.search'),list=document.getElementById('list'),none=document.getElementById('none');
-function filt(){if(!list)return;var v=(q.value||'').trim().toLowerCase(),n=0;
- list.querySelectorAll('.deal-row').forEach(function(r){var ok=!v||r.dataset.s.indexOf(v)>-1;r.hidden=!ok;if(ok)n++});
- if(none)none.hidden=n>0;}
+var L=document.documentElement.lang,idx=null,busy=false,res=null,tabs=document.querySelector('.tabs');
+function filt(){if(!list)return;var v=(q.value||'').trim().toLowerCase();
+ if(!v){list.hidden=false;if(tabs)tabs.hidden=false;if(res)res.hidden=true;if(none)none.hidden=true;return}
+ if(!idx){if(!busy){busy=true;fetch('/'+L+'/search.json').then(function(r){return r.json()}).then(function(j){idx=j;busy=false;filt()}).catch(function(){busy=false})}return}
+ var w=v.split(/\s+/),hit=idx.filter(function(x){var s=(x[0]+' '+x[5]).toLowerCase();return w.every(function(k){return s.indexOf(k)>-1})}).slice(0,60);
+ if(!res){res=document.createElement('div');res.className='grid';res.id='found';list.parentNode.insertBefore(res,list)}
+ res.textContent='';hit.forEach(function(x){var a=document.createElement('a');a.className='hcard';a.href=x[1].charAt(0)=='/'?x[1]:'/'+L+'/deal/'+x[1];
+  var i=document.createElement('img');i.src=x[3];i.alt=x[0].slice(0,80);i.loading='lazy';i.referrerPolicy='no-referrer';a.appendChild(i);
+  var d=document.createElement('div');d.className='in';var t=document.createElement('div');t.className='t';t.textContent=x[0];d.appendChild(t);
+  var p=document.createElement('div');p.className='prices';var s=document.createElement('span');s.className='price';var b=document.createElement('bdi');b.textContent=x[2];s.appendChild(b);p.appendChild(s);
+  if(x[4]){var c=document.createElement('span');c.className='pct';var e=document.createElement('bdi');e.textContent='-'+x[4]+'%';c.appendChild(e);p.appendChild(c)}
+  d.appendChild(p);a.appendChild(d);res.appendChild(a)});
+ res.hidden=!hit.length;list.hidden=true;if(tabs)tabs.hidden=true;if(none)none.hidden=hit.length>0;}
 if(f&&document.getElementById('list'))f.addEventListener('submit',function(e){e.preventDefault()});
 if(q){q.addEventListener('input',filt);var p=new URLSearchParams(location.search).get('q');if(p&&list){q.value=p;filt();}}
 document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){
