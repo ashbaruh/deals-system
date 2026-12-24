@@ -41,7 +41,7 @@ CSS = """.tgfab{position:fixed;bottom:14px;inset-inline:12px;margin:auto;max-wid
 :root{--page:#eef0f4;--card:#fff;--ink:#1b1f26;--muted:#69707d;--line:#dfe3ea;--hot:#ff3b30;--hot2:#ff8a00;
 --price:#e8590c;--save:#12804a;--save-bg:#e2f5ea;--btn:#cf4a00;--chip:#f4f5f8}
 @media (prefers-color-scheme:dark){:root{--page:#16181d;--card:#1f232a;--ink:#eef0f4;--muted:#9aa1ad;--line:#2e333c;--chip:#272c34;--save-bg:#173326}}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 Rubik,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
 a{color:inherit;text-decoration:none}img{display:block}
 .wrap{max-width:1200px;margin:0 auto;padding:0 16px}
@@ -111,7 +111,7 @@ h2{font-size:1.3rem;margin:22px 0 12px}
 .go{display:block;text-align:center;background:var(--btn);color:#fff;padding:14px;border-radius:999px;font-weight:800;font-size:1.1rem;margin:16px 0}
 .note,.foot{color:var(--muted);font-size:.85rem}
 .chart{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
-.hero{padding:22px 0 6px}.hero h1{margin:0 0 6px;font-size:1.6rem}.hero p{margin:0;color:var(--muted)}
+.hero{padding:22px 0 6px}.hero[style*="gradient"]{padding:22px 18px 18px;border-radius:14px;margin-top:14px}.hero h1{margin:0 0 6px;font-size:1.6rem}.hero p{margin:0;color:var(--muted)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;padding:6px 0 30px}
 .empty{padding:40px 0;color:var(--muted)}
 footer{background:var(--card);border-top:1px solid var(--line);padding:20px 0 40px}
@@ -134,9 +134,19 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 JS = """<script>
 (function(){
 var q=document.getElementById('q'),f=document.querySelector('.search'),list=document.getElementById('list'),none=document.getElementById('none');
-function filt(){if(!list)return;var v=(q.value||'').trim().toLowerCase(),n=0;
- list.querySelectorAll('.deal-row').forEach(function(r){var ok=!v||r.dataset.s.indexOf(v)>-1;r.hidden=!ok;if(ok)n++});
- if(none)none.hidden=n>0;}
+var L=document.documentElement.lang,idx=null,busy=false,res=null,tabs=document.querySelector('.tabs');
+function filt(){if(!list)return;var v=(q.value||'').trim().toLowerCase();
+ if(!v){list.hidden=false;if(tabs)tabs.hidden=false;if(res)res.hidden=true;if(none)none.hidden=true;return}
+ if(!idx){if(!busy){busy=true;fetch('/'+L+'/search.json').then(function(r){return r.json()}).then(function(j){idx=j;busy=false;filt()}).catch(function(){busy=false})}return}
+ var w=v.split(/\s+/),hit=idx.filter(function(x){var s=(x[0]+' '+x[5]).toLowerCase();return w.every(function(k){return s.indexOf(k)>-1})}).slice(0,60);
+ if(!res){res=document.createElement('div');res.className='grid';res.id='found';list.parentNode.insertBefore(res,list)}
+ res.textContent='';hit.forEach(function(x){var a=document.createElement('a');a.className='hcard';a.href=x[1].charAt(0)=='/'?x[1]:'/'+L+'/deal/'+x[1];
+  var i=document.createElement('img');i.src=x[3];i.alt=x[0].slice(0,80);i.loading='lazy';i.referrerPolicy='no-referrer';a.appendChild(i);
+  var d=document.createElement('div');d.className='in';var t=document.createElement('div');t.className='t';t.textContent=x[0];d.appendChild(t);
+  var p=document.createElement('div');p.className='prices';var s=document.createElement('span');s.className='price';var b=document.createElement('bdi');b.textContent=x[2];s.appendChild(b);p.appendChild(s);
+  if(x[4]){var c=document.createElement('span');c.className='pct';var e=document.createElement('bdi');e.textContent='-'+x[4]+'%';c.appendChild(e);p.appendChild(c)}
+  d.appendChild(p);a.appendChild(d);res.appendChild(a)});
+ res.hidden=!hit.length;list.hidden=true;if(tabs)tabs.hidden=true;if(none)none.hidden=hit.length>0;}
 if(f&&document.getElementById('list'))f.addEventListener('submit',function(e){e.preventDefault()});
 if(q){q.addEventListener('input',filt);var p=new URLSearchParams(location.search).get('q');if(p&&list){q.value=p;filt();}}
 document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){
@@ -532,13 +542,32 @@ def row(d: dict) -> str:
     search = esc(f"{title_of(d)} {d['title']} {niche}".lower())
     exp = d.get("expired")
     tag = f'<span class="badge">{esc(s["expired"])}</span>' if exp else ""
-    return f"""<article class="deal-row{' expired' if exp else ''}" data-s="{search}" data-heat="{d['heat']}" data-new="{d.get('day', '').replace('-', '')}" data-off="{d['discount'] if _off(d) else 0}">
+    return f"""<article class="deal-row{' expired' if exp else ''}" data-s="{search}" data-heat="{rank_heat(d)}" data-new="{d.get('day', '').replace('-', '')}" data-off="{d['discount'] if _off(d) else 0}">
 <a class="pic" href="{href}"><img src="{esc(d['image'])}" alt="{esc(title_of(d)[:80])}" loading="lazy" referrerpolicy="no-referrer" width="150" height="150"></a>
-<div><div class="meta"><span class="temp"><bdi>{round(d['heat'])}°</bdi></span><span>{esc(when(d, lang))}</span>{tag}</div>
+<div><div class="meta"><span class="temp"><bdi>{round(rank_heat(d))}°</bdi></span><span>{esc(when(d, lang))}</span>{tag}</div>
 <a class="t" href="{href}">{esc(title_of(d))}</a>
 <div class="prices"><span class="price">{money(d['price_usd'], lang)}</span>{f'<span class="was">{money(d["median_30d"], lang)}</span>' if _off(d) else ''}{_pct_html(d)}</div>
 <div class="row-foot"><span class="meta">{ICONS.get(d.get('niche', ''), '')} {esc(niche)} · {esc(store_label(u['at'], d.get('store', '')))}</span>
 <a class="go-btn" rel="sponsored nofollow" href="{esc(click_url(d))}">{esc(store_label(u['cta'], d.get('store', '')))}</a></div></div></article>"""
+
+
+def rank_heat(d: dict) -> float:
+    """Heat for ordering. A deal whose price went back up (no real discount left) stays on the site, but never among the hottest (24.12)."""
+    return d["heat"] if d.get("showcase") or d.get("discount", 0) >= 0.15 else min(d["heat"], 35.0)
+
+
+_DANGLE = set("a al ante con contra de del desde e el en entre la las lo los o para por sin sobre su sus tu un una unos unas y "
+              "an and at by for from in of on or the to with של עם את על או גם כל עד מן אל בין ללא".split())
+
+
+def short_title(t: str, n: int = 42) -> str:
+    """Cut at a word, and never end on a connecting word or an open bracket ("Set de taza y platillo de cerámica a")."""
+    if len(t) <= n:
+        return t
+    w = t[:n + 1].rsplit(" ", 1)[0].split()
+    while len(w) > 2 and (w[-1].lower().strip(",;:()-–/|&+") in _DANGLE or not re.search(r"\w", w[-1]) or w[-1].startswith("(") and ")" not in w[-1]):
+        w.pop()
+    return " ".join(w).rstrip(" ,;:(-–/|&+")
 
 
 def hot_rail(items: list, lang: str) -> str:
@@ -706,7 +735,7 @@ def build():
         (root / "niche").mkdir()
 
         today = date.today().isoformat()
-        rank = lambda d: (d["heat"], d.get("orders") or 0)
+        rank = lambda d: (rank_heat(d), d.get("orders") or 0)
         ordered = sorted(live, key=rank, reverse=True) + [d for d in deals if d.get("expired")]
         strip = ""
         for ev in SETTINGS.get("events", []):
@@ -776,6 +805,16 @@ def build():
             page(lang, f"/{lang}/", c["site_title"], c["meta_description"], body, active="all", top=strip, og_image=next((d.get("image") for d in ordered if not d.get("expired") and d.get("image")), "")), encoding="utf-8")
         urls.append(f"/{lang}/")
 
+        (root / "search.json").write_text(json.dumps(   # the search box looks through every live deal, not only the 80 on the page (24.12)
+            [[title_of(d), d["slug"], plain(d["price_usd"], lang) if lang != "he" else f"{d['price_usd'] * c['currency_rate_from_usd']:,.2f} {c['currency']}",
+              d["image"], round(d["discount"] * 100) if _off(d) else 0,
+              " ".join(x for x in (d["title"] if d["title"] != title_of(d) else "", c["niches"].get(d.get("niche", ""), {}).get("title", "")) if x)]
+             for d in ordered[:len(live)]]
+            + [[x["name"], f"/{lang}/niche/audio", plain(x["price_usd"], lang) if lang != "he" else f"{x['price_usd'] * c['currency_rate_from_usd']:,.2f} {c['currency']}",
+                x["img"], 0, c["niches"]["audio"]["title"]]     # hand-picked audio gear has no deal page: open the audio category
+               for x in SETTINGS.get("audiophile_picks", []) if x.get("price_usd") and x.get("img")
+               and x["id"] not in SETTINGS.get("audiophile_blocked_ids", []) and x.get("store") not in SETTINGS.get("audiophile_blocked_stores", [])],
+            ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         for key, n in c["niches"].items():
             items = [d for d in ordered if d.get("niche") == key]
             title = f"{n.get('h1') or n['title'] + ' – ' + SEO_WORDS[lang][0]} | dealim.net"
@@ -796,7 +835,7 @@ def build():
             p_path = f"/{lang}/deal/{d['slug']}.html"
             pct = round(d["discount"] * 100)
             t0 = " ".join((d.get('title_local') or d['title']).split())
-            t0 = t0 if len(t0) <= 42 else t0[:42].rsplit(" ", 1)[0]
+            t0 = short_title(t0)
             if _off(d):
                 title = f"{t0} – {plain(d['price_usd'], lang)} (-{pct}%) | {store_name(d)}"
                 price, was, shop = plain(d['price_usd'], lang), plain(d['median_30d'], lang), store_name(d)
@@ -938,7 +977,7 @@ def build():
                     alt_paths={"en": ip, "es": "/es/niche/audio.html", "he": "/he/niche/audio.html"}), encoding="utf-8")
                 urls.append(ip)
         (root / "coupons.html").write_text(page(lang, f"/{lang}/coupons.html", f"{COUPONS.title(lang)} | dealim.net",
-                                                COUPONS.T[lang]["meta"], COUPONS.page_body(lang, live, card, click_url), active="coupons", focus=(), og_image=f"{BASE}/og/coupons-{lang}.png"), encoding="utf-8")
+                                                COUPONS.T[lang]["meta"], COUPONS.page_body(lang, live, card, click_url), active="coupons", focus=(), og_image=f"{BASE}/og/coupons-{lang}.png" if COUPONS.any_active(lang) else ""), encoding="utf-8")
         urls.append(f"/{lang}/coupons.html")
         how =f'<section class="hero"><h1>{esc(s["how_title"])}</h1><p>{esc(s["how_body"])}</p><p>{esc(s["disclosure"])}</p></section>'
         (root / "how.html").write_text(page(lang, f"/{lang}/how.html", s["how_title"], s["how_body"][:150], how),

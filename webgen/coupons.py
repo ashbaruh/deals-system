@@ -49,9 +49,18 @@ TITLE = {"he": "קופונים לאליאקספרס {m} {y} – קודים פע�
          "en": "AliExpress Coupon Codes {m} {y} – Active Now"}
 
 
+TITLE_NONE = {"he": "קופונים לאליאקספרס {m} {y} – קודים חדשים בקרוב", "es": "Cupones AliExpress {m} {y} – próximos códigos",
+              "en": "AliExpress Coupon Codes {m} {y} – New Codes Soon"}
+
+
+def any_active(lang: str) -> bool:
+    c, t = cfg(), local_today()
+    return bool(_active(c["public"], t, lang) or _active(c["new_user"], t, lang) or admitad_codes(lang, c, t))
+
+
 def title(lang: str) -> str:
     d = date.today()
-    return TITLE[lang].format(m=MONTHS[lang].split()[d.month - 1], y=d.year)
+    return (TITLE if any_active(lang) else TITLE_NONE)[lang].format(m=MONTHS[lang].split()[d.month - 1], y=d.year)
 
 
 def local_today() -> str:

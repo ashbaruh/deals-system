@@ -383,6 +383,8 @@ def main() -> int:
     if SETTINGS.get("paused"):
         print("paused via settings.json")
         return 0
+    from . import fx
+    fx.refresh()
     hist = History()
     posted_total = 0
     base = (os.environ.get("SITE_BASE_URL") or SETTINGS["site_base_url"]).rstrip("/")

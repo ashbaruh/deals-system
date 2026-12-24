@@ -47,6 +47,7 @@ def build(out: Path, archives: dict, langs: dict) -> int:
                 r["o"] = float(r["o"]) if r["u"] < float(r["o"]) <= r["u"] / (1 - s.get("max_shown_discount", 0.75)) else None
             except (TypeError, ValueError):
                 r["o"] = None
+        r.pop("c", None)      # public file: the bot never reads the commission rate (24.12)
     from webgen import coupons as C
     c = C.cfg()
     tl = C.local_today()

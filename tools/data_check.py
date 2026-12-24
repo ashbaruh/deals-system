@@ -12,7 +12,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from engine.core import _BAD_LISTING_RE, refile  # noqa: E402
 from engine.run import is_manual  # noqa: E402
-from engine.translate import _FOREIGN  # noqa: E402
+from engine.translate import _FOREIGN, wrong_language  # noqa: E402
 
 S = json.loads((ROOT / "config/settings.json").read_text(encoding="utf-8"))
 CHANNELS = {"he": "mivtzaim_kuponim", "es": "ofertas_descuentos_es", "en": "discount_deals_promo"}
@@ -34,7 +34,28 @@ def data_problems(lang: str, deals: list, today: date) -> list:
     add("gone from the feed but still live", [d for d in ali if not is_manual(d) and d.get("seen") and d["seen"] < limit])
     add("no commission", [d for d in ali if not is_manual(d) and not d.get("commission")])
     add("foreign letters in title", [d for d in live if _FOREIGN.search(d.get("title_local") or "")])
+    add("Hebrew page, untranslated title", [d for d in live if wrong_language(d.get("title_local") or "", lang)])
     return out
+
+
+def rate_problems(today: date) -> list:
+    """The shekel rate was a fixed 3.70 while the market was 3.31 (24.12.2026)."""
+    try:
+        day = date.fromisoformat(json.loads((ROOT / "data/fx.json").read_text(encoding="utf-8"))["day"])
+    except (OSError, KeyError, ValueError):
+        return ["no shekel rate file (data/fx.json)"]
+    return [f"shekel rate not refreshed since {day}"] if (today - day).days > 5 else []
+
+
+def search_problems(lang: str) -> list:
+    """Search showed every deal for any word (24.12.2026): it needs the index and the rule that makes [hidden] hide."""
+    pub = ROOT / "public" / lang
+    try:
+        n = len(json.loads((pub / "search.json").read_text(encoding="utf-8")))
+    except (OSError, ValueError):
+        return [f"{lang}: no search index"]
+    ok = "[hidden]{display:none!important}" in (pub / "index.html").read_text(encoding="utf-8")
+    return [] if n >= 600 and ok else [f"{lang}: site search broken ({n} items)"]
 
 
 def page_problems(lang: str, today: str) -> list:
@@ -90,8 +111,8 @@ def run() -> list:
     today, out = date.today(), []
     for lang in CHANNELS:
         deals = json.loads((ROOT / f"data/deals_{lang}.json").read_text(encoding="utf-8"))
-        out += data_problems(lang, deals, today) + page_problems(lang, today.isoformat()) + coupon_repeats(lang)
-    return out + amp_prices() + broken_links()
+        out += data_problems(lang, deals, today) + page_problems(lang, today.isoformat()) + coupon_repeats(lang) + search_problems(lang)
+    return out + rate_problems(today) + amp_prices() + broken_links()
 
 
 if __name__ == "__main__":

@@ -27,6 +27,11 @@ import re as _re
 _FOREIGN = _re.compile(r"[\u0400-\u04FF\u0600-\u06FF\u0900-\u0EFF\u3040-\u30FF\u4e00-\u9fff\uac00-\ud7af]")  # stray Cyrillic/Arabic/Indic/Thai/CJK = bad output
 
 
+def wrong_language(t: str, lang: str) -> bool:
+    """A Hebrew title without one Hebrew letter came back untranslated (seen 24.12)."""
+    return lang == "he" and bool(t) and not _re.search(r"[\u05d0-\u05ea]", t)
+
+
 def _norm(s) -> str:
     return _re.sub(r"[^a-z0-9]", "", str(s).lower())
 
@@ -37,7 +42,7 @@ def localize(deals, lang: str, hist: History) -> None:
     for d in deals:
         row = db.execute("SELECT title FROM titles WHERE pid=? AND lang=?", (d.product.pid, lang)).fetchone()
         w = db.execute("SELECT why FROM whys WHERE pid=? AND lang=?", (d.product.pid, lang)).fetchone()
-        if row and not _FOREIGN.search(row[0] or "") and (w or not hasattr(d.product, "why")):   # a bad cached title is translated again
+        if row and not wrong_language(row[0], lang) and not _FOREIGN.search(row[0] or "") and (w or not hasattr(d.product, "why")):   # a bad cached title is translated again
             d.product.title_local = row[0]
             if w:
                 d.product.why = w[0]
@@ -58,7 +63,7 @@ def _batch(todo, lang, key, db):
     items = {str(i): d.product.title for i, d in enumerate(todo)}
     prompt = (
         f"For each product title, write in {LANG_NAMES[lang]}: (t) a short, natural shopping title "
-        "(max 60 characters; keep brand, model numbers and key specs; drop SEO keyword stuffing) and "
+        "(max 60 characters; translate every product word into that language, only brand and model stay in English; keep brand, model numbers and key specs; drop SEO keyword stuffing) and "
         "(w) one short line on why a buyer would want it (max 70 characters, a concrete benefit taken "
         "from the title only), and (e) the first 3 words of the ORIGINAL title, copied exactly. No emojis, "
         "do not invent features or specs. Return only a JSON object "
@@ -90,7 +95,7 @@ def _batch(todo, lang, key, db):
         if not echo or not _norm(d.product.title).startswith(echo[:12]):
             continue   # the model mixed up the items (seen: a wooden cat figurine got a car-cushion title)
         if 3 <= len(t) <= 90:
-            d.product.title_local = t if not _FOREIGN.search(t or "") else ""
+            d.product.title_local = t if not _FOREIGN.search(t or "") and not wrong_language(t, lang) else ""
             db.execute("INSERT OR REPLACE INTO titles VALUES(?,?,?)", (d.product.pid, lang, t))
         if 3 <= len(w) <= 100 and hasattr(d.product, "why"):
             d.product.why = w

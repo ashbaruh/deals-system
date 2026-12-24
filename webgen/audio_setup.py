@@ -183,7 +183,7 @@ CSS = """<style>.su h2{font-size:1.05rem;margin:14px 0 8px}.su h2:first-child{ma
 .opt button,.sact button{font:inherit;cursor:pointer;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:inherit;text-align:start}
 .opt button[aria-pressed=true]{background:#1b7f74;border-color:#1b7f74;color:#fff;font-weight:600}
 .opt button:focus-visible,.sact button:focus-visible{outline:3px solid #ff6a00;outline-offset:2px}
-.see{display:none}@media(max-width:760px){.see{display:block;position:sticky;bottom:80px;z-index:5;width:100%;margin-top:16px;padding:13px;border:0;border-radius:999px;background:#cf4a00;color:#fff;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)}}
+.see{display:none}@media(max-width:760px){.see{display:block;width:100%;margin-top:16px;padding:13px;border:0;border-radius:999px;background:#cf4a00;color:#fff;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)}}
 .chain{margin:14px 0}.chain h3{margin:0 0 10px}.flow{display:flex;align-items:stretch;gap:6px;flex-wrap:wrap}.end{align-self:center;font-weight:600;max-width:150px}
 .cab{align-self:center;font-size:.8rem;opacity:.8;text-align:center;min-width:56px}.cab b{display:block;font-size:1.2rem;line-height:1}
 .bx{flex:1 1 210px;max-width:330px;border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;gap:10px}.bx img{width:76px;height:76px;object-fit:cover;border-radius:8px;flex:none}

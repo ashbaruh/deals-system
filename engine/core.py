@@ -44,6 +44,10 @@ if _os.environ.get("FEED_DELTA_HOURS", "").isdigit() and int(_os.environ["FEED_D
 if _os.environ.get("PREVIEW") == "1":
     SETTINGS["preview_only"] = True
 LANGS = load_json(CONFIG / "languages.json")
+try:                                   # daily shekel rate saved by engine/fx.py; languages.json holds the fallback
+    LANGS["he"]["currency_rate_from_usd"] = float(load_json(DATA / "fx.json")["ILS"])
+except (OSError, KeyError, ValueError):
+    pass
 
 
 @dataclass
@@ -297,6 +301,9 @@ _BAD_LISTING_RE = _re.compile(r"\btest\s*link\b|don.?t\s+(?:place|buy|order)|do\
                               # 23.12: more medical devices, a reversed brand name, no-name "990 EVO" SSDs, titles that never say what the item is
                               r"|red\s+light\s+therapy|(?:infrared|led)\s+light\s+scalp|ultrasound\s+massage|\bPRF\s+extraction|\barmour\s+under\b"
                               r"|^(?!.*samsung).*\b9[6-9]0\s+(?:evo|pro)\b|\bhot\s+selling\s+product\b|\btop\s+selling\s+for\s+men\b"
+                              # 24.12: smartwatches sold as medical monitors, prescription lenses, muscle stimulators; power-tool brands from no-name shops
+                              r"|blood\s+(?:pressure|lipid|glucose|sugar)|uric\s+acid|\bECG\b|nursing.?grade|\bmyopi[ac]\b|myodisc|presbyopi|muscle\s+stimulat|electro.?stimul|electric\s+pulse\s+massag|\bTENS\b|hearing\s+aid"
+                              r"|^\W*(?:dewalt|milwaukee|makita)\b"
                               r"|floor\s+mats(?:(?!\bfor\b).)*\bfor\s+20\d\d\s*-\s*20\d\d\s*$|salon\s+sign\s+light", _re.I)
 
 _BRAND_RE = None
@@ -388,6 +395,8 @@ _REFILE = [
     (_re.compile(r"^(?!.*\b(?:charger|charging|battery\s+for|power\s+bank)\b).*\bsmart\s?watch", _re.I), ("audio", "power"), "watch"),
     (_re.compile(r"\bracing\s+wheel\b|\bsim\s+racing\b", _re.I), ("kids",), "tech"),
     (_re.compile(r"\breptile|\baquarium", _re.I), ("appliances", "home"), "pets"),
+    (_re.compile(r"\bkayak|\bcanoe", _re.I), ("car",), "sports"),
+    (_re.compile(r"\bsmart\s+glasses|\bAI\b.*\bglasses", _re.I), ("audio",), "tech"),
     (_re.compile(r"\bskin\s+(?:care|beaut)", _re.I), ("appliances",), "nails"),
 ]
 
