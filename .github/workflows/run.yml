@@ -135,6 +135,14 @@ jobs:
           CLICK_BASE_URL: ${{ vars.CLICK_BASE_URL }}
           GITHUB_TOKEN: ${{ github.token }}
         run: pip install -q cryptography; python -m engine.run
+      # A bad product is corrected or taken down before anything is published (24.12.2026).
+      - name: Self-heal
+        id: heal
+        continue-on-error: true
+        env:
+          SITE_BASE_URL: ${{ vars.SITE_BASE_URL }}
+          CLICK_BASE_URL: ${{ vars.CLICK_BASE_URL }}
+        run: python -m tools.self_heal
       - name: Pinterest images
         continue-on-error: true   # on failure the feeds keep the original product photos
         run: pip install -q pillow python-bidi && python -m webgen.pins
@@ -144,14 +152,27 @@ jobs:
         with:
           path: data/history.sqlite
           key: history-${{ github.run_id }}
+      - name: Browser for the visitor check
+        continue-on-error: true
+        timeout-minutes: 6
+        run: pip install -q playwright && python -m playwright install --with-deps chromium > /dev/null
+      # Checked BEFORE it goes live: on a new fault the previous version stays online (24.12.2026).
+      - name: Gate
+        id: gate
+        continue-on-error: true
+        timeout-minutes: 20
+        run: python -m tools.gate
       - name: Commit site
+        env:
+          PUBLISH: ${{ steps.gate.outputs.publish }}
         run: |
           git config user.name "deals-bot"
           git config user.email "deals-bot@users.noreply.github.com"
           # Commit this run's output on top of the latest main (code may have changed meanwhile).
           tmp=$(mktemp -d); cp -r data public "$tmp"/
           git fetch -q origin main && git reset -q --hard origin/main
-          rm -rf public && cp -r "$tmp"/public . && find data -name "*.json" -delete && cp -r "$tmp"/data/. data/
+          if [ "$PUBLISH" = "false" ]; then echo "Gate: keeping the previous version of the site"; else rm -rf public && cp -r "$tmp"/public .; fi
+          find data -name "*.json" -delete && cp -r "$tmp"/data/. data/
           # Short links (data/live_links*.json -> public/<pfx>/) are written by other jobs and by hand
           # (l/g = live streams, f = HTmag forum). This run never changes them, so main's copy wins.
           for f in $(git ls-tree --name-only origin/main data/ | grep '^data/live_links'); do
@@ -172,3 +193,12 @@ jobs:
       # GitHub's own schedule for health.yml is unreliable, so the live site is also checked here (4 runs a day).
       - name: Health check
         run: python tools/healthcheck.py
+      # Marks the run as failed, so GitHub emails Ash. The site itself is fine: the previous version is online.
+      - name: Report
+        if: always()
+        env:
+          GATE: ${{ steps.gate.outcome }}/${{ steps.gate.outputs.clean }}
+          HEAL: ${{ steps.heal.outcome }}
+        run: |
+          echo "gate=$GATE heal=$HEAL"
+          [ "$GATE" = "success/true" ] && [ "$HEAL" = "success" ]

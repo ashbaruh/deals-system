@@ -18,6 +18,9 @@ S = json.loads((ROOT / "config/settings.json").read_text(encoding="utf-8"))
 CHANNELS = {"he": "mivtzaim_kuponim", "es": "ofertas_descuentos_es", "en": "discount_deals_promo"}
 
 
+PUB = ROOT / "public"      # the gate also checks the live version from another folder
+
+
 def data_problems(lang: str, deals: list, today: date) -> list:
     out, live = [], [d for d in deals if not d.get("expired")]
     ali = [d for d in live if d.get("store") == "aliexpress"]
@@ -49,7 +52,7 @@ def rate_problems(today: date) -> list:
 
 def search_problems(lang: str) -> list:
     """Search showed every deal for any word (24.12.2026): it needs the index and the rule that makes [hidden] hide."""
-    pub = ROOT / "public" / lang
+    pub = PUB / lang
     try:
         n = len(json.loads((pub / "search.json").read_text(encoding="utf-8")))
     except (OSError, ValueError):
@@ -59,7 +62,7 @@ def search_problems(lang: str) -> list:
 
 
 def page_problems(lang: str, today: str) -> list:
-    out, pub = [], ROOT / "public" / lang
+    out, pub = [], PUB / lang
     for f in [pub / "index.html", *sorted((pub / "niche").glob("*.html"))]:
         for href, txt in re.findall(r'<a class="go-btn"[^>]*href="([^"]+)"[^>]*>([^<]+)</a>', f.read_text(encoding="utf-8")):
             if re.search(r"joom\.com|chicme\.com", href) and re.search("AliExpress|אליאקספרס", txt):
@@ -73,7 +76,7 @@ def page_problems(lang: str, today: str) -> list:
 
 
 def broken_links() -> list:
-    pub, bad = ROOT / "public", set()
+    pub, bad = PUB, set()
     for f in pub.glob("**/*.html"):
         for h in set(re.findall(r'href="(/[^/"][^"]*)"', f.read_text(encoding="utf-8"))):
             p = pub / h.split("?")[0].split("#")[0].strip("/")
@@ -107,12 +110,45 @@ def amp_prices() -> list:
     return [f"amps without a valid power-supply price: {', '.join(bad)}"] if bad else []
 
 
+def site_only(pub) -> list:
+    """Checks of the built pages alone (used before publishing)."""
+    global PUB
+    keep, PUB = PUB, pathlib.Path(pub)
+    try:
+        out = []
+        for lang in CHANNELS:
+            out += search_problems(lang)
+            n = len(list((PUB / lang / "deal").glob("*.html")))
+            if n < 1000:
+                out.append(f"{lang}: only {n} deal pages were built")
+            out += page_problems(lang, date.today().isoformat())
+        urls = (PUB / "sitemap.xml").read_text(encoding="utf-8").count("<loc>") if (PUB / "sitemap.xml").exists() else 0
+        if urls < 500:
+            out.append(f"sitemap has only {urls} urls")
+        return out + broken_links()
+    finally:
+        PUB = keep
+
+
+def market_rates() -> list:
+    """Every currency number in the code against a second source, not the one engine/fx.py uses."""
+    from engine.core import LANGS
+    try:
+        with urllib.request.urlopen("https://open.er-api.com/v6/latest/USD", timeout=20) as r:
+            m = json.loads(r.read())["rates"]
+    except Exception as e:  # noqa: BLE001
+        print(f"market rates: not checked ({type(e).__name__})")
+        return []
+    return [f"{lang}: rate {LANGS[lang]['currency_rate_from_usd']} is far from the market {m[c]:.3f}" for lang, c in (("he", "ILS"), ("es", "EUR"))
+            if abs(LANGS[lang]["currency_rate_from_usd"] / m[c] - 1) > 0.04]
+
+
 def run() -> list:
     today, out = date.today(), []
     for lang in CHANNELS:
         deals = json.loads((ROOT / f"data/deals_{lang}.json").read_text(encoding="utf-8"))
         out += data_problems(lang, deals, today) + page_problems(lang, today.isoformat()) + coupon_repeats(lang) + search_problems(lang)
-    return out + rate_problems(today) + amp_prices() + broken_links()
+    return out + rate_problems(today) + market_rates() + amp_prices() + broken_links()
 
 
 if __name__ == "__main__":
