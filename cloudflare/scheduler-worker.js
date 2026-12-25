@@ -97,6 +97,7 @@ async function onUpdate(env, u) {
 
 // ------------------------------------------------------------- Discord ----
 // /check <link> (servers, DMs, user install), message menu "Check AliExpress price", /deals (server managers only: 1-2 deals a day in this channel).
+// Discord Developer Policy 17: no API Data to ad/affiliate services, so links carry only fixed source codes (dc, dc_feed, dc_audio), never a server, channel or user id, not even hashed.
 // State in CHECK_KV: dg:<channel> = settings. A deleted channel or a removed bot deletes its record. Never sends DMs on its own.
 const DX = {
   en: { on: "✅ Done. I'll post up to {n} AliExpress deal(s) a day in this channel: {topic}.\nChange it with /deals start, stop it with /deals stop.\n\nThe links are affiliate links: dealim.net may earn a commission, at no extra cost to buyers.", off: "⏸ Stopped. I won't post in this channel.", none: "Daily deals are not on in this channel.", perm: "I can't post in this channel yet. Give me View Channel, Send Messages and Embed Links here, then run /deals start again.", few: "There aren't enough deals on that topic right now. Try another topic.", nolink: "There is no AliExpress product link in that message.", err: "Something went wrong. Please try again in a minute.", now: "Now", was: "was", vs: "vs store price", go: "See the deal", aff: "Affiliate link. Price can change.", all: "all topics" },
@@ -109,6 +110,10 @@ const DSLOT = { 1: [12], 2: [11, 18] };                      // local hour from 
 const DPERM = 1024 | 2048 | 16384;                           // View Channel, Send Messages, Embed Links
 const DCMDS = [
   { name: "check", type: 1, description: "Paste an AliExpress link: price we've seen, matching coupon and a buy link", description_localizations: { "es-ES": "Pega un enlace de AliExpress: precio visto, cupón que encaja y enlace de compra", "es-419": "Pega un enlace de AliExpress: precio visto, cupón que aplica y enlace de compra", "pt-BR": "Cole um link do AliExpress: preço visto, cupom e link de compra", he: "הדביקו קישור מאליאקספרס: מחיר שראינו, קופון מתאים וקישור לקנייה" }, integration_types: [0, 1], contexts: [0, 1, 2], options: [{ type: 3, name: "link", description: "AliExpress product link (app share links work too)", description_localizations: { "es-ES": "Enlace del producto (también los de la app)", "es-419": "Enlace del producto (también los de la app)", "pt-BR": "Link do produto (também os do app)", he: "קישור למוצר (גם מהאפליקציה)" }, required: true, max_length: 600 }] },
+  { name: "audio", type: 1, description: "What do I need to connect my audio gear? DAC, amp, cables and total price", description_localizations: { "es-ES": "¿Qué necesito para conectar mi equipo de audio? DAC, ampli, cables y total", "es-419": "¿Qué necesito para conectar mi equipo de audio? DAC, ampli, cables y total", "pt-BR": "O que preciso para ligar meu equipamento de áudio? DAC, amplificador, cabos e total", he: "מה חסר לי כדי לחבר את ציוד האודיו? DAC, מגבר, כבלים ומחיר כולל" }, integration_types: [0, 1], contexts: [0, 1, 2], options: [
+    { type: 3, name: "source", description: "Where does the sound come from?", required: true, choices: [["PC or laptop", "pc"], ["Phone, wired", "phone"], ["Phone, Bluetooth", "bt"], ["TV", "tv"], ["Turntable", "tt"], ["RCA or AUX output", "line"]].map(x => ({ name: x[0], value: x[1] })) },
+    { type: 3, name: "output", description: "What do you want to connect?", required: true, choices: [["Wired headphones", "hp"], ["Balanced headphones (4.4 mm)", "bal"], ["Passive speakers", "pas"], ["Powered speakers or an amp with RCA", "act"]].map(x => ({ name: x[0], value: x[1] })) },
+    { type: 4, name: "budget", description: "Maximum budget, without cables", choices: [50, 100, 200, 300].map(v => ({ name: String(v), value: v })) }] },
   { name: "Check AliExpress price", type: 3, integration_types: [0, 1], contexts: [0, 1, 2] },
   { name: "deals", type: 1, description: "Post 1-2 AliExpress deals a day in this channel (server managers)", description_localizations: { "es-ES": "Publicar 1-2 ofertas de AliExpress al día en este canal (administradores)", "es-419": "Publicar 1-2 ofertas de AliExpress al día en este canal (administradores)", "pt-BR": "Publicar 1-2 ofertas do AliExpress por dia neste canal (administradores)", he: "פרסום 1-2 דילים ביום מאליאקספרס בערוץ הזה (למנהלי השרת)" }, default_member_permissions: "32", integration_types: [0], contexts: [0], options: [
     { type: 1, name: "start", description: "Turn on or change", options: [
@@ -120,8 +125,7 @@ const DCMDS = [
 const dcApi = (env, m, path, body) => fetch("https://discord.com/api/v10" + path, { method: m, headers: { Authorization: "Bot " + env.DISCORD_BOT_TOKEN, "content-type": "application/json", "User-Agent": "DiscordBot (https://dealim.net, 1.0)" }, body: body === undefined ? undefined : JSON.stringify(body) });
 const dcLang = s => { const c = (s || "").slice(0, 2); return c === "es" ? "es" : c === "pt" ? "pt" : (c === "he" || c === "iw") ? "he" : "en"; };
 const hex = s => new Uint8Array((String(s).match(/../g) || []).map(x => parseInt(x, 16)));
-async function shortTag(env, id) { const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("dealim-dc:" + env.DISCORD_BOT_TOKEN + ":" + id)); return [...new Uint8Array(h)].slice(0, 4).map(b => b.toString(16).padStart(2, "0")).join(""); }
-let DAPP = null, FEED = null, FEED_T = 0;
+let DAPP = null, FEED = null, FEED_T = 0, AUD = null, AUD_T = 0;
 async function dcApp(env) { if (!DAPP) { const r = await dcApi(env, "GET", "/applications/@me"); if (!r.ok) throw new Error("discord app " + r.status); DAPP = await r.json(); } return DAPP; }
 async function dcFeed() { if (!FEED || Date.now() - FEED_T > 1800e3) { const r = await fetch("https://dealim.net/dc.json", { cf: { cacheTtl: 900 } }); if (!r.ok) throw new Error("dc.json " + r.status); FEED = await r.json(); FEED_T = Date.now(); } return FEED; }
 async function dcVerify(env, req, raw) {
@@ -138,12 +142,24 @@ async function dcCheck(env, i, lang, text) {                 // runs after the "
     const id = await itemId(text);
     if (!id) body = { content: /https?:/.test(text) && !i.data.resolved ? TX[lang].bad : (i.data.resolved ? DX[lang].nolink : TX[lang].bad) };
     else {
-      const a = await answer(env, id, lang, i.guild_id ? await shortTag(env, i.guild_id) : "", "dc");
+      const a = await answer(env, id, lang, "", "dc");
       body = { embeds: [{ description: a.text.replace(/ref=chk/g, "ref=dc").slice(0, 4000), color: a.ok ? 0xe8542f : 0x8a8f98 }], components: dcRows(a.kb) };
     }
   } catch (e) { console.log("discord check", e && e.message); body = { content: DX[lang].err }; }
   const r = await fetch("https://discord.com/api/v10/webhooks/" + i.application_id + "/" + i.token + "/messages/@original", { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...body, allowed_mentions: { parse: [] } }) });
   if (!r.ok) console.log("discord edit", r.status);
+}
+async function dcAudio(i, lang) {                             // same data as /en|es/audio-setup; buy links stay on the site
+  if (!AUD || Date.now() - AUD_T > 1800e3) { const r = await fetch("https://dealim.net/dc-audio.json", { cf: { cacheTtl: 900 } }); if (!r.ok) throw new Error("dc-audio " + r.status); AUD = await r.json(); AUD_T = Date.now(); }
+  const o = {}; for (const x of i.data.options || []) o[x.name] = x.value;
+  const l = lang === "es" ? "es" : "en", A = AUD[l], b = [50, 100, 200, 300].includes(o.budget) ? o.budget : 0, si = A.src.indexOf(o.source), di = A.dst.indexOf(o.output);
+  if (si < 0 || di < 0) return dcSay(DX[lang].err, true);
+  const m = v => l === "es" ? v.toFixed(2).replace(".", ",") + " €" : "$" + v.toFixed(2), sum = c => c.i.reduce((a, x) => a + A.p[x][1], 0);
+  const all = (A.ch[o.source + "-" + o.output] || []).slice().sort((x, y) => sum(x) - sum(y)), f = all.filter(c => !b || sum(c) <= b), rows = f.length < 4 ? f : [f[0], f[Math.floor((f.length - 1) / 2)], f[f.length - 1]];
+  const fields = rows.map((c, k) => ({ name: (rows.length === 1 ? A.one : k === 0 ? A.tier[0] : k === rows.length - 1 ? A.tier[b ? 2 : 3] : A.tier[1]) + " · " + m(sum(c)), value: c.i.map((x, n) => A.short[c.c[n]] + " → **" + A.p[x][0] + "** (" + m(A.p[x][1]) + ")").join(" → ") + (A.short[c.c[c.i.length]] ? " → " + A.short[c.c[c.i.length]] : "") }));
+  const text = !all.length ? A.nothing : !rows.length ? A.none.replace("{p}", m(sum(all[0]))) : [A.notes[o.source], A.notes[o.output]].filter(Boolean).join("\n") + "\n\n" + A.foot;
+  const url = "https://dealim.net/" + l + "/audio-setup?de=" + o.source + "&a=" + o.output + (b ? "&p=" + b : "") + "&ref=dc_audio";
+  return Response.json({ type: 4, data: { embeds: [{ title: A.sn[si] + " → " + A.dn[di], description: text.slice(0, 2000), fields, color: 0x1b7f74 }], components: all.length ? dcRows({ inline_keyboard: [[{ text: A.see, url }]] }) : [], allowed_mentions: { parse: [] } } });
 }
 async function dcDeals(env, i, lang) {
   const sub = (i.data.options || [])[0] || {}, o = {}; for (const x of sub.options || []) o[x.name] = x.value;
@@ -153,7 +169,7 @@ async function dcDeals(env, i, lang) {
   const l = DX[o.language] ? o.language : "en", topic = DTOPICS[o.topic] ? o.topic : "all", n = o.per_day === 2 ? 2 : 1, F = await dcFeed();
   if (!((F.d[l === "pt" ? "en" : l] || {})[topic] || []).length) return dcSay(DX[lang].few, true);
   if ((Number(BigInt(i.app_permissions || "0") & BigInt(DPERM))) !== DPERM && !(BigInt(i.app_permissions || "0") & 8n)) return dcSay(DX[lang].perm, true);
-  await env.CHECK_KV.put(key, JSON.stringify({ sent: {}, day: "", cnt: 0, ...(cur || {}), g: await shortTag(env, i.guild_id), l, t: topic, n }));
+  await env.CHECK_KV.put(key, JSON.stringify({ sent: {}, day: "", cnt: 0, ...(cur || {}), l, t: topic, n }));
   return dcSay(fill(DX[l].on, { n, topic: topic === "all" ? DX[l].all : DTOPICS[topic] }), false);
 }
 async function dcInteraction(env, ctx, req) {
@@ -163,6 +179,7 @@ async function dcInteraction(env, ctx, req) {
   if (i.type === 1) return Response.json({ type: 1 });
   if (i.type !== 2) return dcSay(DX[lang].err, true);
   if (i.data.name === "deals") return dcDeals(env, i, lang).catch(e => { console.log("discord deals", e && e.message); return dcSay(DX[lang].err, true); });
+  if (i.data.name === "audio") return dcAudio(i, lang).catch(e => { console.log("discord audio", e && e.message); return dcSay(DX[lang].err, true); });
   const m = i.data.type === 3 ? ((i.data.resolved || {}).messages || {})[i.data.target_id] || {} : null;
   const text = m ? [m.content, ...(m.embeds || []).map(e => e.url)].filter(Boolean).join(" ") : String(((i.data.options || [])[0] || {}).value || "");
   const links = text.match(/https?:\/\/[^\s<>"]+/g) || [], link = links.find(u => { try { return ALI.test(new URL(u).hostname); } catch (e) { return false; } }) || "";
@@ -189,7 +206,7 @@ async function dcPost(env, now) {                            // called by the 15
       if (d) g.sent[d[0]] = day;
       await env.CHECK_KV.put(k.name, JSON.stringify(g));     // saved first: a crash may lose a deal but never repeats one
       if (!d) continue;
-      const t = DX[g.l], u = d[6] + (d[6].includes("?") ? "&" : "?") + "subid=" + g.l + "_dc_" + g.t + "&subid1=dc_" + g.g, site = "https://dealim.net/" + dl + "/" + (g.t === "all" ? "" : "niche/" + g.t) + "?ref=dc_" + g.g;
+      const t = DX[g.l], u = d[6] + (d[6].includes("?") ? "&" : "?") + "subid=" + g.l + "_dc_" + g.t + "&subid1=dc_feed", site = "https://dealim.net/" + dl + "/" + (g.t === "all" ? "" : "niche/" + g.t) + "?ref=dc_feed";
       const r = await dcApi(env, "POST", "/channels/" + k.name.slice(3) + "/messages", { embeds: [{ title: d[1], description: t.now + ": **" + d[2] + "** (" + t.was + " ~~" + d[3] + "~~)\n📉 -" + d[4] + "% " + t.vs + "\n\n" + t.aff, image: { url: d[5] }, color: 0xe8542f }], components: dcRows({ inline_keyboard: [[{ text: "🛒 " + t.go, url: u }, { text: TX[g.l].more, url: site }]] }), allowed_mentions: { parse: [] } });
       posts++;
       if (r.status === 403 || r.status === 404) await env.CHECK_KV.delete(k.name);   // removed or not allowed any more: forget the channel
@@ -206,7 +223,7 @@ async function dcSetup(env, origin) {                        // idempotent: open
   const invite = "https://discord.com/oauth2/authorize?client_id=" + app.id;
   const look = await env.CHECK_KV.get("dc:look") === "1" ? "set" : await dcLook(env);
   if (app.interactions_endpoint_url === url && await env.CHECK_KV.get("dc:setup") === sum) return { ok: true, description: "already set", invite, look, servers: app.approximate_guild_count, users: app.approximate_user_install_count };
-  const a = await dcApi(env, "PATCH", "/applications/@me", { interactions_endpoint_url: url, description: "Paste an AliExpress link and get the price we've seen, a coupon that fits and a buy link. Server managers can also turn on 1-2 deals a day on one topic. Free. Reads no messages. Links are affiliate links.\nhttps://dealim.net/en/discord", tags: ["AliExpress", "Deals", "Coupons", "Shopping", "Price"], integration_types_config: { 0: { oauth2_install_params: { scopes: ["applications.commands", "bot"], permissions: String(DPERM) } }, 1: { oauth2_install_params: { ...inst, permissions: "0" } } } });
+  const a = await dcApi(env, "PATCH", "/applications/@me", { interactions_endpoint_url: url, description: "Paste an AliExpress link and get the price we've seen, a coupon that fits and a buy link. /audio shows what you need to connect your audio gear. Server managers can also turn on 1-2 deals a day on one topic. Free. Reads no messages. Links are affiliate links.\nhttps://dealim.net/en/discord", tags: ["AliExpress", "Deals", "Coupons", "Shopping", "Price"], integration_types_config: { 0: { oauth2_install_params: { scopes: ["applications.commands", "bot"], permissions: String(DPERM) } }, 1: { oauth2_install_params: { ...inst, permissions: "0" } } } });
   if (!a.ok) return { ok: false, step: "app", status: a.status, error: (await a.text()).slice(0, 400) };
   const c = await dcApi(env, "PUT", "/applications/" + app.id + "/commands", DCMDS);
   if (!c.ok) return { ok: false, step: "commands", status: c.status, error: (await c.text()).slice(0, 400) };
