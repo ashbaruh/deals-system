@@ -84,6 +84,10 @@ T = {
         nothing="No necesitas comprar ningún aparato: basta un cable RCA o de 3,5 mm a RCA, según tus conectores.",
         copy="🔗 Copiar enlace", copied="Copiado ✓", img="🖼️ Descargar imagen", share="📤 Compartir",
         note="Precios comprobados el {d}, sin contar cables ni posibles impuestos o envío; pueden cambiar. Conexiones según las fichas de los fabricantes y tiendas; no hemos probado las combinaciones. Los enlaces son de afiliado: si compras, recibimos una pequeña comisión sin coste para ti.",
+        req=dict(h="📝 ¿Prefieres preguntar en un foro o en Discord?", p="Rellena lo que sepas y copia una pregunta ordenada. El texto no lleva enlaces ni publicidad.",
+                 f=[["country", "País", "p. ej. España"], ["have", "Equipo que ya tienes", "marca y modelo"], ["use", "Uso principal", "música, juegos, cine…"]],
+                 cond="Nuevo o de segunda mano", co=["Me da igual", "Solo nuevo", "También segunda mano"], copy="📋 Copiar la pregunta", ed="Texto de la pregunta (puedes editarlo)",
+                 t="Busco consejo para montar un equipo de audio", l=["País", "Presupuesto", "Sale de", "Quiero conectar", "Ya tengo", "Uso", "Nuevo o segunda mano"], q="Pregunta: ¿qué me falta entre los dos y qué comprarías?", fill="(completar)"),
         tab_h="Todas las combinaciones de un vistazo", tab_from="Sale de", guide="Guía: DAC y amplificadores por presupuesto →",
         img_note="Precios orientativos del {d}. Sin cables.", strip="🔌 ¿Qué necesitas para conectar tu equipo? Configúralo en 10 segundos →",
         cell=dict(hp="DAC con salida de auriculares", bal="DAC con salida de 4,4 mm", pas="DAC + amplificador", act="DAC con salida RCA"),
@@ -117,6 +121,10 @@ T = {
         nothing="You don't need to buy a box: an RCA cable, or 3.5 mm to RCA, is enough, depending on your connectors.",
         copy="🔗 Copy link", copied="Copied ✓", img="🖼️ Download image", share="📤 Share",
         note="Prices checked {d}, not counting cables or possible tax and shipping; they can change. Connections are from maker and store spec pages; we have not tested these combinations. Links are affiliate links: if you buy, we earn a small commission at no cost to you.",
+        req=dict(h="📝 Rather ask in a forum or on Discord?", p="Fill in what you know and copy a tidy question. The text has no links and no ads.",
+                 f=[["country", "Country", "e.g. Germany"], ["have", "Gear you already own", "brand and model"], ["use", "Main use", "music, games, movies…"]],
+                 cond="New or used", co=["Either is fine", "New only", "Used is fine too"], copy="📋 Copy the question", ed="Question text (you can edit it)",
+                 t="Looking for advice on an audio setup", l=["Country", "Budget", "Source", "Connecting", "Already own", "Main use", "New or used"], q="Question: what do I need between the two, and what would you buy?", fill="(fill in)"),
         tab_h="Every combination at a glance", tab_from="From", guide="Guide: DACs and amps by budget →",
         img_note="Approximate prices, {d}. Cables not included.", strip="🔌 What do you need to connect your gear? Build it in 10 seconds →",
         cell=dict(hp="DAC with a headphone output", bal="DAC with a 4.4 mm output", pas="DAC + amplifier", act="DAC with RCA out"),
@@ -168,9 +176,19 @@ def body(lang: str, settings: dict) -> str:
             f'<button type="button" id="see" class="see" aria-controls="out"></button></section>'
             f'<div id="out" aria-live="polite"></div>'
             f'<p class="note">{e(t["note"].format(d=D["d"]))}</p>'
+            + _request(t["req"]) +
             f'<h2>{e(t["tab_h"])}</h2><div style="overflow-x:auto"><table class="sut"><thead><tr><th>{e(t["tab_from"])}</th>{"".join(f"<th>{e(x)}</th>" for x in t["dst"])}</tr></thead><tbody>{rows}</tbody></table></div>'
             f'<p style="text-align:center;font-weight:700"><a href="/{lang}/guide/{CG.SLUG}.html?slot=setup">{e(t["guide"])}</a></p>'
             '<script id="sud" type="application/json">' + json.dumps(D, ensure_ascii=False).replace("</", "<\\/") + "</script>" + JS)
+
+
+def _request(r: dict) -> str:
+    """'Ask in a forum' box: a clean, link-free question built from the visitor's choices (25.12.2026)."""
+    e = html.escape
+    f = "".join(f'<label>{e(n)}<input data-r="{k}" type="text" maxlength="80" placeholder="{e(ph)}" autocomplete="off"></label>' for k, n, ph in r["f"])
+    return (f'<details class="box rq" id="rq"><summary><h2>{e(r["h"])}</h2></summary><p>{e(r["p"])}</p><div class="rqf">{f}'
+            f'<label>{e(r["cond"])}<select data-r="cond">{"".join(f"<option>{e(x)}</option>" for x in r["co"])}</select></label></div>'
+            f'<label>{e(r["ed"])}<textarea id="rqt" rows="10"></textarea></label><div class="sact"><button type="button" id="rqc">{e(r["copy"])}</button></div></details>')
 
 
 def schema(lang: str) -> dict:
@@ -183,6 +201,8 @@ CSS = """<style>.su h2{font-size:1.05rem;margin:14px 0 8px}.su h2:first-child{ma
 .opt button,.sact button{font:inherit;cursor:pointer;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:inherit;text-align:start}
 .opt button[aria-pressed=true]{background:#1b7f74;border-color:#1b7f74;color:#fff;font-weight:600}
 .opt button:focus-visible,.sact button:focus-visible{outline:3px solid #ff6a00;outline-offset:2px}
+.rq summary{cursor:pointer}.rq summary h2{display:inline;font-size:1.1rem}.rqf{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:10px;margin:10px 0}
+.rq label{display:block;font-size:.9rem}.rq input,.rq select,.rq textarea{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:9px;border:1px solid var(--line);border-radius:10px;font:inherit;background:var(--card);color:inherit}
 .see{display:none}@media(max-width:760px){.see{display:block;width:100%;margin-top:16px;padding:13px;border:0;border-radius:999px;background:#cf4a00;color:#fff;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)}}
 .chain{margin:14px 0}.chain h3{margin:0 0 10px}.flow{display:flex;align-items:stretch;gap:6px;flex-wrap:wrap}.end{align-self:center;font-weight:600;max-width:150px}
 .cab{align-self:center;font-size:.8rem;opacity:.8;text-align:center;min-width:56px}.cab b{display:block;font-size:1.2rem;line-height:1}
@@ -218,6 +238,13 @@ function image(c,share){var go=function(){draw(c).toBlob(function(b){var f=new F
 if(share&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],url:link()}).catch(function(){});return}
 var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='audio-setup-'+S.s+'-'+S.d+'.png';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},4000)},'image/png')};
 if(document.fonts&&document.fonts.load)Promise.all([document.fonts.load('800 20px Rubik'),document.fonts.load('400 20px Rubik')]).then(go,go);else go()}
+var R=document.getElementById('rq'),RT=document.getElementById('rqt'),edited=false;
+function ask(){if(edited)return;var q=T.req,v={};R.querySelectorAll('[data-r]').forEach(function(x){v[x.dataset.r]=x.value.trim()});
+var a=[v.country,S.b?(D.lang==='es'?S.b+' €':D.cur+S.b):T.any,plain(lab(T.src,D.src,S.s)),plain(lab(T.dst,D.dst,S.d)),v.have,v.use,v.cond];
+RT.value=q.t+'\n\n'+q.l.map(function(n,i){return n+': '+(a[i]||q.fill)}).join('\n')+'\n\n'+q.q}
+R.addEventListener('input',function(e){if(e.target===RT)edited=true;else ask()});
+document.getElementById('rqc').onclick=function(){var b=this;function ok(){var o=b.dataset.o||(b.dataset.o=b.textContent);b.textContent=T.copied;setTimeout(function(){b.textContent=o},1500)}
+function old(){RT.focus();RT.select();try{if(document.execCommand('copy'))ok()}catch(e){}}if(navigator.clipboard)navigator.clipboard.writeText(RT.value).then(ok,old);else old()};
 function render(){document.querySelectorAll('#su button[data-g]').forEach(function(b){b.setAttribute('aria-pressed',String(S[b.dataset.g])===b.dataset.v)});out.textContent='';
 var P=pick(),notes=[T.notes[S.s],T.notes[S.d],S.d==='act'&&P.r.some(function(c){return c.i.length===1&&D.p[c.i[0]].n==='SMSL SU-1'})&&S.s==='tv'?T.notes.su1:''].filter(Boolean),see=document.getElementById('see');
 see.textContent=P.r.length?T.see+': '+T.from_+' '+m(sum(P.r[0]))+' ↓':T.see+' ↓';
@@ -232,7 +259,7 @@ s.appendChild(el('p',T.total+': '+m(sum(c)),'tot')).style.fontWeight='700';
 var cs=c.c.map(function(x){return T.cab[x]}).filter(Boolean);if(cs.length)s.appendChild(el('p',T.cables+': '+cs.filter(function(x,i){return cs.indexOf(x)===i}).join('; ')+'.'));
 var act=el('div',null,'sact'),b1=el('button',T.copy),b2=el('button',T.img);b1.type=b2.type='button';b1.onclick=function(){copy(b1)};b2.onclick=function(){image(c)};act.appendChild(b1);act.appendChild(b2);
 if(navigator.canShare){var b3=el('button',T.share);b3.type='button';b3.onclick=function(){image(c,true)};act.appendChild(b3)}s.appendChild(act);out.appendChild(s)});
-if(notes.length){var u=el('ul');notes.forEach(function(x){u.appendChild(el('li',x))});out.appendChild(u)}}
+if(notes.length){var u=el('ul');notes.forEach(function(x){u.appendChild(el('li',x))});out.appendChild(u)}ask()}
 document.getElementById('see').addEventListener('click',function(){out.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})});
 document.getElementById('su').addEventListener('click',function(e){var b=e.target.closest('button[data-g]');if(!b)return;S[b.dataset.g]=b.dataset.g==='b'?+b.dataset.v:b.dataset.v;
 var z=new URLSearchParams(location.search);z.set('de',S.s);z.set('a',S.d);if(S.b)z.set('p',S.b);else z.delete('p');try{history.replaceState(null,'','?'+z)}catch(x){}render()});render()})()</script>"""

@@ -89,6 +89,9 @@ def body(lang: str, niches: dict, icons: dict, live: list, money) -> str:
            f'<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:8px">{btn}</div><p class="note">{e(t["hint"])}</p></section>'
            + __import__("webgen.check_box", fromlist=["box"]).box(lang, "botpage") +
            f'<h2>{e(t["how"])}</h2><ol>{"".join(f"<li>{e(s)}</li>" for s in t["steps"])}</ol>')
+    if __import__("engine.core", fromlist=["SETTINGS"]).SETTINGS.get("discord_app_id"):      # the Discord version (25.12.2026)
+        dc = {"en": "On Discord? Add the same thing to your server or account →", "es": "¿Usas Discord? Añádelo a tu servidor o a tu cuenta →"}[lang]
+        out += f'<p><a href="/{lang}/discord.html?slot=botpage"><b>{e(dc)}</b></a></p>'
     d = next((x for x in sorted(live, key=lambda x: -x["heat"]) if x["niche"] in ("coffee", "audio", "home", "tools")
               and x.get("image") and x.get("discount", 0) >= .15), None)
     if d:
