@@ -86,6 +86,8 @@
 ### אפליקציית Discord (25.12.2026, באישור Ash: "עובד לבד גם כשהמחשב כבוי")
 - **מה:** `/check <קישור>`, `/audio` (כלי האודיו, נתונים מ-public/dc-audio.json, קישור לאתר), תפריט הודעה "Check AliExpress price", ו-`/deals start|stop` למנהלי שרת (1–2 דילים ביום בערוץ). en/es/pt/he. אין קריאת הודעות ואין הודעות פרטיות יזומות.
 - **איפה:** הכול ב-Worker bitter-block-44f2 (cloudflare/scheduler-worker.js, חלק Discord), HTTP interactions ב-POST /dc, פרסום מה-cron של 15 דקות. מצב ב-CHECK_KV: `dg:<ערוץ>`. דילים מ-public/dc.json (webgen/discord_feed.py). pt = דילים באנגלית ובדולר.
+- **מצב 25.12 08:15:** חי. App ID 1585897506032848979, Worker 2c1c9612, פקודות רשומות, אייקון ובאנר הוגדרו (webgen/og/discord-*.png), 0 שרתים. עוד לא נבדק בשיחה אמיתית ב-Discord. מספר התקנות: /dc/setup מחזיר servers ו-users.
+- **הבא:** התקנת בדיקה של Ash, רישום ב-top.gg / BotBoard / discordbotlist, מחולל 'בקשת ייעוץ' בכלי האודיו (רעיון GPT).
 - **הפעלה:** Secret אחד ב-Worker: DISCORD_BOT_TOKEN, ואז לפתוח /dc/setup (רושם פקודות, כתובת והגדרות; אפשר לפתוח שוב). אחר כך `discord_app_id` ב-config/settings.json, ואז נבנים /es/discord ו-/en/discord.
 - **מדידה:** subid `<lang>_dc_check`, `<lang>_dc_<topic>`; subid1 קבוע: `dc`, `dc_feed`, `dc_audio`. מדיניות Discord סעיף 17 אוסרת להעביר נתוני API לשירותי מוניטיזציה, לכן אין בקישור שום מזהה שרת/ערוץ/משתמש, גם לא מגובב.
 - **לא להפעיל את חשבון ה-Discord של Ash דרך הדפדפן** (אוטומציה של חשבון משתמש = סיכון השעיה). רק הבוט הרשמי.
