@@ -204,13 +204,22 @@ async function dcSetup(env, origin) {                        // idempotent: open
   DAPP = null; const app = await dcApp(env), url = origin + "/dc", inst = { scopes: ["applications.commands"] };
   const sum = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(JSON.stringify(DCMDS) + url + "v1")).then(h => [...new Uint8Array(h)].slice(0, 8).map(b => b.toString(16).padStart(2, "0")).join(""));
   const invite = "https://discord.com/oauth2/authorize?client_id=" + app.id;
-  if (app.interactions_endpoint_url === url && await env.CHECK_KV.get("dc:setup") === sum) return { ok: true, description: "already set", invite, servers: app.approximate_guild_count };
+  const look = await env.CHECK_KV.get("dc:look") === "1" ? "set" : await dcLook(env);
+  if (app.interactions_endpoint_url === url && await env.CHECK_KV.get("dc:setup") === sum) return { ok: true, description: "already set", invite, look, servers: app.approximate_guild_count, users: app.approximate_user_install_count };
   const a = await dcApi(env, "PATCH", "/applications/@me", { interactions_endpoint_url: url, description: "Paste an AliExpress link and get the price we've seen, a coupon that fits and a buy link. Server managers can also turn on 1-2 deals a day on one topic. Free. Reads no messages. Links are affiliate links.\nhttps://dealim.net/en/discord", tags: ["AliExpress", "Deals", "Coupons", "Shopping", "Price"], integration_types_config: { 0: { oauth2_install_params: { scopes: ["applications.commands", "bot"], permissions: String(DPERM) } }, 1: { oauth2_install_params: { ...inst, permissions: "0" } } } });
   if (!a.ok) return { ok: false, step: "app", status: a.status, error: (await a.text()).slice(0, 400) };
   const c = await dcApi(env, "PUT", "/applications/" + app.id + "/commands", DCMDS);
   if (!c.ok) return { ok: false, step: "commands", status: c.status, error: (await c.text()).slice(0, 400) };
   await env.CHECK_KV.put("dc:setup", sum);
-  return { ok: true, description: "set", invite };
+  return { ok: true, description: "set", invite, look };
+}
+async function dcLook(env) {                                 // icon + profile banner, once. To change them: replace the files and raise "1" in both places
+  const img = async f => { const r = await fetch("https://raw.githubusercontent.com/ashbaruh/deals-system/main/webgen/og/" + f); if (!r.ok) throw new Error(f + " " + r.status); const b = new Uint8Array(await r.arrayBuffer()); let s = ""; for (let i = 0; i < b.length; i += 8192) s += String.fromCharCode(...b.subarray(i, i + 8192)); return "data:image/png;base64," + btoa(s); };
+  try {
+    const icon = await img("discord-icon.png"), a = await dcApi(env, "PATCH", "/applications/@me", { icon }), u = await dcApi(env, "PATCH", "/users/@me", { avatar: icon, banner: await img("discord-banner.png") });
+    if (a.ok && u.ok) { await env.CHECK_KV.put("dc:look", "1"); return "just set"; }
+    return "app " + a.status + ", user " + u.status + " " + (u.ok ? "" : (await u.text()).slice(0, 200));
+  } catch (e) { return "error " + (e && e.message); }
 }
 
 export default {
