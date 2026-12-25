@@ -749,7 +749,7 @@ def build():
                 ev_deals = [d for d in live if rx.search(d.get("title", "")) and not (ex and ex.search(d.get("title", "")))]
             else:
                 ev_deals = [d for d in live if ev["start"] <= d.get("day", "") <= ev["end"]]
-            if not (ev["start"] <= today <= ev["end"] or ev_deals):
+            if not (ev["start"] <= today or ev_deals):      # once started, the page stays in every language: the language switch and old posts link to it (25.12)
                 continue
             (root / "event").mkdir(exist_ok=True)
             t = ev["title"][lang]
