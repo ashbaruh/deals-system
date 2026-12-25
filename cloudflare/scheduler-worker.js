@@ -1,5 +1,6 @@
 // dealim scheduler + "paste a link" bot. Secrets: GH_TOKEN; CHECK_BOT_TOKEN (the check bot); ADMITAD_CLIENT_ID + ADMITAD_B64 (API, scope aliexpress_commission). KV binding CHECK_KV: chat -> {lang, source} for 30 days.
 // Crons: "5 7,12,17,22 * * *" UTC = 4 deals runs a day (since 28.11); "*/15 * * * *" = community bot (since 21.12). Live only on request.
+// Discord app (25.12): slash commands over HTTP, no gateway, reads no messages. One secret: DISCORD_BOT_TOKEN. GET /dc/setup registers everything. Details at the "Discord" section below.
 // Bot: Telegram webhook POST /tg/check (secret header). GET /tg/check/setup points the webhook here. Buy links only with a known commission (CLAUDE.md).
 const dispatch = (env, wf, inputs) => fetch("https://api.github.com/repos/ashbaruh/deals-system/actions/workflows/" + wf + "/dispatches", { method: "POST", headers: { Authorization: "Bearer " + env.GH_TOKEN, Accept: "application/vnd.github+json", "User-Agent": "dealim-scheduler" }, body: JSON.stringify({ ref: "main", inputs: inputs }) }).then(r => console.log(wf, r.status));
 
@@ -7,6 +8,7 @@ const TX = {
   es: { start: "👋 Pega aquí un enlace de AliExpress (también los de la app) y te digo el precio que hemos visto, el cupón que encaja y te doy un enlace para comprarlo.\n\nTambién en cualquier chat: escribe @{bot} y pega el enlace.", seen: "Precio visto el {d}: {p}", was: " (antes {o}, -{x}%)", cup: "🎟️ Cupón: {c} ({off} de descuento desde {min}). Copia el código al pagar.", cupn: "🎟️ Este producto no llega a ningún cupón por sí solo. Calcula tu cesta: dealim.net/es/coupons?ref=chk", ok: "✅ Este producto está en el programa de afiliados, pero aún no tenemos su historial de precio.", buy: "🛒 Ver en AliExpress", aff: "Enlace de afiliado: dealim.net puede ganar una comisión, sin coste extra para ti. El precio puede cambiar.", no: "No puedo verificar este producto, así que no te doy enlace. Ofertas revisadas: dealim.net/es/?ref=chk", bad: "Envíame un enlace de producto de AliExpress (aliexpress.com/item/... o a.aliexpress.com/...).", more: "Más ofertas", share: "📤 Compartir en un chat", try: "🔎 Comprobar otro producto" },
   en: { start: "👋 Paste an AliExpress link here (app share links too) and I'll tell you the price we've seen, the coupon that fits and give you a link to buy it.\n\nWorks in any chat too: type @{bot} and paste the link.", seen: "Price seen on {d}: {p}", was: " (was {o}, -{x}%)", cup: "🎟️ Coupon: {c} ({off} off from {min}). Enter it at checkout.", cupn: "🎟️ This item alone doesn't reach a coupon. Check your cart: dealim.net/en/?ref=chk", ok: "✅ This item is in the affiliate program, but we don't have its price history yet.", buy: "🛒 View on AliExpress", aff: "Affiliate link: dealim.net may earn a commission, at no extra cost to you. Prices can change.", no: "I can't verify this product, so I won't give you a link. Checked deals: dealim.net/en/?ref=chk", bad: "Send me an AliExpress product link (aliexpress.com/item/... or a.aliexpress.com/...).", more: "More deals", share: "📤 Share in a chat", try: "🔎 Check another product" },
   he: { start: "👋 הדביקו כאן קישור מאליאקספרס (גם מהאפליקציה) ואגיד לכם באיזה מחיר ראינו אותו, איזה קופון מתאים, ואתן קישור לקנייה.\n\nעובד גם בכל צ'אט: כותבים @{bot} ומדביקים את הקישור.", seen: "מחיר שראינו ב-{d}: {p}", was: " (במקום {o}, -{x}%)", cup: "🎟️ קופון: {c} ({off} הנחה מעל {min}). מזינים בקופה.", cupn: "🎟️ המוצר לבד לא מגיע לאף קופון. מחשבון לסל: dealim.net/he/coupons?ref=chk", ok: "✅ המוצר בתוכנית השותפים, אבל עוד אין לנו היסטוריית מחיר שלו.", buy: "🛒 לאליאקספרס", aff: "קישור שותפים: dealim.net עשוי לקבל עמלה, בלי עלות נוספת לכם. המחיר יכול להשתנות.", no: "אני לא יכול לוודא את המוצר הזה, ולכן לא אתן קישור. דילים שנבדקו: dealim.net/he/?ref=chk", bad: "שלחו לי קישור למוצר באליאקספרס (aliexpress.com/item/... או a.aliexpress.com/...).", more: "עוד דילים", share: "📤 לשתף בצ'אט", try: "🔎 לבדוק מוצר אחר" },
+  pt: { seen: "Preço visto em {d}: {p}", was: " (antes {o}, -{x}%)", cup: "🎟️ Cupom: {c} ({off} de desconto a partir de {min}). Digite no pagamento.", cupn: "🎟️ Este produto sozinho não atinge nenhum cupom.", ok: "✅ Este produto está no programa de afiliados, mas ainda não temos o histórico de preço.", buy: "🛒 Ver no AliExpress", aff: "Link de afiliado: dealim.net pode ganhar uma comissão, sem custo extra para você. O preço pode mudar e não inclui impostos de importação.", no: "Não consigo verificar este produto, então não dou link. Ofertas verificadas: dealim.net/en/?ref=chk", bad: "Envie um link de produto do AliExpress (aliexpress.com/item/... ou a.aliexpress.com/...).", more: "Mais ofertas" },
 };
 const lng = u => { const c = ((u && u.language_code) || "").slice(0, 2); return c === "es" ? "es" : (c === "he" || c === "iw") ? "he" : "en"; };
 const fill = (s, d) => s.replace(/\{(\w+)\}/g, (_, k) => d[k] === undefined ? "" : d[k]);
@@ -44,20 +46,20 @@ async function apiRate(env, id) {          // Admitad: commission rate of any Al
     return v > 0 ? { v: v, name: x.product_name || "" } : 0;
   } catch (e) { return null; }
 }
-async function answer(env, id, lang, src) {
-  const D = await data(), t = TX[lang], p = id && D.p[id];
-  const [sym, rate] = D.cur[lang];
+async function answer(env, id, lang, src, chan) {          // chan: "bot" (Telegram, default) or "dc" (Discord). pt = English data, US dollars
+  const D = await data(), t = TX[lang], p = id && D.p[id], dl = lang === "pt" ? "en" : lang, pre = chan === "dc" ? "dc" : "chk";
+  const [sym, rate] = D.cur[dl];
   const money = usd => lang === "he" ? (usd * rate).toFixed(2) + " " + sym : sym + (usd * rate).toFixed(2);
-  const link = D.base + "?ulp=" + encodeURIComponent("https://www.aliexpress.com/item/" + id + ".html") + "&subid=" + lang + "_bot_check&subid1=" + encodeURIComponent(src ? ("chk_" + src).slice(0, 40) : "chk");
-  const kb = { inline_keyboard: [[{ text: t.buy, url: link }], [{ text: t.more, url: "https://dealim.net/" + lang + "/?ref=chk" }]] };
+  const link = D.base + "?ulp=" + encodeURIComponent("https://www.aliexpress.com/item/" + id + ".html") + "&subid=" + lang + "_" + (chan || "bot") + "_check&subid1=" + encodeURIComponent(src ? (pre + "_" + src).slice(0, 40) : pre);
+  const kb = { inline_keyboard: [[{ text: t.buy, url: link }], [{ text: t.more, url: "https://dealim.net/" + dl + "/?ref=" + pre }]] };
   if (p) {
-    let s = (p.t[lang] || p.t.en || p.t.es || p.t.he || "") + "\n\n" + fill(t.seen, { d: p.s.split("-").reverse().join("."), p: money(p.u) });
+    let s = (p.t[dl] || p.t.en || p.t.es || p.t.he || "") + "\n\n" + fill(t.seen, { d: p.s.split("-").reverse().join("."), p: money(p.u) });
     if (p.o) s += fill(t.was, { o: money(p.o), x: Math.round((1 - p.u / p.o) * 100) });
-    const val = p.u * (D.codes[lang][0] && D.codes[lang][0][3] === "€" ? D.cur.es[1] : 1);
-    const ok = D.codes[lang].filter(c => val >= c[2]).sort((a, b) => b[1] - a[1])[0];
+    const val = p.u * (D.codes[dl][0] && D.codes[dl][0][3] === "€" ? D.cur.es[1] : 1);
+    const ok = D.codes[dl].filter(c => val >= c[2]).sort((a, b) => b[1] - a[1])[0];
     const cs = (c, i) => (c[3] === "€" ? c[i] + " €" : "$" + c[i]);
-    s += (ok ? "\n" + fill(t.cup, { c: ok[0], off: cs(ok, 1), min: cs(ok, 2) }) : (D.codes[lang].length ? "\n" + t.cupn : "")) + "\n\n" + t.aff;   // no coupon line when the language has no codes
-    return { text: s, kb, title: p.t[lang] || p.t.en || "", ok: true };
+    s += (ok ? "\n" + fill(t.cup, { c: ok[0], off: cs(ok, 1), min: cs(ok, 2) }) : (D.codes[dl].length ? "\n" + t.cupn : "")) + "\n\n" + t.aff;   // no coupon line when the language has no codes
+    return { text: s, kb, title: p.t[dl] || p.t.en || "", ok: true };
   }
   const r = await apiRate(env, id);
   if (r && r.v > 0) { const nm = (r.name || "").slice(0, 90); return { text: (nm ? nm + "\n\n" : "") + t.ok + "\n\n" + t.aff, kb, title: nm || ("AliExpress " + id), ok: true }; }
@@ -93,8 +95,126 @@ async function onUpdate(env, u) {
   }
 }
 
+// ------------------------------------------------------------- Discord ----
+// /check <link> (servers, DMs, user install), message menu "Check AliExpress price", /deals (server managers only: 1-2 deals a day in this channel).
+// State in CHECK_KV: dg:<channel> = settings. A deleted channel or a removed bot deletes its record. Never sends DMs on its own.
+const DX = {
+  en: { on: "✅ Done. I'll post up to {n} AliExpress deal(s) a day in this channel: {topic}.\nChange it with /deals start, stop it with /deals stop.\n\nThe links are affiliate links: dealim.net may earn a commission, at no extra cost to buyers.", off: "⏸ Stopped. I won't post in this channel.", none: "Daily deals are not on in this channel.", perm: "I can't post in this channel yet. Give me View Channel, Send Messages and Embed Links here, then run /deals start again.", few: "There aren't enough deals on that topic right now. Try another topic.", nolink: "There is no AliExpress product link in that message.", err: "Something went wrong. Please try again in a minute.", now: "Now", was: "was", vs: "vs store price", go: "See the deal", aff: "Affiliate link. Price can change.", all: "all topics" },
+  es: { on: "✅ Listo. Publicaré hasta {n} oferta(s) de AliExpress al día en este canal: {topic}.\nPara cambiarlo: /deals start. Para parar: /deals stop.\n\nLos enlaces son de afiliado: dealim.net puede recibir una comisión, sin coste extra para quien compra.", off: "⏸ Parado. No publicaré en este canal.", none: "Las ofertas diarias no están activas en este canal.", perm: "Todavía no puedo publicar en este canal. Dame permiso para ver el canal, enviar mensajes e insertar enlaces, y repite /deals start.", few: "Ahora mismo no hay suficientes ofertas de ese tema. Prueba con otro.", nolink: "Ese mensaje no tiene ningún enlace de producto de AliExpress.", err: "Algo ha fallado. Inténtalo de nuevo en un minuto.", now: "Ahora", was: "antes", vs: "vs precio de la tienda", go: "Ver oferta", aff: "Enlace de afiliado. El precio puede cambiar.", all: "todos los temas" },
+  pt: { on: "✅ Pronto. Vou publicar até {n} oferta(s) do AliExpress por dia neste canal: {topic}. Os títulos ficam em inglês e os preços em dólar.\nPara mudar: /deals start. Para parar: /deals stop.\n\nOs links são de afiliado: dealim.net pode ganhar uma comissão, sem custo extra para quem compra.", off: "⏸ Parado. Não vou publicar neste canal.", none: "As ofertas diárias não estão ativas neste canal.", perm: "Ainda não posso publicar neste canal. Preciso de Ver canal, Enviar mensagens e Inserir links. Depois repita /deals start.", few: "Não há ofertas suficientes desse tema agora. Tente outro.", nolink: "Essa mensagem não tem link de produto do AliExpress.", err: "Algo deu errado. Tente de novo em um minuto.", now: "Agora", was: "antes", vs: "vs preço da loja", go: "Ver oferta", aff: "Link de afiliado. O preço pode mudar e não inclui impostos de importação.", all: "todos os temas" },
+  he: { on: "✅ הופעל. אפרסם בערוץ הזה עד {n} דילים ביום מאליאקספרס: {topic}.\nלשינוי: /deals start. להפסקה: /deals stop.\n\nהקישורים הם קישורי שותפים: dealim.net עשוי לקבל עמלה, בלי עלות נוספת לקונה.", off: "⏸ הופסק. לא אפרסם בערוץ הזה.", none: "הדילים היומיים לא מופעלים בערוץ הזה.", perm: "אני עוד לא יכול לפרסם בערוץ הזה. תנו לי הרשאות צפייה בערוץ, שליחת הודעות והטמעת קישורים, והפעילו שוב /deals start.", few: "אין כרגע מספיק דילים בנושא הזה. נסו נושא אחר.", nolink: "אין בהודעה הזו קישור למוצר באליאקספרס.", err: "משהו השתבש. נסו שוב בעוד דקה.", now: "עכשיו", was: "במקום", vs: "מול מחיר החנות", go: "לדיל", aff: "קישור שותפים. המחיר עשוי להשתנות.", all: "כל הנושאים" },
+};
+const DTOPICS = { all: "All topics", audio: "Audio", coffee: "Coffee", tech: "Tech", home: "Home", tools: "Tools", car: "Car", pets: "Pets", sports: "Sports", fashion: "Fashion", watch: "Watches", kids: "Kids" };
+const DSLOT = { 1: [12], 2: [11, 18] };                      // local hour from which each daily deal may go out, as in engine/groups.py
+const DPERM = 1024 | 2048 | 16384;                           // View Channel, Send Messages, Embed Links
+const DCMDS = [
+  { name: "check", type: 1, description: "Paste an AliExpress link: price we've seen, matching coupon and a buy link", description_localizations: { "es-ES": "Pega un enlace de AliExpress: precio visto, cupón que encaja y enlace de compra", "es-419": "Pega un enlace de AliExpress: precio visto, cupón que aplica y enlace de compra", "pt-BR": "Cole um link do AliExpress: preço visto, cupom e link de compra", he: "הדביקו קישור מאליאקספרס: מחיר שראינו, קופון מתאים וקישור לקנייה" }, integration_types: [0, 1], contexts: [0, 1, 2], options: [{ type: 3, name: "link", description: "AliExpress product link (app share links work too)", description_localizations: { "es-ES": "Enlace del producto (también los de la app)", "es-419": "Enlace del producto (también los de la app)", "pt-BR": "Link do produto (também os do app)", he: "קישור למוצר (גם מהאפליקציה)" }, required: true, max_length: 600 }] },
+  { name: "Check AliExpress price", type: 3, integration_types: [0, 1], contexts: [0, 1, 2] },
+  { name: "deals", type: 1, description: "Post 1-2 AliExpress deals a day in this channel (server managers)", description_localizations: { "es-ES": "Publicar 1-2 ofertas de AliExpress al día en este canal (administradores)", "es-419": "Publicar 1-2 ofertas de AliExpress al día en este canal (administradores)", "pt-BR": "Publicar 1-2 ofertas do AliExpress por dia neste canal (administradores)", he: "פרסום 1-2 דילים ביום מאליאקספרס בערוץ הזה (למנהלי השרת)" }, default_member_permissions: "32", integration_types: [0], contexts: [0], options: [
+    { type: 1, name: "start", description: "Turn on or change", options: [
+      { type: 3, name: "topic", description: "Topic", required: true, choices: Object.keys(DTOPICS).map(k => ({ name: DTOPICS[k], value: k })) },
+      { type: 3, name: "language", description: "Language of the deals", required: true, choices: [{ name: "English", value: "en" }, { name: "Español", value: "es" }, { name: "Português", value: "pt" }, { name: "עברית", value: "he" }] },
+      { type: 4, name: "per_day", description: "Deals a day (default 1)", choices: [{ name: "1", value: 1 }, { name: "2", value: 2 }] }] },
+    { type: 1, name: "stop", description: "Stop posting in this channel" }] },
+];
+const dcApi = (env, m, path, body) => fetch("https://discord.com/api/v10" + path, { method: m, headers: { Authorization: "Bot " + env.DISCORD_BOT_TOKEN, "content-type": "application/json", "User-Agent": "DiscordBot (https://dealim.net, 1.0)" }, body: body === undefined ? undefined : JSON.stringify(body) });
+const dcLang = s => { const c = (s || "").slice(0, 2); return c === "es" ? "es" : c === "pt" ? "pt" : (c === "he" || c === "iw") ? "he" : "en"; };
+const hex = s => new Uint8Array((String(s).match(/../g) || []).map(x => parseInt(x, 16)));
+async function shortTag(env, id) { const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("dealim-dc:" + env.DISCORD_BOT_TOKEN + ":" + id)); return [...new Uint8Array(h)].slice(0, 4).map(b => b.toString(16).padStart(2, "0")).join(""); }
+let DAPP = null, FEED = null, FEED_T = 0;
+async function dcApp(env) { if (!DAPP) { const r = await dcApi(env, "GET", "/applications/@me"); if (!r.ok) throw new Error("discord app " + r.status); DAPP = await r.json(); } return DAPP; }
+async function dcFeed() { if (!FEED || Date.now() - FEED_T > 1800e3) { const r = await fetch("https://dealim.net/dc.json", { cf: { cacheTtl: 900 } }); if (!r.ok) throw new Error("dc.json " + r.status); FEED = await r.json(); FEED_T = Date.now(); } return FEED; }
+async function dcVerify(env, req, raw) {
+  const sig = req.headers.get("X-Signature-Ed25519") || "", ts = req.headers.get("X-Signature-Timestamp") || "";
+  if (!/^[0-9a-f]{128}$/i.test(sig) || !ts) return false;
+  const key = await crypto.subtle.importKey("raw", hex((await dcApp(env)).verify_key), { name: "Ed25519" }, false, ["verify"]);
+  return crypto.subtle.verify({ name: "Ed25519" }, key, hex(sig), new TextEncoder().encode(ts + raw));
+}
+const dcRows = kb => kb ? [{ type: 1, components: kb.inline_keyboard.flat().filter(b => b.url && b.url.length <= 512).slice(0, 5).map(b => ({ type: 2, style: 5, label: b.text.slice(0, 80), url: b.url })) }] : [];
+const dcSay = (content, priv) => Response.json({ type: 4, data: { content, flags: priv ? 64 : 0, allowed_mentions: { parse: [] } } });
+async function dcCheck(env, i, lang, text) {                 // runs after the "thinking" answer; the interaction token is enough, no bot permission needed
+  let body;
+  try {
+    const id = await itemId(text);
+    if (!id) body = { content: /https?:/.test(text) && !i.data.resolved ? TX[lang].bad : (i.data.resolved ? DX[lang].nolink : TX[lang].bad) };
+    else {
+      const a = await answer(env, id, lang, i.guild_id ? await shortTag(env, i.guild_id) : "", "dc");
+      body = { embeds: [{ description: a.text.replace(/ref=chk/g, "ref=dc").slice(0, 4000), color: a.ok ? 0xe8542f : 0x8a8f98 }], components: dcRows(a.kb) };
+    }
+  } catch (e) { console.log("discord check", e && e.message); body = { content: DX[lang].err }; }
+  const r = await fetch("https://discord.com/api/v10/webhooks/" + i.application_id + "/" + i.token + "/messages/@original", { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...body, allowed_mentions: { parse: [] } }) });
+  if (!r.ok) console.log("discord edit", r.status);
+}
+async function dcDeals(env, i, lang) {
+  const sub = (i.data.options || [])[0] || {}, o = {}; for (const x of sub.options || []) o[x.name] = x.value;
+  if (!i.guild_id || !(BigInt((i.member && i.member.permissions) || "0") & 40n)) return dcSay(DX[lang].err, true);   // Manage Server or Administrator, also if someone loosened the command's default
+  const key = "dg:" + i.channel_id, cur = await env.CHECK_KV.get(key, "json");
+  if (sub.name === "stop") { if (cur) await env.CHECK_KV.delete(key); return dcSay(cur ? DX[lang].off : DX[lang].none, true); }
+  const l = DX[o.language] ? o.language : "en", topic = DTOPICS[o.topic] ? o.topic : "all", n = o.per_day === 2 ? 2 : 1, F = await dcFeed();
+  if (!((F.d[l === "pt" ? "en" : l] || {})[topic] || []).length) return dcSay(DX[lang].few, true);
+  if ((Number(BigInt(i.app_permissions || "0") & BigInt(DPERM))) !== DPERM && !(BigInt(i.app_permissions || "0") & 8n)) return dcSay(DX[lang].perm, true);
+  await env.CHECK_KV.put(key, JSON.stringify({ sent: {}, day: "", cnt: 0, ...(cur || {}), g: await shortTag(env, i.guild_id), l, t: topic, n }));
+  return dcSay(fill(DX[l].on, { n, topic: topic === "all" ? DX[l].all : DTOPICS[topic] }), false);
+}
+async function dcInteraction(env, ctx, req) {
+  const raw = await req.text();
+  if (!await dcVerify(env, req, raw).catch(e => { console.log("discord verify", e && e.message); return false; })) return new Response("bad signature", { status: 401 });
+  const i = JSON.parse(raw), lang = dcLang(i.locale);
+  if (i.type === 1) return Response.json({ type: 1 });
+  if (i.type !== 2) return dcSay(DX[lang].err, true);
+  if (i.data.name === "deals") return dcDeals(env, i, lang).catch(e => { console.log("discord deals", e && e.message); return dcSay(DX[lang].err, true); });
+  const m = i.data.type === 3 ? ((i.data.resolved || {}).messages || {})[i.data.target_id] || {} : null;
+  const text = m ? [m.content, ...(m.embeds || []).map(e => e.url)].filter(Boolean).join(" ") : String(((i.data.options || [])[0] || {}).value || "");
+  const links = text.match(/https?:\/\/[^\s<>"]+/g) || [], link = links.find(u => { try { return ALI.test(new URL(u).hostname); } catch (e) { return false; } }) || "";
+  ctx.waitUntil(dcCheck(env, i, lang, link));
+  return Response.json({ type: 5, data: { flags: m ? 64 : 0 } });
+}
+async function dcPost(env, now) {                            // called by the 15-minute cron
+  if (!env.DISCORD_BOT_TOKEN || !env.CHECK_KV) return;
+  const F = await dcFeed(); let cursor, posts = 0, on = 0;
+  do {
+    const L = await env.CHECK_KV.list({ prefix: "dg:", cursor });
+    for (const k of L.keys) {
+      if (posts >= 15) break;                                // free plan: 50 subrequests a run; the rest go out 15 minutes later
+      const g = await env.CHECK_KV.get(k.name, "json"); if (!g) continue; on++;
+      const dl = g.l === "pt" ? "en" : g.l, tz = g.l === "pt" ? "America/Sao_Paulo" : F.tz[dl];
+      const p = Object.fromEntries(new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", hourCycle: "h23" }).formatToParts(now).map(x => [x.type, x.value]));
+      const day = p.year + "-" + p.month + "-" + p.day, hour = Number(p.hour), slot = DSLOT[g.n].filter(h => hour >= h).length;
+      if (g.day !== day) { g.day = day; g.cnt = 0; }
+      if (hour > 21 || g.cnt >= slot) continue;
+      const old = new Date(now - 30 * 864e5).toISOString().slice(0, 10);
+      for (const x in g.sent) if (g.sent[x] < old) delete g.sent[x];
+      g.cnt = slot;                                          // a missed morning deal is not made up in the evening
+      const d = ((F.d[dl] || {})[g.t] || []).find(x => !g.sent[x[0]]);
+      if (d) g.sent[d[0]] = day;
+      await env.CHECK_KV.put(k.name, JSON.stringify(g));     // saved first: a crash may lose a deal but never repeats one
+      if (!d) continue;
+      const t = DX[g.l], u = d[6] + (d[6].includes("?") ? "&" : "?") + "subid=" + g.l + "_dc_" + g.t + "&subid1=dc_" + g.g, site = "https://dealim.net/" + dl + "/" + (g.t === "all" ? "" : "niche/" + g.t) + "?ref=dc_" + g.g;
+      const r = await dcApi(env, "POST", "/channels/" + k.name.slice(3) + "/messages", { embeds: [{ title: d[1], description: t.now + ": **" + d[2] + "** (" + t.was + " ~~" + d[3] + "~~)\n📉 -" + d[4] + "% " + t.vs + "\n\n" + t.aff, image: { url: d[5] }, color: 0xe8542f }], components: dcRows({ inline_keyboard: [[{ text: "🛒 " + t.go, url: u }, { text: TX[g.l].more, url: site }]] }), allowed_mentions: { parse: [] } });
+      posts++;
+      if (r.status === 403 || r.status === 404) await env.CHECK_KV.delete(k.name);   // removed or not allowed any more: forget the channel
+      else if (!r.ok) console.log("discord post", r.status);
+      if (r.status === 429) return;
+    }
+    cursor = L.list_complete || posts >= 15 ? null : L.cursor;
+  } while (cursor);
+  if (on) console.log("discord channels", on, "posts", posts);
+}
+async function dcSetup(env, origin) {                        // idempotent: opening it again changes nothing
+  DAPP = null; const app = await dcApp(env), url = origin + "/dc", inst = { scopes: ["applications.commands"] };
+  const sum = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(JSON.stringify(DCMDS) + url + "v1")).then(h => [...new Uint8Array(h)].slice(0, 8).map(b => b.toString(16).padStart(2, "0")).join(""));
+  const invite = "https://discord.com/oauth2/authorize?client_id=" + app.id;
+  if (app.interactions_endpoint_url === url && await env.CHECK_KV.get("dc:setup") === sum) return { ok: true, description: "already set", invite, servers: app.approximate_guild_count };
+  const a = await dcApi(env, "PATCH", "/applications/@me", { interactions_endpoint_url: url, description: "Paste an AliExpress link and get the price we've seen, a coupon that fits and a buy link. Server managers can also turn on 1-2 deals a day on one topic. Free. Reads no messages. Links are affiliate links.\nhttps://dealim.net/en/discord", tags: ["AliExpress", "Deals", "Coupons", "Shopping", "Price"], integration_types_config: { 0: { oauth2_install_params: { scopes: ["applications.commands", "bot"], permissions: String(DPERM) } }, 1: { oauth2_install_params: { ...inst, permissions: "0" } } } });
+  if (!a.ok) return { ok: false, step: "app", status: a.status, error: (await a.text()).slice(0, 400) };
+  const c = await dcApi(env, "PUT", "/applications/" + app.id + "/commands", DCMDS);
+  if (!c.ok) return { ok: false, step: "commands", status: c.status, error: (await c.text()).slice(0, 400) };
+  await env.CHECK_KV.put("dc:setup", sum);
+  return { ok: true, description: "set", invite };
+}
+
 export default {
-  async scheduled(event, env, ctx) { if (event.cron === "*/15 * * * *") ctx.waitUntil(dispatch(env, "bot.yml", {})); else if (event.cron === "37 17 * * *") ctx.waitUntil(dispatch(env, "live.yml", { target: "youtube", lang: "en", stream: "true" })); else ctx.waitUntil(dispatch(env, "run.yml", {})); },
+  async scheduled(event, env, ctx) { if (event.cron === "*/15 * * * *") { ctx.waitUntil(dispatch(env, "bot.yml", {})); ctx.waitUntil(dcPost(env, new Date()).catch(e => console.log("discord cron", e && e.message))); } else if (event.cron === "37 17 * * *") ctx.waitUntil(dispatch(env, "live.yml", { target: "youtube", lang: "en", stream: "true" })); else ctx.waitUntil(dispatch(env, "run.yml", {})); },
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
     if (url.pathname === "/tg/check/setup" && env.CHECK_BOT_TOKEN) {
@@ -109,6 +229,8 @@ export default {
       ctx.waitUntil(onUpdate(env, u).catch(e => console.log("check bot", e && e.message)));
       return new Response("ok");
     }
+    if (url.pathname === "/dc" && req.method === "POST" && env.DISCORD_BOT_TOKEN) return dcInteraction(env, ctx, req);
+    if (url.pathname === "/dc/setup" && env.DISCORD_BOT_TOKEN) return Response.json(await dcSetup(env, url.origin).catch(e => ({ ok: false, error: e && e.message })));
     return new Response("dealim scheduler alive");
   },
 };

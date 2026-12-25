@@ -83,6 +83,14 @@
 - **קישורי סרטון:** `python3 -m tools.video_link --id <id> --lang es --src tt` יוצר dealim.net/v/N שמפנה ישר למוצר באליאקספרס (subid `<lang>_tt_video`, subid1 `tt`) ומסרב למוצר בלי עמלה ידועה. משימת הסרטון עודכנה. /v/1 = HiBy FC4 (ES).
 - **משימת המדריכים** עודכנה: הנושא נבחר משאילתות ב-Search Console במיקומים 8–40, עדיפות לספרדית.
 
+### אפליקציית Discord (25.12.2026, באישור Ash: "עובד לבד גם כשהמחשב כבוי")
+- **מה:** `/check <קישור>`, תפריט הודעה "Check AliExpress price", ו-`/deals start|stop` למנהלי שרת (1–2 דילים ביום בערוץ). en/es/pt/he. אין קריאת הודעות ואין הודעות פרטיות יזומות.
+- **איפה:** הכול ב-Worker bitter-block-44f2 (cloudflare/scheduler-worker.js, חלק Discord), HTTP interactions ב-POST /dc, פרסום מה-cron של 15 דקות. מצב ב-CHECK_KV: `dg:<ערוץ>`. דילים מ-public/dc.json (webgen/discord_feed.py). pt = דילים באנגלית ובדולר.
+- **הפעלה:** Secret אחד ב-Worker: DISCORD_BOT_TOKEN, ואז לפתוח /dc/setup (רושם פקודות, כתובת והגדרות; אפשר לפתוח שוב). אחר כך `discord_app_id` ב-config/settings.json, ואז נבנים /es/discord ו-/en/discord.
+- **מדידה:** subid `<lang>_dc_check`, `<lang>_dc_<topic>`; subid1 `dc_<קוד שרת>`.
+- **לא להפעיל את חשבון ה-Discord של Ash דרך הדפדפן** (אוטומציה של חשבון משתמש = סיכון השעיה). רק הבוט הרשמי.
+- Admitad, AliExpress WW: Messengers = Allowed, ברזיל כלולה, רוסיה לא (נבדק בחשבון 25.12).
+
 ### אחרי דוח גרוק (22.12 ערב, באישור Ash)
 - עמודי מדריכים (DAC, IEM, מקלדות), קופונים ובוט: `page(..., focus=(...))` מציג רק חמים + קופונים + הנישה הרלוונטית, ושאר הקטגוריות (כולל הארון של טליה) בכפתור "כל הקטגוריות". מדריך חדש: להעביר focus=("<niche>",). שאר עמודי האתר לא השתנו.
 - קופונים: כפתורי 30/60/100 במחשבון (he/es), ציון מדינה (es ספרד, en ארה"ב), תאריך בדיקה לפי הייצוא של Admitad ב-es/en.

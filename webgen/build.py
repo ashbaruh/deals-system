@@ -994,6 +994,13 @@ def build():
                                                 BP.body(lang, c["niches"], ICONS, live, money), schema=BP.schema(lang), focus=(), og_image=f"{BASE}/og/bot-{lang}.png",
                                                 alt_paths={l: f"/{l}/bot.html" if l in BP.P else f"/{l}/" for l in LANGS}), encoding="utf-8")
             urls.append(f"/{lang}/bot.html")
+        from webgen import discord_page as DP
+        dc_app = str(json.loads((ROOT / "config" / "settings.json").read_text(encoding="utf-8")).get("discord_app_id") or "")
+        if dc_app and lang in DP.P:            # the Discord app (25.12.2026)
+            (root / "discord.html").write_text(page(lang, f"/{lang}/discord.html", f"{DP.P[lang]['title']} | dealim.net", DP.P[lang]["meta"],
+                                                    DP.body(lang, dc_app), schema=DP.schema(lang), focus=(),
+                                                    alt_paths={l: f"/{l}/discord.html" if l in DP.P else f"/{l}/" for l in LANGS}), encoding="utf-8")
+            urls.append(f"/{lang}/discord.html")
         (root / "about.html").write_text(page(lang, f"/{lang}/about.html", s["about_title"], s["about_1"][:150], about),
                                          encoding="utf-8")
         urls.append(f"/{lang}/about.html")
@@ -1074,6 +1081,8 @@ var l=['he','es','en'].indexOf(s)>-1?s:(['he','es'].indexOf(b)>-1?b:'en');locati
         f"- [Feeds]({BASE}/he/feed.xml), [ES]({BASE}/es/feed.xml), [EN]({BASE}/en/feed.xml)\n", encoding="utf-8")
     from webgen import check_data   # data for the "paste a link" Telegram bot (Cloudflare Worker)
     print("check.json products:", check_data.build(OUT, archives, LANGS))
+    from webgen import discord_feed   # deals the Discord bot may post (Cloudflare Worker)
+    print("dc.json deals:", discord_feed.build(OUT, LANGS))
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n", encoding="utf-8")
     # Per-platform short links (dealim.net/tt, /yt, ...): typeable in a TikTok caption or a bio,
     # each a separate path in Cloudflare Web Analytics; the visitor's source then rides along
