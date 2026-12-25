@@ -138,7 +138,7 @@ var L=document.documentElement.lang,idx=null,busy=false,res=null,tabs=document.q
 function filt(){if(!list)return;var v=(q.value||'').trim().toLowerCase();
  if(!v){list.hidden=false;if(tabs)tabs.hidden=false;if(res)res.hidden=true;if(none)none.hidden=true;return}
  if(!idx){if(!busy){busy=true;fetch('/'+L+'/search.json').then(function(r){return r.json()}).then(function(j){idx=j;busy=false;filt()}).catch(function(){busy=false})}return}
- var w=v.split(/\s+/),hit=idx.filter(function(x){var s=(x[0]+' '+x[5]).toLowerCase();return w.every(function(k){return s.indexOf(k)>-1})}).slice(0,60);
+ var w=v.split(/\\s+/),hit=idx.filter(function(x){var s=(x[0]+' '+x[5]).toLowerCase();return w.every(function(k){return s.indexOf(k)>-1})}).slice(0,60);
  if(!res){res=document.createElement('div');res.className='grid';res.id='found';list.parentNode.insertBefore(res,list)}
  res.textContent='';hit.forEach(function(x){var a=document.createElement('a');a.className='hcard';a.href=x[1].charAt(0)=='/'?x[1]:'/'+L+'/deal/'+x[1];
   var i=document.createElement('img');i.src=x[3];i.alt=x[0].slice(0,80);i.loading='lazy';i.referrerPolicy='no-referrer';a.appendChild(i);

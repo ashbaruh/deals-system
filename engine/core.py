@@ -312,7 +312,11 @@ _BAD_LISTING_RE = _re.compile(r"\btest\s*link\b|don.?t\s+(?:place|buy|order)|do\
                               # 24.12: smartwatches sold as medical monitors, prescription lenses, muscle stimulators; power-tool brands from no-name shops
                               r"|blood\s+(?:pressure|lipid|glucose|sugar)|uric\s+acid|\bECG\b|nursing.?grade|\bmyopi[ac]\b|myodisc|presbyopi|muscle\s+stimulat|electro.?stimul|electric\s+pulse\s+massag|\bTENS\b|hearing\s+aid"
                               r"|^\W*(?:dewalt|milwaukee|makita)\b"
-                              r"|floor\s+mats(?:(?!\bfor\b).)*\bfor\s+20\d\d\s*-\s*20\d\d\s*$|salon\s+sign\s+light", _re.I)
+                              r"|floor\s+mats(?:(?!\bfor\b).)*\bfor\s+20\d\d\s*-\s*20\d\d\s*$|salon\s+sign\s+light"
+                              # 25.12: trunk covers and partitions: the feed price was a quarter to a sixth of the shop's (8 of 8 checked), plus ~$118 shipping
+                              r"|cargo\s+cover|\btonneau\b|parcel\s+(?:shelf|rack)|trunk\s+(?:cargo|curtain|shade|security)|rear\s+rack\s+partition"
+                              # 25.12: urns and ash jewellery went out as a "hot deal" in the channels
+                              r"|cremation|\bashes\b|\bfuneral\b|\bcoffin\b|\bcasket\b", _re.I)
 
 _BRAND_RE = None
 _ACCESSORY_RE = None

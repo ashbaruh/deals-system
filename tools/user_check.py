@@ -183,6 +183,18 @@ class Visit:
                         self.ok(float(b) == 0 or t <= float(b) + 0.01, f"{name}: over the budget")
                         self.ok(all(AFF.search(x) for x in links), f"{name}: a link is not an affiliate link")
         self.ok(chains >= 40, f"only {chains} setups in total")
+        self.g.click("#rq summary")                         # the copyable question for forums (25.12)
+        self.g.fill("[data-r=country]", "Testland")
+        q = self.g.input_value("#rqt")
+        self.ok("Testland" in q and "http" not in q and "undefined" not in q, "the forum question is wrong")
+
+    def discord(self, lang):
+        self.ok(self.open(f"/{lang}/discord") == 200, "does not open")
+        self.ok(self.g.query_selector("main a[href*='discord.com/oauth2/authorize?client_id=']"), "no install button")
+        d = self.g.evaluate("()=>Promise.all(['/dc.json','/dc-audio.json'].map(u=>fetch(u).then(r=>r.json())))")
+        self.ok(len(d[0]["d"][lang].get("all", [])) >= 8, "the Discord bot has no deals")
+        self.ok(all(AFF.search(x[6] + "&subid=" + lang + "_") and x[2] for x in d[0]["d"][lang]["all"]), "a Discord deal has no affiliate link or price")
+        self.ok(sum(bool(v) for v in d[1][lang]["ch"].values()) >= 18, "the Discord audio command has too few setups")
 
     def guides(self, lang):
         for f in self.g.evaluate("()=>fetch('/sitemap.xml').then(r=>r.text())").split("<loc>")[1:]:
@@ -207,7 +219,7 @@ def run(base: str) -> list:
             for lang in ("he", "es", "en"):
                 v = Visit(c.new_page(), base)
                 for s in ("home", "search", "tabs", "language", "coupons") + (("categories", "guides", "missing") if name == "phone" else ()) \
-                        + (("audio",) if lang != "he" and name == "computer" else ()):
+                        + (("audio", "discord") if lang != "he" and name == "computer" else ()):
                     v.do(f"{name}/{lang}/{s}", getattr(v, s), lang)
                 out += v.bad
                 v.g.close()
