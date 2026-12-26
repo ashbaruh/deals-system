@@ -176,7 +176,7 @@ def private(st: dict, msg: dict):
     cmd, _, arg = txt.partition(" ")
     cmd = cmd.split("@")[0].lower()
     mine = [a for a in st["alerts"] if a[0] == cid]
-    if cmd == "/start" and arg.strip() in ("audio_es", "audio_en"):      # button on /<lang>/audio-setup
+    if cmd == "/start" and arg.strip() in ("audio_es", "audio_en", "audio_he"):      # button on /<lang>/audio-setup
         lang = arg.strip()[-2:]
         t, cmd, arg = TEXT[lang], "/alert", "#audio"
     if cmd == "/alert" and arg.strip():

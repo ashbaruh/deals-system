@@ -1,4 +1,4 @@
-"""Audio setup builder (Ash approved 22.12.2026): /es/audio-setup and /en/audio-setup.
+"""Audio setup builder (Ash approved 22.12.2026): /es|en/audio-setup, and /he/audio-setup since 26.12.2026.
 
 Visitor picks a source, what it feeds and a budget; gets up to 3 working chains (products, cables, total) plus a share link and a
 share image. Only audiophile_picks that pass CG._ok (COMMISSION RULE) are used; a chain with a missing pick is dropped.
@@ -38,6 +38,27 @@ INFO = {
     X4: ("Fosi Audio Box X4", "Previo de phono MM: salidas RCA y de auriculares de 3,5 mm", "MM phono preamp: RCA and 3.5 mm headphone out"),
     P7: ("Nobsound P7", "Previo de phono a válvulas para cápsulas MM: salida RCA", "Tube phono preamp for MM cartridges: RCA out"),
 }
+HE = {   # Hebrew one-liners (26.12.2026), same facts as INFO
+    K5: "DAC ומגבר אוזניות: כניסות USB-C ואופטית, יציאות 3.5 מ״מ ו-RCA",
+    SU1: "DAC: כניסות USB ואופטית, יציאת RCA, בלי יציאת אוזניות",
+    DX1: "DAC ומגבר אוזניות: כניסות USB-C ואופטית, יציאות 3.5 מ״מ, 4.4 מ״מ ו-RCA",
+    ZH3: "DAC, מגבר אוזניות וקדם מגבר: כניסות USB, אופטית ו-RCA, יציאות 6.35 ו-4.4 מ״מ",
+    DX5: "DAC ומגבר אוזניות: USB, אופטית ובלוטות׳, יציאות 6.35 מ״מ, 4.4 מ״מ ו-RCA",
+    E50: "DAC עם שליטה בעוצמה: USB-C, אופטית ובלוטות׳, יציאות RCA ו-TRS",
+    MAC: "מתאם USB-C: יציאות 3.5 ו-4.4 מ״מ",
+    FC4: "מתאם USB: יציאות 3.5 ו-4.4 מ״מ",
+    W4: "מקלט בלוטות׳ ו-DAC עם סוללה: יציאות 3.5 ו-4.4 מ״מ",
+    NS10: "מגבר סטריאו קטן: בלוטות׳ וכניסת AUX",
+    NS01: "מגבר סטריאו: בלוטות׳ וכניסת AUX 3.5 מ״מ",
+    A07P: "מגבר סטריאו: בלוטות׳ ו-RCA, עם כיוון בס וטרבל",
+    A07M: "מגבר סטריאו עם כניסת RCA",
+    V3: "מגבר סטריאו עם כניסת RCA",
+    ZA3: "מגבר סטריאו: כניסות RCA ומאוזנת",
+    M300: "מגבר הספק: כניסות RCA ו-TRS מאוזנת",
+    X4: "קדם פונו לראש MM: יציאות RCA ואוזניות 3.5 מ״מ",
+    P7: "קדם פונו במנורות לראש MM: יציאת RCA",
+}
+BUDGETS = {"he": [200, 400, 700, 1000], "es": [50, 100, 200, 300], "en": [50, 100, 200, 300]}
 DAC_AMP = [[K5, NS01], [SU1, V3], [K5, A07M], [DX1, ZA3], [E50, ZA3], [E50, M300], [DX5, M300]]
 PHONO_AMP = [[X4, NS01], [X4, V3], [X4, A07M], [P7, ZA3]]
 AMPS = [[NS10], [NS01], [V3], [A07M], [A07P], [ZA3]]
@@ -58,6 +79,43 @@ CHAINS = {
 }
 
 T = {
+    "he": dict(
+        title="איך מחברים ציוד אודיו: איזה DAC או מגבר חסר לך",
+        h1="🔌 מה חסר לי כדי לחבר את ציוד האודיו?",
+        meta="בוחרים מאיפה מגיע הסאונד, למה מחברים ומה התקציב, ורואים איזה DAC, מגבר או קדם פונו צריך, אילו כבלים וכמה זה עולה בסך הכול.",
+        lead="בוחרים שלושה דברים ורואים את כל השרשרת: מכשירים, כבלים ומחיר כולל. בלי הרשמה.",
+        q=["1. מאיפה מגיע הסאונד?", "2. למה מחברים?", "3. תקציב מקסימלי"],
+        src=["💻 מחשב", "📱 טלפון בכבל", "📶 טלפון בבלוטות׳", "📺 טלוויזיה", "💿 פטיפון", "🎚️ יציאת RCA או AUX"],
+        dst=["🎧 אוזניות חוטיות", "🎧 אוזניות מאוזנות (4.4 מ״מ)", "🔈 רמקולים פסיביים", "🔊 רמקולים מוגברים או מגבר עם RCA"],
+        psu=". המחיר כולל ספק כוח {v}",
+        any="בלי הגבלה", tier=["הכי זול", "באמצע", "הכי יקר בתקציב שלך", "הדרגה הגבוהה"], see="לתוצאה", from_="החל מ-", one="האפשרות המומלצת",
+        total="סה״כ משוער", buy="למחיר העדכני", cables="הכבלים שצריך",
+        cab=dict(usb="כבל USB", usbc="כבל USB-C (לאייפון עם Lightning צריך מתאם)", bt="אין צורך: בלוטות׳", opt="כבל אופטי (Toslink)", rca="כבל RCA", rcag="כבל RCA וחוט ההארקה של הפטיפון",
+                 aux="כבל 3.5 מ״מ ל-RCA", line="כבל RCA או AUX, לפי היציאה שלך", spk="כבל רמקולים", hp="", bal=""),
+        short=dict(usb="USB", usbc="USB-C", bt="בלוטות׳", opt="אופטי", rca="RCA", rcag="RCA + הארקה", aux="3.5 מ״מ–RCA", line="RCA או AUX", spk="כבל רמקולים", hp="שקע", bal="4.4 מ״מ"),
+        notes=dict(tv="לטלוויזיה צריכה להיות יציאה אופטית. בהגדרות הסאונד שלה בוחרים PCM סטריאו.",
+                   tt="מתאים לראש MM, הסוג הנפוץ. אם יש בפטיפון קדם מובנה (מתג PHONO/LINE), בחרו ״יציאת RCA או AUX״.",
+                   pas="מחירי המגברים כוללים ספק כוח: בחנות בוחרים באפשרות הזו ובתקע שמתאים לישראל, כי האפשרות שמסומנת מראש מגיעה לרוב בלי ספק. כדאי לבדוק גם את העכבה של הרמקולים.",
+                   act="בדקו שלרמקולים המוגברים יש כניסת RCA או AUX. אם יש להם USB או בלוטות׳, אולי לא צריך לקנות כלום.",
+                   phone="מכשיר שולחני יכול לצרוך יותר זרם ממה שהטלפון נותן: אם מצורף לו ספק, השתמשו בו.",
+                   hp="אם תקע האוזניות הוא 6.35 מ״מ והיציאה 3.5 מ״מ (או להפך), צריך מתאם.",
+                   bal="צריך אוזניות עם כבל מאוזן 4.4 מ״מ.",
+                   su1="ל-SMSL SU-1 אין שליטה בעוצמה: אם השלט של הטלוויזיה לא משנה את היציאה האופטית (וזה המצב הרגיל), מכוונים את העוצמה ברמקולים."),
+        none="אין ברשימה שלנו שילוב בתקציב הזה. הזול ביותר עולה {p}.",
+        nothing="לא צריך לקנות מכשיר: מספיק כבל RCA, או 3.5 מ״מ ל-RCA, לפי החיבורים שלכם.",
+        copy="🔗 העתקת קישור", copied="הועתק ✓", img="", share="",
+        note="המחירים נבדקו ב-{d}, בלי כבלים, משלוח ומסים, ועשויים להשתנות. החיבורים לפי דפי היצרנים והחנויות; לא בדקנו את השילובים בעצמנו. הקישורים הם קישורי שותפים: אם תקנו, נקבל עמלה קטנה בלי עלות נוספת לכם.",
+        req=dict(h="📝 מעדיפים לשאול בפורום או בקבוצה?", p="ממלאים מה שיודעים ומעתיקים שאלה מסודרת. בלי קישורים ובלי פרסומת.",
+                 f=[["country", "מדינה", "למשל ישראל"], ["have", "ציוד שכבר יש", "מותג ודגם"], ["use", "שימוש עיקרי", "מוזיקה, משחקים, סרטים…"]],
+                 cond="חדש או יד שנייה", co=["לא משנה", "רק חדש", "גם יד שנייה"], copy="📋 העתקת השאלה", ed="נוסח השאלה (אפשר לערוך)",
+                 t="מחפש עצה להרכבת מערכת אודיו", l=["מדינה", "תקציב", "מקור", "מחברים ל", "כבר יש לי", "שימוש", "חדש או יד שנייה"], q="השאלה: מה חסר לי בין השניים, ומה הייתם קונים?", fill="(להשלים)"),
+        tab_h="כל השילובים במבט אחד", tab_from="מקור", guide="עוד ציוד אודיו מאליאקספרס ←",
+        img_note="", strip="🔌 מה חסר לך כדי לחבר את הציוד? בודקים ב-10 שניות ←",
+        cell=dict(hp="DAC עם יציאת אוזניות", bal="DAC עם יציאת 4.4 מ״מ", pas="DAC + מגבר", act="DAC עם יציאת RCA"),
+        over={"bt-hp": "מקלט בלוטות׳ עם שקע אוזניות", "bt-bal": "מקלט בלוטות׳ עם 4.4 מ״מ", "bt-pas": "מגבר עם בלוטות׳", "bt-act": "DAC עם בלוטות׳",
+              "tv-hp": "DAC עם כניסה אופטית ושקע", "tv-bal": "DAC אופטי עם 4.4 מ״מ", "tv-pas": "DAC אופטי + מגבר", "tv-act": "DAC עם כניסה אופטית",
+              "tt-hp": "קדם פונו עם שקע אוזניות", "tt-bal": "קדם פונו + מגבר אוזניות", "tt-pas": "קדם פונו + מגבר", "tt-act": "קדם פונו",
+              "line-hp": "מגבר אוזניות", "line-bal": "מגבר אוזניות 4.4 מ״מ", "line-pas": "רק מגבר", "line-act": "רק כבל"}),
     "es": dict(
         title="Configurador de audio: qué DAC o amplificador necesitas para conectar tu equipo",
         h1="🔌 ¿Qué necesito para conectar mi equipo de audio?",
@@ -146,11 +204,11 @@ def data(lang: str, settings: dict) -> dict:
     from engine.core import LANGS
     ok, rate, k = CG._ok(settings), LANGS[lang]["currency_rate_from_usd"], 1 if lang == "es" else 2
     base = settings.get("affiliate_base", "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/")
-    ps = {i: dict(n=v[0], w=v[k] + (T[lang]["psu"].format(v=ok[i]["psu_shown"]) if ok[i].get("psu_shown") else ""), p=round(ok[i]["price_usd"] * rate, 2), g=ok[i]["img"], u=base + "?ulp=" + urllib.parse.quote(
+    ps = {i: dict(n=v[0], w=(HE[i] if lang == "he" else v[k]) + (T[lang]["psu"].format(v=ok[i]["psu_shown"]) if ok[i].get("psu_shown") else ""), p=round(ok[i]["price_usd"] * rate, 2), g=ok[i]["img"], u=base + "?ulp=" + urllib.parse.quote(
         f"https://www.aliexpress.com/item/{i}.html", safe="") + f"&subid={lang}_guide_setup") for i, v in INFO.items() if i in ok and ok[i].get("price_usd")}
     ch = {f"{s}-{d}": [dict(i=c, c=_cables(s, d, c)) for c in v if all(i in ps for i in c)] for (s, d), v in CHAINS.items()}
     ck = min((ok[i]["checked"] for i in ps if ok[i].get("checked")), default="")
-    return dict(p=ps, ch=ch, cur=LANGS[lang]["currency"], d=".".join(reversed(ck.split("-"))), src=SRC, dst=DST, t=T[lang], lang=lang,
+    return dict(p=ps, ch=ch, cur=LANGS[lang]["currency"], d=".".join(reversed(ck.split("-"))), src=SRC, dst=DST, b=BUDGETS[lang], t=T[lang], lang=lang,
                 url=f"https://dealim.net/{lang}/{PATH}")
 
 
@@ -165,6 +223,8 @@ def strip(lang: str, slot: str) -> str:
 
 
 FOLLOW = {
+    "he": ("🔔 מחכים שהמחיר ירד?", "הבוט ישלח לכם הודעה בטלגרם כשנפרסם דיל על DAC, מגבר, אוזניות או רמקולים. חינם, ומפסיקים עם ‎/stop.",
+           "עדכנו אותי בדילים של אודיו", "או הצטרפו לערוץ עם כל הדילים"),
     "es": ("🔔 ¿Esperas a que baje de precio?", "El bot te escribe por Telegram cuando publiquemos una oferta de DAC, amplificadores, auriculares o altavoces. Gratis, y se quita con /stop.",
            "Avisarme de ofertas de audio", "O sigue el canal con todas las ofertas"),
     "en": ("🔔 Waiting for a better price?", "The bot messages you on Telegram when we post a deal on DACs, amps, headphones or speakers. Free, and /stop turns it off.",
@@ -189,14 +249,14 @@ def body(lang: str, settings: dict) -> str:
     return (CSS + f'<section class="hero" style="background:linear-gradient(135deg,#0d1b2a,#1b998b);color:#fff;padding:22px 20px;border-radius:14px;margin:14px 0"><h1>{e(t["h1"])}</h1><p style="color:inherit;opacity:.95">{e(t["lead"])}</p></section>'
             f'<section class="box su" id="su"><h2>{e(t["q"][0])}</h2><div class="opt">{"".join(btn("s", s, x) for s, x in zip(SRC, t["src"]))}</div>'
             f'<h2>{e(t["q"][1])}</h2><div class="opt">{"".join(btn("d", s, x) for s, x in zip(DST, t["dst"]))}</div>'
-            f'<h2>{e(t["q"][2])}</h2><div class="opt">{btn("b", 0, t["any"])}{"".join(btn("b", v, f"{v} €" if lang == "es" else cur + str(v)) for v in (50, 100, 200, 300))}</div>'
+            f'<h2>{e(t["q"][2])}</h2><div class="opt">{btn("b", 0, t["any"])}{"".join(btn("b", v, f"{v} €" if lang == "es" else cur + str(v)) for v in BUDGETS[lang])}</div>'
             f'<button type="button" id="see" class="see" aria-controls="out"></button></section>'
             f'<div id="out" aria-live="polite"></div>'
             + _follow(lang) +
             f'<p class="note">{e(t["note"].format(d=D["d"]))}</p>'
             + _request(t["req"]) +
             f'<h2>{e(t["tab_h"])}</h2><div style="overflow-x:auto"><table class="sut"><thead><tr><th>{e(t["tab_from"])}</th>{"".join(f"<th>{e(x)}</th>" for x in t["dst"])}</tr></thead><tbody>{rows}</tbody></table></div>'
-            f'<p style="text-align:center;font-weight:700"><a href="/{lang}/guide/{CG.SLUG}.html?slot=setup">{e(t["guide"])}</a></p>'
+            f'<p style="text-align:center;font-weight:700"><a href="{"/he/niche/audio.html" if lang == "he" else f"/{lang}/guide/{CG.SLUG}.html"}?slot=setup">{e(t["guide"])}</a></p>'
             '<script id="sud" type="application/json">' + json.dumps(D, ensure_ascii=False).replace("</", "<\\/") + "</script>" + JS)
 
 
@@ -227,17 +287,17 @@ CSS = """<style>.su h2{font-size:1.05rem;margin:14px 0 8px}.su h2:first-child{ma
 .bx{flex:1 1 210px;max-width:330px;border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;gap:10px}.bx img{width:76px;height:76px;object-fit:cover;border-radius:8px;flex:none}
 .bx small{display:block;margin:3px 0 6px}.bx a{font-weight:700;text-decoration:underline}.tot{font-size:1.15rem;margin:12px 0 4px}.sact{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .sut{border-collapse:collapse;font-size:.88rem;min-width:640px;width:100%}.sut th,.sut td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}.sut a{text-decoration:underline}
-@media(max-width:640px){.flow{flex-direction:column}.end{max-width:none;align-self:flex-start}.cab{align-self:flex-start;display:flex;gap:6px;align-items:center;padding-inline-start:12px}.cab b{transform:rotate(90deg)}.bx{max-width:none;flex:none}}</style>"""
+@media(max-width:640px){.flow{flex-direction:column}.end{max-width:none;align-self:flex-start}.cab{align-self:flex-start;display:flex;gap:6px;align-items:center;padding-inline-start:12px}.cab b{transform:rotate(90deg)}[dir=rtl] .cab b{transform:rotate(-90deg)}.bx{max-width:none;flex:none}}</style>"""
 
 JS = r"""<script>(function(){var D=JSON.parse(document.getElementById('sud').textContent),T=D.t,out=document.getElementById('out'),q=new URLSearchParams(location.search);
-var S={s:D.src.indexOf(q.get('de'))>-1?q.get('de'):'pc',d:D.dst.indexOf(q.get('a'))>-1?q.get('a'):'pas',b:[50,100,200,300].indexOf(+q.get('p'))>-1?+q.get('p'):0};
+var S={s:D.src.indexOf(q.get('de'))>-1?q.get('de'):'pc',d:D.dst.indexOf(q.get('a'))>-1?q.get('a'):'pas',b:D.b.indexOf(+q.get('p'))>-1?+q.get('p'):0};
 function el(t,x,c){var e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e}
 function m(v){return D.lang==='es'?v.toFixed(2).replace('.',',')+'\u00a0€':D.cur+v.toFixed(2)}function sum(c){return c.i.reduce(function(a,i){return a+D.p[i].p},0)}
 function lab(a,k,v){return a[k.indexOf(v)]}function plain(s){return s.replace(/^[^\p{L}\p{N}¿]+/u,'')}
 function link(){return D.url+'?de='+S.s+'&a='+S.d+(S.b?'&p='+S.b:'')+'&ref=setup_share'}
 function pick(){var all=(D.ch[S.s+'-'+S.d]||[]).slice().sort(function(a,b){return sum(a)-sum(b)}),f=all.filter(function(c){return !S.b||sum(c)<=S.b});
 var r=f.length<4?f:[f[0],f[Math.floor((f.length-1)/2)],f[f.length-1]];return {all:all,r:r}}
-function cab(k){var d=el('div',null,'cab');d.appendChild(el('b','→'));d.appendChild(document.createTextNode(T.short[k]));return d}
+function cab(k){var d=el('div',null,'cab');d.appendChild(el('b',D.lang==='he'?'←':'→'));d.appendChild(document.createTextNode(T.short[k]));return d}
 function copy(btn){function ok(){var o=btn.dataset.o||(btn.dataset.o=btn.textContent);btn.textContent=T.copied;setTimeout(function(){btn.textContent=o},1500)}
 if(navigator.clipboard)navigator.clipboard.writeText(link()).then(ok,function(){prompt('',link())});else prompt('',link())}
 function wrap(g,t,x,y,w,h,max){var a=t.split(' '),l='',n=0;for(var i=0;i<a.length;i++){var z=l?l+' '+a[i]:a[i];if(g.measureText(z).width>w&&l){g.fillText(l,x,y);y+=h;l=a[i];if(++n>=max-1){l=a.slice(i).join(' ');while(g.measureText(l+'…').width>w&&l.length>3)l=l.slice(0,-1);if(l!==a.slice(i).join(' '))l+='…';break}}else l=z}g.fillText(l,x,y);return y+h}
@@ -275,8 +335,8 @@ var x=el('div');x.appendChild(el('b',p.n));x.appendChild(el('small',p.w));x.appe
 f.appendChild(cab(c.c[c.c.length-1]));f.appendChild(el('div',lab(T.dst,D.dst,S.d),'end'));s.appendChild(f);
 s.appendChild(el('p',T.total+': '+m(sum(c)),'tot')).style.fontWeight='700';
 var cs=c.c.map(function(x){return T.cab[x]}).filter(Boolean);if(cs.length)s.appendChild(el('p',T.cables+': '+cs.filter(function(x,i){return cs.indexOf(x)===i}).join('; ')+'.'));
-var act=el('div',null,'sact'),b1=el('button',T.copy),b2=el('button',T.img);b1.type=b2.type='button';b1.onclick=function(){copy(b1)};b2.onclick=function(){image(c)};act.appendChild(b1);act.appendChild(b2);
-if(navigator.canShare){var b3=el('button',T.share);b3.type='button';b3.onclick=function(){image(c,true)};act.appendChild(b3)}s.appendChild(act);out.appendChild(s)});
+var act=el('div',null,'sact'),b1=el('button',T.copy),b2=el('button',T.img);b1.type=b2.type='button';b1.onclick=function(){copy(b1)};b2.onclick=function(){image(c)};act.appendChild(b1);if(T.img)act.appendChild(b2);
+if(T.share&&navigator.canShare){var b3=el('button',T.share);b3.type='button';b3.onclick=function(){image(c,true)};act.appendChild(b3)}s.appendChild(act);out.appendChild(s)});
 if(notes.length){var u=el('ul');notes.forEach(function(x){u.appendChild(el('li',x))});out.appendChild(u)}ask()}
 document.getElementById('see').addEventListener('click',function(){out.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})});
 document.getElementById('su').addEventListener('click',function(e){var b=e.target.closest('button[data-g]');if(!b)return;S[b.dataset.g]=b.dataset.g==='b'?+b.dataset.v:b.dataset.v;

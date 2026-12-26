@@ -344,9 +344,10 @@ def audio_og_image() -> str:
 
 def chifi_banner(lang: str) -> str:
     """Link from the audio category to the Chi-Fi anchor guide (es/en only, Ash 18.12)."""
-    if lang not in ("es", "en"):
-        return ""
     from webgen import chifi_guide as CG
+    if lang == "he":
+        from webgen import audio_setup as AS
+        return AS.strip(lang, "niche_audio") if AS.ready(SETTINGS) else ""
     if not CG.items(SETTINGS):
         return ""
     t, c = CG.STRIP[lang]
@@ -459,6 +460,32 @@ def fashion_picks_rail(lang: str) -> str:
     return f'<h2>{h}</h2><div class="hotbar"><div class="rail">{talia_cards(lang, 0, "fashion_picks", "fashion_picks")}</div></div>'
 
 
+def talia_sets(lang: str) -> str:
+    """Numbered items of the latest videos and posts ("which number do you take?"): viewers come looking for a number (26.12.2026)."""
+    import urllib.parse
+    f = ROOT / "config" / "talia_sets.json"
+    by = {x["id"]: x for x in SETTINGS.get("talia_picks", []) if _visible(x, lang)}
+    base = SETTINGS.get("affiliate_base", "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/")
+    sub_ = {"he": "לפי המספרים בסרטון ובפוסט", "es": "Con los números del vídeo y de la publicación", "en": "Same numbers as in the video and the post"}[lang]
+    tg = {"he": "✈ פריטים חדשים ודילים כל יום בטלגרם", "es": "✈ Prendas nuevas y ofertas cada día en Telegram", "en": "✈ New items and deals every day on Telegram"}[lang]
+    out = ""
+    for st in (json.loads(f.read_text(encoding="utf-8")) if f.exists() else [])[:2]:
+        cards = "".join(
+            f'<a class="hcard" style="flex:none;position:relative" rel="sponsored nofollow" target="_blank" href="{esc(base + "?ulp=" + urllib.parse.quote("https://www.aliexpress.com/item/" + i + ".html", safe="") + "&subid=" + lang + "_talia_set")}">'
+            f'<img src="{esc(by[i]["img"])}" alt="{esc((by[i].get("name_" + lang) or by[i]["name"])[:90])}" loading="lazy" referrerpolicy="no-referrer" width="200" height="200">'
+            f'<b style="position:absolute;top:8px;inset-inline-start:8px;min-width:40px;height:40px;border-radius:50%;background:#d81b60;color:#fff;font-size:1.3rem;display:flex;align-items:center;justify-content:center;border:2px solid #fff">{n}</b>'
+            f'<div class="in"><div class="t">{esc(by[i].get("name_" + lang) or by[i]["name"])}</div><div class="prices">{_pick_price(by[i], lang, TALIA[lang]["cta"])}</div>{_ship_note(by[i], lang)}</div></a>'
+            for n, i in enumerate(st["ids"], 1) if i in by)   # a removed item keeps the other numbers unchanged
+        gone = [(n, next((x for x in SETTINGS.get("talia_picks", []) if x["id"] == i), None)) for n, i in enumerate(st["ids"], 1) if i not in by]
+        gone = [n for n, x in gone if x and lang in x.get("hide_langs", [])]   # shipping to Israel costs more than the item: say so
+        miss = f'<p style="margin:10px 0">מספר {", ".join(map(str, gone))}: ירד מהרשימה, כי המשלוח לישראל עולה יותר מהפריט עצמו.</p>' if gone and lang == "he" else ""
+        if cards:
+            out += (f'<h2 style="margin-bottom:2px">🔢 {esc(st["title"][lang])}</h2><p style="margin:0 0 10px;opacity:.75">{sub_}</p>'
+                    f'<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px">{cards}</div>{miss}')
+    return out and out + (f'<p style="text-align:center;margin:18px 0"><a href="{tg_url(lang)}" rel="noopener" style="display:inline-block;padding:13px 22px;border-radius:999px;background:#1b6fd1;color:#fff;font-weight:700;text-decoration:none">{tg}</a></p>'
+                          f'<h2>👗 {esc(TALIA[lang]["t"])}</h2>')
+
+
 def talia_page(lang: str) -> str:
     T = TALIA[lang]
     ps = SETTINGS.get("talia_picks", [])
@@ -467,7 +494,7 @@ def talia_page(lang: str) -> str:
     grid = talia_cards(lang).replace('class="hcard"', 'class="hcard" style="flex:none"')
     return (f'<section class="hero" style="background:linear-gradient(135deg,#ff7eb3,#a66cff);color:#fff"><h1>👗 {esc(T["t"])}</h1>'
             f'<p style="color:inherit;opacity:.95">{esc(T["sub"])}</p></section>'
-            f'<p style="margin:10px 0;opacity:.75;font-size:.9rem">{esc(note)}</p>'
+            f'<p style="margin:10px 0;opacity:.75;font-size:.9rem">{esc(note)}</p>{talia_sets(lang)}'
             f'<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px">{grid}</div>')
 
 
@@ -918,6 +945,14 @@ def build():
                 lang, gp, f"{G['title']} | dealim.net", G["meta"], guide_page(lang), active="talia", schema=schema,
                 og_image=SETTINGS["talia_picks"][0]["img"]), encoding="utf-8")
             urls.append(gp)
+        from webgen import audio_setup as AS   # setup builder (Ash 22.12.2026), Hebrew since 26.12.2026
+        if AS.ready(SETTINGS):
+            ap = f"/{lang}/{AS.PATH}.html"
+            shutil.copy(ROOT / "webgen" / "og" / f"audio-setup-{lang}.png", root / "audio-setup.png")
+            (root / f"{AS.PATH}.html").write_text(page(
+                lang, ap, f"{AS.T[lang]['title']} | dealim.net", AS.T[lang]["meta"], AS.body(lang, SETTINGS), active="audio", focus=("audio",),
+                schema=AS.schema(lang), og_image=f"{BASE}/{lang}/audio-setup.png"), encoding="utf-8")
+            urls.append(ap)
         if lang in ("es", "en"):   # Chi-Fi anchor guide (Ash 18.12.2026)
             from webgen import chifi_guide as CG
             if CG.items(SETTINGS):
@@ -929,15 +964,6 @@ def build():
                     active="audio", focus=("audio",), schema=CG.schema(lang, SETTINGS), og_image=its[0][2]["img"], no_he=True,
                     alt_paths={"en": f"/en/guide/{CG.SLUG}.html", "es": f"/es/guide/{CG.SLUG}.html", "he": "/he/niche/audio.html"}), encoding="utf-8")
                 urls.append(cp)
-            from webgen import audio_setup as AS   # setup builder (Ash 22.12.2026)
-            if AS.ready(SETTINGS):
-                ap = f"/{lang}/{AS.PATH}.html"
-                shutil.copy(ROOT / "webgen" / "og" / f"audio-setup-{lang}.png", root / "audio-setup.png")
-                h_ = page(lang, ap, f"{AS.T[lang]['title']} | dealim.net", AS.T[lang]["meta"], AS.body(lang, SETTINGS), active="audio", focus=("audio",),
-                          schema=AS.schema(lang), og_image=f"{BASE}/{lang}/audio-setup.png", alt_paths={"en": f"/en/{AS.PATH}.html", "es": f"/es/{AS.PATH}.html", "he": "/he/niche/audio.html"})
-                h_ = re.sub(r'<link rel="alternate" hreflang="he"[^>]*>', "", h_)   # no Hebrew version: language link only
-                (root / f"{AS.PATH}.html").write_text(h_, encoding="utf-8")
-                urls.append(ap)
                 # short address used in videos: /<lang>/guide -> the guide (Ash 18.12)
                 (root / "guide" / "index.html").write_text(
                     f'<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex">'
@@ -1071,7 +1097,7 @@ var l=['he','es','en'].indexOf(s)>-1?s:(['he','es'].indexOf(b)>-1?b:'en');locati
         f"- [Spanish deals]({BASE}/es/): ofertas de AliExpress\n"
         f"- [English deals]({BASE}/en/): AliExpress deals\n"
         f"- [Audio picks (Hebrew)]({BASE}/he/niche/audio): DACs, amplifiers and players from official brand stores\n"
-        f"- [Audio setup builder: which DAC or amp connects your gear]({BASE}/en/audio-setup), [ES]({BASE}/es/audio-setup)\n"
+        f"- [Audio setup builder: which DAC or amp connects your gear]({BASE}/en/audio-setup), [ES]({BASE}/es/audio-setup), [HE]({BASE}/he/audio-setup)\n"
         f"- [Coupon codes and cart calculator (Spain)]({BASE}/es/coupons), [Israel]({BASE}/he/coupons), [US new customers]({BASE}/en/coupons)\n"
         f"- [Guide: DACs and amplifiers by budget]({BASE}/en/guide/aliexpress-dac-amplifier-guide), [ES]({BASE}/es/guide/aliexpress-dac-amplifier-guide)\n"
         f"- [Guide: budget IEMs under $100]({BASE}/en/guide/best-budget-iems-under-100-aliexpress)\n"

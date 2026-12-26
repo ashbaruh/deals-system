@@ -54,6 +54,8 @@ def items():
         p = picks[i]
         if not (p.get("comm_ok") and p.get("live")):
             sys.exit(f"pick {i} has no commission check or is not live")
+        if set(sys.argv[1:] or ["he"]) & set(p.get("hide_langs", [])):
+            sys.exit(f"pick {i} is hidden in this language (shipping costs more than the item)")
         f = TMP / f"closet_{p['id']}.jpg"
         subprocess.run(["curl", "-sSf", "-o", str(f), p["img"]], check=True)
         im = Image.open(f).convert("RGB")

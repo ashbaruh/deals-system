@@ -219,7 +219,7 @@ def run(base: str) -> list:
             for lang in ("he", "es", "en"):
                 v = Visit(c.new_page(), base)
                 for s in ("home", "search", "tabs", "language", "coupons") + (("categories", "guides", "missing") if name == "phone" else ()) \
-                        + (("audio", "discord") if lang != "he" and name == "computer" else ()):
+                        + (("audio",) + (("discord",) if lang != "he" else ()) if name == "computer" else ()):
                     v.do(f"{name}/{lang}/{s}", getattr(v, s), lang)
                 out += v.bad
                 v.g.close()
