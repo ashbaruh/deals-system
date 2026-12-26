@@ -39,3 +39,21 @@
 
 ## coupons
 - (אין שינויים מהנוסח)
+
+## forums (חדש 26.12.2026, Ash: 2 תשובות בשבוע בכל פורום, ופוסט שבועי ביוטיוב)
+משימה יומית, 14:22. מנעול: forums. סיום: 18.1.2027 כמו השאר. כללים לכל פורום: FORUMS.md.
+
+| יום | פורומים (תשובה אחת בכל אחד) |
+|---|---|
+| א | Klipsch, AVPasión, AVS Forum + פוסט יוטיוב |
+| ב | What Hi-Fi?, Hispasonic, HiFiVision |
+| ג | DIYMobileAudio, Home Theater Shack, Tom's Guide |
+| ד | Tom's Hardware, Klipsch, AVPasión |
+| ה | AVS Forum, What Hi-Fi?, Hispasonic |
+| ו | HiFiVision, DIYMobileAudio, Home Theater Shack |
+| ש | Tom's Guide, Tom's Hardware |
+
+- HiFiGuides: מצטרף לימים ג' ו-ש' ברגע שהחשבון מחובר ב-Chrome.
+- לא מפרסמים ב-AVForums, Headphones.com ו-Mediavida: הכללים שם אוסרים או מגבילים טקסט שנכתב ב-AI.
+- בכל התשובות: בלי קישורים, בלי לאזכר את האתר, הערוצים או מוצר שאנחנו מקדמים, ובלי לטעון לניסיון אישי.
+- יוטיוב: פוסט שאלה באנגלית על חיבור ציוד + קישור https://dealim.net/en/audio-setup?ref=ytp<MMDD>. אם מופיע "Posts are disabled for this channel" (הערוץ מוגדר Made for Kids, נבדק 26.12): לדלג, לא לשנות הגדרות, ולרשום פעם אחת.
