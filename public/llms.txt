@@ -7,7 +7,7 @@
 - [Spanish deals](https://dealim.net/es/): ofertas de AliExpress
 - [English deals](https://dealim.net/en/): AliExpress deals
 - [Audio picks (Hebrew)](https://dealim.net/he/niche/audio): DACs, amplifiers and players from official brand stores
-- [Audio setup builder: which DAC or amp connects your gear](https://dealim.net/en/audio-setup), [ES](https://dealim.net/es/audio-setup)
+- [Audio setup builder: which DAC or amp connects your gear](https://dealim.net/en/audio-setup), [ES](https://dealim.net/es/audio-setup), [HE](https://dealim.net/he/audio-setup)
 - [Coupon codes and cart calculator (Spain)](https://dealim.net/es/coupons), [Israel](https://dealim.net/he/coupons), [US new customers](https://dealim.net/en/coupons)
 - [Guide: DACs and amplifiers by budget](https://dealim.net/en/guide/aliexpress-dac-amplifier-guide), [ES](https://dealim.net/es/guide/aliexpress-dac-amplifier-guide)
 - [Guide: budget IEMs under $100](https://dealim.net/en/guide/best-budget-iems-under-100-aliexpress)
