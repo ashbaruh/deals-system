@@ -234,6 +234,10 @@ def page(lang: str, path: str, title: str, desc: str, body: str, alt_paths: dict
     s = c["strings"]
     tg = tg_url(lang, "coupons" if active == "coupons" else "site")
     bot = f"https://t.me/{SETTINGS.get('bot_username', 'dilim_deals_bot')}"
+    fab = f'<a href="{tg}" class="tgfab-go">✈ <span>{esc(u["join_box"])}</span> <b>{esc(s["join_channel"])}</b></a>'
+    if lang in DAILY:
+        fab = (f'<a href="{daily_url(lang, "fab", active or "")}" rel="noopener" class="tgfab-go" style="padding-inline:8px 0"><b style="white-space:nowrap;padding:5px 10px">🔔 {esc(DAILY[lang][3])}</b></a>'
+               f'<a href="{tg}" style="color:#fff;padding:10px 6px;font-size:14px;white-space:nowrap">✈ {esc(DAILY[lang][2])}</a>')
     cats = f'<a class="{"on" if active == "all" else ""}" href="/{lang}/">🔥 {esc(u["tab_hot"])}</a>'
     if len(SETTINGS.get("talia_picks", [])) >= 4:
         cats += f'<a class="{"on" if active == "talia" else ""}" href="/{lang}/talia.html">👗 {esc(TALIA[lang]["t"])}</a>'
@@ -261,7 +265,7 @@ def page(lang: str, path: str, title: str, desc: str, body: str, alt_paths: dict
 <div class="acts"><a class="btn main" href="{tg}">✈ Telegram</a></div></div>
 {catnav}</div></header>
 {top}<main class="wrap">{body}</main>
-<div class="tgfab" id="tgfab" hidden><a href="{tg}" class="tgfab-go">✈ <span>{esc(u['join_box'])}</span> <b>{esc(s['join_channel'])}</b></a><button type="button" aria-label="close" onclick="this.parentNode.hidden=true;try{{localStorage.setItem('tgfab','x')}}catch(e){{}}">×</button></div>
+<div class="tgfab" id="tgfab" hidden>{fab}<button type="button" aria-label="close" onclick="this.parentNode.hidden=true;try{{localStorage.setItem('tgfab','x')}}catch(e){{}}">×</button></div>
 <script>(function(){{var f=document.getElementById("tgfab");var x=null;try{{x=localStorage.getItem("tgfab")}}catch(e){{}}if(x)return;var shown=false;function on(){{if(!shown&&scrollY>500){{f.hidden=false;shown=true}}}}addEventListener("scroll",on,{{passive:true}});setTimeout(function(){{if(!shown){{f.hidden=false;shown=true}}}},12000)}})()</script>
 <footer><div class="wrap foot"><p><b>{esc(s.get('not_store', ''))}</b></p><p>{esc(s['disclosure'])}</p>
 <p><a href="/{lang}/about.html">{esc(s.get('about_title', 'About'))}</a> &nbsp; <a href="/{lang}/how.html">{esc(s['how_title'])}</a> &nbsp; <a href="{tg}">{esc(s['join_channel'])}</a> &nbsp; <a href="{bot}">🔔 {esc(s.get('alert_cta', 'Alerts'))}</a>{f' &nbsp; <a href="/{lang}/bot.html">🤖 {esc(BOTP[lang]["nav"])}</a>' if lang in BOTP else ''} &nbsp; <a href="{CHECKB.url(lang, 'footer')}" rel="noopener">🔎 {esc(CHECKB.T[lang]['f'])}</a></p></div></footer>
@@ -618,6 +622,16 @@ def tg_url(lang: str, place: str = "site") -> str:
     return SETTINGS.get("tg_invites", {}).get(lang, {}).get(place) or LANGS[lang]["channel_url"]
 
 
+# One deal a day in the private chat with @dilim_check_bot (Ash 26.12.2026): instant, and no subscriber count to see. Code: cloudflare/scheduler-worker.js, PX.
+DAILY = {"es": ("Una oferta al día en tu Telegram, en privado. Eliges el tema y paras cuando quieras.", "Recibir en privado", "Canal", "1 oferta/día en privado"),
+         "en": ("One deal a day in your Telegram, in private. Pick a topic, stop any time.", "Get it in private", "Channel", "1 deal a day, in private")}
+DAILY_TOPICS = ("audio", "coffee", "tech", "home", "tools", "car", "pets", "sports", "fashion", "watch", "kids")
+
+
+def daily_url(lang: str, place: str, niche: str = "") -> str:
+    return f"https://t.me/dilim_check_bot?start={lang}_day_" + (f"{niche}_" if niche in DAILY_TOPICS else "") + place
+
+
 NICHE_DESC = {"he": "{t}: דילים מאלי אקספרס עם מחיר וקישור ישיר לכל מוצר. מתעדכן כל יום.",
               "es": "{t}: ofertas de AliExpress con precio y enlace directo a cada producto. Actualizado a diario.",
               "en": "{t}: AliExpress deals with price and a direct link to every product. Updated daily."}
@@ -671,8 +685,12 @@ def reyes_body(live: list) -> str:
             + listing(picks, "es")) if picks else ""
 
 
-def tg_cta(lang: str) -> str:
+def tg_cta(lang: str, niche: str = "") -> str:
     t, b = TG_CTA[lang]
+    if lang in DAILY:
+        t, d = DAILY[lang][:2]
+        return (f'<div class="box" style="margin-top:14px"><p style="margin:0 0 8px">{esc(t)}</p><div style="display:flex;gap:8px;flex-wrap:wrap">'
+                f'<a class="btn main" rel="noopener" href="{daily_url(lang, "cta", niche)}">🔔 {esc(d)}</a><a class="btn" href="{tg_url(lang)}">✈ {esc(b)}</a></div></div>')
     return (f'<div class="box" style="margin-top:14px"><p style="margin:0 0 8px">{esc(t)}</p>'
             f'<a class="btn main" href="{tg_url(lang)}">✈ {esc(b)}</a></div>')
 
@@ -681,7 +699,8 @@ def sidebar(lang: str) -> str:
     c, u, s = LANGS[lang], UI[lang], LANGS[lang]["strings"]
     bot = f"https://t.me/{SETTINGS.get('bot_username', 'dilim_deals_bot')}"
     cl = f'<a href="/{lang}/coupons.html">🎟️ {esc(COUPONS.tab_label(lang))}</a>' + "".join(f'<a href="/{lang}/niche/{k}.html">{ICONS.get(k, "")} {esc(n["title"])}</a>' for k, n in c["niches"].items() if k != "brands" or k in ACTIVE.get(lang, ()))
-    return f"""<aside class="side"><div class="box"><h3>✈ Telegram</h3><p>{esc(u['join_box'])}</p><a class="btn main" href="{tg_url(lang)}">{esc(s['join_channel'])}</a></div>
+    daily = f'<div class="box"><h3>🔔 {esc(DAILY[lang][1])}</h3><p>{esc(DAILY[lang][0])}</p><a class="btn main" rel="noopener" href="{daily_url(lang, "side")}">Telegram</a></div>' if lang in DAILY else ""
+    return f"""<aside class="side">{daily}<div class="box"><h3>✈ Telegram</h3><p>{esc(u['join_box'])}</p><a class="btn main" href="{tg_url(lang)}">{esc(s['join_channel'])}</a></div>
 <div class="box"><h3>🔔 {esc(s.get('alert_cta', ''))}</h3><p>{esc(u['alert_box'])}</p><a class="btn" href="{bot}">@{esc(SETTINGS.get('bot_username', ''))}</a></div>
 <div class="box"><h3>{esc(u['how_box'])}</h3><p>{esc(u['how_short'])}</p><a class="btn" href="/{lang}/how.html">{esc(s['how_title'])}</a></div>
 <div class="box"><h3>{esc(u['cats'])}</h3><div class="cl">{cl}</div></div></aside>"""
@@ -690,7 +709,8 @@ def sidebar(lang: str) -> str:
 def _rows_with_cta(deals: list) -> str:
     rows = [row(d) for d in deals]
     if len(rows) > 8:
-        rows.insert(8, tg_cta(deals[0]["lang"]).replace('class="box"', 'class="box midcta"', 1))
+        niches = {d.get("niche", "") for d in deals}
+        rows.insert(8, tg_cta(deals[0]["lang"], niches.pop() if len(niches) == 1 else "").replace('class="box"', 'class="box midcta"', 1))
     return "".join(rows)
 
 

@@ -1,6 +1,6 @@
 // dealim scheduler + "paste a link" bot. Secrets: GH_TOKEN; CHECK_BOT_TOKEN (the check bot); ADMITAD_CLIENT_ID + ADMITAD_B64 (API, scope aliexpress_commission). KV binding CHECK_KV: chat -> {lang, source} for 30 days.
 // Crons: "5 7,12,17,22 * * *" UTC = 4 deals runs a day (since 28.11); "*/15 * * * *" = community bot (since 21.12). Live only on request.
-// Discord app (25.12): slash commands over HTTP, no gateway, reads no messages. One secret: DISCORD_BOT_TOKEN. GET /dc/setup registers everything. Details at the "Discord" section below.
+// Private daily deals (26.12): "private daily deals" section, same cron. Discord app (25.12): slash commands over HTTP, no gateway, reads no messages. One secret: DISCORD_BOT_TOKEN. GET /dc/setup registers everything. Details at the "Discord" section below.
 // Bot: Telegram webhook POST /tg/check (secret header). GET /tg/check/setup points the webhook here. Buy links only with a known commission (CLAUDE.md).
 const dispatch = (env, wf, inputs) => fetch("https://api.github.com/repos/ashbaruh/deals-system/actions/workflows/" + wf + "/dispatches", { method: "POST", headers: { Authorization: "Bearer " + env.GH_TOKEN, Accept: "application/vnd.github+json", "User-Agent": "dealim-scheduler" }, body: JSON.stringify({ ref: "main", inputs: inputs }) }).then(r => console.log(wf, r.status));
 
@@ -68,9 +68,110 @@ async function answer(env, id, lang, src, chan) {          // chan: "bot" (Teleg
 // "Join the channel" button on every Telegram reply (Ash, 26.12). Named invite links ("bot"): Telegram counts the joins per link. Same links in config/settings.json tg_invites.
 const CHAN = { he: ["✈️ להצטרף לערוץ הדילים", "https://t.me/+t0rWJH5FrRxkY2Q0"], es: ["✈️ Unirme al canal de ofertas", "https://t.me/+MHWtRN1QALBlMzg0"], en: ["✈️ Join the deals channel", "https://t.me/+KpPzeU9Ku8cwNzE8"] };
 const chanRow = lang => [{ text: CHAN[lang][0], url: CHAN[lang][1] }];
-const chanKb = lang => ({ inline_keyboard: [chanRow(lang)] });
+const chanKb = (lang, on) => ({ inline_keyboard: on ? [chanRow(lang)] : [dayRow(lang), chanRow(lang)] });
+
+// ---------------------------------------------------- private daily deals ----
+// 1-2 deals a day in the private chat with @dilim_check_bot (Ash, 26.12): instant sign-up, no subscriber count to see. Deals: public/dc.json, same as Discord.
+// Sign-up: button in every reply (callback "day"), or t.me/dilim_check_bot?start=<lang>_day[_<topic>][_<source>] from the site. State in CHECK_KV: pd:<chat>. /stop deletes it.
+// Measured by subid <lang>_dm_<topic>, subid1 dm[_<source>] (a fixed source code, never an id). Number of subscribers: "private" in GET /tg/check/setup.
+const PSLOT = { es: { 1: [15], 2: [15, 20] } };              // Madrid hours: 15:00 is morning in Latin America. Other languages: DSLOT
+const PX = {
+  he: { btn: "🔔 דיל יומי כאן, בפרטי", on: "✅ מעכשיו תקבלו כאן {n} ביום: {topic}.\nהנה הראשון 👇", set: "עודכן ✅ {n} ביום: {topic}.", menu: "⚙️ {n} ביום: {topic}.\nבחרו נושא או כמות. לעצירה: /stop", off: "⏸ הופסק ונמחק. להפעלה מחדש: /deals", none: "הדילים היומיים לא פעילים כאן. להפעלה: /deals", one: "דיל אחד", two: "2 דילים", b1: "1 ביום", b2: "2 ביום", stop: "⏸ לעצור", edit: "⚙️ נושא / עצירה", now: "עכשיו", was: "במקום", cmdd: "דיל יומי בפרטי: נושא וכמות", cmds: "לעצור את הדילים היומיים" },
+  es: { btn: "🔔 Una oferta al día, aquí en privado", on: "✅ Listo. Recibirás aquí {n} al día: {topic}.\nAquí va la primera 👇", set: "Actualizado ✅ {n} al día: {topic}.", menu: "⚙️ {n} al día: {topic}.\nElige tema o cantidad. Para parar: /stop", off: "⏸ Parado y borrado. Para volver a activarlo: /deals", none: "Las ofertas diarias no están activas aquí. Para activarlas: /deals", one: "1 oferta", two: "2 ofertas", b1: "1 al día", b2: "2 al día", stop: "⏸ Parar", edit: "⚙️ Tema / parar", now: "Ahora", was: "antes", cmdd: "Oferta diaria en privado: tema y cantidad", cmds: "Parar las ofertas diarias" },
+  en: { btn: "🔔 One deal a day, here in private", on: "✅ Done. You'll get {n} a day here: {topic}.\nHere's the first one 👇", set: "Updated ✅ {n} a day: {topic}.", menu: "⚙️ {n} a day: {topic}.\nPick a topic or how many. To stop: /stop", off: "⏸ Stopped and deleted. To turn it back on: /deals", none: "Daily deals are not on here. To turn them on: /deals", one: "1 deal", two: "2 deals", b1: "1 a day", b2: "2 a day", stop: "⏸ Stop", edit: "⚙️ Topic / stop", now: "Now", was: "was", cmdd: "Daily deal in private: topic and how many", cmds: "Stop the daily deals" },
+};
+const PTOPIC = {
+  he: { all: "🔥 הכול", audio: "🎧 אודיו", coffee: "☕ קפה", tech: "📱 סמארטפון", home: "🏠 לבית", tools: "🔧 כלים", car: "🚗 לרכב", pets: "🐾 חיות מחמד", sports: "🏕 ספורט", fashion: "👗 אופנה", watch: "⌚ שעונים", kids: "🧸 ילדים" },
+  es: { all: "🔥 Todo", audio: "🎧 Audio", coffee: "☕ Café", tech: "📱 Móvil", home: "🏠 Hogar", tools: "🔧 Herramientas", car: "🚗 Coche", pets: "🐾 Mascotas", sports: "🏕 Deporte", fashion: "👗 Moda", watch: "⌚ Smartwatch", kids: "🧸 Niños" },
+  en: { all: "🔥 Everything", audio: "🎧 Audio", coffee: "☕ Coffee", tech: "📱 Phone", home: "🏠 Home", tools: "🔧 Tools", car: "🚗 Car", pets: "🐾 Pets", sports: "🏕 Outdoors", fashion: "👗 Fashion", watch: "⌚ Smartwatch", kids: "🧸 Kids" },
+};
+const dayRow = lang => [{ text: PX[lang].btn, callback_data: "day" }];
+const pdSlots = g => (PSLOT[g.l] || DSLOT)[g.n];
+const pdSay = (g, k) => fill(PX[g.l][k], { n: g.n === 2 ? PX[g.l].two : PX[g.l].one, topic: PTOPIC[g.l][g.t] });
+function pdMenu(g, F) {
+  const keys = Object.keys(PTOPIC[g.l]).filter(k => (F.d[g.l] || {})[k]), rows = [], mark = (on, x) => (on ? "✓ " : "") + x;
+  for (let i = 0; i < keys.length; i += 3) rows.push(keys.slice(i, i + 3).map(k => ({ text: mark(k === g.t, PTOPIC[g.l][k]), callback_data: "pt:" + k })));
+  rows.push([{ text: mark(g.n === 1, PX[g.l].b1), callback_data: "pn:1" }, { text: mark(g.n === 2, PX[g.l].b2), callback_data: "pn:2" }, { text: PX[g.l].stop, callback_data: "pstop" }]);
+  return { inline_keyboard: rows };
+}
+function localNow(tz, now) {
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", hourCycle: "h23" }).formatToParts(now).map(x => [x.type, x.value]));
+  return { day: p.year + "-" + p.month + "-" + p.day, hour: Number(p.hour) };
+}
+const pdPick = (g, F, day) => { const d = ((F.d[g.l] || {})[g.t] || []).find(x => !g.sent[x[0]]); if (d) g.sent[d[0]] = day; return d; };
+async function pdSend(env, chat, g, d) {
+  const t = PX[g.l], h = x => String(x).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const u = d[6] + (d[6].includes("?") ? "&" : "?") + "subid=" + g.l + "_dm_" + g.t + "&subid1=" + encodeURIComponent(("dm" + (g.s ? "_" + g.s : "")).slice(0, 40));
+  const site = "https://dealim.net/" + g.l + "/" + (g.t === "all" ? "" : "niche/" + g.t) + "?ref=dm";
+  const text = "<b>" + h(d[1]) + "</b>\n\n" + t.now + ": <b>" + h(d[2]) + "</b> (" + t.was + " <s>" + h(d[3]) + "</s>)\n📉 -" + d[4] + "% " + DX[g.l].vs + "\n\n<i>" + DX[g.l].aff + "</i>";
+  const m = { chat_id: chat, parse_mode: "HTML", reply_markup: { inline_keyboard: [[{ text: "🛒 " + DX[g.l].go, url: u }], [{ text: TX[g.l].more, url: site }, { text: t.edit, callback_data: "pmenu" }]] } };
+  let r = await tg(env, "sendPhoto", { ...m, photo: d[5], caption: text });
+  if (!r.ok && r.error_code === 400) r = await tg(env, "sendMessage", { ...m, text, disable_web_page_preview: true });   // picture refused: same deal as text
+  return r;
+}
+async function pdStart(env, chat, lang, topic, src) {        // sign up (or change topic from a site link) and send the first deal at once
+  const F = await dcFeed(), key = "pd:" + chat, cur = await env.CHECK_KV.get(key, "json"), day = localNow(F.tz[lang], new Date()).day;
+  const t = topic && (F.d[lang] || {})[topic] ? topic : (cur && !topic && (F.d[lang] || {})[cur.t] ? cur.t : "all");
+  if (cur && cur.l === lang && cur.t === t) return tg(env, "sendMessage", { chat_id: chat, text: pdSay(cur, "menu"), reply_markup: pdMenu(cur, F) });
+  const g = { n: 1, sent: {}, s: src || "", ...(cur || {}), l: lang, t, day, cnt: 2 }, d = pdPick(g, F, day);   // cnt 2: the next one comes tomorrow
+  await env.CHECK_KV.put(key, JSON.stringify(g));
+  await tg(env, "sendMessage", { chat_id: chat, text: pdSay(g, d ? "on" : "menu"), reply_markup: pdMenu(g, F) });
+  if (d) return pdSend(env, chat, g, d);
+}
+async function pdStop(env, chat, lang) {
+  const key = "pd:" + chat, cur = await env.CHECK_KV.get(key, "json"); if (cur) { await env.CHECK_KV.delete(key); lang = cur.l; }
+  return tg(env, "sendMessage", { chat_id: chat, text: PX[lang][cur ? "off" : "none"] });
+}
+async function onButton(env, c) {
+  const done = () => tg(env, "answerCallbackQuery", { callback_query_id: c.id }), m = c.message;
+  if (!m || !m.chat || m.chat.type !== "private" || !env.CHECK_KV) return done();
+  const chat = m.chat.id, a = String(c.data || ""), cur = await env.CHECK_KV.get("pd:" + chat, "json"), who = await env.CHECK_KV.get("c:" + chat, "json");
+  const lang = (cur && cur.l) || (who && who.l) || lng(c.from);
+  await done();
+  if (a === "day") return pdStart(env, chat, (who && who.l) || lang, "", "bot");
+  if (a === "pstop") return pdStop(env, chat, lang);
+  if (!cur) return pdStart(env, chat, lang, a.startsWith("pt:") ? a.slice(3) : "", "bot");   // an old menu after /stop
+  const F = await dcFeed();
+  if (a === "pmenu") return tg(env, "sendMessage", { chat_id: chat, text: pdSay(cur, "menu"), reply_markup: pdMenu(cur, F) });
+  const t = a.startsWith("pt:") && (F.d[cur.l] || {})[a.slice(3)] ? a.slice(3) : cur.t, n = a === "pn:1" ? 1 : a === "pn:2" ? 2 : cur.n;
+  if (t === cur.t && n === cur.n) return;
+  const g = { ...cur, t, n };
+  await env.CHECK_KV.put("pd:" + chat, JSON.stringify(g));
+  return tg(env, "editMessageText", { chat_id: chat, message_id: m.message_id, text: pdSay(g, "set"), reply_markup: pdMenu(g, F) });
+}
+async function pdPost(env, now) {                            // called by the 15-minute cron
+  if (!env.CHECK_BOT_TOKEN || !env.CHECK_KV) return;
+  const F = await dcFeed(), clock = {}; let cursor, posts = 0, on = 0, full = false;
+  for (const l in PX) clock[l] = localNow(F.tz[l], now);
+  const old = new Date(now - 30 * 864e5).toISOString().slice(0, 10);
+  do {
+    const L = await env.CHECK_KV.list({ prefix: "pd:", cursor });
+    on += L.keys.length;
+    for (const k of L.keys) {
+      if (posts >= 12) { full = true; break; }               // free plan: 50 subrequests a run, shared with Discord; the rest go out 15 minutes later
+      const g = await env.CHECK_KV.get(k.name, "json"); if (!g || !PX[g.l]) continue;
+      const { day, hour } = clock[g.l], slot = pdSlots(g).filter(h => hour >= h).length;
+      if (hour > 21 || slot === 0) continue;
+      if (g.day !== day) { g.day = day; g.cnt = 0; }
+      if (g.cnt >= slot) continue;
+      for (const x in g.sent) if (g.sent[x] < old) delete g.sent[x];
+      g.cnt = slot;
+      const d = pdPick(g, F, day);
+      await env.CHECK_KV.put(k.name, JSON.stringify(g));     // saved first: a crash may lose a deal but never repeats one
+      if (!d) continue;
+      const r = await pdSend(env, k.name.slice(3), g, d); posts++;
+      if (r.error_code === 403) await env.CHECK_KV.delete(k.name);   // blocked the bot: forget the chat
+      else if (!r.ok) console.log("private deal", r.error_code);
+      if (r.error_code === 429) return;
+    }
+    cursor = L.list_complete || full ? null : L.cursor;
+  } while (cursor);
+  if (!full && await env.CHECK_KV.get("stat:pd") !== String(on)) await env.CHECK_KV.put("stat:pd", String(on));
+  if (on) console.log("private daily deals", on, "posts", posts);
+}
 async function onUpdate(env, u) {
   if (!ME) ME = (await tg(env, "getMe", {})).result || {};
+  if (u.callback_query) return onButton(env, u.callback_query);
   if (u.message && u.message.chat && u.message.chat.type === "private") {
     const m = u.message, text = m.text || m.caption || "";
     let lang = lng(m.from), src = "";
@@ -82,18 +183,22 @@ async function onUpdate(env, u) {
     } else if (env.CHECK_KV) {
       const v = await env.CHECK_KV.get("c:" + m.chat.id, "json"); if (v) { lang = v.l || lang; src = v.s || ""; }
     }
-    if (/^\/start|^\/help/.test(text) || !text) return tg(env, "sendMessage", { chat_id: m.chat.id, text: fill(TX[lang].start, { bot: ME.username || "" }), reply_markup: chanKb(lang), disable_web_page_preview: true });
+    const dl = st && src.match(/^(he|es|en)_day(?:_([a-z0-9]+))?(?:_([a-z0-9]+))?$/);
+    if (dl && env.CHECK_KV) { const top = PTOPIC.en[dl[2]] ? dl[2] : ""; return pdStart(env, m.chat.id, dl[1], top, dl[3] || (top ? "" : dl[2]) || ""); }
+    if (/^\/(deals|stop)\b/.test(text) && env.CHECK_KV) return text.startsWith("/stop") ? pdStop(env, m.chat.id, lang) : pdStart(env, m.chat.id, lang, "", "cmd");
+    const on = env.CHECK_KV ? !!await env.CHECK_KV.get("pd:" + m.chat.id) : true;   // already gets daily deals: no need to offer them again
+    if (/^\/start|^\/help/.test(text) || !text) return tg(env, "sendMessage", { chat_id: m.chat.id, text: fill(TX[lang].start, { bot: ME.username || "" }), reply_markup: chanKb(lang, on), disable_web_page_preview: true });
     const id = await itemId(text);
-    if (!id) return tg(env, "sendMessage", { chat_id: m.chat.id, text: TX[lang].bad, reply_markup: chanKb(lang), disable_web_page_preview: true });
+    if (!id) return tg(env, "sendMessage", { chat_id: m.chat.id, text: TX[lang].bad, reply_markup: chanKb(lang, on), disable_web_page_preview: true });
     const a = await answer(env, id, lang, src);
-    if (a.kb) a.kb.inline_keyboard.splice(1, 0, [{ text: TX[lang].share, switch_inline_query: "https://www.aliexpress.com/item/" + id + ".html" }], chanRow(lang));   // share the card in any chat (22.12)
-    return tg(env, "sendMessage", { chat_id: m.chat.id, text: a.text, reply_markup: a.kb || chanKb(lang), disable_web_page_preview: true });
+    if (a.kb) a.kb.inline_keyboard.splice(1, 0, [{ text: TX[lang].share, switch_inline_query: "https://www.aliexpress.com/item/" + id + ".html" }], ...(on ? [] : [dayRow(lang)]), chanRow(lang));   // share the card in any chat (22.12)
+    return tg(env, "sendMessage", { chat_id: m.chat.id, text: a.text, reply_markup: a.kb || chanKb(lang, on), disable_web_page_preview: true });
   }
   if (u.inline_query) {
     const q = u.inline_query, lang = lng(q.from), id = await itemId(q.query);
     if (!id) return tg(env, "answerInlineQuery", { inline_query_id: q.id, results: [], cache_time: 5 });
     const a = await answer(env, id, lang, "inl");            // subid1 chk_inl = clicks from shared cards
-    if (a.kb && ME.username) a.kb.inline_keyboard.push([{ text: TX[lang].try, url: "https://t.me/" + ME.username + "?start=" + lang + "_inl" }], chanRow(lang));
+    if (a.kb && ME.username) a.kb.inline_keyboard.push([{ text: TX[lang].try, url: "https://t.me/" + ME.username + "?start=" + lang + "_inl" }], [{ text: PX[lang].btn, url: "https://t.me/" + ME.username + "?start=" + lang + "_day_inl" }], chanRow(lang));
     const res = a.ok ? [{ type: "article", id: id.slice(-20), title: a.title || "AliExpress", description: TX[lang].buy, input_message_content: { message_text: a.text, disable_web_page_preview: true }, reply_markup: a.kb }] : [];
     return tg(env, "answerInlineQuery", { inline_query_id: q.id, results: res, cache_time: 300, is_personal: false });
   }
@@ -244,13 +349,15 @@ async function dcLook(env) {                                 // icon + profile b
 }
 
 export default {
-  async scheduled(event, env, ctx) { if (event.cron === "*/15 * * * *") { ctx.waitUntil(dispatch(env, "bot.yml", {})); ctx.waitUntil(dcPost(env, new Date()).catch(e => console.log("discord cron", e && e.message))); } else if (event.cron === "37 17 * * *") ctx.waitUntil(dispatch(env, "live.yml", { target: "youtube", lang: "en", stream: "true" })); else ctx.waitUntil(dispatch(env, "run.yml", {})); },
+  async scheduled(event, env, ctx) { if (event.cron === "*/15 * * * *") { ctx.waitUntil(dispatch(env, "bot.yml", {})); ctx.waitUntil(dcPost(env, new Date()).catch(e => console.log("discord cron", e && e.message)).then(() => pdPost(env, new Date())).catch(e => console.log("private cron", e && e.message))); } else if (event.cron === "37 17 * * *") ctx.waitUntil(dispatch(env, "live.yml", { target: "youtube", lang: "en", stream: "true" })); else ctx.waitUntil(dispatch(env, "run.yml", {})); },
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
     if (url.pathname === "/tg/check/setup" && env.CHECK_BOT_TOKEN) {
       const info = await tg(env, "getWebhookInfo", {});
-      if (info.result && info.result.url === url.origin + "/tg/check") return new Response(JSON.stringify({ ok: true, description: "already set" }), { headers: { "content-type": "application/json" } });
-      const r = await tg(env, "setWebhook", { url: url.origin + "/tg/check", secret_token: await hookSecret(env), allowed_updates: ["message", "inline_query"] });   // idempotent: anyone calling it cannot reset or drop updates (22.12 QA)
+      const want = ["message", "inline_query", "callback_query"], has = (info.result || {}).allowed_updates || [], stat = env.CHECK_KV ? Number(await env.CHECK_KV.get("stat:pd") || 0) : 0;
+      if (info.result && info.result.url === url.origin + "/tg/check" && want.every(x => has.includes(x))) return Response.json({ ok: true, description: "already set", private: stat });
+      const r = await tg(env, "setWebhook", { url: url.origin + "/tg/check", secret_token: await hookSecret(env), allowed_updates: want });   // idempotent: anyone calling it cannot reset or drop updates (22.12 QA)
+      for (const l in PX) await tg(env, "setMyCommands", { commands: [{ command: "deals", description: PX[l].cmdd }, { command: "stop", description: PX[l].cmds }], scope: { type: "all_private_chats" }, ...(l === "en" ? {} : { language_code: l }) });
       return new Response(JSON.stringify({ ok: r.ok, description: r.description }), { headers: { "content-type": "application/json" } });
     }
     if (url.pathname === "/tg/check" && req.method === "POST" && env.CHECK_BOT_TOKEN) {
