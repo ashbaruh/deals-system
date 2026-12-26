@@ -43,6 +43,7 @@
 - לפני פרסום: `python3 -m tools.data_check`. המוצרים שבכותרת חייבים להיות זמינים לקנייה.
 
 ## weekly
+- דילים יומיים בפרטי (26.12): מספר המנויים = השדה private ב-https://bitter-block-44f2.ashbaruh.workers.dev/tg/check/setup (בסיס 26.12: 1, החשבון של Ash). קליקים: subid *_dm_*, subid1 dm_<מקור> (cta/fab/side = האתר, bot = כפתור בבוט, chan = הפוסט בערוץ העברי, inl = כרטיס ששותף). תיקיית שלושת הערוצים, פוסט מ-26.12 10:31: להשוות מנויים מול בסיס he 73, es 4, en 7.
 - הצטרפויות לערוצים לפי קישור (26.12): ב-web.telegram.org/a, בכל אחד משלושת הערוצים: עריכה (עיפרון) > Invite Links. לדווח כמה הצטרפו דרך bot (כפתור בבוט @dilim_check_bot), site ו-coupons. בסיס 26.12: עברית site 4, coupons 0, bot 0; ספרדית ואנגלית 0 בכולם. קריאה בלבד, לא לשנות קישורים.
 - מנעול: weekly. אם יש היום ב-summary רשומה 'מדידה שבועית', לסיים.
 - לכלול גם: כלי "בנה מערכת" (*_guide_setup, setup_share), *_bot_check, ומצב אינדוקס של /es/audio-setup ו-/en/audio-setup.
