@@ -43,6 +43,7 @@
 - לפני פרסום: `python3 -m tools.data_check`. המוצרים שבכותרת חייבים להיות זמינים לקנייה.
 
 ## weekly
+- הצטרפויות לערוצים לפי קישור (26.12): ב-web.telegram.org/a, בכל אחד משלושת הערוצים: עריכה (עיפרון) > Invite Links. לדווח כמה הצטרפו דרך bot (כפתור בבוט @dilim_check_bot), site ו-coupons. בסיס 26.12: עברית site 4, coupons 0, bot 0; ספרדית ואנגלית 0 בכולם. קריאה בלבד, לא לשנות קישורים.
 - מנעול: weekly. אם יש היום ב-summary רשומה 'מדידה שבועית', לסיים.
 - לכלול גם: כלי "בנה מערכת" (*_guide_setup, setup_share), *_bot_check, ומצב אינדוקס של /es/audio-setup ו-/en/audio-setup.
 - Search Console: המאפיין הוא https://dealim.net/ (ל-sc-domain אין גישה).
