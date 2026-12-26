@@ -19,3 +19,6 @@
 
 ## 4. מדידה שבועית (בבדיקה השבועית, יום א')
 לכל משימה מתוזמנת: כמה פעמים רצה, כמה הצליחה, כמה זמן ידני חסכה ל-Ash, והאם יש תוצאה (חברים, קליקים, מכירות). משימה שרצה ואין לה תוצאה אחרי 3 שבועות מוצעת לביטול. ההחלטה של Ash.
+
+## Command Center size (26.12.2026)
+A document holds at most 256 KB. projects/dealim reached it on 26.12 and every log write was refused. Keep each `summary` line under 600 characters. When a write is refused for size: copy the oldest days to a new `archive/dealim-summary-to-<date>` document, read it back and compare, and only then shorten `summary` (merge with ifVersion). The weekly check does this once `summary` passes 120 KB. Older history: archive/dealim-summary-to-2026-12-21.
