@@ -45,15 +45,15 @@
 
 | יום | פורומים (תשובה אחת בכל אחד) |
 |---|---|
-| א | Klipsch, AVPasión, AVS Forum + פוסט יוטיוב |
-| ב | What Hi-Fi?, Hispasonic, HiFiVision |
-| ג | DIYMobileAudio, Home Theater Shack, Tom's Guide |
-| ד | Tom's Hardware, Klipsch, AVPasión |
-| ה | AVS Forum, What Hi-Fi?, Hispasonic |
-| ו | HiFiVision, DIYMobileAudio, Home Theater Shack |
-| ש | Tom's Guide, Tom's Hardware |
+| א | Klipsch, AVPasión + פוסט יוטיוב |
+| ב | Hispasonic, HiFiVision |
+| ד | Klipsch, AVPasión |
+| ה | Hispasonic, HiFiVision |
+| ג, ו, ש | HiFiGuides (ג ו-ש, אחרי שהחשבון יחובר). אין מה לעשות: לסיים בשקט, בלי לפתוח Chrome |
 
-- HiFiGuides: מצטרף לימים ג' ו-ש' ברגע שהחשבון מחובר ב-Chrome.
+- **הוצאו 26.12, תנאי השימוש אוסרים גישה או קריאה בכלי אוטומטי או AI:** Tom's Guide, Tom's Hardware, What Hi-Fi? (תנאי Future), AVS Forum, DIYMobileAudio, Home Theater Shack (תנאי VerticalScope). לא גולשים ולא מפרסמים שם.
+- לפני הפרסום הבא ב-Klipsch, AVPasión ו-Hispasonic: לבדוק בתנאי השימוש אם יש אותו איסור. יש: להוציא ולדווח.
+- HiFiVision: בלי שמות מותגים ובלי המלצת מוצר (הכללים דורשים ניסיון אישי).
 - לא מפרסמים ב-AVForums, Headphones.com ו-Mediavida: הכללים שם אוסרים או מגבילים טקסט שנכתב ב-AI.
 - בכל התשובות: בלי קישורים, בלי לאזכר את האתר, הערוצים או מוצר שאנחנו מקדמים, ובלי לטעון לניסיון אישי.
 - יוטיוב: פוסט שאלה באנגלית על חיבור ציוד + קישור https://dealim.net/en/audio-setup?ref=ytp<MMDD>. הפוסטים נפתחו ב-26.12, אחרי ש-Ash אישר להגדיר את הערוץ Not made for kids. פוסט ראשון: 27.12. שוב מושבתים: לדלג, לא לשנות הגדרות, ולדווח.
