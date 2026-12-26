@@ -164,6 +164,23 @@ def strip(lang: str, slot: str) -> str:
             f'background:linear-gradient(90deg,#0d1b2a,#1b998b);color:#fff;font-weight:700;text-decoration:none">{html.escape(T[lang]["strip"])}</a>')
 
 
+FOLLOW = {
+    "es": ("🔔 ¿Esperas a que baje de precio?", "El bot te escribe por Telegram cuando publiquemos una oferta de DAC, amplificadores, auriculares o altavoces. Gratis, y se quita con /stop.",
+           "Avisarme de ofertas de audio", "O sigue el canal con todas las ofertas"),
+    "en": ("🔔 Waiting for a better price?", "The bot messages you on Telegram when we post a deal on DACs, amps, headphones or speakers. Free, and /stop turns it off.",
+           "Alert me about audio deals", "Or follow the channel with every deal"),
+}
+
+
+def _follow(lang: str) -> str:
+    """Follow box for audio visitors (26.12): the generic channel offer does not speak to them. Deep link handled in engine/groups.py private()."""
+    from webgen.build import SETTINGS, tg_url
+    e, (h, txt, cta, ch) = html.escape, FOLLOW[lang]
+    return (f'<section class="box follow" id="follow"><h3>{e(h)}</h3><p>{e(txt)}</p>'
+            f'<a class="see" style="display:inline-block;text-align:center;text-decoration:none" href="https://t.me/{SETTINGS["bot_username"]}?start=audio_{lang}" rel="noopener">{e(cta)}</a>'
+            f'<p style="margin:10px 0 0"><a href="{tg_url(lang)}" rel="noopener">✈ {e(ch)}</a></p></section>')
+
+
 def body(lang: str, settings: dict) -> str:
     e, t, D = html.escape, T[lang], data(lang, settings)
     btn = lambda g, v, x: f'<button type="button" data-g="{g}" data-v="{v}" aria-pressed="false">{e(x)}</button>'
@@ -175,6 +192,7 @@ def body(lang: str, settings: dict) -> str:
             f'<h2>{e(t["q"][2])}</h2><div class="opt">{btn("b", 0, t["any"])}{"".join(btn("b", v, f"{v} €" if lang == "es" else cur + str(v)) for v in (50, 100, 200, 300))}</div>'
             f'<button type="button" id="see" class="see" aria-controls="out"></button></section>'
             f'<div id="out" aria-live="polite"></div>'
+            + _follow(lang) +
             f'<p class="note">{e(t["note"].format(d=D["d"]))}</p>'
             + _request(t["req"]) +
             f'<h2>{e(t["tab_h"])}</h2><div style="overflow-x:auto"><table class="sut"><thead><tr><th>{e(t["tab_from"])}</th>{"".join(f"<th>{e(x)}</th>" for x in t["dst"])}</tr></thead><tbody>{rows}</tbody></table></div>'

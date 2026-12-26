@@ -176,6 +176,9 @@ def private(st: dict, msg: dict):
     cmd, _, arg = txt.partition(" ")
     cmd = cmd.split("@")[0].lower()
     mine = [a for a in st["alerts"] if a[0] == cid]
+    if cmd == "/start" and arg.strip() in ("audio_es", "audio_en"):      # button on /<lang>/audio-setup
+        lang = arg.strip()[-2:]
+        t, cmd, arg = TEXT[lang], "/alert", "#audio"
     if cmd == "/alert" and arg.strip():
         kw = arg.strip().lower()[:40]
         if len(mine) >= MAX_ALERTS_PER_USER:
@@ -183,9 +186,9 @@ def private(st: dict, msg: dict):
         else:
             if not any(a[2] == kw for a in mine):
                 st["alerts"].append([cid, lang, kw])
-            send(cid, t["added"].format(kw=kw))
+            send(cid, t["added"].format(kw=kw.lstrip("#")))
     elif cmd == "/alerts":
-        send(cid, t["list"].format(kws=", ".join(a[2] for a in mine)) if mine else t["none"])
+        send(cid, t["list"].format(kws=", ".join(a[2].lstrip("#") for a in mine)) if mine else t["none"])
     elif cmd == "/stop":
         st["alerts"] = [a for a in st["alerts"] if a[0] != cid]
         send(cid, t["stopped"])

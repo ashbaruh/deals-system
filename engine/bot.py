@@ -154,6 +154,13 @@ def _subscribers() -> list:
     return _subs
 
 
+def _alert_match(kw: str, d, hay: str) -> bool:
+    """Plain keyword in the title, or a whole topic saved as '#audio' (audio-setup page button)."""
+    if kw.startswith("#"):
+        return d.product.niche == kw[1:]
+    return kw in hay
+
+
 def send_alerts(hist: History, lang: str, deals: list, links: dict) -> int:
     """links: pid -> click url. Matches keywords against English and local titles."""
     if not _token() or not deals:
@@ -164,9 +171,9 @@ def send_alerts(hist: History, lang: str, deals: list, links: dict) -> int:
             continue
         for d in deals:
             hay = f"{d.product.title} {d.product.title_local}".lower()
-            if kw in hay and per_chat.get(chat, 0) < MAX_ALERT_MSGS_PER_RUN:
+            if _alert_match(kw, d, hay) and per_chat.get(chat, 0) < MAX_ALERT_MSGS_PER_RUN:
                 title = d.product.title_local or d.product.title
-                _send(chat, f"{TEXT[lang]['hit'].format(kw=kw)}\n{title}\n{links.get(d.product.pid, '')}")
+                _send(chat, f"{TEXT[lang]['hit'].format(kw=kw.lstrip('#'))}\n{title}\n{links.get(d.product.pid, '')}")
                 per_chat[chat] = per_chat.get(chat, 0) + 1
                 sent += 1
     return sent
