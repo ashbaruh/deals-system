@@ -65,6 +65,10 @@ async function answer(env, id, lang, src, chan) {          // chan: "bot" (Teleg
   if (r && r.v > 0) { const nm = (r.name || "").slice(0, 90); return { text: (nm ? nm + "\n\n" : "") + t.ok + "\n\n" + t.aff, kb, title: nm || ("AliExpress " + id), ok: true }; }
   return { text: t.no, kb: null, title: "", ok: false };
 }
+// "Join the channel" button on every Telegram reply (Ash, 26.12). Named invite links ("bot"): Telegram counts the joins per link. Same links in config/settings.json tg_invites.
+const CHAN = { he: ["✈️ להצטרף לערוץ הדילים", "https://t.me/+t0rWJH5FrRxkY2Q0"], es: ["✈️ Unirme al canal de ofertas", "https://t.me/+MHWtRN1QALBlMzg0"], en: ["✈️ Join the deals channel", "https://t.me/+KpPzeU9Ku8cwNzE8"] };
+const chanRow = lang => [{ text: CHAN[lang][0], url: CHAN[lang][1] }];
+const chanKb = lang => ({ inline_keyboard: [chanRow(lang)] });
 async function onUpdate(env, u) {
   if (!ME) ME = (await tg(env, "getMe", {})).result || {};
   if (u.message && u.message.chat && u.message.chat.type === "private") {
@@ -78,18 +82,18 @@ async function onUpdate(env, u) {
     } else if (env.CHECK_KV) {
       const v = await env.CHECK_KV.get("c:" + m.chat.id, "json"); if (v) { lang = v.l || lang; src = v.s || ""; }
     }
-    if (/^\/start|^\/help/.test(text) || !text) return tg(env, "sendMessage", { chat_id: m.chat.id, text: fill(TX[lang].start, { bot: ME.username || "" }), disable_web_page_preview: true });
+    if (/^\/start|^\/help/.test(text) || !text) return tg(env, "sendMessage", { chat_id: m.chat.id, text: fill(TX[lang].start, { bot: ME.username || "" }), reply_markup: chanKb(lang), disable_web_page_preview: true });
     const id = await itemId(text);
-    if (!id) return tg(env, "sendMessage", { chat_id: m.chat.id, text: TX[lang].bad, disable_web_page_preview: true });
+    if (!id) return tg(env, "sendMessage", { chat_id: m.chat.id, text: TX[lang].bad, reply_markup: chanKb(lang), disable_web_page_preview: true });
     const a = await answer(env, id, lang, src);
-    if (a.kb) a.kb.inline_keyboard.splice(1, 0, [{ text: TX[lang].share, switch_inline_query: "https://www.aliexpress.com/item/" + id + ".html" }]);   // share the card in any chat (22.12)
-    return tg(env, "sendMessage", { chat_id: m.chat.id, text: a.text, reply_markup: a.kb || undefined, disable_web_page_preview: true });
+    if (a.kb) a.kb.inline_keyboard.splice(1, 0, [{ text: TX[lang].share, switch_inline_query: "https://www.aliexpress.com/item/" + id + ".html" }], chanRow(lang));   // share the card in any chat (22.12)
+    return tg(env, "sendMessage", { chat_id: m.chat.id, text: a.text, reply_markup: a.kb || chanKb(lang), disable_web_page_preview: true });
   }
   if (u.inline_query) {
     const q = u.inline_query, lang = lng(q.from), id = await itemId(q.query);
     if (!id) return tg(env, "answerInlineQuery", { inline_query_id: q.id, results: [], cache_time: 5 });
     const a = await answer(env, id, lang, "inl");            // subid1 chk_inl = clicks from shared cards
-    if (a.kb && ME.username) a.kb.inline_keyboard.push([{ text: TX[lang].try, url: "https://t.me/" + ME.username + "?start=" + lang + "_inl" }]);
+    if (a.kb && ME.username) a.kb.inline_keyboard.push([{ text: TX[lang].try, url: "https://t.me/" + ME.username + "?start=" + lang + "_inl" }], chanRow(lang));
     const res = a.ok ? [{ type: "article", id: id.slice(-20), title: a.title || "AliExpress", description: TX[lang].buy, input_message_content: { message_text: a.text, disable_web_page_preview: true }, reply_markup: a.kb }] : [];
     return tg(env, "answerInlineQuery", { inline_query_id: q.id, results: res, cache_time: 300, is_personal: false });
   }

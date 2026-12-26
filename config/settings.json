@@ -6,15 +6,18 @@
   "tg_invites": {
     "he": {
       "site": "https://t.me/+2riJCZ9839djMzg0",
-      "coupons": "https://t.me/+5Or92d_NbvxhNzY0"
+      "coupons": "https://t.me/+5Or92d_NbvxhNzY0",
+      "bot": "https://t.me/+t0rWJH5FrRxkY2Q0"
     },
     "es": {
       "site": "https://t.me/+YpvGNanqpuYwMGJk",
-      "coupons": "https://t.me/+I_ueW2nylrdlZmI0"
+      "coupons": "https://t.me/+I_ueW2nylrdlZmI0",
+      "bot": "https://t.me/+MHWtRN1QALBlMzg0"
     },
     "en": {
       "site": "https://t.me/+Trv2W-3sw5lkODg0",
-      "coupons": "https://t.me/+zVV0uIOZ5lw5Yjk0"
+      "coupons": "https://t.me/+zVV0uIOZ5lw5Yjk0",
+      "bot": "https://t.me/+KpPzeU9Ku8cwNzE8"
     }
   },
   "site_base_url": "https://dealim.net",
