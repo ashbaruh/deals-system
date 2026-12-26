@@ -106,7 +106,7 @@ footer a{text-decoration:underline}
 <div class="prices"><span class="price"><bdi>187.78 ₪</bdi></span><span class="pct"><bdi>-70%</bdi></span></div></div></a><a class="hcard" href="/he/deal/women-vintage-gauze-smock-robe-notched-neckline-elastic-wais-3845248010"><span class="deg"><bdi>88°</bdi></span>
 <img src="https://ae-pic-a1.aliexpress-media.com/kf/Sd3747977986c4d6e9dd70f46889df4191.jpg" alt="שמלת קיץ בוהו נשים וינטג&#x27;" loading="lazy" referrerpolicy="no-referrer" width="200" height="200">
 <div class="in"><div class="t">שמלת קיץ בוהו נשים וינטג&#x27;</div>
-<div class="prices"><span class="price"><bdi>107.64 ₪</bdi></span><span class="pct"><bdi>-69%</bdi></span></div></div></a><a class="hcard" href="/he/deal/high-necked-thickened-100-pure-wool-knitted-cardigan-women-s-3857352206"><span class="deg"><bdi>89°</bdi></span>
+<div class="prices"><span class="price"><bdi>146.06 ₪</bdi></span><span class="pct"><bdi>-58%</bdi></span></div></div></a><a class="hcard" href="/he/deal/high-necked-thickened-100-pure-wool-knitted-cardigan-women-s-3857352206"><span class="deg"><bdi>89°</bdi></span>
 <img src="https://ae-pic-a1.aliexpress-media.com/kf/S0b0234e1a6d04728b7a81ee688a2b95ez.jpg" alt="קרדיגן סרוג 100% צמר טהור בצווארון גבוה High-necked thickened" loading="lazy" referrerpolicy="no-referrer" width="200" height="200">
 <div class="in"><div class="t">קרדיגן סרוג 100% צמר טהור בצווארון גבוה High-necked thickened</div>
 <div class="prices"><span class="price"><bdi>183.91 ₪</bdi></span><span class="pct"><bdi>-70%</bdi></span></div></div></a><a class="hcard" href="/he/deal/men-graffiti-bear-full-print-hoodie-2pcs-set-colorful-cartoo-3175250011"><span class="deg"><bdi>89°</bdi></span>
@@ -138,7 +138,7 @@ function filt(){if(!list)return;var v=(q.value||'').trim().toLowerCase();
   var p=document.createElement('div');p.className='prices';var s=document.createElement('span');s.className='price';var b=document.createElement('bdi');b.textContent=x[2];s.appendChild(b);p.appendChild(s);
   if(x[4]){var c=document.createElement('span');c.className='pct';var e=document.createElement('bdi');e.textContent='-'+x[4]+'%';c.appendChild(e);p.appendChild(c)}
   d.appendChild(p);a.appendChild(d);res.appendChild(a)});
- res.hidden=!hit.length;list.hidden=true;if(tabs)tabs.hidden=true;if(none)none.hidden=hit.length>0;}
+ res.hidden=!hit.length;list.hidden=true;if(tabs)tabs.hidden=true;if(none){none.textContent=hit.length?"":none.dataset.t;none.hidden=hit.length>0}}
 if(f&&document.getElementById('list'))f.addEventListener('submit',function(e){e.preventDefault()});
 if(q){q.addEventListener('input',filt);var p=new URLSearchParams(location.search).get('q');if(p&&list){q.value=p;filt();}}
 document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){

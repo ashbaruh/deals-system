@@ -123,12 +123,12 @@ footer a{text-decoration:underline}
 <div class="prices"><span class="price"><bdi>$1.88</bdi></span><span class="pct"><bdi>-70%</bdi></span></div></div></a><a class="hcard" href="/en/deal/adjustable-dog-diaper-suspenders-for-pet-sanitary-pantie-com-3796831667"><span class="deg"><bdi>92°</bdi></span>
 <img src="https://ae-pic-a1.aliexpress-media.com/kf/Sb2ac0c38e13244fcadd00c2497abf124v.jpg" alt="Adjustable Dog Diaper Suspenders" loading="lazy" referrerpolicy="no-referrer" width="200" height="200">
 <div class="in"><div class="t">Adjustable Dog Diaper Suspenders</div>
-<div class="prices"><span class="price"><bdi>$1.88</bdi></span><span class="pct"><bdi>-70%</bdi></span></div></div></a><a class="hcard" href="/en/deal/vintage-men-dress-shoes-black-brown-pu-thick-sole-breathable-8796287429"><span class="deg"><bdi>92°</bdi></span>
+<div class="prices"><span class="price"><bdi>$1.89</bdi></span><span class="pct"><bdi>-70%</bdi></span></div></div></a><a class="hcard" href="/en/deal/vintage-men-dress-shoes-black-brown-pu-thick-sole-breathable-8796287429"><span class="deg"><bdi>92°</bdi></span>
 <img src="https://ae-pic-a1.aliexpress-media.com/kf/Sb2a49a6202d54c2fa836edd82aab1c6eu.jpg" alt="Vintage Men PU Leather Dress Shoes" loading="lazy" referrerpolicy="no-referrer" width="200" height="200">
 <div class="in"><div class="t">Vintage Men PU Leather Dress Shoes</div>
 <div class="prices"><span class="price"><bdi>$21.58</bdi></span><span class="pct"><bdi>-67%</bdi></span></div></div></a></div>
 <button class="arrow prev" type="button" aria-label="Previous">‹</button><button class="arrow next" type="button" aria-label="Next">›</button></div></main>
-<div class="tgfab" id="tgfab" hidden><a href="https://t.me/+Trv2W-3sw5lkODg0" class="tgfab-go">✈ <span>Every new deal straight to Telegram</span> <b>Join the Telegram channel</b></a><button type="button" aria-label="close" onclick="this.parentNode.hidden=true;try{localStorage.setItem('tgfab','x')}catch(e){}">×</button></div>
+<div class="tgfab" id="tgfab" hidden><a href="https://t.me/dilim_check_bot?start=en_day_fab" rel="noopener" class="tgfab-go" style="padding-inline:8px 0"><b style="white-space:nowrap;padding:5px 10px">🔔 1 deal a day, in private</b></a><a href="https://t.me/+Trv2W-3sw5lkODg0" style="color:#fff;padding:10px 6px;font-size:14px;white-space:nowrap">✈ Channel</a><button type="button" aria-label="close" onclick="this.parentNode.hidden=true;try{localStorage.setItem('tgfab','x')}catch(e){}">×</button></div>
 <script>(function(){var f=document.getElementById("tgfab");var x=null;try{x=localStorage.getItem("tgfab")}catch(e){}if(x)return;var shown=false;function on(){if(!shown&&scrollY>500){f.hidden=false;shown=true}}addEventListener("scroll",on,{passive:true});setTimeout(function(){if(!shown){f.hidden=false;shown=true}},12000)})()</script>
 <footer><div class="wrap foot"><p><b>dealim.net is a recommendation site, not a store: we don&#x27;t sell anything, take payments or ask for card details. Every purchase happens directly at the store (AliExpress or ChicMe).</b></p><p>Some links are affiliate links: if you buy through them we may earn a small commission at no extra cost to you.</p>
 <p><a href="/en/about">About dealim.net</a> &nbsp; <a href="/en/how">How deals are chosen</a> &nbsp; <a href="https://t.me/+Trv2W-3sw5lkODg0">Join the Telegram channel</a> &nbsp; <a href="https://t.me/dilim_deals_bot">🔔 Product alerts</a> &nbsp; <a href="/en/bot">🤖 Deals bot for your group</a> &nbsp; <a href="https://t.me/dilim_check_bot?start=en_footer" rel="noopener">🔎 Check a link</a></p></div></footer>
@@ -147,7 +147,7 @@ function filt(){if(!list)return;var v=(q.value||'').trim().toLowerCase();
   var p=document.createElement('div');p.className='prices';var s=document.createElement('span');s.className='price';var b=document.createElement('bdi');b.textContent=x[2];s.appendChild(b);p.appendChild(s);
   if(x[4]){var c=document.createElement('span');c.className='pct';var e=document.createElement('bdi');e.textContent='-'+x[4]+'%';c.appendChild(e);p.appendChild(c)}
   d.appendChild(p);a.appendChild(d);res.appendChild(a)});
- res.hidden=!hit.length;list.hidden=true;if(tabs)tabs.hidden=true;if(none)none.hidden=hit.length>0;}
+ res.hidden=!hit.length;list.hidden=true;if(tabs)tabs.hidden=true;if(none){none.textContent=hit.length?"":none.dataset.t;none.hidden=hit.length>0}}
 if(f&&document.getElementById('list'))f.addEventListener('submit',function(e){e.preventDefault()});
 if(q){q.addEventListener('input',filt);var p=new URLSearchParams(location.search).get('q');if(p&&list){q.value=p;filt();}}
 document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){

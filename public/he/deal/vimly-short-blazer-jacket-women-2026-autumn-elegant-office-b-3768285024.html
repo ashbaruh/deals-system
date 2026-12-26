@@ -106,13 +106,13 @@ footer a{text-decoration:underline}
 <div class="prices"><span class="price"><bdi>198.97 ₪</bdi></span><span class="pct"><bdi>-70%</bdi></span></div></div></a><a class="hcard" href="/he/deal/men-s-two-piece-winter-fleece-set-cotton-sportswear-cold-res-3775857806"><span class="deg"><bdi>89°</bdi></span>
 <img src="https://ae-pic-a1.aliexpress-media.com/kf/Se9d3e6971b8f40fa9ac47f54684231a5Y.jpg" alt="חליפת פליז שני חלקים מכותנה לחורף" loading="lazy" referrerpolicy="no-referrer" width="200" height="200">
 <div class="in"><div class="t">חליפת פליז שני חלקים מכותנה לחורף</div>
-<div class="prices"><span class="price"><bdi>147.41 ₪</bdi></span><span class="pct"><bdi>-58%</bdi></span></div></div></a><a class="hcard" href="/he/deal/autumn-winter-american-vintage-sporty-parkas-men-windproof-t-3794550260"><span class="deg"><bdi>89°</bdi></span>
+<div class="prices"><span class="price"><bdi>157.82 ₪</bdi></span><span class="pct"><bdi>-55%</bdi></span></div></div></a><a class="hcard" href="/he/deal/autumn-winter-american-vintage-sporty-parkas-men-windproof-t-3794550260"><span class="deg"><bdi>89°</bdi></span>
 <img src="https://ae-pic-a1.aliexpress-media.com/kf/Sa48290929a474d70ab7dbc5e3b4b7750p.jpg" alt="מעיל פרקה מרופד לגברים עם קפוצ&#x27;ון בסגנון וינטג&#x27;" loading="lazy" referrerpolicy="no-referrer" width="200" height="200">
 <div class="in"><div class="t">מעיל פרקה מרופד לגברים עם קפוצ&#x27;ון בסגנון וינטג&#x27;</div>
 <div class="prices"><span class="price"><bdi>132.15 ₪</bdi></span><span class="pct"><bdi>-62%</bdi></span></div></div></a><a class="hcard" href="/he/deal/vintage-3d-floral-embroidery-sweater-women-japanese-mori-gir-3802730874"><span class="deg"><bdi>89°</bdi></span>
 <img src="https://ae-pic-a1.aliexpress-media.com/kf/Saaa9de21c0904debaae8be26754744836.jpg" alt="קרדיגן סרוג לנשים עם רקמת פרחים בתלת-ממד" loading="lazy" referrerpolicy="no-referrer" width="200" height="200">
 <div class="in"><div class="t">קרדיגן סרוג לנשים עם רקמת פרחים בתלת-ממד</div>
-<div class="prices"><span class="price"><bdi>155.51 ₪</bdi></span><span class="pct"><bdi>-70%</bdi></span></div></div></a><a class="hcard" href="/he/deal/vintage-sequin-beading-knitted-cardigan-women-korean-style-l-3809522028"><span class="deg"><bdi>89°</bdi></span>
+<div class="prices"><span class="price"><bdi>155.70 ₪</bdi></span><span class="pct"><bdi>-70%</bdi></span></div></div></a><a class="hcard" href="/he/deal/vintage-sequin-beading-knitted-cardigan-women-korean-style-l-3809522028"><span class="deg"><bdi>89°</bdi></span>
 <img src="https://ae-pic-a1.aliexpress-media.com/kf/S210f5837675d4355820efa0b756f0f05I.jpg" alt="קרדיגן סרוג פאייטים וינטג" loading="lazy" referrerpolicy="no-referrer" width="200" height="200">
 <div class="in"><div class="t">קרדיגן סרוג פאייטים וינטג</div>
 <div class="prices"><span class="price"><bdi>119.40 ₪</bdi></span><span class="pct"><bdi>-70%</bdi></span></div></div></a><a class="hcard" href="/he/deal/2026-autumn-and-winter-new-polo-collar-oblique-zipper-100-wo-3844057604"><span class="deg"><bdi>89°</bdi></span>
@@ -138,7 +138,7 @@ function filt(){if(!list)return;var v=(q.value||'').trim().toLowerCase();
   var p=document.createElement('div');p.className='prices';var s=document.createElement('span');s.className='price';var b=document.createElement('bdi');b.textContent=x[2];s.appendChild(b);p.appendChild(s);
   if(x[4]){var c=document.createElement('span');c.className='pct';var e=document.createElement('bdi');e.textContent='-'+x[4]+'%';c.appendChild(e);p.appendChild(c)}
   d.appendChild(p);a.appendChild(d);res.appendChild(a)});
- res.hidden=!hit.length;list.hidden=true;if(tabs)tabs.hidden=true;if(none)none.hidden=hit.length>0;}
+ res.hidden=!hit.length;list.hidden=true;if(tabs)tabs.hidden=true;if(none){none.textContent=hit.length?"":none.dataset.t;none.hidden=hit.length>0}}
 if(f&&document.getElementById('list'))f.addEventListener('submit',function(e){e.preventDefault()});
 if(q){q.addEventListener('input',filt);var p=new URLSearchParams(location.search).get('q');if(p&&list){q.value=p;filt();}}
 document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){

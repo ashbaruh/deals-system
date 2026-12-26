@@ -108,7 +108,7 @@ footer a{text-decoration:underline}
 <div class="prices"><span class="price"><bdi>113.95 ₪</bdi></span><span class="pct"><bdi>-64%</bdi></span></div></div></a><a class="hcard" href="/he/deal/outdoor-multifunctional-hammer-demolition-tool-hammer-hand-t-3720626548"><span class="deg"><bdi>83°</bdi></span>
 <img src="https://ae-pic-a1.aliexpress-media.com/kf/Se121a5e61bf144858305136aaa8fd9f6A.jpg" alt="פטיש רב תכליתי לעבודה בחוץ" loading="lazy" referrerpolicy="no-referrer" width="200" height="200">
 <div class="in"><div class="t">פטיש רב תכליתי לעבודה בחוץ</div>
-<div class="prices"><span class="price"><bdi>125.02 ₪</bdi></span><span class="pct"><bdi>-58%</bdi></span></div></div></a></div><article class="deal"><img referrerpolicy="no-referrer" src="https://ae-pic-a1.aliexpress-media.com/kf/S8c306689ad924393aef901536465a3bfj.jpg" alt="10X3M/5X6M Outdoor Fish Pond Liner Waterproof Cloth Gardens Pools PVC Membrane R">
+<div class="prices"><span class="price"><bdi>125.18 ₪</bdi></span><span class="pct"><bdi>-58%</bdi></span></div></div></a></div><article class="deal"><img referrerpolicy="no-referrer" src="https://ae-pic-a1.aliexpress-media.com/kf/S8c306689ad924393aef901536465a3bfj.jpg" alt="10X3M/5X6M Outdoor Fish Pond Liner Waterproof Cloth Gardens Pools PVC Membrane R">
 <div><h1>יריעת PVC עמידה למים לבריכות נוי ודגים</h1>
 <div><span class="note">מחיר אחרון שראינו: </span><span class="price old"><bdi>289.01 ₪</bdi></span></div>
 <div class="badges" style="margin:8px 0"><span class="badge">AliExpress</span></div>
@@ -138,7 +138,7 @@ function filt(){if(!list)return;var v=(q.value||'').trim().toLowerCase();
   var p=document.createElement('div');p.className='prices';var s=document.createElement('span');s.className='price';var b=document.createElement('bdi');b.textContent=x[2];s.appendChild(b);p.appendChild(s);
   if(x[4]){var c=document.createElement('span');c.className='pct';var e=document.createElement('bdi');e.textContent='-'+x[4]+'%';c.appendChild(e);p.appendChild(c)}
   d.appendChild(p);a.appendChild(d);res.appendChild(a)});
- res.hidden=!hit.length;list.hidden=true;if(tabs)tabs.hidden=true;if(none)none.hidden=hit.length>0;}
+ res.hidden=!hit.length;list.hidden=true;if(tabs)tabs.hidden=true;if(none){none.textContent=hit.length?"":none.dataset.t;none.hidden=hit.length>0}}
 if(f&&document.getElementById('list'))f.addEventListener('submit',function(e){e.preventDefault()});
 if(q){q.addEventListener('input',filt);var p=new URLSearchParams(location.search).get('q');if(p&&list){q.value=p;filt();}}
 document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){

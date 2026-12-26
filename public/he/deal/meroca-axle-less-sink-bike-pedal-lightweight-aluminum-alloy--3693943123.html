@@ -93,7 +93,7 @@ footer a{text-decoration:underline}
 <main class="wrap"><section class="ended"><b>⏱ הדיל הסתיים</b><p style="margin:4px 0 0">המחיר שמוצג הוא האחרון שראינו, ואולי כבר השתנה.</p></section><h2>חלופות פעילות</h2><div class="rail"><a class="hcard" href="/he/deal/rpm-pro-v2-pickleball-paddle-approved-t700-carbon-fiber-surf-3835591274"><span class="deg"><bdi>84°</bdi></span>
 <img src="https://ae-pic-a1.aliexpress-media.com/kf/Sc26e15841eb44429b1d1edfb42ea7891c.jpg" alt="מחבט פיקלבול RPM Pro V2 סיבי פחמן T700 עובי 16 מ&quot;מ" loading="lazy" referrerpolicy="no-referrer" width="200" height="200">
 <div class="in"><div class="t">מחבט פיקלבול RPM Pro V2 סיבי פחמן T700 עובי 16 מ&quot;מ</div>
-<div class="prices"><span class="price"><bdi>135.22 ₪</bdi></span><span class="pct"><bdi>-68%</bdi></span></div></div></a><a class="hcard" href="/he/deal/ice-fishing-reel-aluminum-alloy-micro-lead-raft-reel-bridge--3842291729"><span class="deg"><bdi>93°</bdi></span>
+<div class="prices"><span class="price"><bdi>135.79 ₪</bdi></span><span class="pct"><bdi>-68%</bdi></span></div></div></a><a class="hcard" href="/he/deal/ice-fishing-reel-aluminum-alloy-micro-lead-raft-reel-bridge--3842291729"><span class="deg"><bdi>93°</bdi></span>
 <img src="https://ae-pic-a1.aliexpress-media.com/kf/S73e795d3cadc47d6a4a35c01272cb500F.jpg" alt="רולר דיג קרח מסגסוגת אלומיניום" loading="lazy" referrerpolicy="no-referrer" width="200" height="200">
 <div class="in"><div class="t">רולר דיג קרח מסגסוגת אלומיניום</div>
 <div class="prices"><span class="price"><bdi>91.76 ₪</bdi></span><span class="pct"><bdi>-69%</bdi></span></div></div></a><a class="hcard" href="/he/deal/kayak-for-seat-cover-non-slip-cushion-boat-armchair-for-cano-3843146675"><span class="deg"><bdi>89°</bdi></span>
@@ -105,7 +105,7 @@ footer a{text-decoration:underline}
 <div class="prices"><span class="price"><bdi>187.91 ₪</bdi></span><span class="pct"><bdi>-56%</bdi></span></div></div></a><a class="hcard" href="/he/deal/truvex-juyong-2-7m-3-6m-4-5m-5-4m-6-3m-7-2m-8-1m-9m-19-actio-2327486428"><span class="deg"><bdi>85°</bdi></span>
 <img src="https://ae-pic-a1.aliexpress-media.com/kf/Sf454acf7416e4f64bd302a761eaf690bE.jpg" alt="חכת קרפיון TRUVEX JUYONG קרבון 46T אולטרה-קלה" loading="lazy" referrerpolicy="no-referrer" width="200" height="200">
 <div class="in"><div class="t">חכת קרפיון TRUVEX JUYONG קרבון 46T אולטרה-קלה</div>
-<div class="prices"><span class="price"><bdi>204.49 ₪</bdi></span><span class="pct"><bdi>-60%</bdi></span></div></div></a><a class="hcard" href="/he/deal/large-workout-bag-with-handle-and-removable-shoulder-strap-f-3712973908"><span class="deg"><bdi>87°</bdi></span>
+<div class="prices"><span class="price"><bdi>205.28 ₪</bdi></span><span class="pct"><bdi>-60%</bdi></span></div></div></a><a class="hcard" href="/he/deal/large-workout-bag-with-handle-and-removable-shoulder-strap-f-3712973908"><span class="deg"><bdi>87°</bdi></span>
 <img src="https://ae-pic-a1.aliexpress-media.com/kf/Scd6829497fb74863a1b673c39cd305769.jpg" alt="תיק אימון גדול עם ידית ורצועת כתף" loading="lazy" referrerpolicy="no-referrer" width="200" height="200">
 <div class="in"><div class="t">תיק אימון גדול עם ידית ורצועת כתף</div>
 <div class="prices"><span class="price"><bdi>74.28 ₪</bdi></span><span class="pct"><bdi>-62%</bdi></span></div></div></a></div><article class="deal"><img referrerpolicy="no-referrer" src="https://ae-pic-a1.aliexpress-media.com/kf/Sbcf0e30e2e684739996f46e67c0a06f9P.jpg" alt="MEROCA Axle-less Sink Bike Pedal, Lightweight Aluminum Alloy Anti-slip Pedal for">
@@ -138,7 +138,7 @@ function filt(){if(!list)return;var v=(q.value||'').trim().toLowerCase();
   var p=document.createElement('div');p.className='prices';var s=document.createElement('span');s.className='price';var b=document.createElement('bdi');b.textContent=x[2];s.appendChild(b);p.appendChild(s);
   if(x[4]){var c=document.createElement('span');c.className='pct';var e=document.createElement('bdi');e.textContent='-'+x[4]+'%';c.appendChild(e);p.appendChild(c)}
   d.appendChild(p);a.appendChild(d);res.appendChild(a)});
- res.hidden=!hit.length;list.hidden=true;if(tabs)tabs.hidden=true;if(none)none.hidden=hit.length>0;}
+ res.hidden=!hit.length;list.hidden=true;if(tabs)tabs.hidden=true;if(none){none.textContent=hit.length?"":none.dataset.t;none.hidden=hit.length>0}}
 if(f&&document.getElementById('list'))f.addEventListener('submit',function(e){e.preventDefault()});
 if(q){q.addEventListener('input',filt);var p=new URLSearchParams(location.search).get('q');if(p&&list){q.value=p;filt();}}
 document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){

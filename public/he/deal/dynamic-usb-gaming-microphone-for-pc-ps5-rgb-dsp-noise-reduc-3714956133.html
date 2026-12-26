@@ -109,10 +109,10 @@ footer a{text-decoration:underline}
 <div class="prices"><span class="price"><bdi>249.24 ₪</bdi></span><span class="pct"><bdi>-57%</bdi></span></div></div></a><a class="hcard" href="/he/deal/coaxial-pa-speaker-ceiling-wall-pendant-ball-waterproof-outd-3802016707"><span class="deg"><bdi>87°</bdi></span>
 <img src="https://ae-pic-a1.aliexpress-media.com/kf/S21b69cc8fab8437c9b29eaec4a52635eT.jpg" alt="רמקול PA קואקסיאלי לתקרה וקיר" loading="lazy" referrerpolicy="no-referrer" width="200" height="200">
 <div class="in"><div class="t">רמקול PA קואקסיאלי לתקרה וקיר</div>
-<div class="prices"><span class="price"><bdi>375.35 ₪</bdi></span><span class="pct"><bdi>-70%</bdi></span></div></div></a><a class="hcard" href="/he/deal/high-quality-2-inch-silk-dome-car-tweeter-car-audio-high-fre-3816296963"><span class="deg"><bdi>87°</bdi></span>
+<div class="prices"><span class="price"><bdi>376.84 ₪</bdi></span><span class="pct"><bdi>-70%</bdi></span></div></div></a><a class="hcard" href="/he/deal/high-quality-2-inch-silk-dome-car-tweeter-car-audio-high-fre-3816296963"><span class="deg"><bdi>87°</bdi></span>
 <img src="https://ae-pic-a1.aliexpress-media.com/kf/S2a82ea1e7d784046886035e78bc05675y.jpg" alt="טוויטר לרכב 2 אינץ&#x27; מכיפת משי" loading="lazy" referrerpolicy="no-referrer" width="200" height="200">
 <div class="in"><div class="t">טוויטר לרכב 2 אינץ&#x27; מכיפת משי</div>
-<div class="prices"><span class="price"><bdi>107.38 ₪</bdi></span><span class="pct"><bdi>-70%</bdi></span></div></div></a><a class="hcard" href="/he/deal/s08-wired-hifi-in-ear-earphone-13mm-single-planar-driver-aud-3816498801"><span class="deg"><bdi>87°</bdi></span>
+<div class="prices"><span class="price"><bdi>107.78 ₪</bdi></span><span class="pct"><bdi>-70%</bdi></span></div></div></a><a class="hcard" href="/he/deal/s08-wired-hifi-in-ear-earphone-13mm-single-planar-driver-aud-3816498801"><span class="deg"><bdi>87°</bdi></span>
 <img src="https://ae-pic-a1.aliexpress-media.com/kf/S3c3c19c2d3e3469f8f67e4f450dfe37b9.jpg" alt="S08 אוזניות חוטיות HIFI בתוך האוזן" loading="lazy" referrerpolicy="no-referrer" width="200" height="200">
 <div class="in"><div class="t">S08 אוזניות חוטיות HIFI בתוך האוזן</div>
 <div class="prices"><span class="price"><bdi>397.58 ₪</bdi></span><span class="pct"><bdi>-70%</bdi></span></div></div></a><a class="hcard" href="/he/deal/dainu-new-wired-gaming-headset-with-mic-led-light-over-ear-h-3840651130"><span class="deg"><bdi>87°</bdi></span>
@@ -138,7 +138,7 @@ function filt(){if(!list)return;var v=(q.value||'').trim().toLowerCase();
   var p=document.createElement('div');p.className='prices';var s=document.createElement('span');s.className='price';var b=document.createElement('bdi');b.textContent=x[2];s.appendChild(b);p.appendChild(s);
   if(x[4]){var c=document.createElement('span');c.className='pct';var e=document.createElement('bdi');e.textContent='-'+x[4]+'%';c.appendChild(e);p.appendChild(c)}
   d.appendChild(p);a.appendChild(d);res.appendChild(a)});
- res.hidden=!hit.length;list.hidden=true;if(tabs)tabs.hidden=true;if(none)none.hidden=hit.length>0;}
+ res.hidden=!hit.length;list.hidden=true;if(tabs)tabs.hidden=true;if(none){none.textContent=hit.length?"":none.dataset.t;none.hidden=hit.length>0}}
 if(f&&document.getElementById('list'))f.addEventListener('submit',function(e){e.preventDefault()});
 if(q){q.addEventListener('input',filt);var p=new URLSearchParams(location.search).get('q');if(p&&list){q.value=p;filt();}}
 document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){

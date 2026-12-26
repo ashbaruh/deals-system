@@ -109,7 +109,7 @@ footer a{text-decoration:underline}
 <div class="prices"><span class="price"><bdi>109.49 ₪</bdi></span><span class="pct"><bdi>-61%</bdi></span></div></div></a><a class="hcard" href="/he/deal/smart-glasses-with-camera-8mp-video-recording-bluetooth-5-3--3772004193"><span class="deg"><bdi>66°</bdi></span>
 <img src="https://ae-pic-a1.aliexpress-media.com/kf/S8390fd2efead483eb213e7c0a728cc94R.png" alt="משקפיים חכמים עם מצלמה 8MP ובלוטות&#x27;" loading="lazy" referrerpolicy="no-referrer" width="200" height="200">
 <div class="in"><div class="t">משקפיים חכמים עם מצלמה 8MP ובלוטות&#x27;</div>
-<div class="prices"><span class="price"><bdi>135.95 ₪</bdi></span><span class="pct"><bdi>-56%</bdi></span></div></div></a><a class="hcard" href="/he/deal/for-cm5-hd-video-capture-card-for-raspberry-pi-cm5-usb3-0-hd-3806313520"><span class="deg"><bdi>79°</bdi></span>
+<div class="prices"><span class="price"><bdi>136.51 ₪</bdi></span><span class="pct"><bdi>-56%</bdi></span></div></div></a><a class="hcard" href="/he/deal/for-cm5-hd-video-capture-card-for-raspberry-pi-cm5-usb3-0-hd-3806313520"><span class="deg"><bdi>79°</bdi></span>
 <img src="https://ae-pic-a1.aliexpress-media.com/kf/S7b26b67308834ca7bef5a60b6ca724edF.jpg" alt="כרטיס לכידת וידאו HD ל-Raspberry Pi CM5 USB 3.0" loading="lazy" referrerpolicy="no-referrer" width="200" height="200">
 <div class="in"><div class="t">כרטיס לכידת וידאו HD ל-Raspberry Pi CM5 USB 3.0</div>
 <div class="prices"><span class="price"><bdi>223.98 ₪</bdi></span><span class="pct"><bdi>-63%</bdi></span></div></div></a><a class="hcard" href="/he/deal/abiu-for-cm5-hd-video-capture-card-for-raspberry-pi-cm5-usb3-3810446221"><span class="deg"><bdi>73°</bdi></span>
@@ -138,7 +138,7 @@ function filt(){if(!list)return;var v=(q.value||'').trim().toLowerCase();
   var p=document.createElement('div');p.className='prices';var s=document.createElement('span');s.className='price';var b=document.createElement('bdi');b.textContent=x[2];s.appendChild(b);p.appendChild(s);
   if(x[4]){var c=document.createElement('span');c.className='pct';var e=document.createElement('bdi');e.textContent='-'+x[4]+'%';c.appendChild(e);p.appendChild(c)}
   d.appendChild(p);a.appendChild(d);res.appendChild(a)});
- res.hidden=!hit.length;list.hidden=true;if(tabs)tabs.hidden=true;if(none)none.hidden=hit.length>0;}
+ res.hidden=!hit.length;list.hidden=true;if(tabs)tabs.hidden=true;if(none){none.textContent=hit.length?"":none.dataset.t;none.hidden=hit.length>0}}
 if(f&&document.getElementById('list'))f.addEventListener('submit',function(e){e.preventDefault()});
 if(q){q.addEventListener('input',filt);var p=new URLSearchParams(location.search).get('q');if(p&&list){q.value=p;filt();}}
 document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){

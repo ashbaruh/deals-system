@@ -93,7 +93,7 @@ footer a{text-decoration:underline}
 <main class="wrap"><section class="ended"><b>⏱ הדיל הסתיים</b><p style="margin:4px 0 0">המחיר שמוצג הוא האחרון שראינו, ואולי כבר השתנה.</p></section><h2>חלופות פעילות</h2><div class="rail"><a class="hcard" href="/he/deal/original-huawei-vertical-wireless-charger-max-80w-fast-charg-3826809763"><span class="deg"><bdi>85°</bdi></span>
 <img src="https://ae-pic-a1.aliexpress-media.com/kf/Sd11f1a8f334147faadb2f36edc04a7e8z.jpg" alt="מטען אלחוטי אנכי מקורי Huawei בהספק 80W" loading="lazy" referrerpolicy="no-referrer" width="200" height="200">
 <div class="in"><div class="t">מטען אלחוטי אנכי מקורי Huawei בהספק 80W</div>
-<div class="prices"><span class="price"><bdi>122.67 ₪</bdi></span><span class="pct"><bdi>-69%</bdi></span></div></div></a><a class="hcard" href="/he/deal/30000mah-power-bank-super-fast-charging-portable-charger-ext-3827177274"><span class="deg"><bdi>87°</bdi></span>
+<div class="prices"><span class="price"><bdi>156.50 ₪</bdi></span><span class="pct"><bdi>-61%</bdi></span></div></div></a><a class="hcard" href="/he/deal/30000mah-power-bank-super-fast-charging-portable-charger-ext-3827177274"><span class="deg"><bdi>87°</bdi></span>
 <img src="https://ae-pic-a1.aliexpress-media.com/kf/Sdbbdec0f07b0474ca645e2cc8ca734028.jpg" alt="סוללת גיבוי 30000mAh טעינה מהירה" loading="lazy" referrerpolicy="no-referrer" width="200" height="200">
 <div class="in"><div class="t">סוללת גיבוי 30000mAh טעינה מהירה</div>
 <div class="prices"><span class="price"><bdi>154.88 ₪</bdi></span><span class="pct"><bdi>-50%</bdi></span></div></div></a><a class="hcard" href="/he/deal/new-2800mah-4-ports-charging-stand-dock-station-4-battery-pa-2429468170"><span class="deg"><bdi>68°</bdi></span>
@@ -133,7 +133,7 @@ function filt(){if(!list)return;var v=(q.value||'').trim().toLowerCase();
   var p=document.createElement('div');p.className='prices';var s=document.createElement('span');s.className='price';var b=document.createElement('bdi');b.textContent=x[2];s.appendChild(b);p.appendChild(s);
   if(x[4]){var c=document.createElement('span');c.className='pct';var e=document.createElement('bdi');e.textContent='-'+x[4]+'%';c.appendChild(e);p.appendChild(c)}
   d.appendChild(p);a.appendChild(d);res.appendChild(a)});
- res.hidden=!hit.length;list.hidden=true;if(tabs)tabs.hidden=true;if(none)none.hidden=hit.length>0;}
+ res.hidden=!hit.length;list.hidden=true;if(tabs)tabs.hidden=true;if(none){none.textContent=hit.length?"":none.dataset.t;none.hidden=hit.length>0}}
 if(f&&document.getElementById('list'))f.addEventListener('submit',function(e){e.preventDefault()});
 if(q){q.addEventListener('input',filt);var p=new URLSearchParams(location.search).get('q');if(p&&list){q.value=p;filt();}}
 document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){

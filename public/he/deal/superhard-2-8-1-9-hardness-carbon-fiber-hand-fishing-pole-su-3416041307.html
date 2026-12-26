@@ -96,13 +96,13 @@ footer a{text-decoration:underline}
 <div class="prices"><span class="price"><bdi>156.93 ₪</bdi></span><span class="pct"><bdi>-61%</bdi></span></div></div></a><a class="hcard" href="/he/deal/professional-dhs-five-star-ping-pong-paddle-original-5-ply-p-3819397491"><span class="deg"><bdi>84°</bdi></span>
 <img src="https://ae-pic-a1.aliexpress-media.com/kf/Sf3f080f75cb74047806d4bd6c5c1acbd7.jpg" alt="מחבט טניס שולחן מקצועי DHS Five Star עץ 5 שכבות" loading="lazy" referrerpolicy="no-referrer" width="200" height="200">
 <div class="in"><div class="t">מחבט טניס שולחן מקצועי DHS Five Star עץ 5 שכבות</div>
-<div class="prices"><span class="price"><bdi>132.15 ₪</bdi></span><span class="pct"><bdi>-68%</bdi></span></div></div></a><a class="hcard" href="/he/deal/versatile-outdoor-cycling-footwear-soft-stretch-knit-upper-a-3831128590"><span class="deg"><bdi>84°</bdi></span>
+<div class="prices"><span class="price"><bdi>167.13 ₪</bdi></span><span class="pct"><bdi>-60%</bdi></span></div></div></a><a class="hcard" href="/he/deal/versatile-outdoor-cycling-footwear-soft-stretch-knit-upper-a-3831128590"><span class="deg"><bdi>84°</bdi></span>
 <img src="https://ae-pic-a1.aliexpress-media.com/kf/Sc57615b630d0461a8f858cc609e8f6e44.jpg" alt="נעלי רכיבה על שטח עם אבזם מתכוונן" loading="lazy" referrerpolicy="no-referrer" width="200" height="200">
 <div class="in"><div class="t">נעלי רכיבה על שטח עם אבזם מתכוונן</div>
-<div class="prices"><span class="price"><bdi>124.39 ₪</bdi></span><span class="pct"><bdi>-69%</bdi></span></div></div></a><a class="hcard" href="/he/deal/rpm-pro-v2-pickleball-paddle-approved-t700-carbon-fiber-surf-3835591274"><span class="deg"><bdi>84°</bdi></span>
+<div class="prices"><span class="price"><bdi>172.28 ₪</bdi></span><span class="pct"><bdi>-57%</bdi></span></div></div></a><a class="hcard" href="/he/deal/rpm-pro-v2-pickleball-paddle-approved-t700-carbon-fiber-surf-3835591274"><span class="deg"><bdi>84°</bdi></span>
 <img src="https://ae-pic-a1.aliexpress-media.com/kf/Sc26e15841eb44429b1d1edfb42ea7891c.jpg" alt="מחבט פיקלבול RPM Pro V2 סיבי פחמן T700 עובי 16 מ&quot;מ" loading="lazy" referrerpolicy="no-referrer" width="200" height="200">
 <div class="in"><div class="t">מחבט פיקלבול RPM Pro V2 סיבי פחמן T700 עובי 16 מ&quot;מ</div>
-<div class="prices"><span class="price"><bdi>135.22 ₪</bdi></span><span class="pct"><bdi>-68%</bdi></span></div></div></a><a class="hcard" href="/he/deal/ice-fishing-reel-aluminum-alloy-micro-lead-raft-reel-bridge--3842291729"><span class="deg"><bdi>93°</bdi></span>
+<div class="prices"><span class="price"><bdi>135.79 ₪</bdi></span><span class="pct"><bdi>-68%</bdi></span></div></div></a><a class="hcard" href="/he/deal/ice-fishing-reel-aluminum-alloy-micro-lead-raft-reel-bridge--3842291729"><span class="deg"><bdi>93°</bdi></span>
 <img src="https://ae-pic-a1.aliexpress-media.com/kf/S73e795d3cadc47d6a4a35c01272cb500F.jpg" alt="רולר דיג קרח מסגסוגת אלומיניום" loading="lazy" referrerpolicy="no-referrer" width="200" height="200">
 <div class="in"><div class="t">רולר דיג קרח מסגסוגת אלומיניום</div>
 <div class="prices"><span class="price"><bdi>91.76 ₪</bdi></span><span class="pct"><bdi>-69%</bdi></span></div></div></a><a class="hcard" href="/he/deal/kayak-for-seat-cover-non-slip-cushion-boat-armchair-for-cano-3843146675"><span class="deg"><bdi>89°</bdi></span>
@@ -138,7 +138,7 @@ function filt(){if(!list)return;var v=(q.value||'').trim().toLowerCase();
   var p=document.createElement('div');p.className='prices';var s=document.createElement('span');s.className='price';var b=document.createElement('bdi');b.textContent=x[2];s.appendChild(b);p.appendChild(s);
   if(x[4]){var c=document.createElement('span');c.className='pct';var e=document.createElement('bdi');e.textContent='-'+x[4]+'%';c.appendChild(e);p.appendChild(c)}
   d.appendChild(p);a.appendChild(d);res.appendChild(a)});
- res.hidden=!hit.length;list.hidden=true;if(tabs)tabs.hidden=true;if(none)none.hidden=hit.length>0;}
+ res.hidden=!hit.length;list.hidden=true;if(tabs)tabs.hidden=true;if(none){none.textContent=hit.length?"":none.dataset.t;none.hidden=hit.length>0}}
 if(f&&document.getElementById('list'))f.addEventListener('submit',function(e){e.preventDefault()});
 if(q){q.addEventListener('input',filt);var p=new URLSearchParams(location.search).get('q');if(p&&list){q.value=p;filt();}}
 document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){

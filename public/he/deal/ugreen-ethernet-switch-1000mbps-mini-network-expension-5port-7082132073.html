@@ -110,7 +110,7 @@ footer a{text-decoration:underline}
 <div class="prices"><span class="price"><bdi>291.06 ₪</bdi></span><span class="pct"><bdi>-21%</bdi></span></div></div></a><a class="hcard" href="/he/deal/attack-shark-k85-wired-korean-magnetic-axis-mechanical-keybo-0693983318"><span class="deg"><bdi>65°</bdi></span>
 <img src="https://ae-pic-a1.aliexpress-media.com/kf/Se265ef87dcda4803b5dc9f791982ab7cj.jpg" alt="מקלדת מכנית חוטית Attack Shark K85 ציר מגנטי" loading="lazy" referrerpolicy="no-referrer" width="200" height="200">
 <div class="in"><div class="t">מקלדת מכנית חוטית Attack Shark K85 ציר מגנטי</div>
-<div class="prices"><span class="price"><bdi>359.10 ₪</bdi></span><span class="pct"><bdi>-27%</bdi></span></div></div></a><a class="hcard" href="/he/deal/attack-shark-r1-x11-wireless-gaming-mouse-18k-dpi-paw3311-tr-0759531585"><span class="deg"><bdi>70°</bdi></span>
+<div class="prices"><span class="price"><bdi>360.52 ₪</bdi></span><span class="pct"><bdi>-27%</bdi></span></div></div></a><a class="hcard" href="/he/deal/attack-shark-r1-x11-wireless-gaming-mouse-18k-dpi-paw3311-tr-0759531585"><span class="deg"><bdi>70°</bdi></span>
 <img src="https://ae-pic-a1.aliexpress-media.com/kf/S5c0bd80f53774294ba4d4170edbb7cd3U.png" alt="עכבר גיימינג אלחוטי Attack Shark R1 X11 עם חיישן 18K" loading="lazy" referrerpolicy="no-referrer" width="200" height="200">
 <div class="in"><div class="t">עכבר גיימינג אלחוטי Attack Shark R1 X11 עם חיישן 18K</div>
 <div class="prices"><span class="price"><bdi>82.61 ₪</bdi></span><span class="pct"><bdi>-50%</bdi></span></div></div></a></div></main>
@@ -133,7 +133,7 @@ function filt(){if(!list)return;var v=(q.value||'').trim().toLowerCase();
   var p=document.createElement('div');p.className='prices';var s=document.createElement('span');s.className='price';var b=document.createElement('bdi');b.textContent=x[2];s.appendChild(b);p.appendChild(s);
   if(x[4]){var c=document.createElement('span');c.className='pct';var e=document.createElement('bdi');e.textContent='-'+x[4]+'%';c.appendChild(e);p.appendChild(c)}
   d.appendChild(p);a.appendChild(d);res.appendChild(a)});
- res.hidden=!hit.length;list.hidden=true;if(tabs)tabs.hidden=true;if(none)none.hidden=hit.length>0;}
+ res.hidden=!hit.length;list.hidden=true;if(tabs)tabs.hidden=true;if(none){none.textContent=hit.length?"":none.dataset.t;none.hidden=hit.length>0}}
 if(f&&document.getElementById('list'))f.addEventListener('submit',function(e){e.preventDefault()});
 if(q){q.addEventListener('input',filt);var p=new URLSearchParams(location.search).get('q');if(p&&list){q.value=p;filt();}}
 document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){

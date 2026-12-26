@@ -99,7 +99,7 @@ footer a{text-decoration:underline}
 <div class="prices"><span class="price"><bdi>131.36 ₪</bdi></span><span class="pct"><bdi>-58%</bdi></span></div></div></a><a class="hcard" href="/he/deal/fish-eyes-gold-parking-car-rear-view-camera-ahd-or-cvbs-1080-9026531723"><span class="deg"><bdi>90°</bdi></span>
 <img src="https://ae-pic-a1.aliexpress-media.com/kf/S2ee61c6fd4e041448d0a63d4ea8e994ek.jpg" alt="מצלמת רוורס לרכב 1080P Full HD" loading="lazy" referrerpolicy="no-referrer" width="200" height="200">
 <div class="in"><div class="t">מצלמת רוורס לרכב 1080P Full HD</div>
-<div class="prices"><span class="price"><bdi>37.62 ₪</bdi></span><span class="pct"><bdi>-70%</bdi></span></div></div></a><a class="hcard" href="/he/deal/3-inch-car-dash-cam-with-dual-recording-1080p-hd-night-visio-3513737164"><span class="deg"><bdi>85°</bdi></span>
+<div class="prices"><span class="price"><bdi>37.65 ₪</bdi></span><span class="pct"><bdi>-70%</bdi></span></div></div></a><a class="hcard" href="/he/deal/3-inch-car-dash-cam-with-dual-recording-1080p-hd-night-visio-3513737164"><span class="deg"><bdi>85°</bdi></span>
 <img src="https://ae-pic-a1.aliexpress-media.com/kf/Se36aa46d11fe45629c3cbba2dd8ebf90l.jpg" alt="מצלמת דרך לרכב 3 אינץ&#x27; הקלטה כפולה" loading="lazy" referrerpolicy="no-referrer" width="200" height="200">
 <div class="in"><div class="t">מצלמת דרך לרכב 3 אינץ&#x27; הקלטה כפולה</div>
 <div class="prices"><span class="price"><bdi>162.47 ₪</bdi></span><span class="pct"><bdi>-60%</bdi></span></div></div></a><a class="hcard" href="/he/deal/4-0-inch-touch-screen-dual-lens-car-dvr-dash-cam-front-and-r-3513911400"><span class="deg"><bdi>85°</bdi></span>
@@ -138,7 +138,7 @@ function filt(){if(!list)return;var v=(q.value||'').trim().toLowerCase();
   var p=document.createElement('div');p.className='prices';var s=document.createElement('span');s.className='price';var b=document.createElement('bdi');b.textContent=x[2];s.appendChild(b);p.appendChild(s);
   if(x[4]){var c=document.createElement('span');c.className='pct';var e=document.createElement('bdi');e.textContent='-'+x[4]+'%';c.appendChild(e);p.appendChild(c)}
   d.appendChild(p);a.appendChild(d);res.appendChild(a)});
- res.hidden=!hit.length;list.hidden=true;if(tabs)tabs.hidden=true;if(none)none.hidden=hit.length>0;}
+ res.hidden=!hit.length;list.hidden=true;if(tabs)tabs.hidden=true;if(none){none.textContent=hit.length?"":none.dataset.t;none.hidden=hit.length>0}}
 if(f&&document.getElementById('list'))f.addEventListener('submit',function(e){e.preventDefault()});
 if(q){q.addEventListener('input',filt);var p=new URLSearchParams(location.search).get('q');if(p&&list){q.value=p;filt();}}
 document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){

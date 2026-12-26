@@ -112,7 +112,7 @@ footer a{text-decoration:underline}
 <div class="prices"><span class="price"><bdi>49.51 ₪</bdi></span><span class="pct"><bdi>-25%</bdi></span></div></div></a><a class="hcard" href="/he/deal/royal-kludge-rk61-gaming-mechanical-keyboard-61-keys-60-rgb--3122019465"><span class="deg"><bdi>70°</bdi></span>
 <img src="https://ae-pic-a1.aliexpress-media.com/kf/Sede45d93cf96445e8cbf3c3287c3d9f6l.jpg" alt="מקלדת מכנית אלחוטית Royal Kludge RK61 60% RGB" loading="lazy" referrerpolicy="no-referrer" width="200" height="200">
 <div class="in"><div class="t">מקלדת מכנית אלחוטית Royal Kludge RK61 60% RGB</div>
-<div class="prices"><span class="price"><bdi>211.36 ₪</bdi></span><span class="pct"><bdi>-50%</bdi></span></div></div></a><a class="hcard" href="/he/deal/redragon-m811-pro-wireless-mmo-gaming-mouse-15-programmable--5561843539"><span class="deg"><bdi>70°</bdi></span>
+<div class="prices"><span class="price"><bdi>211.36 ₪</bdi></span><span class="pct"><bdi>-50%</bdi></span></div></div></a><a class="hcard" href="/he/deal/redragon-m811-pro-wireless-mmo-gaming-mouse-15-programmable--5561843539"><span class="deg"><bdi>83°</bdi></span>
 <img src="https://ae-pic-a1.aliexpress-media.com/kf/Sb1ccad92fa3e4dcda9f0ff432f8a18a17.jpg" alt="עכבר גיימינג אלחוטי Redragon M811 PRO MMO" loading="lazy" referrerpolicy="no-referrer" width="200" height="200">
 <div class="in"><div class="t">עכבר גיימינג אלחוטי Redragon M811 PRO MMO</div>
 <div class="prices"><span class="price"><bdi>125.48 ₪</bdi></span><span class="pct"><bdi>-50%</bdi></span></div></div></a><a class="hcard" href="/he/deal/ugreen-magnetic-phone-stand-for-magsafe-iphone-15-14-13-pro--5598080723"><span class="deg"><bdi>68°</bdi></span>
@@ -138,7 +138,7 @@ function filt(){if(!list)return;var v=(q.value||'').trim().toLowerCase();
   var p=document.createElement('div');p.className='prices';var s=document.createElement('span');s.className='price';var b=document.createElement('bdi');b.textContent=x[2];s.appendChild(b);p.appendChild(s);
   if(x[4]){var c=document.createElement('span');c.className='pct';var e=document.createElement('bdi');e.textContent='-'+x[4]+'%';c.appendChild(e);p.appendChild(c)}
   d.appendChild(p);a.appendChild(d);res.appendChild(a)});
- res.hidden=!hit.length;list.hidden=true;if(tabs)tabs.hidden=true;if(none)none.hidden=hit.length>0;}
+ res.hidden=!hit.length;list.hidden=true;if(tabs)tabs.hidden=true;if(none){none.textContent=hit.length?"":none.dataset.t;none.hidden=hit.length>0}}
 if(f&&document.getElementById('list'))f.addEventListener('submit',function(e){e.preventDefault()});
 if(q){q.addEventListener('input',filt);var p=new URLSearchParams(location.search).get('q');if(p&&list){q.value=p;filt();}}
 document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){

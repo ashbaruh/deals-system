@@ -108,7 +108,7 @@ footer a{text-decoration:underline}
 <div class="prices"><span class="price"><bdi>112.27 ₪</bdi></span><span class="pct"><bdi>-67%</bdi></span></div></div></a><a class="hcard" href="/he/deal/winter-men-casual-warm-shoes-with-reversed-suede-surface-hig-3733152622"><span class="deg"><bdi>88°</bdi></span>
 <img src="https://ae-pic-a1.aliexpress-media.com/kf/Sff6e909d19d44ea5b829f7b8e4fd14cfE.jpg" alt="נעלי עבודה ויומיום חורפיות לגברים מעור הפוך" loading="lazy" referrerpolicy="no-referrer" width="200" height="200">
 <div class="in"><div class="t">נעלי עבודה ויומיום חורפיות לגברים מעור הפוך</div>
-<div class="prices"><span class="price"><bdi>117.22 ₪</bdi></span><span class="pct"><bdi>-67%</bdi></span></div></div></a></div><article class="deal"><img referrerpolicy="no-referrer" src="https://ae-pic-a1.aliexpress-media.com/kf/S7f8ac14d3edb4581a6dd34f4113ed0765.jpg" alt="Senma Women Shoes New Thick Sole Height Increasing Casual Women&#x27;s Shoes Lightwei">
+<div class="prices"><span class="price"><bdi>117.39 ₪</bdi></span><span class="pct"><bdi>-67%</bdi></span></div></div></a></div><article class="deal"><img referrerpolicy="no-referrer" src="https://ae-pic-a1.aliexpress-media.com/kf/S7f8ac14d3edb4581a6dd34f4113ed0765.jpg" alt="Senma Women Shoes New Thick Sole Height Increasing Casual Women&#x27;s Shoes Lightwei">
 <div><h1>נעלי ספורט וריצה מוגבהות לנשים סנמה</h1>
 <div><span class="note">מחיר אחרון שראינו: </span><span class="price old"><bdi>57.37 ₪</bdi></span></div>
 <div class="badges" style="margin:8px 0"><span class="badge">AliExpress</span></div>
@@ -138,7 +138,7 @@ function filt(){if(!list)return;var v=(q.value||'').trim().toLowerCase();
   var p=document.createElement('div');p.className='prices';var s=document.createElement('span');s.className='price';var b=document.createElement('bdi');b.textContent=x[2];s.appendChild(b);p.appendChild(s);
   if(x[4]){var c=document.createElement('span');c.className='pct';var e=document.createElement('bdi');e.textContent='-'+x[4]+'%';c.appendChild(e);p.appendChild(c)}
   d.appendChild(p);a.appendChild(d);res.appendChild(a)});
- res.hidden=!hit.length;list.hidden=true;if(tabs)tabs.hidden=true;if(none)none.hidden=hit.length>0;}
+ res.hidden=!hit.length;list.hidden=true;if(tabs)tabs.hidden=true;if(none){none.textContent=hit.length?"":none.dataset.t;none.hidden=hit.length>0}}
 if(f&&document.getElementById('list'))f.addEventListener('submit',function(e){e.preventDefault()});
 if(q){q.addEventListener('input',filt);var p=new URLSearchParams(location.search).get('q');if(p&&list){q.value=p;filt();}}
 document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){

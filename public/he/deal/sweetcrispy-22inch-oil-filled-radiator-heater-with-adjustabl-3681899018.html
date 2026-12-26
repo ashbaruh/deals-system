@@ -109,16 +109,16 @@ footer a{text-decoration:underline}
 <div class="prices"><span class="price"><bdi>169.74 ₪</bdi></span><span class="pct"><bdi>-60%</bdi></span></div></div></a><a class="hcard" href="/he/deal/portable-clamp-on-monitor-fan-with-3-speeds-and-led-light-re-3776408098"><span class="deg"><bdi>85°</bdi></span>
 <img src="https://ae-pic-a1.aliexpress-media.com/kf/Sbea8f275f2bc42db9e2d11d6cc537f1c8.jpg" alt="מאוורר שולחני נייד לתלייה עם 3 מהירויות" loading="lazy" referrerpolicy="no-referrer" width="200" height="200">
 <div class="in"><div class="t">מאוורר שולחני נייד לתלייה עם 3 מהירויות</div>
-<div class="prices"><span class="price"><bdi>156.46 ₪</bdi></span><span class="pct"><bdi>-61%</bdi></span></div></div></a><a class="hcard" href="/he/deal/portable-15000mah-cordless-blow-dryer-rechargeable-200w-cold-3812922500"><span class="deg"><bdi>85°</bdi></span>
+<div class="prices"><span class="price"><bdi>156.66 ₪</bdi></span><span class="pct"><bdi>-61%</bdi></span></div></div></a><a class="hcard" href="/he/deal/portable-15000mah-cordless-blow-dryer-rechargeable-200w-cold-3812922500"><span class="deg"><bdi>85°</bdi></span>
 <img src="https://ae-pic-a1.aliexpress-media.com/kf/S9ed99f3c356a464aa6aeef8a15c6f0f41.jpg" alt="מייבש שיער אלחוטי נייד 200W סוללת 15000mAh" loading="lazy" referrerpolicy="no-referrer" width="200" height="200">
 <div class="in"><div class="t">מייבש שיער אלחוטי נייד 200W סוללת 15000mAh</div>
 <div class="prices"><span class="price"><bdi>147.94 ₪</bdi></span><span class="pct"><bdi>-70%</bdi></span></div></div></a><a class="hcard" href="/he/deal/portable-clothes-dryer-compact-quiet-design-with-built-in-uv-3814838401"><span class="deg"><bdi>84°</bdi></span>
 <img src="https://ae-pic-a1.aliexpress-media.com/kf/S72c16b88981c4bb7a18681b5292159c6x.jpg" alt="מייבש כביסה נייד וקומפקטי עם UV LED" loading="lazy" referrerpolicy="no-referrer" width="200" height="200">
 <div class="in"><div class="t">מייבש כביסה נייד וקומפקטי עם UV LED</div>
-<div class="prices"><span class="price"><bdi>124.75 ₪</bdi></span><span class="pct"><bdi>-69%</bdi></span></div></div></a><a class="hcard" href="/he/deal/1500w-tower-space-heater-with-3d-flame-effect-3-heat-levels--3815564461"><span class="deg"><bdi>84°</bdi></span>
+<div class="prices"><span class="price"><bdi>124.75 ₪</bdi></span><span class="pct"><bdi>-69%</bdi></span></div></div></a><a class="hcard" href="/he/deal/1500w-tower-space-heater-with-3d-flame-effect-3-heat-levels--3815564461">
 <img src="https://ae-pic-a1.aliexpress-media.com/kf/S0a20698f329f44319e1326be4e2fd1e90.jpg" alt="מפזר חום מגדל 1500W עם שלט רחוק" loading="lazy" referrerpolicy="no-referrer" width="200" height="200">
 <div class="in"><div class="t">מפזר חום מגדל 1500W עם שלט רחוק</div>
-<div class="prices"><span class="price"><bdi>256.41 ₪</bdi></span><span class="pct"><bdi>-69%</bdi></span></div></div></a></div></main>
+<div class="prices"><span class="price"><bdi>140.61 ₪</bdi></span></div></div></a></div></main>
 <div class="tgfab" id="tgfab" hidden><a href="https://t.me/+2riJCZ9839djMzg0" class="tgfab-go">✈ <span>כל דיל חדש ישר לטלגרם</span> <b>הצטרפו לערוץ הטלגרם</b></a><button type="button" aria-label="close" onclick="this.parentNode.hidden=true;try{localStorage.setItem('tgfab','x')}catch(e){}">×</button></div>
 <script>(function(){var f=document.getElementById("tgfab");var x=null;try{x=localStorage.getItem("tgfab")}catch(e){}if(x)return;var shown=false;function on(){if(!shown&&scrollY>500){f.hidden=false;shown=true}}addEventListener("scroll",on,{passive:true});setTimeout(function(){if(!shown){f.hidden=false;shown=true}},12000)})()</script>
 <footer><div class="wrap foot"><p><b>dealim.net הוא אתר המלצות ולא חנות: אנחנו לא מוכרים, לא גובים תשלום ולא אוספים פרטי אשראי. כל רכישה נעשית ישירות באתר AliExpress.</b></p><p>חלק מהקישורים באתר הם קישורי שותפים: אם תקנו דרכם נקבל עמלה קטנה, בלי עלות נוספת עבורכם.</p>
@@ -138,7 +138,7 @@ function filt(){if(!list)return;var v=(q.value||'').trim().toLowerCase();
   var p=document.createElement('div');p.className='prices';var s=document.createElement('span');s.className='price';var b=document.createElement('bdi');b.textContent=x[2];s.appendChild(b);p.appendChild(s);
   if(x[4]){var c=document.createElement('span');c.className='pct';var e=document.createElement('bdi');e.textContent='-'+x[4]+'%';c.appendChild(e);p.appendChild(c)}
   d.appendChild(p);a.appendChild(d);res.appendChild(a)});
- res.hidden=!hit.length;list.hidden=true;if(tabs)tabs.hidden=true;if(none)none.hidden=hit.length>0;}
+ res.hidden=!hit.length;list.hidden=true;if(tabs)tabs.hidden=true;if(none){none.textContent=hit.length?"":none.dataset.t;none.hidden=hit.length>0}}
 if(f&&document.getElementById('list'))f.addEventListener('submit',function(e){e.preventDefault()});
 if(q){q.addEventListener('input',filt);var p=new URLSearchParams(location.search).get('q');if(p&&list){q.value=p;filt();}}
 document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){

@@ -112,10 +112,10 @@ footer a{text-decoration:underline}
 <div class="prices"><span class="price"><bdi>103.42 ₪</bdi></span><span class="pct"><bdi>-53%</bdi></span></div></div></a><a class="hcard" href="/he/deal/wojtek-880-men-automatic-mechanical-watch-luminous-calendar--3821604953"><span class="deg"><bdi>73°</bdi></span>
 <img src="https://ae-pic-a1.aliexpress-media.com/kf/Sff536cb196c24a829cb29185ee755c650.png" alt="שעון מכני אוטומטי לגברים WOJTEK 880" loading="lazy" referrerpolicy="no-referrer" width="200" height="200">
 <div class="in"><div class="t">שעון מכני אוטומטי לגברים WOJTEK 880</div>
-<div class="prices"><span class="price"><bdi>92.68 ₪</bdi></span><span class="pct"><bdi>-66%</bdi></span></div></div></a><a class="hcard" href="/he/deal/oversized-down-jacket-for-winter-down-2026-button-closure-du-3821732846"><span class="deg"><bdi>74°</bdi></span>
-<img src="https://ae-pic-a1.aliexpress-media.com/kf/Sa9358073e3884da89b18cad971ac6d81Y.jpg" alt="מעיל פוך אוברסייז מרופד פלומת ברווז לנשים" loading="lazy" referrerpolicy="no-referrer" width="200" height="200">
-<div class="in"><div class="t">מעיל פוך אוברסייז מרופד פלומת ברווז לנשים</div>
-<div class="prices"><span class="price"><bdi>443.69 ₪</bdi></span><span class="pct"><bdi>-54%</bdi></span></div></div></a><a class="hcard" href="/he/deal/santa-claus-pattern-bedding-set-christmas-deer-duver-cover-s-3821865039"><span class="deg"><bdi>76°</bdi></span>
+<div class="prices"><span class="price"><bdi>92.68 ₪</bdi></span><span class="pct"><bdi>-66%</bdi></span></div></div></a><a class="hcard" href="/he/deal/winter-color-blocked-jacquard-christmas-theme-sweater-men-s--3821852410"><span class="deg"><bdi>74°</bdi></span>
+<img src="https://ae-pic-a1.aliexpress-media.com/kf/Sf3be515be0104f87ba19d941a857a1219.jpg" alt="סוודר קפוצ&#x27;ון סרוג לגברים לחג המולד" loading="lazy" referrerpolicy="no-referrer" width="200" height="200">
+<div class="in"><div class="t">סוודר קפוצ&#x27;ון סרוג לגברים לחג המולד</div>
+<div class="prices"><span class="price"><bdi>74.22 ₪</bdi></span><span class="pct"><bdi>-62%</bdi></span></div></div></a><a class="hcard" href="/he/deal/santa-claus-pattern-bedding-set-christmas-deer-duver-cover-s-3821865039"><span class="deg"><bdi>76°</bdi></span>
 <img src="https://ae-pic-a1.aliexpress-media.com/kf/S3238eaca0be040b4af4173ccb2395cf1x.jpg" alt="סט מצעים עם דמות סנטה קלאוס ואיילים" loading="lazy" referrerpolicy="no-referrer" width="200" height="200">
 <div class="in"><div class="t">סט מצעים עם דמות סנטה קלאוס ואיילים</div>
 <div class="prices"><span class="price"><bdi>103.42 ₪</bdi></span><span class="pct"><bdi>-53%</bdi></span></div></div></a></div></main>
@@ -138,7 +138,7 @@ function filt(){if(!list)return;var v=(q.value||'').trim().toLowerCase();
   var p=document.createElement('div');p.className='prices';var s=document.createElement('span');s.className='price';var b=document.createElement('bdi');b.textContent=x[2];s.appendChild(b);p.appendChild(s);
   if(x[4]){var c=document.createElement('span');c.className='pct';var e=document.createElement('bdi');e.textContent='-'+x[4]+'%';c.appendChild(e);p.appendChild(c)}
   d.appendChild(p);a.appendChild(d);res.appendChild(a)});
- res.hidden=!hit.length;list.hidden=true;if(tabs)tabs.hidden=true;if(none)none.hidden=hit.length>0;}
+ res.hidden=!hit.length;list.hidden=true;if(tabs)tabs.hidden=true;if(none){none.textContent=hit.length?"":none.dataset.t;none.hidden=hit.length>0}}
 if(f&&document.getElementById('list'))f.addEventListener('submit',function(e){e.preventDefault()});
 if(q){q.addEventListener('input',filt);var p=new URLSearchParams(location.search).get('q');if(p&&list){q.value=p;filt();}}
 document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){

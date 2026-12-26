@@ -101,16 +101,16 @@ footer a{text-decoration:underline}
 <div class="prices"><span class="price"><bdi>147.21 ₪</bdi></span><span class="pct"><bdi>-58%</bdi></span></div></div></a><a class="hcard" href="/he/deal/electric-scalp-massage-comb-5-speed-dual-silicone-head-high--3802333412"><span class="deg"><bdi>83°</bdi></span>
 <img src="https://ae-pic-a1.aliexpress-media.com/kf/Scbcd8316b5c34009a6eafece5d9cb1ae7.jpg" alt="מסרק עיסוי קרקפת חשמלי STM1558 רטט בתדר גבוה" loading="lazy" referrerpolicy="no-referrer" width="200" height="200">
 <div class="in"><div class="t">מסרק עיסוי קרקפת חשמלי STM1558 רטט בתדר גבוה</div>
-<div class="prices"><span class="price"><bdi>175.39 ₪</bdi></span><span class="pct"><bdi>-60%</bdi></span></div></div></a><a class="hcard" href="/he/deal/ultrasonic-facial-beauty-device-facial-skin-care-machine-sal-3803377310"><span class="deg"><bdi>84°</bdi></span>
+<div class="prices"><span class="price"><bdi>175.62 ₪</bdi></span><span class="pct"><bdi>-60%</bdi></span></div></div></a><a class="hcard" href="/he/deal/ultrasonic-facial-beauty-device-facial-skin-care-machine-sal-3803377310"><span class="deg"><bdi>84°</bdi></span>
 <img src="https://ae-pic-a1.aliexpress-media.com/kf/S75b2013cee624afd80a6b28007650133V.jpg" alt="מכשיר עיסוי וטיפוח פנים אולטרסוני להידוק העור" loading="lazy" referrerpolicy="no-referrer" width="200" height="200">
 <div class="in"><div class="t">מכשיר עיסוי וטיפוח פנים אולטרסוני להידוק העור</div>
 <div class="prices"><span class="price"><bdi>476.76 ₪</bdi></span><span class="pct"><bdi>-68%</bdi></span></div></div></a><a class="hcard" href="/he/deal/multi-function-ring-leg-massager-massage-roller-detachable-h-3810061651"><span class="deg"><bdi>84°</bdi></span>
 <img src="https://ae-pic-a1.aliexpress-media.com/kf/Sca1c17c75bb54fbe82e42438548b7d31c.jpg" alt="מכשיר עיסוי רגליים וגוף דגם BGP0265" loading="lazy" referrerpolicy="no-referrer" width="200" height="200">
 <div class="in"><div class="t">מכשיר עיסוי רגליים וגוף דגם BGP0265</div>
-<div class="prices"><span class="price"><bdi>158.25 ₪</bdi></span><span class="pct"><bdi>-61%</bdi></span></div></div></a><a class="hcard" href="/he/deal/167-massage-bristles-2-speeds-1000mah-rechargeable-type-c-3--3832079160"><span class="deg"><bdi>83°</bdi></span>
+<div class="prices"><span class="price"><bdi>158.48 ₪</bdi></span><span class="pct"><bdi>-61%</bdi></span></div></div></a><a class="hcard" href="/he/deal/167-massage-bristles-2-speeds-1000mah-rechargeable-type-c-3--3832079160"><span class="deg"><bdi>83°</bdi></span>
 <img src="https://ae-pic-a1.aliexpress-media.com/kf/S19165169801f4cf7822687129e9b5d94e.jpg" alt="מברשת עיסוי לקרקפת STM1858 נטענת סוללת 1000mAh" loading="lazy" referrerpolicy="no-referrer" width="200" height="200">
 <div class="in"><div class="t">מברשת עיסוי לקרקפת STM1858 נטענת סוללת 1000mAh</div>
-<div class="prices"><span class="price"><bdi>139.75 ₪</bdi></span><span class="pct"><bdi>-67%</bdi></span></div></div></a><a class="hcard" href="/he/deal/airbag-lumbar-massager-dynamic-support-waist-massage-device--3852841597"><span class="deg"><bdi>85°</bdi></span>
+<div class="prices"><span class="price"><bdi>139.92 ₪</bdi></span><span class="pct"><bdi>-67%</bdi></span></div></div></a><a class="hcard" href="/he/deal/airbag-lumbar-massager-dynamic-support-waist-massage-device--3852841597"><span class="deg"><bdi>85°</bdi></span>
 <img src="https://ae-pic-a1.aliexpress-media.com/kf/S2eda1f0e79f24de4a0b09cb94c9c4fb1l.jpg" alt="מכשיר עיסוי גב תחתון עם כריות אוויר וחימום Airbag Lumbar" loading="lazy" referrerpolicy="no-referrer" width="200" height="200">
 <div class="in"><div class="t">מכשיר עיסוי גב תחתון עם כריות אוויר וחימום Airbag Lumbar</div>
 <div class="prices"><span class="price"><bdi>144.64 ₪</bdi></span><span class="pct"><bdi>-69%</bdi></span></div></div></a></div></main>
@@ -133,7 +133,7 @@ function filt(){if(!list)return;var v=(q.value||'').trim().toLowerCase();
   var p=document.createElement('div');p.className='prices';var s=document.createElement('span');s.className='price';var b=document.createElement('bdi');b.textContent=x[2];s.appendChild(b);p.appendChild(s);
   if(x[4]){var c=document.createElement('span');c.className='pct';var e=document.createElement('bdi');e.textContent='-'+x[4]+'%';c.appendChild(e);p.appendChild(c)}
   d.appendChild(p);a.appendChild(d);res.appendChild(a)});
- res.hidden=!hit.length;list.hidden=true;if(tabs)tabs.hidden=true;if(none)none.hidden=hit.length>0;}
+ res.hidden=!hit.length;list.hidden=true;if(tabs)tabs.hidden=true;if(none){none.textContent=hit.length?"":none.dataset.t;none.hidden=hit.length>0}}
 if(f&&document.getElementById('list'))f.addEventListener('submit',function(e){e.preventDefault()});
 if(q){q.addEventListener('input',filt);var p=new URLSearchParams(location.search).get('q');if(p&&list){q.value=p;filt();}}
 document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){

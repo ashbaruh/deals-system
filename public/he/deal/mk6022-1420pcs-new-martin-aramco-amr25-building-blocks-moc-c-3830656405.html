@@ -115,7 +115,7 @@ footer a{text-decoration:underline}
 <div class="prices"><span class="price"><bdi>88.36 ₪</bdi></span></div></div></a><a class="hcard" href="/he/deal/basketball-neon-sign-usb-dimmab-led-lights-for-bedroom-play--3831211751"><span class="deg"><bdi>83°</bdi></span>
 <img src="https://ae-pic-a1.aliexpress-media.com/kf/S9309689e863d490ab236dae51a3ba461Y.jpg" alt="שלט ניאון כדורסל LED עם חיבור USB ועמעום" loading="lazy" referrerpolicy="no-referrer" width="200" height="200">
 <div class="in"><div class="t">שלט ניאון כדורסל LED עם חיבור USB ועמעום</div>
-<div class="prices"><span class="price"><bdi>137.70 ₪</bdi></span><span class="pct"><bdi>-68%</bdi></span></div></div></a><a class="hcard" href="/he/deal/metal-3-tier-cocktail-tree-stand-for-drinks-easy-assembly-ch-3832054444"><span class="deg"><bdi>79°</bdi></span>
+<div class="prices"><span class="price"><bdi>138.03 ₪</bdi></span><span class="pct"><bdi>-68%</bdi></span></div></div></a><a class="hcard" href="/he/deal/metal-3-tier-cocktail-tree-stand-for-drinks-easy-assembly-ch-3832054444"><span class="deg"><bdi>79°</bdi></span>
 <img src="https://ae-pic-a1.aliexpress-media.com/kf/S2ecc0be65aee45f99882eefdf31f94363.jpg" alt="מעמד קוקטיילים מתכת 3 קומות Metal 3-Tier Cocktail" loading="lazy" referrerpolicy="no-referrer" width="200" height="200">
 <div class="in"><div class="t">מעמד קוקטיילים מתכת 3 קומות Metal 3-Tier Cocktail</div>
 <div class="prices"><span class="price"><bdi>148.40 ₪</bdi></span><span class="pct"><bdi>-63%</bdi></span></div></div></a></div></main>
@@ -138,7 +138,7 @@ function filt(){if(!list)return;var v=(q.value||'').trim().toLowerCase();
   var p=document.createElement('div');p.className='prices';var s=document.createElement('span');s.className='price';var b=document.createElement('bdi');b.textContent=x[2];s.appendChild(b);p.appendChild(s);
   if(x[4]){var c=document.createElement('span');c.className='pct';var e=document.createElement('bdi');e.textContent='-'+x[4]+'%';c.appendChild(e);p.appendChild(c)}
   d.appendChild(p);a.appendChild(d);res.appendChild(a)});
- res.hidden=!hit.length;list.hidden=true;if(tabs)tabs.hidden=true;if(none)none.hidden=hit.length>0;}
+ res.hidden=!hit.length;list.hidden=true;if(tabs)tabs.hidden=true;if(none){none.textContent=hit.length?"":none.dataset.t;none.hidden=hit.length>0}}
 if(f&&document.getElementById('list'))f.addEventListener('submit',function(e){e.preventDefault()});
 if(q){q.addEventListener('input',filt);var p=new URLSearchParams(location.search).get('q');if(p&&list){q.value=p;filt();}}
 document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){

@@ -93,7 +93,7 @@ footer a{text-decoration:underline}
 <main class="wrap"><section class="ended"><b>⏱ הדיל הסתיים</b><p style="margin:4px 0 0">המחיר שמוצג הוא האחרון שראינו, ואולי כבר השתנה.</p></section><h2>חלופות פעילות</h2><div class="rail"><a class="hcard" href="/he/deal/scent-machine-aroma-diffuser-160ml-fragrance-diffuser-for-la-7407364794"><span class="deg"><bdi>85°</bdi></span>
 <img src="https://ae-pic-a1.aliexpress-media.com/kf/S4d9679999a794799803eebbe9a53afa2k.jpg" alt="מפיץ ריח חשמלי וארומתרפיה בנפח 160 מ&quot;ל" loading="lazy" referrerpolicy="no-referrer" width="200" height="200">
 <div class="in"><div class="t">מפיץ ריח חשמלי וארומתרפיה בנפח 160 מ&quot;ל</div>
-<div class="prices"><span class="price"><bdi>156.33 ₪</bdi></span><span class="pct"><bdi>-68%</bdi></span></div></div></a><a class="hcard" href="/he/deal/bluetooth-smart-aroma-diffuser-hotels-air-freshener-flavorin-7495661516"><span class="deg"><bdi>84°</bdi></span>
+<div class="prices"><span class="price"><bdi>168.82 ₪</bdi></span><span class="pct"><bdi>-66%</bdi></span></div></div></a><a class="hcard" href="/he/deal/bluetooth-smart-aroma-diffuser-hotels-air-freshener-flavorin-7495661516"><span class="deg"><bdi>84°</bdi></span>
 <img src="https://ae-pic-a1.aliexpress-media.com/kf/S45d287a082554586a68157998e5f149eH.jpg" alt="מפיץ ריח חכם Bluetooth כיסוי 300 מ&quot;ק" loading="lazy" referrerpolicy="no-referrer" width="200" height="200">
 <div class="in"><div class="t">מפיץ ריח חכם Bluetooth כיסוי 300 מ&quot;ק</div>
 <div class="prices"><span class="price"><bdi>241.25 ₪</bdi></span><span class="pct"><bdi>-68%</bdi></span></div></div></a><a class="hcard" href="/he/deal/hiena-pro-2-5pcs-professional-hair-clippers-kit-rechargeable-2357735971"><span class="deg"><bdi>85°</bdi></span>
@@ -138,7 +138,7 @@ function filt(){if(!list)return;var v=(q.value||'').trim().toLowerCase();
   var p=document.createElement('div');p.className='prices';var s=document.createElement('span');s.className='price';var b=document.createElement('bdi');b.textContent=x[2];s.appendChild(b);p.appendChild(s);
   if(x[4]){var c=document.createElement('span');c.className='pct';var e=document.createElement('bdi');e.textContent='-'+x[4]+'%';c.appendChild(e);p.appendChild(c)}
   d.appendChild(p);a.appendChild(d);res.appendChild(a)});
- res.hidden=!hit.length;list.hidden=true;if(tabs)tabs.hidden=true;if(none)none.hidden=hit.length>0;}
+ res.hidden=!hit.length;list.hidden=true;if(tabs)tabs.hidden=true;if(none){none.textContent=hit.length?"":none.dataset.t;none.hidden=hit.length>0}}
 if(f&&document.getElementById('list'))f.addEventListener('submit',function(e){e.preventDefault()});
 if(q){q.addEventListener('input',filt);var p=new URLSearchParams(location.search).get('q');if(p&&list){q.value=p;filt();}}
 document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){

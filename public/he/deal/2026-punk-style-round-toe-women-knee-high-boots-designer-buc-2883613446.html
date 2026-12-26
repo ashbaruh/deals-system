@@ -93,16 +93,16 @@ footer a{text-decoration:underline}
 <main class="wrap"><section class="ended"><b>⏱ הדיל הסתיים</b><p style="margin:4px 0 0">המחיר שמוצג הוא האחרון שראינו, ואולי כבר השתנה.</p></section><h2>חלופות פעילות</h2><div class="rail"><a class="hcard" href="/he/deal/men-s-and-women-s-square-shoes-in-spring-and-summer-of-2027--3822270276"><span class="deg"><bdi>84°</bdi></span>
 <img src="https://ae-pic-a1.aliexpress-media.com/kf/S484463922f82401e9d30e19b77613df6C.jpg" alt="נעלי מונק רטרו יוניסקס סוליה רכה ועקב נמוך" loading="lazy" referrerpolicy="no-referrer" width="200" height="200">
 <div class="in"><div class="t">נעלי מונק רטרו יוניסקס סוליה רכה ועקב נמוך</div>
-<div class="prices"><span class="price"><bdi>173.77 ₪</bdi></span><span class="pct"><bdi>-60%</bdi></span></div></div></a><a class="hcard" href="/he/deal/genuine-leather-men-s-shoes-comfortable-handmade-outdoor-cas-3841764107"><span class="deg"><bdi>84°</bdi></span>
+<div class="prices"><span class="price"><bdi>174.04 ₪</bdi></span><span class="pct"><bdi>-60%</bdi></span></div></div></a><a class="hcard" href="/he/deal/genuine-leather-men-s-shoes-comfortable-handmade-outdoor-cas-3841764107"><span class="deg"><bdi>84°</bdi></span>
 <img src="https://ae-pic-a1.aliexpress-media.com/kf/Sde0046460fa1409ca50d46a5381c50b0l.jpg" alt="נעלי גברים מעור אמיתי בעבודת יד" loading="lazy" referrerpolicy="no-referrer" width="200" height="200">
 <div class="in"><div class="t">נעלי גברים מעור אמיתי בעבודת יד</div>
-<div class="prices"><span class="price"><bdi>124.32 ₪</bdi></span><span class="pct"><bdi>-69%</bdi></span></div></div></a><a class="hcard" href="/he/deal/vintage-men-dress-shoes-black-brown-pu-thick-sole-breathable-8796287429"><span class="deg"><bdi>92°</bdi></span>
+<div class="prices"><span class="price"><bdi>156.56 ₪</bdi></span><span class="pct"><bdi>-61%</bdi></span></div></div></a><a class="hcard" href="/he/deal/vintage-men-dress-shoes-black-brown-pu-thick-sole-breathable-8796287429"><span class="deg"><bdi>92°</bdi></span>
 <img src="https://ae-pic-a1.aliexpress-media.com/kf/Sb2a49a6202d54c2fa836edd82aab1c6eu.jpg" alt="נעלי דרבי עסקיות וינטג&#x27; לגברים" loading="lazy" referrerpolicy="no-referrer" width="200" height="200">
 <div class="in"><div class="t">נעלי דרבי עסקיות וינטג&#x27; לגברים</div>
 <div class="prices"><span class="price"><bdi>71.28 ₪</bdi></span><span class="pct"><bdi>-67%</bdi></span></div></div></a><a class="hcard" href="/he/deal/new-winter-men-warm-business-loafers-men-one-foot-lightweigh-3573428884"><span class="deg"><bdi>88°</bdi></span>
 <img src="https://ae-pic-a1.aliexpress-media.com/kf/S27ef8b10b6bd4430a50b6425bf7acf171.jpg" alt="נעלי מוקסין עסקיות חורפיות וחמות לגברים" loading="lazy" referrerpolicy="no-referrer" width="200" height="200">
 <div class="in"><div class="t">נעלי מוקסין עסקיות חורפיות וחמות לגברים</div>
-<div class="prices"><span class="price"><bdi>97.64 ₪</bdi></span><span class="pct"><bdi>-67%</bdi></span></div></div></a><a class="hcard" href="/he/deal/summer-nude-lace-high-heels-for-women-new-single-button-slim-3657027626"><span class="deg"><bdi>85°</bdi></span>
+<div class="prices"><span class="price"><bdi>98.03 ₪</bdi></span><span class="pct"><bdi>-67%</bdi></span></div></div></a><a class="hcard" href="/he/deal/summer-nude-lace-high-heels-for-women-new-single-button-slim-3657027626"><span class="deg"><bdi>85°</bdi></span>
 <img src="https://ae-pic-a1.aliexpress-media.com/kf/Sd68b9d417d57428c8e4627bae97f426dU.jpg" alt="נעלי עקב תחרה לנשים סנדלים" loading="lazy" referrerpolicy="no-referrer" width="200" height="200">
 <div class="in"><div class="t">נעלי עקב תחרה לנשים סנדלים</div>
 <div class="prices"><span class="price"><bdi>134.96 ₪</bdi></span><span class="pct"><bdi>-70%</bdi></span></div></div></a><a class="hcard" href="/he/deal/new-men-low-top-casual-shoes-white-color-retro-men-fashionab-3714113711"><span class="deg"><bdi>88°</bdi></span>
@@ -138,7 +138,7 @@ function filt(){if(!list)return;var v=(q.value||'').trim().toLowerCase();
   var p=document.createElement('div');p.className='prices';var s=document.createElement('span');s.className='price';var b=document.createElement('bdi');b.textContent=x[2];s.appendChild(b);p.appendChild(s);
   if(x[4]){var c=document.createElement('span');c.className='pct';var e=document.createElement('bdi');e.textContent='-'+x[4]+'%';c.appendChild(e);p.appendChild(c)}
   d.appendChild(p);a.appendChild(d);res.appendChild(a)});
- res.hidden=!hit.length;list.hidden=true;if(tabs)tabs.hidden=true;if(none)none.hidden=hit.length>0;}
+ res.hidden=!hit.length;list.hidden=true;if(tabs)tabs.hidden=true;if(none){none.textContent=hit.length?"":none.dataset.t;none.hidden=hit.length>0}}
 if(f&&document.getElementById('list'))f.addEventListener('submit',function(e){e.preventDefault()});
 if(q){q.addEventListener('input',filt);var p=new URLSearchParams(location.search).get('q');if(p&&list){q.value=p;filt();}}
 document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){

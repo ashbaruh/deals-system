@@ -112,7 +112,7 @@ footer a{text-decoration:underline}
 <div class="prices"><span class="price"><bdi>152.76 ₪</bdi></span><span class="pct"><bdi>-61%</bdi></span></div></div></a><a class="hcard" href="/he/deal/new-christmas-elk-one-piece-suit-couple-men-and-women-funny--3626595523"><span class="deg"><bdi>75°</bdi></span>
 <img src="https://ae-pic-a1.aliexpress-media.com/kf/S701e5f34521c4787be26cc877a894876B.jpg" alt="פיג&#x27;מת וואנזי אייל לחג המולד למבוגרים" loading="lazy" referrerpolicy="no-referrer" width="200" height="200">
 <div class="in"><div class="t">פיג&#x27;מת וואנזי אייל לחג המולד למבוגרים</div>
-<div class="prices"><span class="price"><bdi>80.16 ₪</bdi></span><span class="pct"><bdi>-50%</bdi></span></div></div></a><a class="hcard" href="/he/deal/750-pcs-mould-king-10204-racing-car-v8-engine-technical-buil-3627262613"><span class="deg"><bdi>77°</bdi></span>
+<div class="prices"><span class="price"><bdi>80.49 ₪</bdi></span><span class="pct"><bdi>-50%</bdi></span></div></div></a><a class="hcard" href="/he/deal/750-pcs-mould-king-10204-racing-car-v8-engine-technical-buil-3627262613"><span class="deg"><bdi>77°</bdi></span>
 <img src="https://ae-pic-a1.aliexpress-media.com/kf/S204b714b96bd45a6872100fb050c482fM.jpg" alt="דגם מנוע Mould King 10204 V8 מעל 750 חלקים" loading="lazy" referrerpolicy="no-referrer" width="200" height="200">
 <div class="in"><div class="t">דגם מנוע Mould King 10204 V8 מעל 750 חלקים</div>
 <div class="prices"><span class="price"><bdi>145.70 ₪</bdi></span><span class="pct"><bdi>-61%</bdi></span></div></div></a><a class="hcard" href="/he/deal/tglt5023-technical-rs6-super-sports-vehicle-1-10-model-stati-3627288444"><span class="deg"><bdi>72°</bdi></span>
@@ -138,7 +138,7 @@ function filt(){if(!list)return;var v=(q.value||'').trim().toLowerCase();
   var p=document.createElement('div');p.className='prices';var s=document.createElement('span');s.className='price';var b=document.createElement('bdi');b.textContent=x[2];s.appendChild(b);p.appendChild(s);
   if(x[4]){var c=document.createElement('span');c.className='pct';var e=document.createElement('bdi');e.textContent='-'+x[4]+'%';c.appendChild(e);p.appendChild(c)}
   d.appendChild(p);a.appendChild(d);res.appendChild(a)});
- res.hidden=!hit.length;list.hidden=true;if(tabs)tabs.hidden=true;if(none)none.hidden=hit.length>0;}
+ res.hidden=!hit.length;list.hidden=true;if(tabs)tabs.hidden=true;if(none){none.textContent=hit.length?"":none.dataset.t;none.hidden=hit.length>0}}
 if(f&&document.getElementById('list'))f.addEventListener('submit',function(e){e.preventDefault()});
 if(q){q.addEventListener('input',filt);var p=new URLSearchParams(location.search).get('q');if(p&&list){q.value=p;filt();}}
 document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){

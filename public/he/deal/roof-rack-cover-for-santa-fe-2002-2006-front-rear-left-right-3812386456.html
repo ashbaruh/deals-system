@@ -112,7 +112,7 @@ footer a{text-decoration:underline}
 <div class="prices"><span class="price"><bdi>82.18 ₪</bdi></span><span class="pct"><bdi>-59%</bdi></span></div></div></a><a class="hcard" href="/he/deal/6-12ft-large-christmas-inflatables-santa-carrying-gift-bags--3814517630"><span class="deg"><bdi>77°</bdi></span>
 <img src="https://ae-pic-a1.aliexpress-media.com/kf/S7bd0c31fbefe47daab1bfbf90cd517b3X.jpg" alt="מתנפח ענק לחג המולד בגודל 6/12 רגל" loading="lazy" referrerpolicy="no-referrer" width="200" height="200">
 <div class="in"><div class="t">מתנפח ענק לחג המולד בגודל 6/12 רגל</div>
-<div class="prices"><span class="price"><bdi>122.67 ₪</bdi></span><span class="pct"><bdi>-55%</bdi></span></div></div></a><a class="hcard" href="/he/deal/587pcs-moc-creative-machine-mouse-model-building-blocks-diy--3815410127"><span class="deg"><bdi>74°</bdi></span>
+<div class="prices"><span class="price"><bdi>123.17 ₪</bdi></span><span class="pct"><bdi>-55%</bdi></span></div></div></a><a class="hcard" href="/he/deal/587pcs-moc-creative-machine-mouse-model-building-blocks-diy--3815410127"><span class="deg"><bdi>74°</bdi></span>
 <img src="https://ae-pic-a1.aliexpress-media.com/kf/Sf905de0e50bd421d8476322908647525n.jpg" alt="דגם עכבר מכונה MOC 587 חלקים" loading="lazy" referrerpolicy="no-referrer" width="200" height="200">
 <div class="in"><div class="t">דגם עכבר מכונה MOC 587 חלקים</div>
 <div class="prices"><span class="price"><bdi>210.80 ₪</bdi></span><span class="pct"><bdi>-50%</bdi></span></div></div></a><a class="hcard" href="/he/deal/1139pcs-pirate-advent-calendar-treasure-island-scene-model-b-3816410021"><span class="deg"><bdi>81°</bdi></span>
@@ -138,7 +138,7 @@ function filt(){if(!list)return;var v=(q.value||'').trim().toLowerCase();
   var p=document.createElement('div');p.className='prices';var s=document.createElement('span');s.className='price';var b=document.createElement('bdi');b.textContent=x[2];s.appendChild(b);p.appendChild(s);
   if(x[4]){var c=document.createElement('span');c.className='pct';var e=document.createElement('bdi');e.textContent='-'+x[4]+'%';c.appendChild(e);p.appendChild(c)}
   d.appendChild(p);a.appendChild(d);res.appendChild(a)});
- res.hidden=!hit.length;list.hidden=true;if(tabs)tabs.hidden=true;if(none)none.hidden=hit.length>0;}
+ res.hidden=!hit.length;list.hidden=true;if(tabs)tabs.hidden=true;if(none){none.textContent=hit.length?"":none.dataset.t;none.hidden=hit.length>0}}
 if(f&&document.getElementById('list'))f.addEventListener('submit',function(e){e.preventDefault()});
 if(q){q.addEventListener('input',filt);var p=new URLSearchParams(location.search).get('q');if(p&&list){q.value=p;filt();}}
 document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){
