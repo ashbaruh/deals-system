@@ -104,7 +104,8 @@ class Visit:
         self.ok(self.n(".deal-row") == 0, "all the other deals stay on the screen")
         self.g.fill("#q", "qzxqzx")
         self.g.wait_for_timeout(200)
-        self.ok(self.n("#found .hcard") == 0 and self.n(".deal-row") == 0 and self.n("#none") == 1, "a word with no results does not say so")
+        self.ok(self.n("#found .hcard") == 0 and self.n(".deal-row") == 0 and self.n("#none") == 1
+                and len(self.g.inner_text("#none").strip()) > 5, "a word with no results does not say so")
         self.g.fill("#q", "")
         self.g.wait_for_timeout(200)
         self.ok(self.n(".deal-row") >= 40, "clearing the search does not bring the deals back")

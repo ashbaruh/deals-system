@@ -146,7 +146,7 @@ function filt(){if(!list)return;var v=(q.value||'').trim().toLowerCase();
   var p=document.createElement('div');p.className='prices';var s=document.createElement('span');s.className='price';var b=document.createElement('bdi');b.textContent=x[2];s.appendChild(b);p.appendChild(s);
   if(x[4]){var c=document.createElement('span');c.className='pct';var e=document.createElement('bdi');e.textContent='-'+x[4]+'%';c.appendChild(e);p.appendChild(c)}
   d.appendChild(p);a.appendChild(d);res.appendChild(a)});
- res.hidden=!hit.length;list.hidden=true;if(tabs)tabs.hidden=true;if(none)none.hidden=hit.length>0;}
+ res.hidden=!hit.length;list.hidden=true;if(tabs)tabs.hidden=true;if(none){none.textContent=hit.length?"":none.dataset.t;none.hidden=hit.length>0}}
 if(f&&document.getElementById('list'))f.addEventListener('submit',function(e){e.preventDefault()});
 if(q){q.addEventListener('input',filt);var p=new URLSearchParams(location.search).get('q');if(p&&list){q.value=p;filt();}}
 document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){
@@ -700,7 +700,7 @@ def listing(deals: list, lang: str) -> str:
         return f'<p class="empty">{esc(s["no_deals"])}</p>'
     return f"""<div class="tabs" role="tablist"><button class="on" data-k="heat" role="tab" aria-selected="true">{esc(u['tab_hot'])}</button>
 <button data-k="new" role="tab" aria-selected="false">{esc(u['tab_new'])}</button><button data-k="off" role="tab" aria-selected="false">{esc(u['tab_off'])}</button></div>
-<div class="list" id="list">{_rows_with_cta(deals)}</div><p class="empty" id="none" hidden>{esc(u['none_found'])}</p>"""
+<div class="list" id="list">{_rows_with_cta(deals)}</div><p class="empty" id="none" data-t="{esc(u['none_found'])}" hidden></p>"""
 
 
 def chart(history: list, lang: str) -> str:
