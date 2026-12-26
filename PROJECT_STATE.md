@@ -481,7 +481,23 @@
 | hifivision.com | פרסום רק בתשלום, גם לא בחתימה | thread 105904 (כבל רמקולים), מחכה לאישור מנהל |
 | community.klipsch.com | תוכן של חדשים עובר אישור | topic 242336 (הגנת טוויטר) |
 
-לא נפתח: Hispasonic (חלון Google נפתח מחוץ לכרטיסייה), forosdeelectronica.com (Google login תקול אצלם; AI מותר רק עם גילוי ואימות של המשתמש; קישורי שותפים אסורים). שאר 26 הפורומים דורשים סיסמה: Ash החליט 25.12 לא להמשיך איתם.
+**סבב שני (26.12, 04:55).** החלטת Ash: להירשם לעוד מקומות, עדיין בלי שום קישור לאתר; תוכנית קידום תיבנה בהמשך. כולם בכניסה עם Google, בלי הודעות עדיין.
+
+| פורום | שם משתמש | כלל שנקרא |
+|---|---|---|
+| www.avforums.com (חשבון ותיק) | claudia555 | **אסור תוכן שנכתב ב-AI**, אסור לאזכר עסק שלך. לא לפרסם שם תשובות של Claude |
+| www.avsforum.com (חשבון ותיק) | ashbaruh | אסורים קישורי שותפים, קוד הפניה ופרסום |
+| www.mediavida.com (ES) | ashbaruh | אסורים קישורי קידום |
+| forum.headphones.com | ashbaruh | בהנחיות רק איסור ספאם; שייך לחנות |
+| www.hispasonic.com (ES) | usuario1257662 (Ash Baruh) | לא נקרא |
+| www.diymobileaudio.com | ashbaruh | לא נקרא |
+| www.hometheatershack.com | ashbaruh | לא נקרא |
+| forums.tomsguide.com | ashbaruh | לא נקרא |
+| forums.tomshardware.com | ashbaruh | לא נקרא |
+
+לפני הודעה ראשונה בפורום שכתוב לידו "לא נקרא": לקרוא את הכללים (קידום עצמי ו-AI).
+
+לא נפתח: forosdeelectronica.com (Google login תקול אצלם; AI מותר רק עם גילוי ואימות של המשתמש; קישורי שותפים אסורים). שאר 26 הפורומים דורשים סיסמה: Ash החליט 25.12 לא להמשיך איתם.
 
 ## 7. משימות פתוחות לפי עדיפות
 
