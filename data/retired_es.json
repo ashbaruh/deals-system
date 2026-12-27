@@ -1,5 +1,45 @@
 [
  {
+  "pid": "aliexpress:1005013489341785",
+  "store": "aliexpress",
+  "title": "UGREEN CM730 USB-C KVM Switch 2 Computers 1 HDMI Monitor 4K 60Hz USB 3.0 Keyboard Mouse Sharing with Desktop Controller",
+  "price_usd": 86.08,
+  "old_price_usd": 130.42,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013489341785.html%253Fpdp_npi%253D6%252540dis%252521USD%252521130.42%25252186.08%252521%252521%252521870.64%252521574.62%252521%252540210152bd17977243678015420e0fce%25252112000061321596830%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S28f1e33751ab4efaba9ae064514058e6k.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Laptop Parts & Accessories",
+  "niche": "brands",
+  "ships_to": [],
+  "title_local": "UGREEN CM730 Conmutador KVM USB-C 4K 60Hz 2 PCs",
+  "commission": 0.0538,
+  "why": "Comparte un monitor 4K y accesorios entre dos ordenadores.",
+  "lang": "es",
+  "median_30d": 130.42,
+  "discount": 0.34,
+  "heat": 66.8,
+  "history": [
+   [
+    "2026-12-20",
+    86.08
+   ],
+   [
+    "2026-12-21",
+    86.08
+   ],
+   [
+    "2026-12-22",
+    86.08
+   ]
+  ],
+  "slug": "ugreen-cm730-usb-c-kvm-switch-2-computers-1-hdmi-monitor-4k--3489341785",
+  "day": "2026-12-22",
+  "seen": "2026-12-22",
+  "expired": true,
+  "ended": "2026-12-26"
+ },
+ {
   "pid": "aliexpress:1005013430850772",
   "store": "aliexpress",
   "title": "UGREEN 70436 HDMI Matrix Switch Splitter CM289 4x4 4K60Hz HDMI 2.0 EDID IR Remote RS232 Button Control for TV Projector",
@@ -97533,34 +97573,6 @@
   "showcase": true,
   "slug": "zapatos-de-malla-de-verano-para-hombre-zapatillas-ligeras-za-01ef5fb5e2",
   "day": "2026-11-20",
-  "expired": true
- },
- {
-  "pid": "joom:67bff0814c334801c8508989",
-  "store": "joom",
-  "title": "Cubierta protectora para sierra de mesa 4?Estuche protector de acrílico de 10 pulgadas para cuchillas de carpintería white",
-  "price_usd": 18.21,
-  "old_price_usd": null,
-  "url": "https://xnmik.com/g/k1grq9wd9g13a2dc498ebe0d510ed1/?f_id=24374&ulp=https%3A%2F%2Fwww.joom.com%2Fes%2Fproducts%2F67bff0814c334801c8508989%3Fcurrency%3DEUR%26utm_productid%3D67bff0814c334801c8508989%26utm_freeze_token%3DeyJraWQiOiJ2MSIsInR5cCI6IkpXVCIsImFsZyI6IkVTMjU2In0.eyJleHAiOjE3OTU2NTc5NTgsInIiOiJFUyIsImMiOiJFVVIiLCJ2Ijp0cnVlLCJwcyI6W3sicCI6IjY3YmZmMDgxNGMzMzQ4MDFjODUwODk4OSIsInYiOiI2N2JmZjA4MTRjMzM0ODkwYzg1MDg5OGIiLCJjIjoxNy4wN31dfQ.CMm6H6M27ayosS0SNzhTVT-GZe0K95yXqpX-PAIfPVgeCq1mp3QCqOcubraSNIekau1a0Tdw7YHVi1moWTj5DQ%26variant_id%3D67bff0814c334890c850898b%26gsAttrs%3DeyJyZWdpb24iOiJFUyJ9%26country%3DES%26utm_audienceid%3Dadvertising_web_admitad_2d%26utm_feed_id%3D935622805573705349%26utm_feed_date%3D2026-11-19",
-  "image": "https://img.joomcdn.net/90e3eae5378f04a8648e1f7c4406890d54d88f67_original.jpeg",
-  "rating": null,
-  "orders": null,
-  "category": "Joom/Reforma y construcción/Herramientas y accesorios/Almacenamiento de herramientas/Bolsas de herramientas",
-  "niche": "tools",
-  "ships_to": [
-   "ES"
-  ],
-  "title_local": "Cubierta Protectora Sierra Mesa 10 Pulgadas",
-  "commission": null,
-  "why": "Protege la cuchilla de carpintería de forma segura.",
-  "lang": "es",
-  "median_30d": 18.21,
-  "discount": 0.0,
-  "heat": 40.0,
-  "history": [],
-  "showcase": true,
-  "slug": "cubierta-protectora-para-sierra-de-mesa-4-estuche-protector--01c8508989",
-  "day": "2026-11-19",
   "expired": true
  }
 ]

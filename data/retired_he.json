@@ -1,5 +1,57 @@
 [
  {
+  "pid": "aliexpress:1005013234754203",
+  "store": "aliexpress",
+  "title": "UGREEN 90376 CM500 USB4 5-in-1 USB-C Hub, HDMI up to 8K 60Hz, 2 USB-C and 2 USB-A 3.2 Gen 2 10Gbps Data Ports",
+  "price_usd": 90.14,
+  "old_price_usd": 136.58,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013234754203.html%253Fpdp_npi%253D6%252540dis%252521USD%252521136.58%25252190.14%252521%252521%252521911.73%252521601.74%252521%2525402151fce817977245701747268e0e09%25252112000060565431966%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S072f972f86f0409686c6ff649803b0da8.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Laptop Parts & Accessories",
+  "niche": "brands",
+  "ships_to": [],
+  "title_local": "רכזת USB-C 5 ב-1 UGREEN 90376 CM500",
+  "commission": 0.0538,
+  "why": "תמיכה במסך 8K ו-4 יציאות USB במהירות 10Gbps",
+  "lang": "he",
+  "median_30d": 136.58,
+  "discount": 0.34,
+  "heat": 66.8,
+  "history": [
+   [
+    "2026-11-22",
+    90.63
+   ],
+   [
+    "2026-11-23",
+    90.63
+   ],
+   [
+    "2026-11-24",
+    90.63
+   ],
+   [
+    "2026-12-20",
+    90.14
+   ],
+   [
+    "2026-12-21",
+    90.14
+   ],
+   [
+    "2026-12-22",
+    90.14
+   ]
+  ],
+  "slug": "ugreen-90376-cm500-usb4-5-in-1-usb-c-hub-hdmi-up-to-8k-60hz--3234754203",
+  "day": "2026-12-22",
+  "seen": "2026-12-22",
+  "expired": true,
+  "ended": "2026-12-26"
+ },
+ {
   "pid": "aliexpress:1005013715145598",
   "store": "aliexpress",
   "title": "UGREEN BC130-25721 CAMERA BATTERY NP FZ100 Type C Direct Charging for Sony A7 A9 DSLR Camera",
@@ -96375,60 +96427,6 @@
    ]
   ],
   "slug": "x68max-attack-shark-high-performance-magnetic-switch-gaming--0759467688",
-  "day": "2026-11-22",
-  "expired": true
- },
- {
-  "pid": "aliexpress:1005012248331494",
-  "store": "aliexpress",
-  "title": "ATTACK SHARK R82 HE Magnetic Gaming Keyboard 8000Hz 0.005mm Rapid Trigger Low Latency RGB Hall Effect Wired 75% Keyboard",
-  "price_usd": 57.72,
-  "old_price_usd": 147.44,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005012248331494.html%253Fpdp_npi%253D6%252540dis%252521USD%252521147.44%25252157.72%252521%252521%252521978.99%252521383.25%252521%2525402140f88817953036003271866e0fbd%25252112000057883312843%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S79254c9492c04ae3b4d7cc432c13dcbcT.jpg",
-  "rating": null,
-  "orders": null,
-  "category": "Computer Peripherals",
-  "niche": "brands",
-  "ships_to": [],
-  "title_local": "מקלדת ATTACK SHARK R82 HE",
-  "commission": 0.023,
-  "why": "טכנולוגיית Hall Effect והשהיה נמוכה במיוחד",
-  "lang": "he",
-  "median_30d": 147.44,
-  "discount": 0.6085,
-  "heat": 72.7,
-  "history": [
-   [
-    "2026-11-11",
-    59.49
-   ],
-   [
-    "2026-11-12",
-    51.73
-   ],
-   [
-    "2026-11-13",
-    51.73
-   ],
-   [
-    "2026-11-14",
-    51.73
-   ],
-   [
-    "2026-11-20",
-    57.79
-   ],
-   [
-    "2026-11-21",
-    57.79
-   ],
-   [
-    "2026-11-22",
-    57.72
-   ]
-  ],
-  "slug": "attack-shark-r82-he-magnetic-gaming-keyboard-8000hz-0-005mm--2248331494",
   "day": "2026-11-22",
   "expired": true
  }
