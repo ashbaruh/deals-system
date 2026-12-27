@@ -1,5 +1,109 @@
 [
  {
+  "pid": "aliexpress:1005013715145598",
+  "store": "aliexpress",
+  "title": "UGREEN BC130-25721 CAMERA BATTERY NP FZ100 Type C Direct Charging for Sony A7 A9 DSLR Camera",
+  "price_usd": 42.7,
+  "old_price_usd": 64.7,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013715145598.html%253Fpdp_npi%253D6%252540dis%252521USD%25252164.70%25252142.70%252521%252521%252521431.94%252521285.08%252521%252540210152bd17980697589522026e0fef%25252112000061966529801%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/Se9009c38770f428c92bfa81d53dcacf7J.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Laptop Parts & Accessories",
+  "niche": "brands",
+  "ships_to": [],
+  "title_local": "סוללת מצלמה UGREEN BC130-25721 NP-FZ100",
+  "commission": 0.0538,
+  "why": "טעינה ישירה ב-Type-C עבור מצלמות Sony A7 ו-A9",
+  "lang": "he",
+  "median_30d": 64.7,
+  "discount": 0.34,
+  "heat": 66.8,
+  "history": [
+   [
+    "2026-12-04",
+    43.04
+   ],
+   [
+    "2026-12-05",
+    43.04
+   ],
+   [
+    "2026-12-20",
+    42.7
+   ],
+   [
+    "2026-12-21",
+    42.7
+   ],
+   [
+    "2026-12-22",
+    42.7
+   ]
+  ],
+  "slug": "ugreen-bc130-25721-camera-battery-np-fz100-type-c-direct-cha-3715145598",
+  "day": "2026-12-22",
+  "seen": "2026-12-25",
+  "expired": true,
+  "ended": "2026-12-26"
+ },
+ {
+  "pid": "aliexpress:1005013018750588",
+  "store": "aliexpress",
+  "title": "UGREEN CM880-55545 Expansion Dock DAC Sound Card E‑Sports Docking Station 384KHz High Sampling Rate Laptop Docking Stations",
+  "price_usd": 47.03,
+  "old_price_usd": 71.26,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013018750588.html%253Fpdp_npi%253D6%252540dis%252521USD%25252171.26%25252147.03%252521%252521%252521475.73%252521313.98%252521%2525402140da8b17980696345611645e0dd8%25252112000060013130000%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/Sa5588284254b48f7a6ab05a0972d09d8g.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Laptop Parts & Accessories",
+  "niche": "brands",
+  "ships_to": [],
+  "title_local": "תחנת עגינה וכרטיס קול UGREEN E-Sports",
+  "commission": 0.0538,
+  "why": "קצב דגימה גבוה של 384KHz ללפטופ",
+  "lang": "he",
+  "median_30d": 71.26,
+  "discount": 0.34,
+  "heat": 66.8,
+  "history": [
+   [
+    "2026-12-16",
+    47.13
+   ],
+   [
+    "2026-12-17",
+    47.13
+   ],
+   [
+    "2026-12-18",
+    47.01
+   ],
+   [
+    "2026-12-19",
+    47.01
+   ],
+   [
+    "2026-12-20",
+    47.03
+   ],
+   [
+    "2026-12-21",
+    47.03
+   ],
+   [
+    "2026-12-22",
+    47.03
+   ]
+  ],
+  "slug": "ugreen-cm880-55545-expansion-dock-dac-sound-card-e-sports-do-3018750588",
+  "day": "2026-12-22",
+  "seen": "2026-12-25",
+  "expired": true,
+  "ended": "2026-12-26"
+ },
+ {
   "pid": "aliexpress:1005013241454562",
   "store": "aliexpress",
   "title": "UGREEN 35884 USB 3.2 Gen 2 4-Port USB-A Hub 10Gbps Data Splitter 1m Cable with USB-C Power Input",
@@ -96326,90 +96430,6 @@
   ],
   "slug": "attack-shark-r82-he-magnetic-gaming-keyboard-8000hz-0-005mm--2248331494",
   "day": "2026-11-22",
-  "expired": true
- },
- {
-  "pid": "aliexpress:1005013574799010",
-  "store": "aliexpress",
-  "title": "Battery for Fiio Q5 PN:AEC874866 (2500mAh) 3.7V",
-  "price_usd": 20.5,
-  "old_price_usd": 41.83,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013574799010.html%253Fpdp_npi%253D6%252540dis%252521USD%25252141.83%25252120.50%252521%252521%252521277.38%252521135.92%252521%2525402151fd3a17957377795256612e1066%25252112000061501055033%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D1&i=5&f_id=50003",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S866fdaa50fbe4a2db233105395f86323x.jpg",
-  "rating": null,
-  "orders": null,
-  "category": "Accessories & Parts",
-  "niche": "power",
-  "ships_to": [],
-  "title_local": "סוללה למכשיר Fiio Q5 בקיבולת 2500mAh",
-  "commission": 0.08529999999999999,
-  "why": "מתח 3.7V תואם לדגם המקורי",
-  "lang": "he",
-  "median_30d": 41.83,
-  "discount": 0.5099,
-  "heat": 70.6,
-  "history": [
-   [
-    "2026-11-27",
-    20.5
-   ]
-  ],
-  "slug": "battery-for-fiio-q5-pn-aec874866-2500mah-3-7v-3574799010",
-  "day": "2026-11-27",
-  "expired": true
- },
- {
-  "pid": "aliexpress:1005006462122606",
-  "store": "aliexpress",
-  "title": "10X3M/5X6M Outdoor Fish Pond Liner Waterproof Cloth Gardens Pools PVC Membrane Reinforced Landscaping HDPE Pool fish pond liners",
-  "price_usd": 87.5,
-  "old_price_usd": 254.42,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005006462122606.html%253Fpdp_npi%253D6%252540dis%252521USD%252521254.42%25252187.50%252521%252521%2525211687.14%252521580.23%252521%2525402140f88817957408769618874e1041%25252112000037282868279%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D1&i=5&f_id=50003",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S8c306689ad924393aef901536465a3bfj.jpg",
-  "rating": null,
-  "orders": null,
-  "category": "Garden Supplies",
-  "niche": "tools",
-  "ships_to": [],
-  "title_local": "יריעת PVC עמידה למים לבריכות נוי ודגים",
-  "commission": 0.1192,
-  "why": "ממברנה מחוזקת לגינון ובריכות חוץ",
-  "lang": "he",
-  "median_30d": 254.42,
-  "discount": 0.6561,
-  "heat": 90.2,
-  "history": [
-   [
-    "2026-11-20",
-    87.21
-   ],
-   [
-    "2026-11-22",
-    88.83
-   ],
-   [
-    "2026-11-23",
-    87.09
-   ],
-   [
-    "2026-11-24",
-    87.02
-   ],
-   [
-    "2026-11-25",
-    87.26
-   ],
-   [
-    "2026-11-26",
-    87.32
-   ],
-   [
-    "2026-11-27",
-    87.5
-   ]
-  ],
-  "slug": "10x3m-5x6m-outdoor-fish-pond-liner-waterproof-cloth-gardens--6462122606",
-  "day": "2026-11-27",
   "expired": true
  }
 ]
