@@ -1,22 +1,282 @@
 {
  "_": "Distribution targets of the audio advisor. status: active (a real run is in gear/ledger.json) | ready (built, needs one connection) | off (Ash's decision) | blocked | unsuitable. on=false stops one target only. why/proof are facts checked on the date given.",
  "targets": {
-  "site": {"name": "dealim.net help pages, videos, cards", "account": "Cloudflare Pages + GitHub, existing", "how": "push to main", "on": true, "status": "active", "kinds": ["page"], "langs": ["en", "es"], "why": "", "checked": "2026-12-28"},
-  "telegram": {"name": "Telegram channels ES and EN", "account": "@ofertas_descuentos_es, @discount_deals_promo; bot is admin", "how": "Bot API sendPhoto, one tip a week per channel", "on": true, "status": "active", "kinds": ["card"], "langs": ["es", "en"], "env": ["TELEGRAM_BOT_TOKEN"], "why": "", "checked": "2026-12-28"},
-  "telegram_bot": {"name": "/audio in the Telegram bot", "account": "existing community bot", "how": "answers only when a person asks (engine/groups.py)", "on": true, "status": "active", "kinds": [], "langs": ["en", "es"], "why": "", "checked": "2026-12-28"},
-  "discord": {"name": "/audio in Discord", "account": "existing Discord app", "how": "slash command, already live since 25.12.2026 (cable finder)", "on": true, "status": "active", "kinds": [], "langs": ["en", "es"], "why": "The answer is the 25.12 cable finder. Linking the new routes needs a new deploy of the Cloudflare Worker, which has no automatic deploy.", "checked": "2026-12-28"},
-  "indexnow": {"name": "Bing and IndexNow engines", "account": "Cloudflare Crawler Hints", "how": "automatic for changed pages", "on": true, "status": "active", "kinds": [], "langs": ["en", "es"], "why": "Existing connection; indexing of the new pages is not verified yet.", "checked": "2026-12-28"},
-  "embed": {"name": "Embeddable checker", "account": "none", "how": "copy one iframe", "on": true, "status": "active", "kinds": [], "langs": ["en", "es"], "why": "No installations yet.", "checked": "2026-12-28"},
-  "youtube": {"name": "YouTube, ASH Vinyl & Hi-Fi", "account": "Ash's channel", "how": "YouTube Data API videos.insert + captions.insert", "on": false, "status": "ready", "kinds": ["long"], "langs": ["en", "es"], "env": ["YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN"], "why": "Needs Ash's approval for this channel and one Google sign-in (OAuth). Since 2.11.2026 uploads from unverified API projects are no longer forced to private. The red banner in Studio is about the Google Ads account, not the channel.", "checked": "2026-12-28"},
-  "shorts": {"name": "YouTube Shorts", "account": "Ash's channel", "how": "same upload, vertical file", "on": false, "status": "ready", "kinds": ["short"], "langs": ["en", "es"], "env": ["YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN"], "why": "Same sign-in as youtube. The link to the full video (related video) is set in Studio; no API field for it was found.", "checked": "2026-12-28"},
-  "facebook": {"name": "Facebook Page", "account": "none connected", "how": "Pages API /photos", "on": false, "status": "ready", "kinds": ["card"], "langs": ["es", "en"], "env": ["FB_PAGE_ID", "FB_PAGE_TOKEN"], "why": "No Page token in the project. Needs a Meta app with pages_manage_posts and one sign-in.", "checked": "2026-12-28"},
-  "instagram": {"name": "Instagram professional", "account": "none connected", "how": "Content publishing API", "on": false, "status": "blocked", "kinds": ["short"], "langs": ["es", "en"], "env": ["IG_USER_ID", "IG_TOKEN"], "why": "Ash's standing rule: no automated actions on Instagram, he uploads from his phone; the brief rules out manual posting. Stays off until he changes the rule.", "checked": "2026-12-28"},
-  "threads": {"name": "Threads", "account": "none connected", "how": "Threads API", "on": false, "status": "ready", "kinds": ["card"], "langs": ["en", "es"], "env": ["THREADS_USER_ID", "THREADS_TOKEN"], "why": "No account or token in the project. Needs a Meta app with threads_content_publish.", "checked": "2026-12-28"},
-  "bluesky": {"name": "Bluesky", "account": "existing, credentials in GitHub secrets", "how": "AT Protocol", "on": false, "status": "off", "kinds": ["card"], "langs": ["en"], "env": ["BLUESKY_HANDLE", "BLUESKY_APP_PASSWORD"], "why": "Ash stopped Bluesky posts on 20.12.2026. Works again by setting on=true after his decision.", "checked": "2026-12-28"},
-  "pinterest": {"name": "Pinterest", "account": "existing, domain verified", "how": "RSS /en/audio/feed.xml, /es/audio/feed.xml", "on": false, "status": "off", "kinds": ["card"], "langs": ["en", "es"], "why": "Ash stopped Pinterest on 20.12.2026 (no outbound clicks). The audio feed is built and connected to nothing, so no double pins.", "checked": "2026-12-28"},
-  "tiktok": {"name": "TikTok", "account": "existing", "how": "Content Posting API", "on": false, "status": "unsuitable", "kinds": ["short"], "langs": ["en", "es"], "why": "Direct Post is for apps that serve many creators; an unaudited app may only post privately. No fitting official route for one account.", "checked": "2026-12-28"},
-  "quora": {"name": "Quora", "account": "existing campaign", "how": "no publishing API", "on": false, "status": "unsuitable", "kinds": [], "langs": [], "why": "Terms forbid automated posting. The existing campaign is untouched.", "checked": "2026-12-28"},
-  "facebook_groups": {"name": "Facebook groups", "account": "existing campaign", "how": "no groups API", "on": false, "status": "unsuitable", "kinds": [], "langs": [], "why": "Meta removed the Groups API in 2024. The existing campaign is untouched.", "checked": "2026-12-28"},
-  "reddit": {"name": "Reddit and third-party forums", "account": "none for this", "how": "rules per community", "on": false, "status": "unsuitable", "kinds": [], "langs": [], "why": "Self-promotion by an automated account is against most community rules. No permission given.", "checked": "2026-12-28"}
+  "site": {
+   "name": "dealim.net help pages, videos, cards",
+   "account": "Cloudflare Pages + GitHub, existing",
+   "how": "push to main",
+   "on": true,
+   "status": "active",
+   "kinds": [
+    "page"
+   ],
+   "langs": [
+    "en",
+    "es"
+   ],
+   "why": "",
+   "checked": "2026-12-28"
+  },
+  "telegram": {
+   "name": "Telegram channels ES and EN",
+   "account": "@ofertas_descuentos_es, @discount_deals_promo; bot is admin",
+   "how": "Bot API sendPhoto, one tip a week per channel",
+   "on": true,
+   "status": "active",
+   "kinds": [
+    "card"
+   ],
+   "langs": [
+    "es",
+    "en"
+   ],
+   "env": [
+    "TELEGRAM_BOT_TOKEN"
+   ],
+   "why": "",
+   "checked": "2026-12-28"
+  },
+  "telegram_bot": {
+   "name": "/audio in the Telegram bot",
+   "account": "existing community bot",
+   "how": "answers only when a person asks (engine/groups.py)",
+   "on": true,
+   "status": "active",
+   "kinds": [],
+   "langs": [
+    "en",
+    "es"
+   ],
+   "why": "",
+   "checked": "2026-12-28"
+  },
+  "discord": {
+   "name": "/audio in Discord",
+   "account": "existing Discord app",
+   "how": "slash command, already live since 25.12.2026 (cable finder)",
+   "on": true,
+   "status": "active",
+   "kinds": [],
+   "langs": [
+    "en",
+    "es"
+   ],
+   "why": "The answer is the 25.12 cable finder. Linking the new routes needs a new deploy of the Cloudflare Worker, which has no automatic deploy.",
+   "checked": "2026-12-28"
+  },
+  "indexnow": {
+   "name": "Bing and IndexNow engines",
+   "account": "Cloudflare Crawler Hints",
+   "how": "automatic for changed pages",
+   "on": true,
+   "status": "active",
+   "kinds": [],
+   "langs": [
+    "en",
+    "es"
+   ],
+   "why": "Existing connection; indexing of the new pages is not verified yet.",
+   "checked": "2026-12-28"
+  },
+  "embed": {
+   "name": "Embeddable checker",
+   "account": "none",
+   "how": "copy one iframe",
+   "on": true,
+   "status": "active",
+   "kinds": [],
+   "langs": [
+    "en",
+    "es"
+   ],
+   "why": "No installations yet.",
+   "checked": "2026-12-28"
+  },
+  "youtube": {
+   "name": "YouTube, ASH Vinyl & Hi-Fi",
+   "account": "Ash's channel",
+   "how": "YouTube Data API videos.insert + captions.insert",
+   "on": false,
+   "status": "ready",
+   "kinds": [
+    "long"
+   ],
+   "langs": [
+    "en",
+    "es"
+   ],
+   "env": [
+    "YT_CLIENT_ID",
+    "YT_CLIENT_SECRET",
+    "YT_REFRESH_TOKEN"
+   ],
+   "why": "Needs Ash's approval for this channel and one Google sign-in (OAuth). Since 2.11.2026 uploads from unverified API projects are no longer forced to private. The red banner in Studio is about the Google Ads account, not the channel.",
+   "checked": "2026-12-28"
+  },
+  "shorts": {
+   "name": "YouTube Shorts",
+   "account": "Ash's channel",
+   "how": "same upload, vertical file",
+   "on": false,
+   "status": "ready",
+   "kinds": [
+    "short"
+   ],
+   "langs": [
+    "en",
+    "es"
+   ],
+   "env": [
+    "YT_CLIENT_ID",
+    "YT_CLIENT_SECRET",
+    "YT_REFRESH_TOKEN"
+   ],
+   "why": "Same sign-in as youtube. The link to the full video (related video) is set in Studio; no API field for it was found.",
+   "checked": "2026-12-28"
+  },
+  "facebook": {
+   "name": "Facebook Page",
+   "account": "none connected",
+   "how": "Pages API /photos",
+   "on": false,
+   "status": "ready",
+   "kinds": [
+    "card"
+   ],
+   "langs": [
+    "es",
+    "en"
+   ],
+   "env": [
+    "FB_PAGE_ID",
+    "FB_PAGE_TOKEN"
+   ],
+   "why": "No Page token in the project. Needs a Meta app with pages_manage_posts and one sign-in.",
+   "checked": "2026-12-28"
+  },
+  "instagram": {
+   "name": "Instagram professional",
+   "account": "none connected",
+   "how": "Content publishing API",
+   "on": false,
+   "status": "blocked",
+   "kinds": [
+    "short"
+   ],
+   "langs": [
+    "es",
+    "en"
+   ],
+   "env": [
+    "IG_USER_ID",
+    "IG_TOKEN"
+   ],
+   "why": "Ash's standing rule: no automated actions on Instagram, he uploads from his phone; the brief rules out manual posting. Stays off until he changes the rule.",
+   "checked": "2026-12-28"
+  },
+  "threads": {
+   "name": "Threads",
+   "account": "none connected",
+   "how": "Threads API",
+   "on": false,
+   "status": "ready",
+   "kinds": [
+    "card"
+   ],
+   "langs": [
+    "en",
+    "es"
+   ],
+   "env": [
+    "THREADS_USER_ID",
+    "THREADS_TOKEN"
+   ],
+   "why": "No account or token in the project. Needs a Meta app with threads_content_publish.",
+   "checked": "2026-12-28"
+  },
+  "bluesky": {
+   "name": "Bluesky",
+   "account": "existing, credentials in GitHub secrets",
+   "how": "AT Protocol",
+   "on": false,
+   "status": "off",
+   "kinds": [
+    "card"
+   ],
+   "langs": [
+    "en"
+   ],
+   "env": [
+    "BLUESKY_HANDLE",
+    "BLUESKY_APP_PASSWORD"
+   ],
+   "why": "Ash stopped Bluesky posts on 20.12.2026. Works again by setting on=true after his decision.",
+   "checked": "2026-12-28"
+  },
+  "pinterest": {
+   "name": "Pinterest",
+   "account": "existing, domain verified",
+   "how": "RSS /en/audio/feed.xml, /es/audio/feed.xml",
+   "on": false,
+   "status": "off",
+   "kinds": [
+    "card"
+   ],
+   "langs": [
+    "en",
+    "es"
+   ],
+   "why": "Ash stopped Pinterest on 20.12.2026 (no outbound clicks). The audio feed is built and connected to nothing, so no double pins.",
+   "checked": "2026-12-28"
+  },
+  "tiktok": {
+   "name": "TikTok",
+   "account": "existing",
+   "how": "Content Posting API",
+   "on": false,
+   "status": "unsuitable",
+   "kinds": [
+    "short"
+   ],
+   "langs": [
+    "en",
+    "es"
+   ],
+   "why": "Direct Post is for apps that serve many creators; an unaudited app may only post privately. No fitting official route for one account.",
+   "checked": "2026-12-28"
+  },
+  "quora": {
+   "name": "Quora",
+   "account": "existing campaign",
+   "how": "no publishing API",
+   "on": false,
+   "status": "unsuitable",
+   "kinds": [],
+   "langs": [],
+   "why": "Terms forbid automated posting. The existing campaign is untouched.",
+   "checked": "2026-12-28"
+  },
+  "facebook_groups": {
+   "name": "Facebook groups",
+   "account": "existing campaign",
+   "how": "no groups API",
+   "on": false,
+   "status": "unsuitable",
+   "kinds": [],
+   "langs": [],
+   "why": "Meta removed the Groups API in 2024. The existing campaign is untouched.",
+   "checked": "2026-12-28"
+  },
+  "reddit": {
+   "name": "Reddit and third-party forums",
+   "account": "none for this",
+   "how": "rules per community",
+   "on": false,
+   "status": "unsuitable",
+   "kinds": [],
+   "langs": [],
+   "why": "Self-promotion by an automated account is against most community rules. No permission given.",
+   "checked": "2026-12-28"
+  }
  }
 }
