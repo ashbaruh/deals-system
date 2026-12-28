@@ -2,6 +2,7 @@
 Checks the freshly built public/. New faults -> the previous version stays online; data is still saved, so nothing is posted twice.
 A fault that the live version already has does not block: holding the update back would not help, and the site must not freeze.
 Writes "publish=true|false" for the workflow; faults always end the run as failed, and tools/alert.py tells Ash."""
+import json
 import os
 import pathlib
 import re
@@ -46,11 +47,32 @@ def live_version(tmp: str) -> list:
     return faults(pathlib.Path(tmp) / "public")[0] if a.returncode == 0 else []
 
 
+def repaired() -> list:
+    """Pages that were not built this time and whose links the build took out (webgen/links.py). Only what is new since the last run."""
+    f = ROOT / "data" / "link_repairs.json"
+    now = json.loads(f.read_text(encoding="utf-8")) if f.exists() else []
+    a = subprocess.run(["git", "show", "origin/main:data/link_repairs.json"], cwd=ROOT, capture_output=True, text=True)
+    try:
+        old = json.loads(a.stdout) if a.returncode == 0 else []
+    except ValueError:
+        old = []
+    return [x for x in now if x not in old]
+
+
+def drill() -> list:
+    try:
+        from tools import link_drill
+        return link_drill.run(ROOT / "public")
+    except Exception as e:  # noqa: BLE001 - a rehearsal never holds the site
+        return [f"link drill did not run: {type(e).__name__}"]
+
+
 def main() -> int:
     new, note = faults(ROOT / "public")
     with tempfile.TemporaryDirectory() as tmp:
         block = decide(new, lambda: live_version(tmp))
-    lines = [f"NEW FAULT, not published: {x}" for x in block] + [f"fault that is already live: {x}" for x in new if x not in block] + ([note] if note else [])
+    lines = [f"NEW FAULT, not published: {x}" for x in block] + [f"fault that is already live: {x}" for x in new if x not in block] \
+        + [f"page not built, its links were removed and the site was published: {x}" for x in repaired()] + drill() + ([note] if note else [])
     print("\n".join(lines[:60]) or "gate: OK, publishing")
     if os.environ.get("GITHUB_OUTPUT"):
         with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:

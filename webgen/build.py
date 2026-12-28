@@ -363,7 +363,7 @@ def chifi_banner(lang: str) -> str:
 def kb_banner(lang: str, deals: list) -> str:
     """Link from the brands category to the Royal Kludge keyboard guide (es only, 22.12.2026)."""
     from webgen import kb_guide as KG
-    if lang != "es" or len(KG.items(deals)) < 3:
+    if lang != "es" or not KG.ready(deals):
         return ""
     return (f'<a href="/es/guide/{KG.SLUG}.html?slot=niche_brands" style="display:block;margin:16px 0;padding:14px 18px;border-radius:14px;'
             f'background:linear-gradient(90deg,#1f2937,#6d28d9);color:#fff;font-weight:700;text-decoration:none">⌨️ Royal Kludge S85, RK84 y alternativas: guía de teclados mecánicos →</a>')
@@ -958,7 +958,7 @@ def build():
             if lang == "es":
                 from webgen import kb_guide as _KG
                 from webgen import mouse_guide as _MG
-                b += _KG.link_block(d) + _MG.link_block(d, SETTINGS)
+                b += _KG.link_block(d, deals) + _MG.link_block(d, SETTINGS)
             from webgen import deck_guide as _DG
             b += _DG.link_block(d, lang, SETTINGS)
             # A deal page only exists in its own language: the switcher links to the language homes.
@@ -1017,7 +1017,7 @@ def build():
                     f'<script>location.replace("{cp}?ref=tt_guide")</script><a href="{cp}">{cp}</a>', encoding="utf-8")
         if lang == "es":   # Royal Kludge S85 / RK84 keyboard guide (22.12.2026), Spanish only
             from webgen import kb_guide as KG
-            if len(KG.items(deals)) >= 3:
+            if KG.ready(deals):
                 kp = f"/es/guide/{KG.SLUG}.html"
                 (root / "guide").mkdir(exist_ok=True)
                 rate = c["currency_rate_from_usd"]
@@ -1208,6 +1208,10 @@ var l=['he','es','en'].indexOf(s)>-1?s:(['he','es'].indexOf(b)>-1?b:'en');locati
     # Google Search Console ownership file: must stay published or the site loses verification
     (OUT / "google70086153ac75eff1.html").write_text(
         "google-site-verification: google70086153ac75eff1.html", encoding="utf-8")
+    from webgen import links   # last: no page links to a page that was not built (28.12.2026)
+    gone = links.finish(OUT, DATA)
+    if gone:
+        print("links repaired, pages not built:", ", ".join(gone))
     return len(urls)
 
 

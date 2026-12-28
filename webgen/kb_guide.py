@@ -41,6 +41,11 @@ def items(deals: list) -> list:
     return [(by[p[0]],) + p[1:] for p in PICKS if p[0] in by]
 
 
+def ready(deals: list) -> bool:
+    """The one condition for the page and for every link to it. Two are enough: the page is mostly about the S85 and the RK84."""
+    return len(items(deals)) >= 2
+
+
 def _eur(usd, money):
     return money(usd, "es")
 
@@ -157,9 +162,11 @@ def schema(deals: list, rate: float) -> dict:
             "image": its[0][0]["image"] if its else "", "author": {"@type": "Organization", "name": "dealim.net"}}
 
 
-def link_block(d: dict) -> str:
+def link_block(d: dict, deals: list) -> str:
     """Block for the S85/RK84 deal pages (and other Royal Kludge keyboards): link to the guide."""
     t = (d.get("title") or "").lower()
+    if not ready(deals):
+        return ""
     if d["pid"] in RK_PIDS or ("royal kludge" in t and "keyboard" in t):
         return (f'<p style="margin:18px 0;padding:14px 18px;border-radius:14px;background:#f3eefe"><a href="/es/guide/{SLUG}.html?slot=deal_kb" '
                 f'style="font-weight:700">⌨️ Royal Kludge S85, RK84 y alternativas: guía para elegir teclado mecánico →</a></p>')
