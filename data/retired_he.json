@@ -1,5 +1,63 @@
 [
  {
+  "pid": "aliexpress:1005013827200667",
+  "store": "aliexpress",
+  "title": "2027 High-quality Snowflake Dot Dark Striped Fashionable and Stylish Casual Suit Jacket for Men, Korean-style Slim-fit Suit",
+  "price_usd": 65.67,
+  "old_price_usd": 156.37,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013827200667.html%253Fpdp_npi%253D6%252540dis%252521USD%252521156.37%25252165.67%252521%252521%2525211039.72%252521436.68%252521%25254021013cc017982476545176967e0ebf%25252112000062256065963%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/Sb6e82f1c6482460285066fb39b36fccbC.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Suits & Blazer",
+  "niche": "christmas",
+  "ships_to": [],
+  "title_local": "מעיל חליפה לגברים בעיצוב משובץ כוכבי שלג",
+  "commission": 0.0692,
+  "why": "חליפה קזואל בסגנון קוריאני בגזרה צמודה",
+  "lang": "he",
+  "median_30d": 155.75,
+  "discount": 0.578,
+  "heat": 84.0,
+  "history": [
+   [
+    "2026-12-16",
+    65.54
+   ],
+   [
+    "2026-12-17",
+    65.54
+   ],
+   [
+    "2026-12-18",
+    55.17
+   ],
+   [
+    "2026-12-19",
+    55.17
+   ],
+   [
+    "2026-12-20",
+    55.21
+   ],
+   [
+    "2026-12-21",
+    55.21
+   ],
+   [
+    "2026-12-22",
+    55.21
+   ]
+  ],
+  "slug": "2027-high-quality-snowflake-dot-dark-striped-fashionable-and-3827200667",
+  "day": "2026-12-22",
+  "seen": "2026-12-27",
+  "entry_price": 55.21,
+  "mod": "2026-12-26",
+  "expired": true,
+  "ended": "2026-12-28"
+ },
+ {
   "pid": "aliexpress:1005013733158633",
   "store": "aliexpress",
   "title": "961pcs Space Battle Starfleet Shuttle Building Blocks Bricks Assembly Display Set Christmas Gift In Stock",
@@ -96910,60 +96968,6 @@
    ]
   ],
   "slug": "ajazz-nk68-v2-68-key-wired-mechanical-keyboard-with-magnetic-3617279795",
-  "day": "2026-11-25",
-  "expired": true
- },
- {
-  "pid": "aliexpress:1005013579631741",
-  "store": "aliexpress",
-  "title": "UGREEN CM925-75587 WEBCAM 1080P 2MP USB Fixed Focus 1.5m Cable for Laptop PC Video Call Streaming",
-  "price_usd": 27.0,
-  "old_price_usd": 40.9,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013579631741.html%253Fpdp_npi%253D6%252540dis%252521USD%25252140.90%25252127.00%252521%252521%252521271.73%252521179.34%252521%2525402140d33617954772435293782e0e7b%25252112000061517939155%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S536f8f3a20344b48991ae6cbff72916aK.jpg",
-  "rating": null,
-  "orders": null,
-  "category": "Laptop Parts & Accessories",
-  "niche": "brands",
-  "ships_to": [],
-  "title_local": "מצלמת רשת UGREEN CM925-75587",
-  "commission": 0.0538,
-  "why": "מצלמת 1080P עם מיקוד קבוע לשיחות וידאו",
-  "lang": "he",
-  "median_30d": 40.9,
-  "discount": 0.3399,
-  "heat": 66.8,
-  "history": [
-   [
-    "2026-11-18",
-    27.05
-   ],
-   [
-    "2026-11-19",
-    27.05
-   ],
-   [
-    "2026-11-20",
-    27.05
-   ],
-   [
-    "2026-11-22",
-    27.01
-   ],
-   [
-    "2026-11-23",
-    27.01
-   ],
-   [
-    "2026-11-24",
-    27.0
-   ],
-   [
-    "2026-11-25",
-    27.0
-   ]
-  ],
-  "slug": "ugreen-cm925-75587-webcam-1080p-2mp-usb-fixed-focus-1-5m-cab-3579631741",
   "day": "2026-11-25",
   "expired": true
  }
