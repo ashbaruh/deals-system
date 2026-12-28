@@ -246,24 +246,24 @@ function cheapest(all, q) {
 /* ---- upgrade: keep / try free / weakest link / next step ---- */
 function upgrade(q) {                               // q {goal, items:[products], dist, loud, room..., tried:bool}
   var g = {}, keep = [], free = [], limits = [], next = null; q.items.forEach(function (p) { (g[p.type] = g[p.type] || []).push(p); });
-  var a = (g.amp || [])[0], r = (g.avr || [])[0], s = (g.speaker || []).filter(function (x) { return x.role !== "center" && x.role !== "height"; })[0], c = (g.speaker || []).filter(function (x) { return x.role === "center"; })[0], sub = g.sub || [], b = (g.soundbar || [])[0], act = (g.active || [])[0], box = a || r;
+  var a = (g.amp || [])[0], r = (g.avr || [])[0], s = (g.speaker || []).filter(function (x) { return x.role !== "center" && x.role !== "height"; })[0] || (g.speaker || [])[0], c = (g.speaker || []).filter(function (x) { return x.role === "center"; })[0], sub = g.sub || [], b = (g.soundbar || [])[0], act = (g.active || [])[0], box = a || r, cal = !!r || !!(a && known(a, "eq"));
   var d = box && s ? drive(box, s, q.dist, q.loud) : null;
   if (r && a) { var h = hybrid(r, a); limits = limits.concat(h.findings); }
   if (d) limits = limits.concat(d.findings);
   var shortP = d && d.findings.some(function (x) { return x.code === "level_short"; });
   if (q.goal === "speech") {
-    free = ["fr_speech", "fr_angle", r ? "fr_center_level" : "fr_night"];
+    free = ["fr_speech", "fr_angle", r && c ? "fr_center_level" : "fr_night"];
     if (b || act) next = "nx_none_until_free"; else if (r && !c) next = q.goal && q.center === "no" ? "nx_phantom" : "nx_center"; else if (r && c) next = "nx_none_calibrate"; else if (a) next = "nx_position"; else next = "nx_bar";
   } else if (q.goal === "bass") {
-    free = ["fr_sub_pos", "fr_phase", sub.length > 1 ? "fr_two_subs" : "fr_seat"];
-    if (sub.length > 1) next = "nx_none_measure"; else if (sub.length === 1) next = q.nb === "yes" ? "nx_none_nb" : "nx_second_sub"; else if (q.nb === "yes") next = "nx_none_nb"; else if (b) next = "nx_bar_sub"; else next = box ? "nx_sub" : "nx_unknown";
+    free = sub.length ? ["fr_sub_pos", "fr_phase", sub.length > 1 ? "fr_two_subs" : "fr_seat"] : b ? ["fr_bar_bass", "fr_seat"] : ["fr_spk_wall", "fr_seat"];   // no subwoofer: no advice about one
+    if (sub.length > 1) next = "nx_none_measure"; else if (sub.length === 1) next = q.nb === "yes" ? "nx_none_nb" : "nx_second_sub"; else if (q.nb === "yes") next = "nx_none_nb_nosub"; else if (b) next = "nx_bar_sub"; else next = box ? "nx_sub" : "nx_unknown";
   } else if (q.goal === "loud") {
-    free = ["fr_closer", "fr_calib"]; next = shortP ? "nx_sens" : d && d.verdict === "ok" ? "nx_none_power" : "nx_unknown";
+    free = ["fr_closer", cal ? "fr_calib" : "fr_triangle"]; next = shortP ? "nx_sens" : d && d.findings.some(function (x) { return x.code === "level_ok"; }) ? "nx_none_power" : box && s && !ampPower(box) ? "nx_unknown_power" : d && d.findings.some(function (x) { return x.code === "level_edge"; }) ? "nx_sens" : "nx_unknown";
   } else if (q.goal === "surround") {
-    free = ["fr_calib", "fr_upmix"]; var p5 = place(q).filter(function (x) { return x.id === "5.1"; })[0];
+    free = r ? ["fr_calib", "fr_upmix"] : ["fr_triangle", "fr_closer"]; var p5 = place(q).filter(function (x) { return x.id === "5.1"; })[0];
     if (p5.level === "no") next = "nx_no_place"; else if (!r) next = "nx_avr"; else next = avrLayout(r, "5.1").verdict === "ok" ? "nx_surrounds" : "nx_unknown";
   } else {                                          // clarity / stereo image / just better
-    free = ["fr_triangle", "fr_wall", "fr_calib"]; next = shortP ? "nx_sens" : box && s ? "nx_none_room" : b ? "nx_stereo" : "nx_unknown";
+    free = cal ? ["fr_triangle", "fr_wall", "fr_calib"] : ["fr_triangle", "fr_wall"]; next = shortP ? "nx_sens" : box && s ? "nx_none_room" : b ? "nx_stereo" : "nx_unknown";
   }
   q.items.forEach(function (p) {
     var bad = shortP && p === box ? "kp_maybe" : p.type === "sub" && q.nb === "yes" ? "kp_quiet" : p.old ? "kp_old" : "kp_yes"; keep.push({ p: p, code: bad });
