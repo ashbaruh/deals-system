@@ -504,6 +504,7 @@ def talia_page(lang: str) -> str:
     return (f'<section class="hero" style="background:linear-gradient(135deg,#ff7eb3,#a66cff);color:#fff"><h1>👗 {esc(T["t"])}</h1>'
             f'<p style="color:inherit;opacity:.95">{esc(T["sub"])}</p></section>'
             f'<p style="margin:10px 0;opacity:.75;font-size:.9rem">{esc(note)}</p>{talia_sets(lang)}'
+            f'<p style="font-weight:700"><a href="/{lang}/guide/{GUIDE_SLUG}.html?slot=talia">{esc(GUIDE_BUDGET[lang][0])} →</a></p>'
             f'<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px">{grid}</div>')
 
 
@@ -518,30 +519,30 @@ GUIDE_GROUPS = [(range(0, 11), {"he": "🧥 מעילים וג'קטים לחור�
                 (range(35, 36), {"he": "👢 נעליים ומגפיים לחורף", "es": "👢 Zapatos y botas de invierno", "en": "👢 Winter shoes & boots"}),
                 (range(36, 38), {"he": "🕶️ משקפיים", "es": "🕶️ Gafas", "en": "🕶️ Glasses"})]
 GUIDE = {
-    "he": {"title": "מתנות בלאק פריידיי לנערות: 38 פריטי אופנה מאליאקספרס במחיר אמיתי",
-           "h1": "🖤 בלאק פריידיי לנערות: 38 פריטי אופנה שהן באמת ירצו – במחיר אמיתי",
-           "meta": "מחפשים מתנה לבלאק פריידיי לנערה בבית? 38 בגדי נערות טרנדיים מאליאקספרס – מעילים, ג'קטים, סטים, נעליים וטבעות – עם הנחה של עד 59%, מחירים שנבדקו ידנית.",
-           "lead": "יש לכם נערה בבית ואתם לא בטוחים מה באמת באופנה עכשיו? לא ניחשנו – טליה בחרה בעצמה את 38 הפריטים שהיא הייתה רוצה, ואנחנו בדקנו לכל אחד שהמחיר באמת ירד ולא נופח לקראת בלאק פריידיי. רוב הפריטים בהנחה של 45%–59%, ויש גם פריטים קטנים מתחת ל-10$ שמתאימים כהפתעה.",
+    "he": {"title": "אופנה לנערות מאליאקספרס: {n} פריטים שטליה בחרה, לפי תקציב",
+           "h1": "👗 אופנה לנערות מאליאקספרס: {n} פריטים שטליה בחרה, לפי תקציב",
+           "meta": "מחפשים בגדים או מתנה לנערה? {n} פריטים מאליאקספרס שטליה בחרה: מעילים, חולצות, סטים ואקססוריז, עם טבלה שמראה מה אפשר לקנות בכל תקציב ועצות למידות.",
+           "lead": "יש לכם נערה בבית ואתם לא בטוחים מה היא תרצה? טליה בחרה בעצמה את {n} הפריטים שכאן. התחילו מהטבלה: היא מראה כמה עולה כל סוג פריט ומה הזול ביותר בו. המחירים נבדקו ב-{d} ויכולים להשתנות.",
            "tips_h": "💡 לפני שקונים – 4 טיפים להורים",
            "tips": ["מידות: בגדים מאליאקספרס בדרך כלל קטנים יותר. בדקו את טבלת המידות בסנטימטרים בדף המוצר, ואם יש ספק – מידה אחת מעל.",
                     "זמן משלוח: מופיע בדף המוצר לפני התשלום. אם זו מתנה לתאריך מסוים, הזמינו עכשיו.",
                     "המחיר: בדקנו אותו ב-{d}. במבצעים המחיר זז מהר – לחצו על הפריט כדי לראות את המחיר העדכני.",
                     "שתפו אותה: שלחו לה את הקישור ותנו לה לבחור – ככה אין טעויות בסגנון."],
            "more": "לכל הארון של טליה ←", "strip": "מתנות בלאק פריידיי לנערות – 38 פריטי אופנה במחיר אמיתי", "strip_cta": "למדריך"},
-    "es": {"title": "Black Friday para chicas adolescentes: 38 prendas de moda de AliExpress a precio real",
-           "h1": "🖤 Black Friday para chicas adolescentes: 38 prendas que de verdad querrán, a precio real",
-           "meta": "¿Buscas un regalo de Black Friday para tu hija adolescente? 38 prendas de moda juvenil de AliExpress – abrigos, chaquetas, conjuntos, zapatos y anillos – hasta 59% de descuento, precios verificados a mano.",
-           "lead": "¿Tienes una adolescente en casa y no sabes qué está de moda? No adivinamos: Talia eligió las 38 prendas que ella misma querría, y comprobamos que el precio de cada una bajó de verdad y no se infló antes de Black Friday. La mayoría tiene un 45%–59% de descuento, y hay detalles por menos de 10 € ideales como sorpresa.",
+    "es": {"title": "Ropa para chicas adolescentes en AliExpress: {n} prendas por presupuesto",
+           "h1": "👗 Ropa para chicas adolescentes en AliExpress: {n} prendas elegidas por Talia, por presupuesto",
+           "meta": "¿Buscas ropa o un regalo para una adolescente? {n} prendas de AliExpress elegidas por Talia: abrigos, camisetas, conjuntos y accesorios, con una tabla de precios por presupuesto y consejos de tallas.",
+           "lead": "¿Tienes una adolescente en casa y no sabes qué le gustará? Talia eligió las {n} prendas de esta página. Empieza por la tabla: muestra cuánto cuesta cada tipo de prenda y cuál es la más barata. Los precios se comprobaron el {d} y pueden cambiar.",
            "tips_h": "💡 Antes de comprar – 4 consejos para padres",
            "tips": ["Tallas: la ropa de AliExpress suele ser más pequeña. Revisa la tabla de tallas en centímetros y, si dudas, elige una talla más.",
                     "Envío: el plazo aparece en la página del producto antes de pagar. Si es un regalo con fecha, pídelo ya.",
                     "Precio: lo comprobamos el {d}. En rebajas cambia rápido – abre el producto para ver el precio actual.",
                     "Compártelo con ella: envíale el enlace y deja que elija – así aciertas con el estilo."],
            "more": "Ver todo el armario de Talia →", "strip": "Black Friday para chicas adolescentes – 38 prendas a precio real", "strip_cta": "Ver la guía"},
-    "en": {"title": "Black Friday gifts for teen girls: 38 trendy AliExpress fashion picks at a real price",
-           "h1": "🖤 Black Friday for teen girls: 38 fashion picks they'll actually want – at a real price",
-           "meta": "Looking for a Black Friday gift for a teen girl? 38 trendy AliExpress fashion finds – coats, jackets, sets, shoes and rings – up to 59% off, prices checked by hand.",
-           "lead": "Got a teen girl at home and not sure what's actually in style? We didn't guess – Talia picked the 38 items she'd want herself, and we checked that each price really dropped instead of being inflated before Black Friday. Most are 45%–59% off, and there are small items under $10 that make a great surprise.",
+    "en": {"title": "Teen girl clothes on AliExpress: {n} picks by budget",
+           "h1": "👗 Teen girl clothes on AliExpress: {n} pieces picked by Talia, by budget",
+           "meta": "Looking for clothes or a gift for a teen girl? {n} AliExpress pieces picked by Talia: coats, tees, sets and accessories, with a price table by budget and sizing tips.",
+           "lead": "Got a teen girl at home and not sure what she will like? Talia picked the {n} pieces on this page. Start with the table: it shows what each type of item costs and which one is cheapest. Prices were checked on {d} and can change.",
            "tips_h": "💡 Before you buy – 4 tips for parents",
            "tips": ["Sizing: AliExpress clothes usually run small. Check the size chart in centimeters on the product page, and size up if unsure.",
                     "Shipping time: shown on the product page before you pay. If it's a gift for a set date, order now.",
@@ -551,10 +552,16 @@ GUIDE = {
 }
 
 
+GUIDE_BUDGET = {"he": ("💰 מה אפשר לקנות בכל תקציב", "סוג", "פריטים", "טווח מחירים", "הזול ביותר"),
+                "es": ("💰 Qué puedes comprar con cada presupuesto", "Tipo", "Prendas", "Precios", "La más barata"),
+                "en": ("💰 What each budget buys", "Type", "Items", "Price range", "Cheapest")}
+
+
 def guide_page(lang: str) -> str:
     G = GUIDE[lang]
     ps = SETTINGS.get("talia_picks", [])
-    ck = max((x.get("checked", "") for x in ps), default="")
+    mine = [x for x in ps if _visible(x, lang) and x.get("guide") is not None]
+    ck = min((x["checked"] for x in mine if x.get("checked")), default="")   # the oldest price on this page
     d = f"{ck[8:10]}.{ck[5:7]}" if ck else ""
     full = talia_cards(lang, tag="guide").split('</a>')[:-1]
     secs = ""
@@ -564,9 +571,19 @@ def guide_page(lang: str) -> str:
         if cards:
             secs += f'<h2>{esc(h[lang])}</h2><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px">{cards}</div>'
     tips = "".join(f"<li>{esc(t.format(d=d))}</li>" for t in G["tips"])
-    return (f'<section class="hero" style="background:linear-gradient(135deg,#111,#a66cff);color:#fff"><h1>{esc(G["h1"])}</h1>'
-            f'<p style="color:inherit;opacity:.95">{esc(G["lead"])}</p></section>'
-            f'{secs}<section style="margin:22px 0;padding:14px 18px;border-radius:14px;background:#f6f0ff"><h2 style="margin-top:0">{esc(G["tips_h"])}</h2><ul>{tips}</ul></section>'
+    B = GUIDE_BUDGET[lang]                                                   # what each kind of item costs, from the picks themselves
+    cell, rows = 'style="padding:7px 4px;border-bottom:1px solid #dfe7e5;text-align:start;vertical-align:top"', []
+    for gi, (_, h) in enumerate(GUIDE_GROUPS):
+        g = sorted((x for x in mine if x["guide"] == gi and x.get("price_usd")), key=lambda x: x["price_usd"])
+        if g:
+            lo = g[0]
+            rows.append((lo["price_usd"], f'<tr><td {cell}>{esc(h[lang])}</td><td {cell}>{len(g)}</td><td {cell}><bdi>{money(lo["price_usd"], lang)}'
+                         + (f' – {money(g[-1]["price_usd"], lang)}' if len(g) > 1 else "") + f'</bdi></td><td {cell}>{esc(lo.get("name_" + lang) or lo["name"])}</td></tr>'))
+    table = (f'<h2>{esc(B[0])}</h2><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:.9rem"><thead><tr>'
+             + "".join(f"<th {cell}>{esc(c)}</th>" for c in B[1:]) + "</tr></thead><tbody>" + "".join(t for _, t in sorted(rows, key=lambda r: r[0])) + "</tbody></table></div>")
+    return (f'<section class="hero" style="background:linear-gradient(135deg,#111,#a66cff);color:#fff"><h1>{esc(G["h1"].format(n=len(mine)))}</h1>'
+            f'<p style="color:inherit;opacity:.95">{esc(G["lead"].format(n=len(mine), d=d))}</p></section>'
+            f'{table}{secs}<section style="margin:22px 0;padding:14px 18px;border-radius:14px;background:#f6f0ff"><h2 style="margin-top:0">{esc(G["tips_h"])}</h2><ul>{tips}</ul></section>'
             f'<p style="text-align:center;font-weight:700"><a href="/{lang}/talia.html">{esc(G["more"])}</a></p>')
 
 
@@ -962,7 +979,8 @@ def build():
                                                   T["meta"], talia_page(lang), active="talia",
                                                   og_image=SETTINGS["talia_picks"][0]["img"]), encoding="utf-8")
             urls.append(f"/{lang}/talia.html")
-            G = GUIDE[lang]
+            n_g = sum(_visible(x, lang) and x.get("guide") is not None for x in SETTINGS["talia_picks"])
+            G = {k: v.format(n=n_g) if k in ("title", "h1", "meta") else v for k, v in GUIDE[lang].items()}
             gp = f"/{lang}/guide/{GUIDE_SLUG}.html"
             (root / "guide").mkdir(exist_ok=True)
             schema = {"@context": "https://schema.org", "@type": "Article", "headline": G["h1"], "description": G["meta"],
