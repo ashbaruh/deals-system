@@ -189,6 +189,50 @@ class Visit:
         q = self.g.input_value("#rqt")
         self.ok("Testland" in q and "http" not in q and "undefined" not in q, "the forum question is wrong")
 
+    def advisor(self, lang):
+        """Audio advisor (28.12.2026): five routes from a share link, a visitor without models, a missing model, the counting pages."""
+        import webgen.gear_pages as G
+        r = lambda k, q="": G.url(lang, "route", k) + q
+        done = lambda: self.g.wait_for_selector("#ga[data-ready]", timeout=15000)
+        cases = {"build": "?g=both&b=1500&c=USD&m=3&so=wall&si=one", "upgrade": "?w=bass&i=denon-avr-x4700h~svs-pb-2000", "fix": "?x=speech",
+                 "check": "?s=tv&bx=denon-avr-x4700h&sp=neat-acoustics-momentum-sx3i&sb=svs-pb-2000&a2=vincent-sv-237mk&m=3", "compare": "?ma=svs-pb-2000&mb=svs-pb-2000-pro"}
+        for k, q in cases.items():
+            self.ok(self.open(r(k, q)) == 200, f"{k} does not open")
+            done()
+            t = self.g.inner_text("#ga .out")
+            self.ok(len(t) > 150 and not re.search(r"undefined|NaN|\{\w+\}|\[object", t), f"{k}: no proper result")
+            self.ok(self.g.evaluate("document.documentElement.scrollWidth-innerWidth") <= 1, f"{k} scrolls sideways")
+            self.ok(not self.g.query_selector("#ga a[href*='/g/'], #ga a[href*='aliexpress']"), f"{k}: a buy link in the neutral tool")
+        self.open(r("build"))
+        done()
+        self.g.click("#ga [data-q=goal] button >> nth=1")
+        self.g.fill("#ga [data-q=budget] input", "60")
+        self.g.click("#ga .go")
+        self.ok(self.g.query_selector("#ga .out .res") and not self.g.query_selector("#ga .out .pts"), "a budget of 60 still shows a system")
+        self.g.fill("#ga [data-q=budget] input", "1200")
+        self.g.wait_for_selector("#ga .out .pts", timeout=5000)
+        self.open(r("fix", "?x=bass"))
+        done()
+        self.g.click("#ga .out .worse")
+        self.ok(self.g.query_selector("#ga .out .warnb"), "a change for the worse is not undone")
+        self.open(r("check"))
+        done()
+        m = self.g.query_selector("#ga [data-q=box]")
+        m.query_selector("summary").click()
+        m.query_selector(".man input[type=number]:visible").fill("50")
+        m.query_selector(".man .sec").click()
+        self.g.click("#ga .go")
+        self.ok(self.g.query_selector("#ga .out .res"), "a typed-in model gives no answer")
+        self.ok("x-" not in self.g.url, "a typed-in model leaked into the address")
+        for k in ("layouts", "catalog", "embed"):
+            self.ok(self.open(G.url(lang, k)) == 200 and self.g.evaluate("document.documentElement.scrollWidth-innerWidth") <= 1, f"{k} page")
+        for k in G.TOPICS:
+            self.ok(self.open(G.url(lang, "topic", k)) == 200 and self.n("main .gbtn") and self.g.evaluate("document.documentElement.scrollWidth-innerWidth") <= 1, f"{k} page")
+        self.ok(self.open(f"/{lang}/audio/widget") == 200 and self.open(f"/ev/{lang}-build-start") == 200, "widget or counting page is missing")
+        self.open(f"/{lang}/audio-setup?de=tv&a=pas&p=100&ref=x")
+        self.ok(self.g.evaluate("document.getElementById('oldf').compareDocumentPosition(document.getElementById('adv'))&4"), "an old link no longer shows the cable finder first")
+        self.ok(not self.js, f"script error {self.js[:1]}")
+
     def discord(self, lang):
         self.ok(self.open(f"/{lang}/discord") == 200, "does not open")
         self.ok(self.g.query_selector("main a[href*='discord.com/oauth2/authorize?client_id=']"), "no install button")
@@ -219,7 +263,7 @@ def run(base: str) -> list:
             c.route("**/*", lambda r: r.continue_() if r.request.url.startswith(base) else r.abort())
             for lang in ("he", "es", "en"):
                 v = Visit(c.new_page(), base)
-                for s in ("home", "search", "tabs", "language", "coupons") + (("categories", "guides", "missing") if name == "phone" else ()) \
+                for s in ("home", "search", "tabs", "language", "coupons") + (("categories", "guides", "missing") if name == "phone" else ()) + (("advisor",) if lang != "he" else ()) \
                         + (("audio",) + (("discord",) if lang != "he" else ()) if name == "computer" else ()):
                     v.do(f"{name}/{lang}/{s}", getattr(v, s), lang)
                 out += v.bad

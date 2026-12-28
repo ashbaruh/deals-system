@@ -265,7 +265,8 @@ def body(lang: str, settings: dict, money) -> str:
            f'<ul>{"".join(f"<li>{esc(t)}</li>" for t in L["how"])}</ul></section>')
     top, low = _extra(lang, its, money)
     from webgen import audio_setup as AS
-    out += routes(lang, settings, money) + (AS.strip(lang, "guide_dac") if AS.ready(settings) else "") + top
+    from webgen import gear_pages as GP
+    out += routes(lang, settings, money) + (GP.slot_link(lang, "guide_dac") if lang in GP.LANGS2 else "") + (AS.strip(lang, "guide_dac") if AS.ready(settings) else "") + top
     for sec in ("dac", "amp"):
         out += f'<h2>{esc(L[sec])}</h2>'
         for band in range(3):

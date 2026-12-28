@@ -1,0 +1,55 @@
+1
+00:00:00,250 --> 00:00:01,681
+¿Puede este amplificador
+
+2
+00:00:01,681 --> 00:00:02,874
+con estos altavoces?
+
+3
+00:00:03,724 --> 00:00:04,784
+Sí, con margen.
+
+4
+00:00:05,084 --> 00:00:07,612
+A 3 metros calculamos picos de
+
+5
+00:00:07,612 --> 00:00:09,297
+98 a 103 decibelios.
+
+6
+00:00:09,297 --> 00:00:11,066
+Para un salón animado
+
+7
+00:00:11,066 --> 00:00:12,752
+hacen falta unos 95.
+
+8
+00:00:13,602 --> 00:00:15,238
+Los vatios solos no bastan.
+
+9
+00:00:15,238 --> 00:00:16,329
+Cuentan también la
+
+10
+00:00:16,329 --> 00:00:18,026
+sensibilidad y la distancia.
+
+11
+00:00:19,176 --> 00:00:20,698
+Lo que no dice el cálculo:
+
+12
+00:00:20,698 --> 00:00:21,809
+cómo suenan juntos.
+
+13
+00:00:22,959 --> 00:00:24,218
+Comprueba tu propia
+
+14
+00:00:24,218 --> 00:00:25,212
+pareja, gratis.

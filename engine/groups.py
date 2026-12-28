@@ -22,6 +22,7 @@ from zoneinfo import ZoneInfo
 from . import private_store as store
 from .bot import BOT_USERNAME, MAX_ALERTS_PER_USER, TEXT, _lang_of, _token
 from .core import DATA, LANGS, SETTINGS
+from gear.bot import answer as audio_answer
 from .telegram import SHARE, _call as _raw_call, fmt_price, notify_owner
 
 TOPICS = ["all", "audio", "coffee", "tech", "home", "tools", "car", "pets", "sports", "fashion", "watch", "kids"]
@@ -179,7 +180,10 @@ def private(st: dict, msg: dict):
     if cmd == "/start" and arg.strip() in ("audio_es", "audio_en", "audio_he"):      # button on /<lang>/audio-setup
         lang = arg.strip()[-2:]
         t, cmd, arg = TEXT[lang], "/alert", "#audio"
-    if cmd == "/alert" and arg.strip():
+    if cmd == "/audio":                                     # sound advice on request (28.12.2026), nothing is stored
+        text, kb = audio_answer(arg, lang)
+        send(cid, text, reply_markup=json.dumps(kb))
+    elif cmd == "/alert" and arg.strip():
         kw = arg.strip().lower()[:40]
         if len(mine) >= MAX_ALERTS_PER_USER:
             send(cid, t["limit"])
@@ -223,6 +227,10 @@ def community(st: dict, chat: dict, msg: dict):
     if target and target != BOT_USERNAME.lower():
         return
     cur, lang = st["groups"].get(cid), _lang_of(msg.get("from", {}))
+    if cmd == "/audio" and cur and cur.get("on"):           # any member may ask, in a group whose admin switched the bot on
+        text, kb = audio_answer(" ".join(words[1:]), cur.get("lang", lang))
+        send(cid, text, reply_markup=json.dumps(kb))
+        return
     if cmd == "/start" and len(words) > 1 and words[1].startswith("g_"):
         args = words[1][2:].split("_")
     elif cmd == "/deals":
@@ -369,7 +377,7 @@ def deliver(st: dict, due: list) -> int:
 
 def profile(st: dict):
     """The card people see before adding the bot. Applied once per change."""
-    h = hashlib.sha1(json.dumps([T[l][k] for l in T for k in ("short", "desc")], ensure_ascii=False).encode()).hexdigest()[:12]
+    h = hashlib.sha1(json.dumps([T[l][k] for l in T for k in ("short", "desc")] + ["audio1"], ensure_ascii=False).encode()).hexdigest()[:12]
     if st.get("meta") == h:
         return
     good = True
@@ -377,8 +385,12 @@ def profile(st: dict):
         code = {} if lang == "en" else {"language_code": lang}
         good &= bool(api("setMyShortDescription", {"short_description": T[lang]["short"], **code}).get("ok"))
         good &= bool(api("setMyDescription", {"description": T[lang]["desc"], **code}).get("ok"))
-    cmds = [{"command": "deals", "description": "Deals in this group: /deals en audio 2 · /deals stop"}]
+    cmds = [{"command": "deals", "description": "Deals in this group: /deals en audio 2 · /deals stop"},
+            {"command": "audio", "description": "Sound help: /audio dialogue"}]
     good &= bool(api("setMyCommands", {"commands": json.dumps(cmds), "scope": json.dumps({"type": "all_group_chats"})}).get("ok"))
+    good &= bool(api("setMyCommands", {"commands": json.dumps([{"command": "audio", "description": "Sound help: /audio dialogue"}, {"command": "alert", "description": "Deal alert: /alert earbuds"},
+                                      {"command": "alerts", "description": "My alerts"}, {"command": "stop", "description": "Stop my alerts"}]),
+                                      "scope": json.dumps({"type": "all_private_chats"})}).get("ok"))
     if good:
         st["meta"] = h
     print("[groups] profile updated:", good)

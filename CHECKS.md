@@ -51,3 +51,7 @@
 
 ## ה. חודשי (ראשון לחודש)
 - בדיקת QA מלאה: כל סוגי העמודים, הבוטים, הערוצים, הרישומים, המשימות המתוזמנות, חיפוש סודות בריפו, ומוניטין הדומיין ב-VirusTotal.
+
+## יועץ האודיו (28.12.2026)
+- אחרי כל שינוי ב-`gear/` או ב-`webgen/gear_pages.py`: `node gear/tests/engine.test.js`, `python -m gear.validate`, `python -m gear.publish drill`, `python -m gear.update test`, ואז סעיף ד. השלב `advisor` ב-`tools/user_check.py` לוחץ על חמשת המסלולים בשתי השפות.
+- בריצה השבועית: לקרוא `gear/report.json`, ולהשלים ממדדי Cloudflare את `/ev/` ואת `?ref=aud_*`, `tg_audio`, `yt_audio` (צפייה אחת בעמוד = אירוע אחד).

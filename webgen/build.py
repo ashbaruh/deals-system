@@ -356,7 +356,8 @@ def chifi_banner(lang: str) -> str:
         return ""
     t, c = CG.STRIP[lang]
     from webgen import audio_setup as AS
-    return (AS.strip(lang, "niche_audio") if AS.ready(SETTINGS) else "") + (f'<a href="/{lang}/guide/{CG.SLUG}.html?slot=niche_audio" style="display:block;margin:16px 0;padding:14px 18px;border-radius:14px;'
+    from webgen import gear_pages as GP
+    return GP.slot_link(lang, "niche_audio") + (AS.strip(lang, "niche_audio") if AS.ready(SETTINGS) else "") + (f'<a href="/{lang}/guide/{CG.SLUG}.html?slot=niche_audio" style="display:block;margin:16px 0;padding:14px 18px;border-radius:14px;'
             f'background:linear-gradient(90deg,#0d1b2a,#1b998b);color:#fff;font-weight:700;text-decoration:none">🎧 {esc(t)} → {esc(c)}</a>')
 
 
@@ -959,6 +960,9 @@ def build():
                 from webgen import kb_guide as _KG
                 from webgen import mouse_guide as _MG
                 b += _KG.link_block(d, deals) + _MG.link_block(d, SETTINGS)
+            if d.get("niche") == "audio" and lang in ("es", "en"):   # audio advisor (28.12.2026)
+                from webgen import gear_pages as _GP
+                b += _GP.slot_link(lang, "deal_audio")
             from webgen import deck_guide as _DG
             b += _DG.link_block(d, lang, SETTINGS)
             # A deal page only exists in its own language: the switcher links to the language homes.
@@ -990,14 +994,20 @@ def build():
                 lang, gp, f"{G['title']} | dealim.net", G["meta"], guide_page(lang), active="talia", schema=schema,
                 og_image=SETTINGS["talia_picks"][0]["img"]), encoding="utf-8")
             urls.append(gp)
+        from webgen import gear_pages as GP
         from webgen import audio_setup as AS   # setup builder (Ash 22.12.2026), Hebrew since 26.12.2026
         if AS.ready(SETTINGS):
             ap = f"/{lang}/{AS.PATH}.html"
             shutil.copy(ROOT / "webgen" / "og" / f"audio-setup-{lang}.png", root / "audio-setup.png")
+            adv = lang in GP.LANGS2   # audio advisor (Ash 28.12.2026): on top of the finder in en/es, Hebrew unchanged
+            rate = c["currency_rate_from_usd"] if lang == "es" else LANGS["es"]["currency_rate_from_usd"]
             (root / f"{AS.PATH}.html").write_text(page(
-                lang, ap, f"{AS.T[lang]['title']} | dealim.net", AS.T[lang]["meta"], AS.body(lang, SETTINGS), active="audio", focus=("audio",),
-                schema=AS.schema(lang), og_image=f"{BASE}/{lang}/audio-setup.png"), encoding="utf-8")
+                lang, ap, f"{(GP.T if adv else AS.T)[lang]['title']} | dealim.net", (GP.T if adv else AS.T)[lang]["meta"],
+                GP.setup_body(lang, rate, AS.body(lang, SETTINGS)) if adv else AS.body(lang, SETTINGS), active="audio", focus=("audio",),
+                schema=GP.app_schema(lang, GP.T[lang]["title"], GP.T[lang]["meta"], f"/{lang}/{AS.PATH}") if adv else AS.schema(lang), og_image=f"{BASE}/{lang}/audio-setup.png"), encoding="utf-8")
             urls.append(ap)
+            if adv:
+                urls += GP.build(OUT, lang, page, rate, CSS)
         if lang in ("es", "en"):   # Chi-Fi anchor guide (Ash 18.12.2026)
             from webgen import chifi_guide as CG
             if CG.items(SETTINGS):
@@ -1144,7 +1154,7 @@ var l=['he','es','en'].indexOf(s)>-1?s:(['he','es'].indexOf(b)>-1?b:'en');locati
             f'<link>{BASE}/{lang}/</link><description>{xesc(c["meta_description"])}</description><language>{lang}</language>'
             + "".join(items) + "</channel></rss>", encoding="utf-8")
         (OUT / lang / "pins.json").write_text(json.dumps(pin_meta, ensure_ascii=False), encoding="utf-8")   # webgen.pins renders own images
-    (OUT / "_headers").write_text("/*/feed.xml\n  Content-Type: application/rss+xml; charset=utf-8\n  Access-Control-Allow-Origin: *\n/logo.png\n  Access-Control-Allow-Origin: *\n", encoding="utf-8")
+    (OUT / "_headers").write_text("/*/feed.xml\n  Content-Type: application/rss+xml; charset=utf-8\n  Access-Control-Allow-Origin: *\n/logo.png\n  Access-Control-Allow-Origin: *\n/ev/*\n  X-Robots-Tag: noindex\n/gear/catalog.json\n  X-Robots-Tag: noindex\n", encoding="utf-8")
     shutil.copy(ROOT / "webgen" / "logo.png", OUT / "logo.png")
     shutil.copytree(ROOT / "webgen" / "og", OUT / "og", ignore=shutil.ignore_patterns("audio-setup*"))   # share previews
     (OUT / "llms.txt").write_text(   # short site map for AI assistants (ChatGPT, Perplexity, Meta AI...)
@@ -1162,7 +1172,7 @@ var l=['he','es','en'].indexOf(s)>-1?s:(['he','es'].indexOf(b)>-1?b:'en');locati
         f"- [Guide: Mirabox N4 Pro, Ajazz AKP05 and Stream Deck + alternatives]({BASE}/en/guide/mirabox-n4-pro-ajazz-akp05-stream-deck-plus), [ES]({BASE}/es/guide/mirabox-n4-pro-ajazz-akp05-stream-deck-plus)\n"
         f"- [Free deals bot for Telegram groups]({BASE}/en/bot), [ES]({BASE}/es/bot)\n"
         f"- [How discounts are calculated]({BASE}/he/how)\n"
-        f"- [Feeds]({BASE}/he/feed.xml), [ES]({BASE}/es/feed.xml), [EN]({BASE}/en/feed.xml)\n", encoding="utf-8")
+        f"- [Feeds]({BASE}/he/feed.xml), [ES]({BASE}/es/feed.xml), [EN]({BASE}/en/feed.xml)\n\n" + GP.llms(), encoding="utf-8")
     from webgen import check_data   # data for the "paste a link" Telegram bot (Cloudflare Worker)
     print("check.json products:", check_data.build(OUT, archives, LANGS))
     from webgen import discord_feed   # deals the Discord bot may post (Cloudflare Worker)
