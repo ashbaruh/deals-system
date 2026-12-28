@@ -82,9 +82,9 @@
 | ב | Hispasonic, HiFiVision |
 | ד | Klipsch, AVPasión |
 | ה | Hispasonic, HiFiVision |
-| ג, ו, ש | HiFiGuides (ג ו-ש, אחרי שהחשבון יחובר). אין מה לעשות: לסיים בשקט, בלי לפתוח Chrome |
+| ג, ו, ש | אין פורום (HiFiGuides הוצא 28.12). לסיים בשקט, בלי לפתוח Chrome |
 
-- **הוצאו 26.12, תנאי השימוש אוסרים גישה או קריאה בכלי אוטומטי או AI:** Tom's Guide, Tom's Hardware, What Hi-Fi? (תנאי Future), AVS Forum, DIYMobileAudio, Home Theater Shack (תנאי VerticalScope). לא גולשים ולא מפרסמים שם.
+- **הוצאו 26.12, תנאי השימוש אוסרים גישה או קריאה בכלי אוטומטי או AI:** Tom's Guide, Tom's Hardware, What Hi-Fi? (תנאי Future), AVS Forum, DIYMobileAudio, Home Theater Shack (תנאי VerticalScope), HiFiGuides (28.12, forum.hifiguides.com/tos: אסור גם תוסף דפדפן). לא גולשים ולא מפרסמים שם.
 - לפני הפרסום הבא ב-Klipsch, AVPasión ו-Hispasonic: לבדוק בתנאי השימוש אם יש אותו איסור. יש: להוציא ולדווח.
 - HiFiVision: בלי שמות מותגים ובלי המלצת מוצר (הכללים דורשים ניסיון אישי).
 - לא מפרסמים ב-AVForums, Headphones.com ו-Mediavida: הכללים שם אוסרים או מגבילים טקסט שנכתב ב-AI.
