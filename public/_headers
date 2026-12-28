@@ -3,3 +3,7 @@
   Access-Control-Allow-Origin: *
 /logo.png
   Access-Control-Allow-Origin: *
+/ev/*
+  X-Robots-Tag: noindex
+/gear/catalog.json
+  X-Robots-Tag: noindex

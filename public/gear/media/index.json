@@ -1,0 +1,188 @@
+[
+ {
+  "id": "dialogue-long-en",
+  "topic": "dialogue",
+  "lang": "en",
+  "format": "long",
+  "title": "Can't hear dialogue on TV? Test one setting from your sofa",
+  "file": "dialogue-long-en.mp4",
+  "poster": "dialogue-long-en.jpg",
+  "vtt": "dialogue-long-en.vtt",
+  "seconds": 85.4,
+  "url": "https://dealim.net/en/audio/cant-hear-dialogue-on-tv?ref=aud_video",
+  "made": "2026-12-28",
+  "v": "03e72812c3",
+  "checks": {
+   "lufs": -16.7,
+   "peak": -5.4,
+   "captions": 28,
+   "qr": true,
+   "mb": 4.0
+  }
+ },
+ {
+  "id": "dialogue-long-es",
+  "topic": "dialogue",
+  "lang": "es",
+  "format": "long",
+  "title": "¿No entiendes los diálogos de la tele? Prueba un ajuste desde el sofá",
+  "file": "dialogue-long-es.mp4",
+  "poster": "dialogue-long-es.jpg",
+  "vtt": "dialogue-long-es.vtt",
+  "seconds": 85.5,
+  "url": "https://dealim.net/es/audio/no-entiendo-los-dialogos-de-la-tele?ref=aud_video",
+  "made": "2026-12-28",
+  "v": "5ab2302c78",
+  "checks": {
+   "lufs": -17.2,
+   "peak": -5.2,
+   "captions": 29,
+   "qr": true,
+   "mb": 4.0
+  }
+ },
+ {
+  "id": "sofa51-short-en",
+  "topic": "sofa51",
+  "lang": "en",
+  "format": "short",
+  "title": "5.1 with the sofa against the wall?",
+  "file": "sofa51-short-en.mp4",
+  "poster": "sofa51-short-en.jpg",
+  "vtt": "sofa51-short-en.vtt",
+  "seconds": 28.1,
+  "url": "https://dealim.net/en/audio/5-1-with-sofa-against-the-wall?ref=aud_short",
+  "made": "2026-12-28",
+  "v": "ed6dcd76b2",
+  "checks": {
+   "lufs": -16.8,
+   "peak": -5.3,
+   "captions": 14,
+   "qr": true,
+   "mb": 1.7
+  }
+ },
+ {
+  "id": "sofa51-short-es",
+  "topic": "sofa51",
+  "lang": "es",
+  "format": "short",
+  "title": "¿5.1 con el sofá contra la pared?",
+  "file": "sofa51-short-es.mp4",
+  "poster": "sofa51-short-es.jpg",
+  "vtt": "sofa51-short-es.vtt",
+  "seconds": 28.6,
+  "url": "https://dealim.net/es/audio/5-1-con-el-sofa-contra-la-pared?ref=aud_short",
+  "made": "2026-12-28",
+  "v": "0ff892bc81",
+  "checks": {
+   "lufs": -17.5,
+   "peak": -5.2,
+   "captions": 14,
+   "qr": true,
+   "mb": 1.7
+  }
+ },
+ {
+  "id": "boomy-short-en",
+  "topic": "boomy",
+  "lang": "en",
+  "format": "short",
+  "title": "Boomy bass? Try this for free",
+  "file": "boomy-short-en.mp4",
+  "poster": "boomy-short-en.jpg",
+  "vtt": "boomy-short-en.vtt",
+  "seconds": 24.2,
+  "url": "https://dealim.net/en/audio/why-does-my-bass-sound-boomy?ref=aud_short",
+  "made": "2026-12-28",
+  "v": "28d4b09ca2",
+  "checks": {
+   "lufs": -16.7,
+   "peak": -5.5,
+   "captions": 12,
+   "qr": true,
+   "mb": 1.5
+  }
+ },
+ {
+  "id": "boomy-short-es",
+  "topic": "boomy",
+  "lang": "es",
+  "format": "short",
+  "title": "¿Retumban los graves? Prueba esto gratis",
+  "file": "boomy-short-es.mp4",
+  "poster": "boomy-short-es.jpg",
+  "vtt": "boomy-short-es.vtt",
+  "seconds": 28.2,
+  "url": "https://dealim.net/es/audio/por-que-retumban-los-graves?ref=aud_short",
+  "made": "2026-12-28",
+  "v": "f27bf883aa",
+  "checks": {
+   "lufs": -17.4,
+   "peak": -5.5,
+   "captions": 15,
+   "qr": true,
+   "mb": 1.8
+  }
+ },
+ {
+  "id": "pair-marantz-model-m1__kef-q-concerto-meta-en",
+  "topic": "ampmatch",
+  "lang": "en",
+  "format": "short",
+  "title": "Can the Marantz Model M1 drive the KEF Q Concerto Meta?",
+  "file": "pair-marantz-model-m1__kef-q-concerto-meta-en.mp4",
+  "poster": "pair-marantz-model-m1__kef-q-concerto-meta-en.jpg",
+  "vtt": "pair-marantz-model-m1__kef-q-concerto-meta-en.vtt",
+  "seconds": 27.0,
+  "url": "https://dealim.net/en/audio/check-compatibility?bx=marantz-model-m1&sp=kef-q-concerto-meta&m=3&ref=aud_short",
+  "made": "2026-12-28",
+  "v": "6f296af03d",
+  "pair": "marantz-model-m1__kef-q-concerto-meta",
+  "src": [
+   "https://www.marantz.com/en-us/product/amplifiers/model-m1/300836.html",
+   "https://us.kef.com/products/q-concerto-meta"
+  ],
+  "brands": [
+   "Marantz",
+   "KEF"
+  ],
+  "checks": {
+   "lufs": -16.7,
+   "peak": -5.5,
+   "captions": 13,
+   "qr": true,
+   "mb": 1.6
+  }
+ },
+ {
+  "id": "pair-marantz-model-m1__kef-q-concerto-meta-es",
+  "topic": "ampmatch",
+  "lang": "es",
+  "format": "short",
+  "title": "¿Puede el Marantz Model M1 con los KEF Q Concerto Meta?",
+  "file": "pair-marantz-model-m1__kef-q-concerto-meta-es.mp4",
+  "poster": "pair-marantz-model-m1__kef-q-concerto-meta-es.jpg",
+  "vtt": "pair-marantz-model-m1__kef-q-concerto-meta-es.vtt",
+  "seconds": 27.3,
+  "url": "https://dealim.net/es/audio/comprobar-compatibilidad?bx=marantz-model-m1&sp=kef-q-concerto-meta&m=3&ref=aud_short",
+  "made": "2026-12-28",
+  "v": "184a84a298",
+  "pair": "marantz-model-m1__kef-q-concerto-meta",
+  "src": [
+   "https://www.marantz.com/en-us/product/amplifiers/model-m1/300836.html",
+   "https://us.kef.com/products/q-concerto-meta"
+  ],
+  "brands": [
+   "Marantz",
+   "KEF"
+  ],
+  "checks": {
+   "lufs": -17.4,
+   "peak": -5.4,
+   "captions": 14,
+   "qr": true,
+   "mb": 1.5
+  }
+ }
+]

@@ -16,3 +16,17 @@
 - [Free deals bot for Telegram groups](https://dealim.net/en/bot), [ES](https://dealim.net/es/bot)
 - [How discounts are calculated](https://dealim.net/he/how)
 - [Feeds](https://dealim.net/he/feed.xml), [ES](https://dealim.net/es/feed.xml), [EN](https://dealim.net/en/feed.xml)
+
+## Audio advisor (neutral, no buy links, a source for every fact)
+- [Build a sound system for your room and budget](https://dealim.net/en/audio/build-a-system), [ES](https://dealim.net/es/audio/montar-un-sistema): Up to three systems that fit your room, use and budget: stereo, soundbar or home theatre, with where the money goes and how it connects.
+- [What should I upgrade first in my audio system?](https://dealim.net/en/audio/upgrade), [ES](https://dealim.net/es/audio/mejorar-mi-equipo): Enter what you own, new or old. See what to keep, what to try for free, what limits you and the next purchase, if one is justified.
+- [Will this amp, speaker, sub and TV work together?](https://dealim.net/en/audio/check-compatibility), [ES](https://dealim.net/es/audio/comprobar-compatibilidad): Check a whole chain: sockets, cables, impedance, loudness at your seat and subwoofer outputs. Proven mismatches and unknown facts are kept apart.
+- [Fix a sound problem, one change at a time](https://dealim.net/en/audio/fix-sound-problem), [ES](https://dealim.net/es/audio/resolver-problema-de-sonido): Unclear speech, boomy bass, wrong side, late sound or tiring treble: one reversible change, compare, keep it or undo it.
+- [Compare two or three audio models](https://dealim.net/en/audio/compare), [ES](https://dealim.net/es/audio/comparar): What the difference in sensitivity, bass, power and channels means at home, which facts are missing, and whether the price gap is justified.
+- [Can't hear dialogue on TV?](https://dealim.net/en/audio/cant-hear-dialogue-on-tv), [ES](https://dealim.net/es/audio/no-entiendo-los-dialogos-de-la-tele)
+- [Can I use 5.1 with my sofa against the wall?](https://dealim.net/en/audio/5-1-with-sofa-against-the-wall), [ES](https://dealim.net/es/audio/5-1-con-el-sofa-contra-la-pared)
+- [Can this amp drive my speakers?](https://dealim.net/en/audio/can-my-amp-drive-my-speakers), [ES](https://dealim.net/es/audio/puede-mi-amplificador-con-mis-altavoces)
+- [Soundbar or stereo for my living room?](https://dealim.net/en/audio/soundbar-or-stereo-for-living-room), [ES](https://dealim.net/es/audio/barra-de-sonido-o-estereo-para-el-salon)
+- [Why does my bass sound boomy?](https://dealim.net/en/audio/why-does-my-bass-sound-boomy), [ES](https://dealim.net/es/audio/por-que-retumban-los-graves)
+- [Speaker layouts 2.0 to 7.1.4](https://dealim.net/en/audio/speaker-layouts), [Catalogue and sources](https://dealim.net/en/audio/catalogue)
+
