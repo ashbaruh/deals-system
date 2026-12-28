@@ -67,16 +67,22 @@ def drill() -> list:
         return [f"link drill did not run: {type(e).__name__}"]
 
 
+def say(line: str) -> None:
+    """For the workflow. No "publish=true" (a crash, a timeout) means: keep the previous version."""
+    if os.environ.get("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+            f.write(line + "\n")
+
+
 def main() -> int:
     new, note = faults(ROOT / "public")
     with tempfile.TemporaryDirectory() as tmp:
         block = decide(new, lambda: live_version(tmp))
+    say(f"publish={'false' if block else 'true'}")      # before the rehearsal, which must not be able to hold the site
     lines = [f"NEW FAULT, not published: {x}" for x in block] + [f"fault that is already live: {x}" for x in new if x not in block] \
         + [f"page not built, its links were removed and the site was published: {x}" for x in repaired()] + drill() + ([note] if note else [])
     print("\n".join(lines[:60]) or "gate: OK, publishing")
-    if os.environ.get("GITHUB_OUTPUT"):
-        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
-            f.write(f"publish={'false' if block else 'true'}\nclean={'false' if lines else 'true'}\n")
+    say(f"clean={'false' if lines else 'true'}")
     return 0
 
 

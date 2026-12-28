@@ -188,7 +188,8 @@ jobs:
           # Commit this run's output on top of the latest main (code may have changed meanwhile).
           tmp=$(mktemp -d); cp -r data public "$tmp"/
           git fetch -q origin main && git reset -q --hard origin/main
-          if [ "$PUBLISH" = "false" ]; then echo "Gate: keeping the previous version of the site"; else rm -rf public && cp -r "$tmp"/public .; fi
+          # Only a clear "true" from the gate replaces the site. A gate that crashed or ran out of time = the previous version stays (28.12.2026).
+          if [ "$PUBLISH" = "true" ]; then rm -rf public && cp -r "$tmp"/public .; else echo "Gate: keeping the previous version of the site"; fi
           find data -name "*.json" -delete && cp -r "$tmp"/data/. data/
           # Short links (data/live_links*.json -> public/<pfx>/) are written by other jobs and by hand
           # (l/g = live streams, f = HTmag forum). This run never changes them, so main's copy wins.
