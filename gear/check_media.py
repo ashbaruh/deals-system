@@ -22,7 +22,7 @@ def check(folder: Path, r: dict) -> dict:
         err.append("length")
     if r["format"] == "long" and not 60 <= dur <= 95 or r["format"] == "short" and not 12 <= dur <= 59:
         err.append(f"duration {dur:.0f}")
-    j = json.loads(re.search(r"\{[^{}]+\}\s*$", _ff("-i", str(f), "-af", "loudnorm=print_format=json", "-f", "null", "-"))[0])
+    j = json.loads(re.search(r"\{[^{}]*input_i[^{}]*\}", _ff("-i", str(f), "-af", "loudnorm=print_format=json", "-f", "null", "-"))[0])
     lufs, peak = float(j["input_i"]), float(j["input_tp"])
     if not -20 <= lufs <= -14 or peak > -1:
         err.append(f"loudness {lufs} / peak {peak}")

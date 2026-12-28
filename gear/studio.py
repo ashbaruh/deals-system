@@ -226,7 +226,7 @@ def render(topic, lang, fmt, script, url, name):
     a = np.concatenate(audio)
     sf.write(tmp / "a.wav", a, SR)
     # one fixed gain for the whole file: the relation between voice and background in the tests must not change
-    i = json.loads(re.search(r"\{[^{}]+\}\s*$", subprocess.run(["ffmpeg", "-i", str(tmp / "a.wav"), "-af", "loudnorm=print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr)[0])
+    i = json.loads(re.search(r"\{[^{}]*input_i[^{}]*\}", subprocess.run(["ffmpeg", "-i", str(tmp / "a.wav"), "-af", "loudnorm=print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr)[0])
     gain = -16.5 - float(i["input_i"])      # the few peaks above -2.5 dB are caught by a limiter
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(tmp / "l.txt"), "-i", str(tmp / "a.wav"), "-vf", f"fps={fps},format=yuv420p", "-af", f"volume={gain:.2f}dB,aresample=192000,alimiter=limit=0.75:attack=2:release=40:level=disabled,aresample=48000", "-ac", "2",
                     "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-tune", "stillimage", "-c:a", "aac", "-b:a", "160k", "-t", f"{t:.2f}", "-movflags", "+faststart", str(OUT / f"{name}.mp4")], check=True)
