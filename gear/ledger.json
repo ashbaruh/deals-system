@@ -1,10 +1,18 @@
 {
  "dialogue|es|telegram|card|1": {
-  "state": "sending",
-  "day": "2026-12-28"
+  "state": "done",
+  "day": "2026-12-28",
+  "tried": 1,
+  "ref": "https://t.me/ofertas_descuentos_es/898",
+  "at": "2026-12-28T18:49+00:00",
+  "verified": true
  },
  "dialogue|en|telegram|card|1": {
-  "state": "sending",
-  "day": "2026-12-28"
+  "state": "done",
+  "day": "2026-12-28",
+  "tried": 1,
+  "ref": "https://t.me/discount_deals_promo/886",
+  "at": "2026-12-28T18:49+00:00",
+  "verified": true
  }
 }
