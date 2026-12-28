@@ -12,6 +12,7 @@
 - [Guide: DACs and amplifiers by budget](https://dealim.net/en/guide/aliexpress-dac-amplifier-guide), [ES](https://dealim.net/es/guide/aliexpress-dac-amplifier-guide)
 - [Guide: budget IEMs under $100](https://dealim.net/en/guide/best-budget-iems-under-100-aliexpress)
 - [Guía: Attack Shark R5 Ultra y ratones ligeros](https://dealim.net/es/guide/attack-shark-r5-ultra-merece-la-pena-alternativas)
+- [Guide: Mirabox N4 Pro, Ajazz AKP05 and Stream Deck + alternatives](https://dealim.net/en/guide/mirabox-n4-pro-ajazz-akp05-stream-deck-plus), [ES](https://dealim.net/es/guide/mirabox-n4-pro-ajazz-akp05-stream-deck-plus)
 - [Free deals bot for Telegram groups](https://dealim.net/en/bot), [ES](https://dealim.net/es/bot)
 - [How discounts are calculated](https://dealim.net/he/how)
 - [Feeds](https://dealim.net/he/feed.xml), [ES](https://dealim.net/es/feed.xml), [EN](https://dealim.net/en/feed.xml)
