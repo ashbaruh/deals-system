@@ -1,0 +1,51 @@
+1
+00:00:00,250 --> 00:00:01,654
+Can this amplifier drive
+
+2
+00:00:01,654 --> 00:00:02,532
+these speakers?
+
+3
+00:00:03,382 --> 00:00:04,808
+Yes, with room to spare.
+
+4
+00:00:05,108 --> 00:00:07,891
+At 3 metres we calculate peaks
+
+5
+00:00:07,891 --> 00:00:09,932
+of 97 to 102 decibels.
+
+6
+00:00:09,932 --> 00:00:11,788
+A lively living room
+
+7
+00:00:11,788 --> 00:00:13,179
+needs about 95.
+
+8
+00:00:14,029 --> 00:00:15,703
+Watts alone don't tell you.
+
+9
+00:00:15,703 --> 00:00:17,191
+Sensitivity and distance
+
+10
+00:00:17,191 --> 00:00:18,369
+count just as much.
+
+11
+00:00:19,519 --> 00:00:21,131
+What the numbers can't tell you:
+
+12
+00:00:21,131 --> 00:00:22,340
+how they sound together.
+
+13
+00:00:23,490 --> 00:00:24,981
+Check your own pair, for free.

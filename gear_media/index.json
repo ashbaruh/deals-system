@@ -184,5 +184,65 @@
    "qr": true,
    "mb": 1.5
   }
+ },
+ {
+  "id": "pair-denon-pma-600ne__svs-ultra-evolution-bookshelf-en",
+  "topic": "ampmatch",
+  "lang": "en",
+  "format": "short",
+  "title": "Can the Denon PMA-600NE drive the SVS Ultra Evolution Bookshelf?",
+  "file": "pair-denon-pma-600ne__svs-ultra-evolution-bookshelf-en.mp4",
+  "poster": "pair-denon-pma-600ne__svs-ultra-evolution-bookshelf-en.jpg",
+  "vtt": "pair-denon-pma-600ne__svs-ultra-evolution-bookshelf-en.vtt",
+  "seconds": 27.1,
+  "url": "https://dealim.net/en/audio/check-compatibility?bx=denon-pma-600ne&sp=svs-ultra-evolution-bookshelf&m=3&ref=aud_short",
+  "made": "2026-12-28",
+  "v": "9f45782b7c",
+  "pair": "denon-pma-600ne__svs-ultra-evolution-bookshelf",
+  "src": [
+   "https://www.denon.com/en-us/product/amplifiers/pma-600ne/137281.html",
+   "https://www.svsound.com/products/ultra-evolution-bookshelf"
+  ],
+  "brands": [
+   "Denon",
+   "SVS"
+  ],
+  "checks": {
+   "lufs": -16.8,
+   "peak": -5.4,
+   "captions": 13,
+   "qr": true,
+   "mb": 1.7
+  }
+ },
+ {
+  "id": "pair-denon-pma-600ne__svs-ultra-evolution-bookshelf-es",
+  "topic": "ampmatch",
+  "lang": "es",
+  "format": "short",
+  "title": "¿Puede el Denon PMA-600NE con los SVS Ultra Evolution Bookshelf?",
+  "file": "pair-denon-pma-600ne__svs-ultra-evolution-bookshelf-es.mp4",
+  "poster": "pair-denon-pma-600ne__svs-ultra-evolution-bookshelf-es.jpg",
+  "vtt": "pair-denon-pma-600ne__svs-ultra-evolution-bookshelf-es.vtt",
+  "seconds": 27.4,
+  "url": "https://dealim.net/es/audio/comprobar-compatibilidad?bx=denon-pma-600ne&sp=svs-ultra-evolution-bookshelf&m=3&ref=aud_short",
+  "made": "2026-12-28",
+  "v": "17fed5f66d",
+  "pair": "denon-pma-600ne__svs-ultra-evolution-bookshelf",
+  "src": [
+   "https://www.denon.com/en-us/product/amplifiers/pma-600ne/137281.html",
+   "https://www.svsound.com/products/ultra-evolution-bookshelf"
+  ],
+  "brands": [
+   "Denon",
+   "SVS"
+  ],
+  "checks": {
+   "lufs": -17.4,
+   "peak": -5.3,
+   "captions": 14,
+   "qr": true,
+   "mb": 1.7
+  }
  }
 ]
