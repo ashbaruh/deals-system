@@ -137,6 +137,10 @@
 - /es/guide/attack-shark-r5-ultra-merece-la-pena-alternativas (webgen/mouse_guide.py), מוצרים ב-settings `mouse_guide_picks`, subid `es_guide_mouse`. מוצר מוצג רק כל עוד המזהה שלו ב-`manual_checks`; מחיר מעדכנים ב-`price_usd` ו-`checked`. פחות מ-3 מוצרים = המדריך לא נבנה.
 - public/_redirects (נוצר בבנייה): 301 מעמוד הדיל הישן שגוגל מציג לשאילתה.
 
+### מדריך Mirabox N4 Pro / Ajazz AKP05 (28.12.2026)
+- /es/guide/ ו-/en/guide/mirabox-n4-pro-ajazz-akp05-stream-deck-plus (webgen/deck_guide.py), מוצרים ב-settings `deck_guide_picks`, subid `es_guide_deck` / `en_guide_deck`. אותם כללים כמו מדריך העכברים (`manual_checks`, `price_usd`, `checked`). בלי N4 Pro ובלי AKP05E המדריך לא נבנה. 1005007809064199 מופיע פעמיים: D200 ו-D200X הן שתי אפשרויות באותה מודעה, כל אחת במחיר שלה.
+- public/_redirects נכתב עכשיו מכל המדריכים יחד: 301 גם משני עמודי דיל ישנים של AKP05 שגוגל עדיין מציג.
+
 ### בדיקות קבועות (23.12.2026)
 הרשימה המלאה ב-CHECKS.md. אוטומטי אחרי כל ריצה: tools/data_check.py. הריצה המלאה הראשונה עם הכללים החדשים (23.12, 00:05) עברה: 897/887/900 דילים פעילים, אפס "היה" מעל מחיר החנות.
 

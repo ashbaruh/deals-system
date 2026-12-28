@@ -2658,7 +2658,74 @@
       "comm_ok": "2026-12-24"
     }
   ],
+  "deck_guide_picks": [
+    {
+      "id": "1005012534921315",
+      "key": "n4pro",
+      "name": "Mirabox N4 Pro",
+      "price_usd": 97.16,
+      "img": "https://ae-pic-a1.aliexpress-media.com/kf/S89b56e09275c4068a7b2c1d7b48f00044.jpg",
+      "store": "Mirabox Store",
+      "checked": "2026-12-28",
+      "comm_ok": "2026-12-28"
+    },
+    {
+      "id": "1005012777305814",
+      "key": "akp05e",
+      "name": "Ajazz AKP05E",
+      "price_usd": 97.63,
+      "img": "https://ae-pic-a1.aliexpress-media.com/kf/Sf67262d9bf7740acb60810e263991575w.jpg",
+      "store": "AJAZZ Digital Flagship Store",
+      "checked": "2026-12-28",
+      "comm_ok": "2026-12-28"
+    },
+    {
+      "id": "1005007809064199",
+      "key": "d200x",
+      "name": "Ulanzi D200X",
+      "price_usd": 94.43,
+      "img": "https://ae-pic-a1.aliexpress-media.com/kf/S137b969d7cd44ad8910c0e627cf0b692W.jpg",
+      "store": "Ulanzi Official Store",
+      "checked": "2026-12-28",
+      "comm_ok": "2026-12-28"
+    },
+    {
+      "id": "1005008740686425",
+      "key": "d6",
+      "name": "FIFINE AmpliGame D6",
+      "price_usd": 62.43,
+      "img": "https://ae-pic-a1.aliexpress-media.com/kf/S52a34238aa0d47939a55dde111521b0aa.jpg",
+      "store": "FIFINE Official Store",
+      "checked": "2026-12-28",
+      "comm_ok": "2026-12-28"
+    },
+    {
+      "id": "1005007307754232",
+      "key": "akp03e",
+      "name": "Ajazz AKP03E",
+      "price_usd": 45.96,
+      "img": "https://ae-pic-a1.aliexpress-media.com/kf/S51419af3817147139d74a1f35db0e9c54.jpg",
+      "store": "Ajazz Global Official Store",
+      "checked": "2026-12-28",
+      "comm_ok": "2026-12-28"
+    },
+    {
+      "id": "1005007809064199",
+      "key": "d200",
+      "name": "Ulanzi D200",
+      "price_usd": 41.08,
+      "img": "https://ae-pic-a1.aliexpress-media.com/kf/S27307962ad0a49f4b57ed0d9c879de370.jpg",
+      "store": "Ulanzi Official Store",
+      "checked": "2026-12-28",
+      "comm_ok": "2026-12-28"
+    }
+  ],
   "manual_checks": {
+    "1005012534921315": "2026-12-28",
+    "1005012777305814": "2026-12-28",
+    "1005007809064199": "2026-12-28",
+    "1005008740686425": "2026-12-28",
+    "1005007307754232": "2026-12-28",
     "1005011606708570": "2026-12-28",
     "1005009695672690": "2026-12-28",
     "1005008740551369": "2026-12-28",

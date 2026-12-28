@@ -374,6 +374,11 @@ def mouse_banner(lang: str) -> str:
     return MG.banner(SETTINGS) if lang == "es" else ""
 
 
+def deck_banner(lang: str, slot: str) -> str:
+    from webgen import deck_guide as DG
+    return DG.banner(lang, slot, SETTINGS)
+
+
 def iem_banner(lang: str) -> str:
     from webgen import iem_guide as IG
     return IG.banner() if lang == "en" and len(IG.items(SETTINGS)) >= 3 else ""
@@ -869,7 +874,7 @@ def build():
             items = [d for d in ordered if d.get("niche") == key]
             title = f"{n.get('h1') or n['title'] + ' – ' + SEO_WORDS[lang][0]} | dealim.net"
             hot_n = [d for d in items if not d.get("expired")][:12]
-            b = f"""{hot_rail(hot_n, lang) if len(hot_n) >= 4 else ''}{chifi_banner(lang) if key == "audio" else ''}{iem_banner(lang) if key == "audio" else ''}{kb_banner(lang, deals) + mouse_banner(lang) if key == "brands" else ''}{picks_rail(lang) if key in ("brands", "audio") else ''}{talia_rail(lang) if key == "fashion" else ''}{fashion_picks_rail(lang) if key == "fashion" else ''}<div class="layout"><section><h1 style="font-size:1.3rem;margin:22px 0 4px">{ICONS.get(key, '')} {esc(n.get('h1') or n['title'])}</h1>
+            b = f"""{hot_rail(hot_n, lang) if len(hot_n) >= 4 else ''}{chifi_banner(lang) if key == "audio" else ''}{iem_banner(lang) if key == "audio" else ''}{kb_banner(lang, deals) + mouse_banner(lang) if key == "brands" else ''}{deck_banner(lang, "niche_" + key) if key in ("brands", "tech") else ''}{picks_rail(lang) if key in ("brands", "audio") else ''}{talia_rail(lang) if key == "fashion" else ''}{fashion_picks_rail(lang) if key == "fashion" else ''}<div class="layout"><section><h1 style="font-size:1.3rem;margin:22px 0 4px">{ICONS.get(key, '')} {esc(n.get('h1') or n['title'])}</h1>
 {listing(items[:SETTINGS.get(f"list_max_{key}", 80)], lang)}</section>{sidebar(lang)}</div>"""
             (root / "niche" / f"{key}.html").write_text(
                 page(lang, f"/{lang}/niche/{key}.html", title, n.get('desc') or NICHE_DESC[lang].format(t=n['title']), b, active=key, og_image=(key == "audio" and audio_og_image()) or next((d.get("image") for d in items if not d.get("expired") and d.get("image")), "")),
@@ -937,6 +942,8 @@ def build():
                 from webgen import kb_guide as _KG
                 from webgen import mouse_guide as _MG
                 b += _KG.link_block(d) + _MG.link_block(d, SETTINGS)
+            from webgen import deck_guide as _DG
+            b += _DG.link_block(d, lang, SETTINGS)
             # A deal page only exists in its own language: the switcher links to the language homes.
             alts = {l: (p_path if l == lang else f"/{l}/") for l in LANGS}
             (root / "deal" / f"{d['slug']}.html").write_text(
@@ -1014,7 +1021,19 @@ def build():
                     schema=MG.schema(SETTINGS), og_image=MG.items(SETTINGS)[0]["img"], hreflang_self=True,
                     alt_paths={"es": mp, "en": "/en/", "he": "/he/"}), encoding="utf-8")
                 urls.append(mp)
-                (OUT / "_redirects").write_text(MG.REDIRECTS, encoding="utf-8")   # old deal address Google still shows
+        if lang in ("es", "en"):   # Mirabox N4 Pro / Ajazz AKP05 guide (28.12.2026)
+            from webgen import deck_guide as DG
+            if DG.ready(SETTINGS):
+                dp = f"/{lang}/guide/{DG.SLUG}.html"
+                (root / "guide").mkdir(exist_ok=True)
+                (root / "guide" / f"{DG.SLUG}.html").write_text(page(
+                    lang, dp, f"{DG.T[lang]['title']} | dealim.net", DG.T[lang]["meta"], DG.body(lang, SETTINGS, money), active="tech", focus=("tech", "brands"),
+                    schema=DG.schema(lang, SETTINGS), og_image=DG.items(SETTINGS)[0]["img"], no_he=True,
+                    alt_paths={"en": f"/en/guide/{DG.SLUG}.html", "es": f"/es/guide/{DG.SLUG}.html", "he": "/he/niche/tech.html"}), encoding="utf-8")
+                urls.append(dp)
+        if lang == "es":   # old deal addresses Google still shows: each guide owns its own lines
+            from webgen import deck_guide as DG, mouse_guide as MG
+            (OUT / "_redirects").write_text((MG.REDIRECTS if MG.ready(SETTINGS) else "") + (DG.REDIRECTS if DG.ready(SETTINGS) else ""), encoding="utf-8")
         if lang == "en":   # budget IEM guide (21.12.2026), English only
             from webgen import iem_guide as IG
             if len(IG.items(SETTINGS)) >= 3:
@@ -1122,6 +1141,7 @@ var l=['he','es','en'].indexOf(s)>-1?s:(['he','es'].indexOf(b)>-1?b:'en');locati
         f"- [Guide: DACs and amplifiers by budget]({BASE}/en/guide/aliexpress-dac-amplifier-guide), [ES]({BASE}/es/guide/aliexpress-dac-amplifier-guide)\n"
         f"- [Guide: budget IEMs under $100]({BASE}/en/guide/best-budget-iems-under-100-aliexpress)\n"
         f"- [Guía: Attack Shark R5 Ultra y ratones ligeros]({BASE}/es/guide/attack-shark-r5-ultra-merece-la-pena-alternativas)\n"
+        f"- [Guide: Mirabox N4 Pro, Ajazz AKP05 and Stream Deck + alternatives]({BASE}/en/guide/mirabox-n4-pro-ajazz-akp05-stream-deck-plus), [ES]({BASE}/es/guide/mirabox-n4-pro-ajazz-akp05-stream-deck-plus)\n"
         f"- [Free deals bot for Telegram groups]({BASE}/en/bot), [ES]({BASE}/es/bot)\n"
         f"- [How discounts are calculated]({BASE}/he/how)\n"
         f"- [Feeds]({BASE}/he/feed.xml), [ES]({BASE}/es/feed.xml), [EN]({BASE}/en/feed.xml)\n", encoding="utf-8")
