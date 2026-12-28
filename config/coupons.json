@@ -1,40 +1,45 @@
 {
   "_note": "Update weekly (AliExpress Israel ILCS codes change per event). Source: he.aliexpress.com Big Sale banner / product coupon modal. Admitad new-user codes: AliExpress WW program.",
-  "checked": "2026-12-21",
+  "checked": "2026-12-28",
   "public": {
-    "valid_from": "2026-12-20",
-    "valid_until": "2026-12-23",
-    "until_label": "23.12 22:59",
+    "valid_from": "2026-12-26",
+    "valid_until": "2026-12-28",
+    "until_label": "28.12 23:59",
     "codes": [
       {
-        "code": "BDIL02",
-        "off": 2,
-        "min": 18
+        "code": "ILRD1",
+        "off": 3,
+        "min": 25
       },
       {
-        "code": "BDIL04",
-        "off": 4,
-        "min": 35
+        "code": "ILRD2",
+        "off": 5,
+        "min": 42
       },
       {
-        "code": "BDIL06",
-        "off": 6,
-        "min": 59
+        "code": "ILRD3",
+        "off": 7,
+        "min": 58
       },
       {
-        "code": "BDIL10",
+        "code": "ILRD4",
         "off": 10,
-        "min": 99
+        "min": 83
       },
       {
-        "code": "BDIL15",
+        "code": "ILRD5",
         "off": 15,
-        "min": 139
+        "min": 125
       },
       {
-        "code": "BDIL30",
-        "off": 30,
-        "min": 269
+        "code": "ILRD6",
+        "off": 26,
+        "min": 230
+      },
+      {
+        "code": "ILRD7",
+        "off": 38,
+        "min": 329
       }
     ],
     "langs": [
