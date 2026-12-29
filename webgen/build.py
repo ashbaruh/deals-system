@@ -357,7 +357,8 @@ def chifi_banner(lang: str) -> str:
     t, c = CG.STRIP[lang]
     from webgen import audio_setup as AS
     from webgen import gear_pages as GP
-    return GP.slot_link(lang, "niche_audio") + (AS.strip(lang, "niche_audio") if AS.ready(SETTINGS) else "") + (f'<a href="/{lang}/guide/{CG.SLUG}.html?slot=niche_audio" style="display:block;margin:16px 0;padding:14px 18px;border-radius:14px;'
+    from webgen import phono_guide as PG
+    return GP.slot_link(lang, "niche_audio") + (AS.strip(lang, "niche_audio") if AS.ready(SETTINGS) else "") + (PG.banner(SETTINGS) if lang == "es" else "") + (f'<a href="/{lang}/guide/{CG.SLUG}.html?slot=niche_audio" style="display:block;margin:16px 0;padding:14px 18px;border-radius:14px;'
             f'background:linear-gradient(90deg,#0d1b2a,#1b998b);color:#fff;font-weight:700;text-decoration:none">🎧 {esc(t)} → {esc(c)}</a>')
 
 
@@ -1050,6 +1051,17 @@ def build():
                     schema=MG.schema(SETTINGS), og_image=MG.items(SETTINGS)[0]["img"], hreflang_self=True,
                     alt_paths={"es": mp, "en": "/en/", "he": "/he/"}), encoding="utf-8")
                 urls.append(mp)
+        if lang == "es":   # phono preamp guide (29.12.2026), Spanish only
+            from webgen import phono_guide as PG
+            if PG.ready(SETTINGS):
+                pp = f"/es/guide/{PG.SLUG}.html"
+                (root / "guide").mkdir(exist_ok=True)
+                _, pt, pm = PG.titles(SETTINGS, money)
+                (root / "guide" / f"{PG.SLUG}.html").write_text(page(
+                    lang, pp, f"{pt} | dealim.net", pm, PG.body(SETTINGS, money), active="audio", focus=("audio",),
+                    schema=PG.schema(SETTINGS, money), og_image=PG.items(SETTINGS)[0]["img"], hreflang_self=True,
+                    alt_paths={"es": pp, "en": "/en/", "he": "/he/"}), encoding="utf-8")
+                urls.append(pp)
         if lang in ("es", "en"):   # Mirabox N4 Pro / Ajazz AKP05 guide (28.12.2026)
             from webgen import deck_guide as DG
             if DG.ready(SETTINGS):

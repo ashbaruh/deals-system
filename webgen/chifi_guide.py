@@ -252,6 +252,15 @@ def routes(lang: str, settings: dict, money) -> str:
             f'<thead><tr>{"".join(f"<th {cell}>{esc(c)}</th>" for c in cols)}</tr></thead><tbody>{trs}</tbody></table></div><p class="note">{esc(note)}</p>')
 
 
+def _phono_link(lang: str, settings: dict) -> str:
+    """Spanish link to the phono preamp guide (29.12.2026); internal link, so ?slot= and never ?ref=."""
+    from webgen import phono_guide as PG
+    if lang != "es" or not PG.ready(settings):
+        return ""
+    return (f'<p style="margin:14px 0;padding:12px 16px;border-radius:12px;background:#f1ecfb"><a href="/es/guide/{PG.SLUG}.html?slot=guide_dac" '
+            'style="font-weight:700">🎚️ ¿Tienes un tocadiscos? ¿Necesitas un previo de phono? →</a></p>')
+
+
 def body(lang: str, settings: dict, money) -> str:
     esc = html.escape
     L = T[lang]
@@ -266,7 +275,7 @@ def body(lang: str, settings: dict, money) -> str:
     top, low = _extra(lang, its, money)
     from webgen import audio_setup as AS
     from webgen import gear_pages as GP
-    out += routes(lang, settings, money) + (GP.slot_link(lang, "guide_dac") if lang in GP.LANGS2 else "") + (AS.strip(lang, "guide_dac") if AS.ready(settings) else "") + top
+    out += routes(lang, settings, money) + (GP.slot_link(lang, "guide_dac") if lang in GP.LANGS2 else "") + (AS.strip(lang, "guide_dac") if AS.ready(settings) else "") + _phono_link(lang, settings) + top
     for sec in ("dac", "amp"):
         out += f'<h2>{esc(L[sec])}</h2>'
         for band in range(3):
