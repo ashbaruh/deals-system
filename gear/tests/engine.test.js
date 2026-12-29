@@ -88,6 +88,9 @@ for (const b of C.items.filter(x => ["amp", "avr", "soundbar", "active", "stream
   const lo = g("sonus-faber-electa-amator-iii"), one = (a, c) => E.drive(a, lo, 3, "mid").findings.find(x => x.code === c), mc = g("mcintosh-mc275"), z = one(mc, "z_low_ok");
   ok(z && z.data.w4 === 75 && /mcintoshlabs/.test(z.src.u) && !one(mc, "z_low_unk"), "MC275 + Electa Amator III: the published 4 ohm rating is not used");
   for (const [i, w] of [["mc152", 150], ["mc303", 300], ["mc312", 300], ["mc462", 450], ["mc611", 600], ["mi128", 150], ["mi254", 300], ["mi502", 800]]) ok((one(g("mcintosh-" + i), "z_low_ok") || { data: {} }).data.w4 === w, "4 ohm rating lost: " + i);
+  // Level into a low load: 75 W into 4 ohm is half the voltage squared of 75 W into 8 ohm, so 3 dB less than the 8 ohm figure alone would give.
+  { const L = (w4, sp) => { const a = JSON.parse(JSON.stringify(mc)); if (w4) a.f.w4.v = w4; else delete a.f.w4; return E.drive(a, sp, 3, "mid").level.lo; }, near = (x, y, m) => ok(Math.abs(x - y) < .02, m + ": " + x), at = z => { const x = JSON.parse(JSON.stringify(lo)); x.f.znom.v = z; return x; };
+    near(L(150, lo) - L(75, lo), 3.01, "4 ohm level"); near(L(150, at(6)) - L(75, at(6)), 1.25, "6 ohm level"); near(L(150, at(8)) - L(75, at(8)), 0, "8 ohm level"); near(L(200, lo) - L(150, lo), 0, "more than double adds nothing"); near(L(0, lo) - L(150, lo), 0, "no 4 ohm figure: unchanged"); }
   const bare = JSON.parse(JSON.stringify(mc)); delete bare.f.w4; ok(one(bare, "z_low_unk"), "a missing 4 ohm rating is no longer said");
   for (const a of [...by("amp"), ...by("avr")].filter(x => !E.noPower || !E.noPower(x))) if (a.kind !== "pre" && a.kind !== "proc") { const c = a.f.w4 || a.f.minload && a.f.minload.v <= 4; ok(!!one(a, "z_low_unk") === !c, "4 ohm warning does not follow the data: " + a.id); }
 }
