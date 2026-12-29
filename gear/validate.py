@@ -36,6 +36,12 @@ def problems(i: dict) -> list:
             out.append(f"{k}: no measuring condition")
         if k.startswith("price") and not all(f.get(x) for x in ("u", "c", "m")):
             out.append(f"{k}: needs currency, unit and market")
+        if k in ("inputs", "outputs", "eq") and not f.get("v"):      # Ash, 29.12.2026: an empty list read as "has none"
+            out.append(f"{k}: empty list; leave the field out when it is not known")
+        if k == "full" and not set(f.get("v", [])) <= set(i["f"]) & {"inputs", "outputs"}:
+            out.append("full: names a list that is not there")
+        if k in MARKET and f.get("c") == "pair" and i["type"] not in ("speaker", "active"):
+            out.append(f"{k}: a {i['type']} is not sold by the pair")
         if k in MARKET and f.get("u") != MARKET[k]:
             out.append(f"{k}: must be in {MARKET[k]}")
     z, m = i["f"].get("znom", {}).get("v"), i["f"].get("zmin", {}).get("v")

@@ -4,7 +4,7 @@
 
 One line per page read:   id[,id2] | address | key=value@condition; key=value; ...
 Keys: sens znom zmin fr f6 f3 ampw w8 w6 w4 w2 wmax ch minload rms peak pr(price_uk) us(price) eu(price_eu) in out box port mains psu dim kg drv amps proc pre subs eq role old spl cta trim disp dsp f(formats)
-fr/f6/ampw take a-b. in/out take the letters of IO/OUT below. A value already on file is never overwritten: a different one is kept next to it (alt) and shown.
+fr/f6/ampw take a-b. in/out take the letters of IO/OUT below; full=i, o or io says that the page counts those sockets, so a socket that is not listed is really absent (without it: only "not seen"). A value already on file is never overwritten: a different one is kept next to it (alt) and shown.
 `!key=value` replaces (only when the older value was a misreading; say why in the file). '#' starts a note."""
 import json
 import sys
@@ -29,6 +29,8 @@ def num(x):
 def value(k, v):
     if k in ("fr", "ampw", "disp"):
         return [num(x) for x in v.split("-")]
+    if k == "full":
+        return [{"i": "inputs", "o": "outputs"}[c] for c in v]
     if k == "in":
         return [IO[c] for c in v]
     if k == "out":

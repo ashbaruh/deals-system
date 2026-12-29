@@ -1,4 +1,52 @@
 ## 2026-12-29
+- updated polk-audio-signature-elite-es10
+- updated denon-pma-600ne
+- updated cambridge-audio-axr100
+- updated marantz-pm6007
+- updated denon-pma-1700ne
+- updated marantz-model-60n
+- updated marantz-model-50
+- updated audiolab-7000a
+- updated audiolab-9000a
+- updated audiolab-6000a
+- updated audiolab-6000a-mkii
+- updated audiolab-omnia
+- updated audiolab-8300a
+- updated cambridge-audio-cxa81-mk-ii
+- updated cambridge-audio-exa100
+- updated cambridge-audio-axa35
+- updated cambridge-audio-axa25
+- updated nad-c-399
+- updated nad-m33
+- updated nad-m10-v2
+- updated nad-c-700
+- updated nad-c-3050
+- updated nad-d-3045
+- updated rotel-a10
+- updated rotel-a10mkii
+- updated rotel-a12
+- updated rotel-a12mkii
+- updated rotel-a14
+- updated rotel-a14mkii
+- updated rotel-ra-1572mkii
+- updated rotel-ra-1592mkii
+- updated pro-ject-maia-s3
+- updated pro-ject-stereo-box-s3-bt
+- updated aiyima-a07-pro
+- updated arcam-sa10
+- updated arcam-sa20
+- updated arcam-fmj-a18
+- updated arcam-fmj-a28
+- updated rega-brio-mk7
+- updated rega-elex-mk4
+- updated rega-elicit-mk5
+- updated hegel-h400
+- updated hegel-h600
+- updated hegel-h150
+- saved the previous version as 2026-12-29
+- coverage: 1700 models, 129 brands
+
+## 2026-12-29
 - updated denon-avr-x4700h
 - updated denon-avr-x3800h
 - updated denon-avr-x1800h

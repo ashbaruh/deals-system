@@ -625,6 +625,33 @@ plus(es, {
   aw: { aw_assumed: "No nos has dicho cuántos altavoces tienes. Hemos supuesto dos delante y nada más; cámbialo arriba si no es así.", aw_rest: "Estás contento con el conjunto, así que solo cambia esta parte y el resto se queda.", aw_subs_same: "Los tuyos son iguales: ponlos al mismo nivel y pruébalos en dos sitios distintos.", aw_subs_mixed: "Los tuyos son distintos: ajusta primero el más débil y súmale el otro.", aw_subs_unsure: "No sabemos si los tuyos son iguales. Si no lo son, ajusta cada uno por separado.", aw_stereo_same: "Tu sonido estéreo no cambia: con música en estéreo estos altavoces están en silencio." },
   pickWhy: { value: "Es la que más cumple de lo que pides con menos dinero.", sound: "Aquí han contado más los graves, el volumen limpio, la amplitud estéreo y la corrección de sala. Los datos no garantizan que te guste.", cinema: "Aquí ha contado más lo que pide el cine: voces claras, impacto y efectos graves.", future: "Aquí ha contado más el margen para añadir piezas.", simple: "Aquí han contado más los pocos aparatos y cables." }
 });
+/* ---- 29.12.2026, reliability round: "not seen in our source" is not "missing" ---- */
+plus(en, {
+  code: {
+    tv_dig_unk: "Our source shows only analogue inputs here, and it may not be the full list. Look at the back for HDMI ARC, a small square optical socket or coaxial: with one of them a single cable is enough. Only without them do you need a DAC in between.",
+    dig_unk: "Our source shows only digital outputs on this device, and it may not be the full list. If it has a red and white RCA pair, use that. If not, use a digital input of the amplifier, or a DAC.",
+    line_unk: "We did not see a matching input in our source, and it may not be the full list. Check the back panel for a pair marked CD, AUX or LINE.",
+    tt_pho_unk: "Our source shows no phono input here, and it may not be the full list. Look for a pair marked PHONO. Without one you need a phono preamp, unless your turntable has it built in.",
+    pc_dig_unk: "We did not see a USB input in our source, and it may not be the full list. Look for a square USB-B socket. Without one, a small DAC (USB in, RCA out) does the job.",
+    cmp_fr_sub: "{who} reaches lower on paper ({a} Hz against {b} Hz), measured the same way. You hear that in films, organ and electronic music. The place in the room can change the bass at your seat more than this gap.",
+    cmp_fr_subs: "Both subwoofers reach about equally low on paper. Compare power, size and price; the place in the room will matter more."
+  },
+  ad: { ad_calib_mic: "We have no automatic calibration on file for your system. With your measuring microphone you can find the right positions and, with a computer or a DSP, correct bass peaks.", ad_calib_none: "We have no automatic calibration on file for your system. Position does the same job for the most part, and costs nothing." },
+  tips: { rt_seats: "With several seats, a centre speaker keeps voices on the screen for everyone, and bass differs from seat to seat: compare each seat before you judge the sub." }
+});
+plus(es, {
+  code: {
+    tv_dig_unk: "Nuestra fuente solo muestra entradas analógicas, y quizá no sea la lista completa. Mira detrás si hay HDMI ARC, una toma óptica pequeña y cuadrada o coaxial: con una de ellas basta un solo cable. Solo si no hay ninguna necesitas un DAC en medio.",
+    dig_unk: "Nuestra fuente solo muestra salidas digitales en este aparato, y quizá no sea la lista completa. Si tiene una pareja RCA roja y blanca, usa esa. Si no, usa una entrada digital del amplificador o un DAC.",
+    line_unk: "No vimos una entrada adecuada en nuestra fuente, y quizá no sea la lista completa. Busca detrás una pareja marcada CD, AUX o LINE.",
+    tt_pho_unk: "Nuestra fuente no muestra entrada de phono, y quizá no sea la lista completa. Busca una pareja marcada PHONO. Si no la hay, necesitas un previo de phono, salvo que tu tocadiscos lo lleve dentro.",
+    pc_dig_unk: "No vimos una entrada USB en nuestra fuente, y quizá no sea la lista completa. Busca una toma USB-B cuadrada. Si no la hay, sirve un DAC pequeño (entrada USB, salida RCA).",
+    cmp_fr_sub: "{who} baja más sobre el papel ({a} Hz frente a {b} Hz), medido de la misma forma. Se nota en cine, órgano y música electrónica. El sitio en la sala puede cambiar los graves en tu asiento más que esta diferencia.",
+    cmp_fr_subs: "Los dos subwoofers bajan casi lo mismo sobre el papel. Compara potencia, tamaño y precio; el sitio en la sala importará más."
+  },
+  ad: { ad_calib_mic: "No nos consta una calibración automática en tu sistema. Con tu micrófono de medición puedes encontrar los sitios buenos y, con un ordenador o un DSP, corregir picos de graves.", ad_calib_none: "No nos consta una calibración automática en tu sistema. La posición hace casi el mismo trabajo y no cuesta nada." },
+  tips: { rt_seats: "Con varios asientos, un altavoz central mantiene las voces en la pantalla para todos, y los graves cambian de un asiento a otro: compara cada asiento antes de juzgar el sub." }
+});
 function fill(s, d) { return String(s).replace(/\{(\w+)\}/g, function (m, k) { return d && d[k] != null ? d[k] : ""; }).replace(/ +/g, " ").replace(/ \./g, ".").replace(/(^|[^\d.,])(\d+(?:[.,]\d+)?)–\2(?![\d.,]\d|\d)/g, "$1$2"); }
 return { en: en, es: es, fill: fill };
 });

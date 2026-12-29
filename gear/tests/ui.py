@@ -5,7 +5,7 @@ import re
 import sys
 from pathlib import Path
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import Page, sync_playwright
 
 from tools.user_check import ROOT, serve
 
@@ -21,7 +21,24 @@ def ok(c, m):
         print("FAIL", m)
 
 
+ENG = re.compile(r"\b(the|your|you|with|and|not|of|from|this|that|is|are|both|driven|stated|maker|maker's|figure|version|only|needs?|yes|one|two|speakers?|amplifier|seat|room|price|power|measured|condition)\b", re.I)
+SHIFT = "window.__cls=0;new PerformanceObserver(l=>l.getEntries().forEach(e=>{if(!e.hadRecentInput)__cls+=e.value})).observe({type:'layout-shift',buffered:true})"
+WAIT = "()=>{const a=document.getElementById('ga');return !a||!a.hasAttribute('aria-busy')}"
+
+
+def settle():
+    """A press answers at once and calculates a moment later (29.12.2026): every step of the test waits for the end of that."""
+    for k in ("click", "evaluate", "inner_text", "query_selector", "query_selector_all", "eval_on_selector_all", "input_value", "get_attribute", "text_content", "screenshot"):
+        real = getattr(Page, k)
+        def step(self, *a, _real=real, **kw):
+            if "/audio" in self.url and not getattr(self, "_raw", 0):
+                self.wait_for_function(WAIT)
+            return _real(self, *a, **kw)
+        setattr(Page, k, step)
+
+
 def main():
+    settle()
     exe = (glob.glob("/usr/bin/google-chrome*") + [None])[0]
     with serve(ROOT / "public") as u, sync_playwright() as p:
         b = p.chromium.launch(executable_path=exe)
@@ -120,7 +137,29 @@ def main():
                 hub("upgrade", "&w=bass&i=denon-avr-x3800h~dynaudio-emit-20~rel-t-5x&m=3"); ok(g.query_selector("#ga .adv3") and "Emit 20" in g.inner_text("#ga .adv3"), T + "an old upgrade link"); clean("old upgrade link")
                 hub("check", "&bx=denon-avr-x4700h&sp=neat-acoustics-momentum-sx3i&sb=svs-pb-2000&a2=vincent-sv-237mk&m=3"); ok("HDMI" in g.inner_text("#ga .out"), T + "an old check link"); clean("old check link")
                 ok(g.evaluate("()=>!localStorage.ga_home"), T + "opening a link changed the visitor's own system")
+                # ---- second round of 29.12.2026: links with unknown answers, seats, two subs side by side, waiting ----
+                for q in ("rk=avr", "rk=avr&rg=avr_1__~front_2__", "rk=nonsense", "rk=constructor", "g=xx&v=xx&so=xx&si=xx&nb=xx&ce=xx&op=xx&cs=xx&w=xx&s=xx&x=xx&sf=xx&sz=xx&se=xx&p1=xx&p2=xx&md=xx&tn=xx&fm=xx&ca=xx&cl=xx&ak=xx&wi=xx&ck=xx&s0=xx&sd=xx&wt=xx&co=xx&c=xx&b=-5&m=0&i=xx&sy=xx&lk=xx&rg=xx_99_xx_z"):
+                    for r in ("build", "upgrade", "check", "fix", "compare"): hub(r, "&" + q); ok(g.query_selector("#ga .box"), T + f"{r} with {q} does not open"); clean(r + " " + q[:20])
+                hub("upgrade", "&rk=avr"); ok(g.query_selector("#ga .kinds [data-v=cinema][aria-pressed=true]"), T + "rk=avr is not read as a cinema system")
+                g.evaluate("()=>{localStorage.clear();localStorage.ga_home=JSON.stringify({rk:'avr',rig:['avr_1__'],want:'zz'})}"); hub("upgrade"); ok(g.query_selector("#ga .kinds"), T + "an unreadable saved system"); g.evaluate("()=>localStorage.clear()")
+                hub("build"); ok(not g.is_visible("#ga [data-q=seats]"), T + "seats asked on the quick path"); hub("build", "&g=movies&b=3000&m=3&se=many"); ok("se=many" in g.url and re.search(r"several seats|varios asientos", g.text_content("#ga")), T + "seats change nothing"); clean("seats")
+                hub("compare", "&ma=rel-t-5x&mb=svs-pb-2000"); tx = g.inner_text("#ga .out"); ok(not re.search(r"With a subwoofer that|Con un subwoofer", tx), T + "speaker text for two subs"); clean("two subs compared")
+                hub("check", "&bx=rotel-a10mkii&sp=dynaudio-emit-20&sb=polk-audio-psw10&s=tv"); tx = g.inner_text("#ga .out"); ok(re.search(r"may not be the full list|quizá no sea la lista completa", tx) and not re.search(r"only has analogue|solo tiene entradas anal", tx), T + "unknown sockets called missing"); clean("unknown sockets")
+                hub("check", "&bx=marantz-model-50&sp=dynaudio-emit-20&s=tv"); ok(re.search(r"only has analogue|solo tiene entradas anal", g.inner_text("#ga .out")), T + "a verified analogue amplifier must say so")
+                if lang == "es" and w == 1280:
+                    for q in ("check&bx=denon-pma-600ne&sp=polk-audio-t15&sb=rel-t-5x&s=tv&co=ES", "check&bx=naim-nait-xs-3&sp=dynaudio-emit-20&s=line&co=ES", "compare&ma=marantz-pm6007&mb=denon-pma-600ne&mc=rotel-a10mkii", "compare&ma=svs-pb-2000&mb=rel-t-5x", "compare&ma=denon-avr-x3800h&mb=denon-avr-x4700h", "compare&ma=dynaudio-emit-20&mb=polk-audio-t15", "compare&ma=sonos-arc-ultra&mb=sonos-ray", "upgrade&w=bass&i=denon-avr-x3800h~dynaudio-emit-20~rel-t-5x&m=3&ak=worth", "build&g=movies&b=3000&c=EUR&co=ES&m=3&md=pro", "fix&x=bass&m=3"):
+                        hub(*q.split("&", 1)[:1], "&" + q.split("&", 1)[1]); g.evaluate("()=>document.querySelectorAll('#ga details').forEach(d=>d.open=true)")
+                        ls = [x for x in g.inner_text("#ga").split("\n") if len(ENG.findall(x)) >= 2 or re.search(r"\b(maker|driven|stated|speakers?|amplifier)\b", x)]; ok(not ls, T + f"English on a Spanish screen ({q[:40]}): {ls[:3]}")
+                hub("build", "&g=movies&b=3000&m=3"); g.wait_for_selector("#ga .acts button"); g._raw = 1
+                seen_ = g.evaluate("()=>new Promise(r=>{const a=document.getElementById('ga'),h=a.offsetHeight;document.querySelector('#ga .acts button').click();const t=a.getAttribute('aria-busy')&&document.querySelector('#ga .calc').textContent;r([t,a.offsetHeight>=h])})"); g._raw = 0
+                ok(seen_[0] and seen_[1], T + f"no sign of the calculation: {seen_}"); clean("after waiting"); ok(not g.query_selector("#ga .calc"), T + "the waiting line stays")
                 ok(not js, T + f"script error {js[:1]}"); c.close()
+        for lang in ("en", "es"):                                         # nothing below the tool may move while it loads
+            for f in sorted((ROOT / "public" / lang).glob("audio/*.html")) + [ROOT / "public" / lang / "audio-setup.html"]:
+                if 'data-route="' not in f.read_text(encoding="utf-8", errors="ignore"): continue
+                for w in (390, 1280):
+                    c = b.new_context(viewport={"width": w, "height": 844}); c.route("**/*", lambda r: r.continue_() if r.request.url.startswith(u) else r.abort()); g = c.new_page(); g.add_init_script(SHIFT)
+                    g.goto(f"{u}/{f.relative_to(ROOT / 'public').with_suffix('')}"); g.wait_for_selector("#ga[data-ready]"); g.wait_for_timeout(250); v = g.evaluate("()=>__cls"); ok(v < .05, f"{f.stem} {w}px moves while loading: {v:.3f}"); c.close()
         old = '(function(){self.GearText={en:{},es:{},fill:String}})();self.GearV=self.GearV||{};self.GearV["i18n.js"]="old";'      # an old file under the new address
         c = b.new_context(); c.route("**/*", lambda r: r.fulfill(body=old, content_type="text/javascript") if "i18n.js" in r.request.url and "fresh=" not in r.request.url else r.continue_() if r.request.url.startswith(u) else r.abort()); g = c.new_page(); g.goto(u + "/en/audio-setup?r=check&ck=rig&rk=cinema&rg=avr_1__~front_2__~sub_2__")
         g.wait_for_selector("#ga .res[data-k=subs]", timeout=9000); ok("ms_" not in g.inner_text("#ga .out"), "an outdated text file is not replaced"); c.close()

@@ -61,6 +61,7 @@ CSS = """<style>#ga,.gp{--ga:#14766b;--dc:var(--card);--di:var(--ink)}@media(pre
 #ga input,#ga select,#ga textarea{font:inherit;color:inherit;background:var(--page);border:1px solid var(--line);border-radius:10px;padding:9px;min-height:44px}#ga input[type=text]{width:min(100%,460px)}#ga input[type=number]{width:120px}#ga input[type=checkbox]{min-height:0}
 #ga .num{display:inline-flex;gap:6px;align-items:center}#ga .chosen{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:center;font-size:.9rem;color:var(--muted)}#ga .warn{color:#b34700;font-weight:600}@media(prefers-color-scheme:dark){#ga .warn{color:#ffb27a}}
 #ga details>summary{cursor:pointer;padding:8px 0;font-weight:600}#ga .nl summary{font-weight:400;text-decoration:underline;font-size:.92rem}#ga .man{display:grid;gap:10px;justify-items:start}#ga .man label{display:block}#ga .man input{display:block}#ga .chk{display:flex;flex-wrap:wrap;gap:8px 16px}#ga .chk b{width:100%}#ga .chk input{display:inline}
+#ga button:active{transform:scale(.97)}#ga[aria-busy] .out{opacity:.45;transition:opacity .15s}#ga[aria-busy] .go,#ga[aria-busy] .acts button{pointer-events:none;opacity:.7}#ga .calc{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:60;background:#14766b;color:#fff;font-weight:700;border-radius:999px;padding:10px 20px;box-shadow:0 4px 18px rgba(0,0,0,.3)}#ga .calc::before{content:"";display:inline-block;width:14px;height:14px;margin-inline-end:9px;vertical-align:-2px;border:2px solid #fff;border-top-color:transparent;border-radius:50%;animation:gaspin .8s linear infinite}@keyframes gaspin{to{transform:rotate(1turn)}}@media(prefers-reduced-motion:reduce){#ga .calc::before{animation:none}#ga button:active{transform:none}}
 #ga .go,.gbtn{background:#cf4a00;border-color:#cf4a00;color:#fff;font-weight:700;padding:13px 26px;border-radius:999px;display:inline-block}#ga .more{margin-bottom:12px}
 #ga .bdg{display:inline-block;font-size:.8rem;font-weight:700;border-radius:999px;padding:2px 10px;margin-inline-end:6px;background:#e2e5ea;color:#1b1f26}#ga .bdg.ok{background:#d5f0df;color:#0c5a34}#ga .bdg.cond{background:#fdebc8;color:#6b4300}#ga .bdg.need{background:#d8e8fb;color:#123f70}#ga .bdg.no{background:#fbd9d5;color:#8c1d13}
 #ga .fi{list-style:none;padding:0;margin:8px 0}#ga .fi li{padding:8px 0;border-top:1px solid var(--line)}#ga .sl{font-size:.85rem;text-decoration:underline;white-space:nowrap;margin-inline-start:4px}#ga .sub,#ga .note{color:var(--muted)}#ga .note{font-size:.9rem}#ga .tot{font-weight:700;color:var(--ink);font-size:1.08rem}#ga .warnb{border-color:#cf4a00}
@@ -139,9 +140,20 @@ def stamped(x):
             + s + "\n})();\n")
 
 
+# The form is drawn by script. Until it stands, its place is kept, so nothing below jumps (Ash, 29.12.2026).
+# Heights measured at 360, 390, 430, 600, 768, 1024 and 1280 px; gear/tests/ui.py fails when a page moves again.
+HOLD = {"": (430, 404, 385, 272, 190, 190, 105), "build": (980, 968, 901, 700, 688, 629, 606), "upgrade": (1187, 1180, 1150, 1051, 1010, 852, 824),
+        "check": (845, 845, 834, 749, 749, 749, 749), "fix": (554, 520, 520, 420, 333, 274, 274), "compare": (782, 782, 759, 715, 715, 715, 693)}
+
+
+def hold(route):
+    at, h = (0, 380, 420, 560, 700, 1000, 1200), HOLD[route]
+    return "<style>" + "".join((f"@media(min-width:{w}px)" + "{" if w else "") + f"#ga:not([data-ready]){{min-height:{x}px}}" + ("}" if w else "") for w, x in zip(at, h)) + "</style>"
+
+
 def scripts():
     v = ver()
-    return "".join(f'<script src="/gear/{x}?v={v}" defer></script>' for x in ("engine.js", "i18n.js", "app.js"))
+    return f'<link rel="preload" as="fetch" crossorigin href="/gear/catalog.json?v={v}">' + "".join(f'<script src="/gear/{x}?v={v}" defer></script>' for x in ("engine.js", "i18n.js", "app.js"))
 
 
 def root(lang, rate, route=""):
@@ -149,7 +161,7 @@ def root(lang, rate, route=""):
     fx = json.loads((ROOT / "data" / "fx.json").read_text(encoding="utf-8"))
     cfg = {"fx": {"EUR": rate, "GBP": fx.get("GBP", 0)}, "d": catalog()["imported"], "data": f"/gear/catalog.json?v={ver()}", "miss": [*sorted(set(miss), key=str.lower), "Other"], "check": url(lang, "route", "check"), "up": url(lang, "route", "upgrade"), "eq": url(lang, "topic", "roomeq"), "mains": url(lang, "topic", "mains"),
            "thin": thin_ids(), "brands": [[slug(b), 1] for b, x in st.items() if x["n"]] + [[slug(b), 0] for b in dict.fromkeys(miss)]}
-    return f'<div id="ga" data-route="{route}" data-cfg="{e(json.dumps(cfg))}"><p>{e(T[lang]["load"])}</p></div>'
+    return hold(route) + f'<div id="ga" data-route="{route}" data-cfg="{e(json.dumps(cfg))}"><p>{e(T[lang]["load"])}</p></div>'
 
 
 def _links(lang, skip=""):

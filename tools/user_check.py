@@ -208,6 +208,7 @@ class Visit:
         self.g.click("#ga [data-q=goal] button >> nth=1")
         self.g.fill("#ga [data-q=budget] input", "60")
         self.g.click("#ga .go")
+        self.g.wait_for_selector("#ga:not([aria-busy]) .out .res", timeout=9000)      # the tap answers at once, the result follows
         self.ok(self.g.query_selector("#ga .out .res") and not self.g.query_selector("#ga .out .pts"), "a budget of 60 still shows a system")
         self.g.fill("#ga [data-q=budget] input", "1200")
         self.g.wait_for_selector("#ga .out .pts", timeout=5000)
@@ -222,6 +223,7 @@ class Visit:
         m.query_selector(".man input[type=number]:visible").fill("50")
         m.query_selector(".man .sec").click()
         self.g.click("#ga .go")
+        self.g.wait_for_selector("#ga:not([aria-busy]) .out .res", timeout=9000)      # the tap answers at once, the result follows
         self.ok(self.g.query_selector("#ga .out .res"), "a typed-in model gives no answer")
         self.ok("x-" not in self.g.url, "a typed-in model leaked into the address")
         for k in ("layouts", "catalog", "embed"):

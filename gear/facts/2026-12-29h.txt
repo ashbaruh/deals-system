@@ -1,0 +1,46 @@
+# Sockets and one price, read at the makers 29.12.2026 after reports by the promotion AI and Ash. "full" = the page counts the sockets of that kind, so what is not on it is really absent.
+# "!" = the older list came from a highlights text and was only a part.
+polk-audio-signature-elite-es10 | https://www.polkaudio.com/en-us/product/home-speakers/subwoofers/signature-elite-es10/300884.html | us=699@each; in=Ll  # 249 was the ES10 speaker pair on the category page
+denon-pma-600ne | https://www.denon.com/en-us/product/amplifiers/pma-600ne/137281-new.html | !in=lpocb; !out=sd; full=i
+cambridge-audio-axr100 | https://www.cambridgeaudio.com/usa/en/products/hi-fi/ax/axr100 | !in=lpocb; !out=sd
+marantz-pm6007 | https://www.us.marantz.com/en-US/shop/hificomponents/pm6007 | !in=lpoc; !out=shd; full=i
+denon-pma-1700ne | https://assets.denon.com/documentmaster/master/denon_pma-1700ne_infosheet_eu.pdf | !in=lpmuocM; !out=h; full=i
+marantz-model-60n | https://www.marantz.com/product/amplifiers/model-60n/301009.html | !in=lpaocnb; !out=rsh; full=i
+marantz-model-50 | https://www.marantz.com/en-us/product/amplifiers/model50/300855.html | full=i
+audiolab-7000a | https://www.audiolab.co.uk/products/7000a | !in=lpMcoaub; full=i
+audiolab-9000a | https://www.audiolab.co.uk/pages/9000-a-specifications | !in=lxpMcoub; !out=h; full=i
+audiolab-6000a | https://www.audiolab.co.uk/products/6000a | !in=lpcob; !out=h
+audiolab-6000a-mkii | https://www.audiolab.co.uk/products/6000a-mkii | !in=lpMcoab; full=i
+audiolab-omnia | https://www.audiolab.co.uk/products/omnia | !in=lpMcounb; !out=h; full=i
+audiolab-8300a | https://www.audiolab.co.uk/products/6000a | !in=lpx; full=i  # the 6000A page calls the 8300A its analogue-only sibling
+cambridge-audio-cxa81-mk-ii | https://www.cambridgeaudio.com/row/en/manuals/cxa618181-mk-ii | !in=lxocub; !out=hrs; full=io
+cambridge-audio-exa100 | https://www.cambridgeaudio.com/row/en/manuals/exa100 | !in=lxocueb; !out=hrs; full=io
+cambridge-audio-axa35 | https://www.cambridgeaudio.com/usa/en/manuals/axa35 | !in=lp; !out=dh; full=io
+cambridge-audio-axa25 | https://www.cambridgeaudio.com/usa/en/manuals/axa25 | !in=l; !out=d; full=io
+nad-c-399 | https://nadelectronics.com/products/c-399-hybrid-digital-dac-amplifier | !in=lpoceb; !out=sh; full=i
+nad-m33 | https://nadelectronics.com/wp-content/uploads/2020/06/NAD-M33-Data-Sheet.pdf | !in=lxpmocenb; !out=srh; full=i
+nad-m10-v2 | https://nadelectronics.com/nad-announces-the-new-masters-m10-v2-bluos-streaming-amplifier/ | !in=locen; !out=s
+nad-c-700 | https://nadelectronics.com/wp1.nadelectronics.com/wp-content/uploads/2024/04/NAD-C-700-Data-Sheet_Accessible.pdf | !in=locen; !out=s; full=i
+nad-c-3050 | https://nadelectronics.com/products/c-3050-bluos-stereophonic-amplifier | !in=lpeocbM; !out=srh; full=i
+nad-d-3045 | https://nadelectronics.com/products/d-3045-hybrid-digital-dac-amplifier | !in=lpaocub; !out=rsh; full=i
+rotel-a10 | https://www.rotel.com/sites/default/files/product/manuals/A10-OM.pdf | !out=rh
+rotel-a10mkii | https://rotel.com/manuals/a10mkii_om_en.pdf | !out=h
+rotel-a12 | https://www.rotel.com/sites/default/files/product/manuals/A12%20Owners%20Manual%20Ver%20R.pdf | !in=lpocub; !out=rh; full=i
+rotel-a12mkii | https://www.rotel.com/sites/default/files/product/manuals/a12mkii_om_en.pdf | !in=lpocu; !out=r
+rotel-a14 | https://www.rotel.com/sites/default/files/product/manuals/A14%20Owners%20Manual%20Ver%20P.pdf | !in=lpocub; !out=rh; full=i
+rotel-a14mkii | https://www.rotel.com/manuals/a14mkii_om_en.pdf | !in=lpocub; !out=rh
+rotel-ra-1572mkii | https://www.rotel.com/sites/default/files/product/manuals/ra1572mkii_om_en.pdf | !in=lxpocub; !out=rsh
+rotel-ra-1592mkii | https://www.rotel.com/manuals/ra1592mkii_om_en.pdf | !in=lxpocub; !out=rh
+pro-ject-maia-s3 | https://www.project-audio.com/wp-content/uploads/2022/05/MaiA-S3-EN.pdf | !in=lpcob; !out=rh; full=io
+pro-ject-stereo-box-s3-bt | https://www.project-audio.com/en/product/stereo-box-s3-bt/ | !in=lb; !out=r; full=io
+aiyima-a07-pro | https://www.aiyima.com/products/aiyima-a07-pro?variant=44096992510228 | !in=lb; full=i
+arcam-sa10,arcam-sa20 | https://www.arcam.co.uk/ugc/tor/SA10/User%20Manual/DISPLAY_SH295_EN-FR-DE-NL-ES-RU-IT-CN_Issue4_300120.pdf | !in=lpco; !out=rh; full=i
+arcam-fmj-a18 | https://www.arcam.co.uk/ugc/tor/a18/User%20Manual%20(English)/a18e_manual.pdf | full=i
+arcam-fmj-a28 | https://www.arcam.co.uk/ugc/tor/a28/User%20Manual%20(English)/a28e_manual.pdf | !out=rh
+arcam-fmj-a28 | https://www.arcam.co.uk/ugc/tor/a28/Information%20Data%20Sheets/a28_flier.pdf | full=i
+rega-brio-mk7 | https://www.rega.co.uk/download/Brio_MK7_-_User_Manual_EN_-_Ver_1.pdf | !in=lpco; !out=h; full=i
+rega-elex-mk4 | https://www.rega.co.uk/products/elex-mk4 | !in=lpoc; !out=rdh; full=i
+rega-elicit-mk5 | https://www.rega.co.uk/products/elicit-mk5 | !in=lpocM; !out=rdh; full=i
+hegel-h400 | https://www.hegel.com/en/products/integrated/h400 | !in=lxocun; !out=r; full=i
+hegel-h600 | https://www.hegel.com/en/products/integrated/h600 | !in=lxcn
+hegel-h150 | https://support.hegel.com/product-articles/product-comparison-chart | !in=lxpocun; !out=rh; full=io

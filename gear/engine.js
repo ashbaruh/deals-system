@@ -9,6 +9,8 @@ function val(p, k) { return p && p.f && p.f[k] ? p.f[k].v : null; }
 function cond(p, k) { return p && p.f && p.f[k] ? p.f[k].c || "" : ""; }
 function has(p, k, x) { var v = val(p, k); return !!v && v.indexOf(x) > -1; }
 function known(p, k) { return val(p, k) != null; }
+/* A socket that is not in a list is really absent only when the source counts them (field "full") or the visitor ticked them himself. Otherwise it is only "not seen", and no sentence may say that it is missing. */
+function full(p, k) { return !!p && (!!p.custom || (val(p, "full") || []).indexOf(k) > -1); }
 function f(code, level, data, src) { return { code: code, level: level, data: data || {}, src: src || null }; }
 function worst(a) { return a.reduce(function (w, x) { return ORDER[x.level] > ORDER[w] ? x.level : w; }, "ok"); }
 function src(p, k) { var i = p && p.f && p.f[k] ? p.f[k].s || 0 : 0; return p && p.src && p.src[i] ? p.src[i] : null; }
@@ -113,7 +115,7 @@ function drive(a, sp, dist, loud, room) {
 function generic(type, spec) { return { id: "", brand: "", model: "", type: type, f: spec || {}, src: [], generic: true }; }
 var SOUND = { soundbar: 1, active: 1, avr: 1, amp: 1, streamer: 1, dac: 1 };
 function powerOnly(dst) { return dst.kind === "power" ? { verdict: "need", findings: [f("need_preamp", "need", {}, src(dst, "inputs"))], cable: "need_preamp" } : null; }
-function headOut(p) { var o = val(p, "outputs"); return !o ? null : o.some(function (x) { return /^(headphone|hp\d+)$/.test(x); }); }
+function headOut(p) { var o = val(p, "outputs"); var h = !!o && o.some(function (x) { return /^(headphone|hp\d+)$/.test(x); }); return h ? true : o && full(p, "outputs") ? false : null; }
 function tvTo(tv, dst) {
   if (powerOnly(dst)) return powerOnly(dst);
   var o = val(tv, "outputs") || [], i = val(dst, "inputs") || [], out = [], unk = !known(tv, "outputs");
@@ -122,9 +124,9 @@ function tvTo(tv, dst) {
   if (dArc && tvArc) out.push(f(dArc === "eARC" && tvArc === "eARC" ? "tv_earc" : "tv_arc", "ok", {}, src(dst, "inputs")));
   else if (dOpt && tvOpt) out.push(f(i.indexOf("optical") > -1 ? "tv_opt" : "tv_opt_adapter", "ok", {}, src(dst, "inputs")));
   else if (unk && (dArc || dOpt)) out.push(f("tv_check", "cond", { arc: dArc, opt: dOpt }, src(dst, "inputs")));
-  else if (!dArc && !dOpt && known(dst, "inputs") && (i.indexOf("line") > -1 || i.indexOf("aux") > -1)) out.push(f("tv_need_dac", "need", { opt: tvOpt, unk: unk }, src(dst, "inputs")));
-  else if (tvArc && !dArc && dOpt && !tvOpt) out.push(f("tv_no_optical", "need", {}, src(tv, "outputs")));
-  else if (dArc && !tvArc && tvOpt && !dOpt) out.push(f("tv_no_arc", "need", {}, src(dst, "inputs")));
+  else if (!dArc && !dOpt && known(dst, "inputs") && (i.indexOf("line") > -1 || i.indexOf("aux") > -1)) out.push(full(dst, "inputs") ? f("tv_need_dac", "need", { opt: tvOpt, unk: unk }, src(dst, "inputs")) : f("tv_dig_unk", "unk", {}, src(dst, "inputs")));
+  else if (tvArc && !dArc && dOpt && !tvOpt) out.push(full(tv, "outputs") && full(dst, "inputs") ? f("tv_no_optical", "need", {}, src(tv, "outputs")) : f("tv_check", "cond", { arc: dArc, opt: dOpt }, src(dst, "inputs")));
+  else if (dArc && !tvArc && tvOpt && !dOpt) out.push(full(tv, "outputs") && full(dst, "inputs") ? f("tv_no_arc", "need", {}, src(dst, "inputs")) : f("tv_check", "cond", { arc: dArc, opt: dOpt }, src(dst, "inputs")));
   else out.push(f("inputs_unk", "unk", {}));
   return { verdict: worst(out), findings: out, cable: out[0].code };
 }
@@ -136,7 +138,7 @@ function playerTo(pl, dst) {
   else if (o.indexOf("optical") > -1 && i.indexOf("optical") > -1) x = f("pl_opt", "ok", {}, src(pl, "outputs"));
   else if (i.indexOf("earc") > -1 || i.indexOf("arc") > -1) x = f("pl_via_tv", "cond", {}, src(dst, "inputs"));
   else if (o.indexOf("line") > -1 && i.indexOf("line") > -1) x = f("line_ok", "ok", {}, src(dst, "inputs"));
-  else if (i.indexOf("line") > -1) x = f("tv_need_dac", "need", {}, src(dst, "inputs"));
+  else if (i.indexOf("line") > -1) x = full(dst, "inputs") && full(pl, "outputs") ? f("tv_need_dac", "need", {}, src(dst, "inputs")) : f("tv_dig_unk", "unk", {}, src(dst, "inputs"));
   else x = f("inputs_unk", "unk", {});
   return { verdict: x.level, findings: [x], cable: x.code };
 }
@@ -149,14 +151,14 @@ function srcTo(s, dst) {
   if (!o || !i) x = f("inputs_unk", "unk", {});
   else if (an && (li || xl)) x = f(xl && !li ? "xlr_ok" : "line_ok", "ok", {}, src(dst, "inputs"));
   else if (d) x = f("dig_ok", "ok", { k: d }, src(s, "outputs"));
-  else if (!an && li) x = f("dig_need_dac", "need", {}, src(s, "outputs"));
-  else x = f("line_none", "no", {}, src(dst, "inputs"));
+  else if (!an && li) x = full(s, "outputs") && full(dst, "inputs") ? f("dig_need_dac", "need", {}, src(s, "outputs")) : f("dig_unk", "unk", {}, src(s, "outputs"));
+  else x = full(dst, "inputs") && full(s, "outputs") ? f("line_none", "no", {}, src(dst, "inputs")) : f("line_unk", "unk", {}, src(dst, "inputs"));
   return { verdict: x.level, findings: [x], cable: x.code };
 }
 function cartTo(c, dst) {                           // cartridge type against the phono input that is there
   var i = val(dst, "inputs") || [], mm = i.indexOf("phono") > -1 || i.indexOf("phono_mm") > -1, mc = i.indexOf("phono_mc") > -1, d = val(c, "design");
   if (!mm && !mc || !d) return null;
-  return d === "MC" ? mc ? f("cart_mc_ok", "ok", {}, src(dst, "inputs")) : f("cart_mc", "need", {}, src(dst, "inputs")) : mm ? f("cart_mm_ok", "ok", {}, src(dst, "inputs")) : f("cart_mm_no", "need", {}, src(dst, "inputs"));
+  return d === "MC" ? mc ? f("cart_mc_ok", "ok", {}, src(dst, "inputs")) : f("cart_mc", full(dst, "inputs") ? "need" : "cond", {}, src(dst, "inputs")) : mm ? f("cart_mm_ok", "ok", {}, src(dst, "inputs")) : f("cart_mm_no", full(dst, "inputs") ? "need" : "cond", {}, src(dst, "inputs"));
 }
 function headTo(a, h) {
   var o = headOut(a), z = val(h, "znom"), x;
@@ -169,7 +171,7 @@ function ttTo(tt, dst) {                            // turntable
   var i = val(dst, "inputs") || [], built = has(tt, "outputs", "line"), out = [];
   if (i.indexOf("phono") > -1) out.push(f("tt_phono", "ok", {}, src(dst, "inputs")));
   else if (built) out.push(f("tt_line", "ok", {}, src(tt, "outputs")));
-  else if (known(dst, "inputs") && (i.indexOf("line") > -1 || i.indexOf("aux") > -1)) out.push(f("tt_need_pre", "need", {}, src(dst, "inputs")));
+  else if (known(dst, "inputs") && (i.indexOf("line") > -1 || i.indexOf("aux") > -1)) out.push(full(dst, "inputs") ? f("tt_need_pre", "need", {}, src(dst, "inputs")) : f("tt_pho_unk", "unk", {}, src(dst, "inputs")));
   else out.push(f("inputs_unk", "unk", {}));
   return { verdict: worst(out), findings: out };
 }
@@ -206,7 +208,7 @@ function subTo(box, sub) {
     if (has(box, "outputs", "sub")) out.push(f("sub_out", "ok", {}, src(box, "outputs")));
     else if (has(box, "outputs", "pre")) out.push(f("sub_pre", "cond", {}, src(box, "outputs")));
     else if (i && i.indexOf("speaker") > -1) out.push(f("sub_high", "cond", {}, src(sub, "inputs")));
-    else out.push(f(known(box, "outputs") ? "sub_no_out" : "sub_unk", known(box, "outputs") ? "need" : "unk", {}, src(box, "outputs")));
+    else out.push(f(full(box, "outputs") ? "sub_no_out" : "sub_unk", full(box, "outputs") ? "need" : "unk", {}, src(box, "outputs")));
   } else if (box.type === "active") out.push(val(box, "sub_out") ? f("sub_out", "ok", {}, src(box, "sub_out")) : f("sub_unk", "unk", {}));
   else if (box.type === "soundbar") out.push(f("sub_bar", "no", {}));
   else out.push(f("sub_unk", "unk", {}));
@@ -322,8 +324,8 @@ function metrics(x) {
 var FITS = { speech: { bar: .7, act: .45, st: .3, th: .7 }, movies: { bar: .5, act: .3, st: .3, th: .8 }, music: { bar: .1, act: .75, st: .95, th: .35 }, both: { bar: .35, act: .7, st: .7, th: .8 }, simple: { bar: 1, act: .8, st: .35, th: .1 } };
 function needScore(x, m, q, g) {
   var b = x.parts[0], s = FITS[g][x.kind], tv = q.use !== "music" && g !== "music";
-  if (tv && !(has(b, "inputs", "arc") || has(b, "inputs", "earc") || has(b, "inputs", "optical"))) s -= x.kind === "bar" ? .05 : .3;
-  if (g === "speech" && m.voice) s += .25; if (g === "movies" || g === "both") { if (m.sub && q.nb !== "yes") s += .08; if (m.ears >= 5) s += q.sides === "both" ? .12 : .02; if (x.kind === "bar" && m.ears >= 5) s += q.sides === "both" ? .08 : 0; if (m.heights && q.ceil === "yes") s += .05; }
+  if (tv && !(has(b, "inputs", "arc") || has(b, "inputs", "earc") || has(b, "inputs", "optical"))) s -= x.kind === "bar" ? .05 : full(b, "inputs") || !known(b, "inputs") ? .3 : .22;      // no digital socket seen: a confirmed one still comes first
+  if (g === "speech" && m.voice) s += .25; if (g === "movies" || g === "both") { if (m.sub && q.nb !== "yes") s += .08; if (m.ears >= 5) s += q.sides === "both" ? .12 : .02; if (x.kind === "bar" && m.ears >= 5) s += q.sides === "both" ? .08 : 0; if (m.heights && q.ceil === "yes") s += .05; if (q.seats === "many" && m.voice) s += .04; }
   if (x.kind === "th" && !m.voice) s -= g === "music" ? 0 : .2; return clamp(s);
 }
 function techScore(m) {
@@ -542,7 +544,7 @@ function growth(x) {
 function future(x, q) {                                // one honest sentence about the next step
   var a = x.parts[0], sub = x.parts.some(function (p) { return p.type === "sub"; }) || !!val(a, "sub");
   if (a.type === "avr") { var n = (val(a, "amps") || 0) - (x.layout ? parseInt(x.layout, 10) : 3); var ears = x.layout ? parseInt(x.layout, 10) : 3; return !sub && q.nb !== "yes" ? f("fu_sub", "ok") : n > 1 && ears < 5 && q.sides !== "none" && film(q) ? f("fu_surr", "ok", { n: n }) : n > 1 && ears >= 5 && q.ceil !== "no" && film(q) && !/^\d+\.\d+\.\d/.test(x.layout || "") ? f("fu_height", "ok", { n: n }) : parseInt(val(a, "pre"), 10) >= 2 ? f("fu_pre", "ok") : f("fu_swap", "ok"); }
-  if (a.type === "amp") return has(a, "outputs", "sub") || has(a, "outputs", "pre") ? f("fu_amp_sub", "ok") : known(a, "outputs") ? f("fu_amp_parts", "ok") : f("fu_amp_unk", "ok");
+  if (a.type === "amp") return has(a, "outputs", "sub") || has(a, "outputs", "pre") ? f("fu_amp_sub", "ok") : full(a, "outputs") ? f("fu_amp_parts", "ok") : f("fu_amp_unk", "ok");
   if (a.type === "active") return val(a, "sub_out") || has(a, "outputs", "sub") ? f("fu_act_sub", "ok") : f("fu_act", "ok");
   return f("fu_bar", "ok");
 }
@@ -567,7 +569,7 @@ function confidence(parts, finds, q) {
 function roomTips(q, parts) {
   var o = [], sp = (parts || []).filter(function (p) { return p.type === "speaker" || p.type === "active"; })[0], sub = (parts || []).some(function (p) { return p.type === "sub" || val(p, "sub"); });
   if (sp && /rear/.test(val(sp, "port") || "")) o.push("rt_port");
-  if (q.open === "yes") o.push(sub ? "rt_open_sub" : "rt_open"); if (q.sofa === "wall") o.push("rt_wall"); if (q.soft === "no") o.push("rt_hard"); if (q.dist && q.dist > 4) o.push("rt_far"); if (q.nb === "yes" && sub) o.push("rt_nb"); return o;
+  if (q.open === "yes") o.push(sub ? "rt_open_sub" : "rt_open"); if (q.sofa === "wall") o.push("rt_wall"); if (q.soft === "no") o.push("rt_hard"); if (q.dist && q.dist > 4) o.push("rt_far"); if (q.nb === "yes" && sub) o.push("rt_nb"); if ((q.seats === "few" || q.seats === "many") && q.use !== "music" && q.goal !== "music") o.push("rt_seats"); return o;
 }
 function ids(x) { return x.parts.map(function (p) { return p.id; }).join("+"); }
 /* Series name, so that a centre or surround is only matched with its own family. */
@@ -771,10 +773,10 @@ function check(q) {                                 // q {source:'tv'|'tt'|'pc'|
   if (bx && q.source === "tv") steps.push({ a: s, b: bx, r: pj ? projTo(s, bx) : pl ? playerTo(s, bx) : tvTo(s, bx), k: "tv" });
   if (bx && q.source === "tt") { var tr = ttTo(s, bx), ct = q.cart ? cartTo(q.cart, bx) : null; if (ct) { tr.findings = tr.findings.concat(ct); tr.verdict = worst(tr.findings); } steps.push({ a: s, b: bx, r: tr, k: "tt" }); }
   if (bx && (q.source === "pc" || q.source === "phone")) {
-    var i = val(bx, "inputs"), c = bx.kind === "power" ? f("need_preamp", "need", {}) : !i ? f("inputs_unk", "unk", {}) : has(bx, "inputs", "usb") ? f("pc_usb", "ok", {}, src(bx, "inputs")) : has(bx, "inputs", "bt") && q.source === "phone" ? f("ph_bt", "ok", {}, src(bx, "inputs")) : has(bx, "inputs", "net") && q.source === "phone" ? f("ph_net", "ok", {}, src(bx, "inputs")) : f("pc_need_dac", "need", {}, src(bx, "inputs"));
+    var i = val(bx, "inputs"), c = bx.kind === "power" ? f("need_preamp", "need", {}) : !i ? f("inputs_unk", "unk", {}) : has(bx, "inputs", "usb") ? f("pc_usb", "ok", {}, src(bx, "inputs")) : has(bx, "inputs", "bt") && q.source === "phone" ? f("ph_bt", "ok", {}, src(bx, "inputs")) : has(bx, "inputs", "net") && q.source === "phone" ? f("ph_net", "ok", {}, src(bx, "inputs")) : full(bx, "inputs") ? f("pc_need_dac", "need", {}, src(bx, "inputs")) : f("pc_dig_unk", "unk", {}, src(bx, "inputs"));
     steps.push({ a: s, b: bx, r: { verdict: c.level, findings: [c] }, k: "pc" });
   }
-  if (bx && q.source === "line") steps.push({ a: s, b: bx, k: "line", r: q.src ? srcTo(q.src, bx) : powerOnly(bx) || (function () { var ok = has(bx, "inputs", "line") || has(bx, "inputs", "aux"); var x = ok ? f("line_ok", "ok", {}, src(bx, "inputs")) : known(bx, "inputs") ? f("line_none", "no", {}, src(bx, "inputs")) : f("inputs_unk", "unk", {}); return { verdict: x.level, findings: [x] }; })() });
+  if (bx && q.source === "line") steps.push({ a: s, b: bx, k: "line", r: q.src ? srcTo(q.src, bx) : powerOnly(bx) || (function () { var ok = has(bx, "inputs", "line") || has(bx, "inputs", "aux"); var x = ok ? f("line_ok", "ok", {}, src(bx, "inputs")) : full(bx, "inputs") ? f("line_none", "no", {}, src(bx, "inputs")) : known(bx, "inputs") ? f("line_unk", "unk", {}, src(bx, "inputs")) : f("inputs_unk", "unk", {}); return { verdict: x.level, findings: [x] }; })() });
   if (q.amp2 && bx && bx.type === "avr") steps.push({ a: bx, b: q.amp2, r: hybrid(bx, q.amp2), k: "hybrid" });
   var feed = q.amp2 || bx;
   if (feed && q.spk) { var t = spkTo(feed, q.spk); steps.push({ a: feed, b: q.spk, r: t || drive(feed, q.spk, q.dist, q.loud, q), k: "spk" }); }
@@ -795,7 +797,7 @@ function compare(items, q) {
   if (t === "speaker" && known(a, "sens") && known(b, "sens") && cond(a, "sens") !== cond(b, "sens")) notes.push(f("cmp_sens_method", "cond", { a: cond(a, "sens"), b: cond(b, "sens") }));
   if ((t === "speaker" || t === "sub") && known(a, "fr") && known(b, "fr")) {
     var bc = bassCmp(a, b);
-    notes.push(bc.r === "unclear" ? f("cmp_fr_method", "cond", { a: bc.ca, b: bc.cb }) : bc.r === "equal" ? f("cmp_fr_same", "ok", {}) : /likely/.test(bc.r) ? f("cmp_fr_likely", "cond", { who: bc.r === "likely_lower" ? 1 : 0, a: Math.min(bc.a, bc.b), b: Math.max(bc.a, bc.b) }) : f("cmp_fr", "ok", { who: bc.r === "higher" ? 0 : 1, a: Math.min(bc.a, bc.b), b: Math.max(bc.a, bc.b) }));
+    notes.push(bc.r === "unclear" ? f("cmp_fr_method", "cond", { a: bc.ca, b: bc.cb }) : bc.r === "equal" ? f(t === "sub" ? "cmp_fr_subs" : "cmp_fr_same", "ok", {}) : /likely/.test(bc.r) ? f("cmp_fr_likely", "cond", { who: bc.r === "likely_lower" ? 1 : 0, a: Math.min(bc.a, bc.b), b: Math.max(bc.a, bc.b) }) : f(t === "sub" ? "cmp_fr_sub" : "cmp_fr", "ok", { who: bc.r === "higher" ? 0 : 1, a: Math.min(bc.a, bc.b), b: Math.max(bc.a, bc.b) }));
   }
   if ((t === "amp" || t === "avr") && ampPower(a) && ampPower(b)) {
     var pa = ampPower(a), pb = ampPower(b), db = 10 * log10(pa.w / pb.w);
@@ -837,5 +839,5 @@ function custom(type, d) {
   if (d.w > 0) p.f[type === "avr" || type === "amp" ? "w8" : "rms"] = { v: +d.w, c: "typed by you" };
   if (d.inputs && d.inputs.length) p.f.inputs = { v: d.inputs }; return p;
 }
-return { subsRel: subsRel, leader: leader, bassCmp: bassCmp, bassWay: bassWay, partsWhy: partsWhy, partsCon: partsCon, losses: losses, proven: proven, ROLES: ROLES, EARS: EARS, KINDS: KINDS, SETUPS: SETUPS, rolesOf: rolesOf, count: count, rigName: rigName, first: first, allOf: allOf, subsCheck: subsCheck, rigCheck: rigCheck, advise: advise, offers: offers, ASKS: ASKS, AREAS: AREAS, build: build, evaluate: evaluate, tweak: tweak, acts: acts, ACTS: ACTS, diff: diff, metrics: metrics, weights: weights, TRACKS: TRACKS, COMPS: COMPS, tasteUsed: tasteUsed, pool: pool, calRank: calRank, upgrade: upgrade, check: check, compare: compare, fix: fix, FIX: FIX, drive: drive, level: level, sensRange: sensRange, place: place, avrLayout: avrLayout, hybrid: hybrid, subTo: subTo, tvTo: tvTo, ttTo: ttTo, playerTo: playerTo, projTo: projTo, srcTo: srcTo, cartTo: cartTo, headTo: headTo, line: line, rate: rate, crossover: crossover, price: price, total: total, mains: mains, plugOk: plugOk, grid: grid, GRID: GRID, home: home, subFit: subFit, loss: loss, confidence: confidence, unknowns: unknowns, growth: growth, future: future, roomTips: roomTips, WANT: WANT, custom: custom, LAYOUTS: LAYOUTS, GOALS: GOALS, NEED: NEED, val: val, has: has, worst: worst, needs: needs };
+return { full: full, subsRel: subsRel, leader: leader, bassCmp: bassCmp, bassWay: bassWay, partsWhy: partsWhy, partsCon: partsCon, losses: losses, proven: proven, ROLES: ROLES, EARS: EARS, KINDS: KINDS, SETUPS: SETUPS, rolesOf: rolesOf, count: count, rigName: rigName, first: first, allOf: allOf, subsCheck: subsCheck, rigCheck: rigCheck, advise: advise, offers: offers, ASKS: ASKS, AREAS: AREAS, build: build, evaluate: evaluate, tweak: tweak, acts: acts, ACTS: ACTS, diff: diff, metrics: metrics, weights: weights, TRACKS: TRACKS, COMPS: COMPS, tasteUsed: tasteUsed, pool: pool, calRank: calRank, upgrade: upgrade, check: check, compare: compare, fix: fix, FIX: FIX, drive: drive, level: level, sensRange: sensRange, place: place, avrLayout: avrLayout, hybrid: hybrid, subTo: subTo, tvTo: tvTo, ttTo: ttTo, playerTo: playerTo, projTo: projTo, srcTo: srcTo, cartTo: cartTo, headTo: headTo, line: line, rate: rate, crossover: crossover, price: price, total: total, mains: mains, plugOk: plugOk, grid: grid, GRID: GRID, home: home, subFit: subFit, loss: loss, confidence: confidence, unknowns: unknowns, growth: growth, future: future, roomTips: roomTips, WANT: WANT, custom: custom, LAYOUTS: LAYOUTS, GOALS: GOALS, NEED: NEED, val: val, has: has, worst: worst, needs: needs };
 });
