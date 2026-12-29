@@ -1,4 +1,9 @@
 ## 2026-12-29
+- updated mcintosh-mc275
+- saved the previous version as 2026-12-29
+- coverage: 1700 models, 129 brands
+
+## 2026-12-29
 - updated polk-audio-signature-elite-es10
 - updated denon-pma-600ne
 - updated cambridge-audio-axr100

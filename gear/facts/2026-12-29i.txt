@@ -1,0 +1,2 @@
+# MC275: the page rates 75 W per channel into 4, 8 or 16 ohms (output transformer). Only the 8 ohm number was copied on 28.12, the same gap as in the other McIntosh power amplifiers.
+mcintosh-mc275 | https://www.mcintoshlabs.com/products/amplifiers/MC275B | w8=75@8 ohm, maker's rated output; w4=75@4 ohm, maker's rated output
