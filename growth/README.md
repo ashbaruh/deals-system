@@ -1,0 +1,21 @@
+# Audio growth pages (29.12.2026)
+
+Question pages, scenario library, small calculators to embed, audio sitemap. English and Spanish. All figures come from the engine and the catalogue on every build.
+
+| File | Holds |
+|---|---|
+| `growth/topics.py` | All texts EN/ES: 6 question pages, library, embed page, table heads |
+| `growth/scenarios.js` | 39 cases as answers. `node growth/scenarios.js table` shows them. Results are never typed |
+| `growth/data.js` | Tables, counts and the slim model list for the calculators |
+| `growth/calc.js` | Five calculators (amp, spl, layout, sub, compare). No rule of its own: calls `GearEngine` |
+| `growth/pages.py` | Builds everything. Called once at the end of `webgen/build.py`, the only line outside this folder |
+| `growth/test.js` | `node growth/test.js`, after a build, together with the gear tests |
+| `data/audio_lastmod.json` | True last-change dates for `sitemap-audio.xml`, written by the build |
+
+- If the engine or catalogue breaks something here, the build prints it, leaves these pages out and publishes the rest of the site.
+- A letter changed in `KEYS` of `gear/app.js`: change it in `KEYS` of `growth/scenarios.js` and in `toolLink` of `growth/calc.js`. The test compares them.
+- A new text code in the engine is picked up by prefix (`CODES` in `data.js`).
+- `HOLD` in `scenarios.js`: records with a known error, kept out of cases and calculators until the catalogue is corrected. `NONE` in `data.js`: an empty output list counts as not verified, except for amplifiers checked at the maker.
+- New page: a real question, own data, a source for each fact. No page per model, brand or number.
+- Tags: `ref=aud_embed_<calculator>` from other sites, `slot=scn_<case>`, `slot=art_<page>`, `slot=calc_<calculator>` inside ours. Count: `/ev/<lang>-calc-<calculator>`, once per page view and only after a change by the visitor. Nothing is counted inside a frame on another site (`no-transform` in `_headers`).
+- Off switch: remove the two lines in `webgen/build.py`.
