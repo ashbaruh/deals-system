@@ -1,4 +1,10 @@
 ## 2026-12-29
+- 0 new
+- 139 updated
+- saved the previous version as 2026-12-29b
+- coverage: 1698 models, 129 brands
+
+## 2026-12-29
 - quarantine hegel-h30a: w8: 1100 outside 5-1000
 - 0 new
 - 307 updated

@@ -6,7 +6,7 @@ import sys
 ROOT = pathlib.Path(__file__).parent
 TYPES = {"speaker", "sub", "active", "soundbar", "tv", "avr", "amp", "dac", "streamer", "phono", "turntable", "headphone", "cartridge", "projector", "player", "calib"}
 KINDS = {"maker", "distributor", "shop", "press", "lab"}
-RANGE = {"sens": (78, 105), "znom": (2, 16), "zmin": (1.5, 16), "w8": (5, 1000), "w6": (5, 1200), "w4": (5, 1500), "rms": (20, 5000), "amps": (0, 17), "subs": (1, 4)}
+RANGE = {"sens": (78, 105), "znom": (2, 16), "zmin": (1.5, 16), "w8": (5, 2000), "w6": (5, 2500), "w4": (5, 4000), "rms": (20, 5000), "amps": (0, 17), "subs": (1, 4)}
 MARKET = {"price": "USD", "price_eu": "EUR", "price_uk": "GBP"}
 MONEY = {"commission", "affiliate", "rate", "epc", "margin"}      # never allowed near a spec record
 

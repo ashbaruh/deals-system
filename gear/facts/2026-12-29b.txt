@@ -1,0 +1,142 @@
+denon-avr-s570bt | https://manuals.denon.com/avrs570bt/NA/EN/GFNFSYbsjxinov.php | mains=120@120 V 60 Hz only in the maker's manual
+denon-avr-x3800h | https://manuals.denon.com/avcx3800h/eu/en/GFNFSYbsjxinov.php | mains=reg@230 V 50/60 Hz (Europe) or 120 V 60 Hz (North America) version
+marantz-cinema-50 | https://manuals.marantz.com/CINEMA50/EU/en/GFNFSYbsjxinov.php | mains=reg@230 V 50/60 Hz (Europe) or 120 V 60 Hz (North America) version
+marantz-model-60n | https://manuals.marantz.com/MODEL60n/EU/EN/OBAOSYqihmfszx.php | mains=230@European version, 230 V 50/60 Hz
+marantz-stereo-70s | https://manuals.marantz.com/STEREO70s/EU/EN/GFNFSYbsjxinov.php | mains=230@European version, 230 V 50/60 Hz
+marantz-cinema-70s | https://manuals.marantz.com/CINEMA70s/EU/EN/GFNFSYbsjxinov.php | mains=230@European version, 230 V 50/60 Hz
+marantz-model-50 | https://manuals.marantz.com/MODEL50/EU/EN/download.php?filename=%2FMODEL50%2FEU%2FEN%2Fpdf%2FMODEL50_EU_EN.pdf | mains=230@European version, 230 V 50/60 Hz
+yamaha-rx-v6a | https://manual.yamaha.com/av/20/rxv6a/en-US/329936523.html | mains=reg@230 V 50 Hz (UK, Europe) or 120 V 60 Hz (US, Canada) version
+wharfedale-aura-1 | https://www.wharfedaleusa.com/products/aura-1-bookshelf-speakers-pair | sens=86@2.83 V / 1 m; znom=6; zmin=4.1; fr=48-22000@±3 dB; f6=44; ampw=25-100; spl=103; box=ported
+wharfedale-aura-2 | https://www.wharfedaleusa.com/products/aura-2-standmount-speakers-pair | sens=88@2.83 V / 1 m; znom=6; zmin=3.5; fr=42-22000@±3 dB; ampw=25-150; spl=103; box=ported
+wharfedale-aura-3 | https://www.wharfedaleusa.com/products/aura-3-floorstanding-speakers-pair | sens=88@2.83 V / 1 m; znom=6; zmin=3.1; fr=39-22000@±3 dB; f6=28; ampw=25-150; spl=104; box=ported
+wharfedale-aura-4 | https://www.wharfedaleusa.com/products/aura-4-floorstanding-speakers-pair | sens=89@2.83 V / 1 m; znom=4; zmin=3.1; fr=37-22000@±3 dB; f6=26; ampw=30-200; spl=107; box=ported
+roksan-caspian-4g-integrated | https://www.roksan.com/en/stories/integrated-vs-separates-which-amplifier-setup-is-right-for-you/ | w8=105@8 ohm, maker's rated output; w4=200@4 ohm, maker's rated output; in=lxpboc; out=rs
+arcam-radia-a5 | https://www.arcam.co.uk/ugc/tor/A5/English%20Owner's%20Manual/ARCAM%20A5_A15_A25%20OM%20EN.pdf | w8=50@8 ohm, 20 Hz-20 kHz, 0.5% THD, both channels driven; w4=75@4 ohm, 1 kHz, both channels driven; in=lpocb; out=h; mains=reg@100, 110-120 or 220-240 V versions
+arcam-radia-a15 | https://www.arcam.co.uk/ugc/tor/A15/English%20Owner's%20Manual/ARCAM%20A5_A15_A25%20OM%20EN.pdf | w8=80@8 ohm, 20 Hz-20 kHz, 0.5% THD, both channels driven; w4=120@4 ohm, 1 kHz, both channels driven; in=lpocb; out=h; mains=reg@100, 110-120 or 220-240 V versions
+arcam-radia-a25 | https://www.arcam.co.uk/product,radia,integrated-amplifiers,a25.htm | w8=100@8 ohm, 20 Hz-20 kHz, 0.5% THD, both channels driven; w4=165@4 ohm, 1 kHz, both channels driven; in=lpocub; out=h; mains=reg@100, 110-120 or 220-240 V versions
+jbl-l82-classic-mkii | https://global.jbl.com/L82-MK2.html | sens=88@2.83 V / 1 m; znom=8; f6=44; ampw=25-150; dim=280,473,315
+jbl-l52-classic | https://www.jbl.com/on/demandware.static/-/Sites-masterCatalog_Harman/default/dwe3e04798/pdfs/SC04214_JBL_L52_Classic_Spec_Sheet_HR.pdf | sens=85@2.83 V / 1 m; znom=4; f6=47; ampw=10-75; box=ported; port=front
+jbl-305p-mkiii,jbl-306p-mkii,jbl-308p-mkiii | https://in.jbl.com/on/demandware.static/-/Sites-masterCatalog_Harman/default/dwa235df9a/pdfs/JBL_3_Series_MKII_Owners_Manual_English.pdf | in=x
+audiolab-9000q | https://www.audiolab.co.uk/products/9000q | in=lxpcoub; out=lxh
+audiolab-d7 | https://www.audiolab.co.uk/products/d7 | in=coub; out=lxhoc
+velodyne-deep-blue-8 | https://velodyneacoustics.com/en/products/deep-blue/ | rms=300; peak=800; drv=8; box=sealed; in=lL
+velodyne-deep-waves-10 | https://velodyneacoustics.com/en/products/deep-waves/ | fr=28-200@±3 dB; rms=350; peak=600; drv=10; box=passive radiator; in=lLS
+velodyne-deep-waves-12 | https://www.velodyneacoustics.com/pdf/deep-waves/Deep-Waves_Manual_EN-DE.pdf | fr=25-180@±3 dB; rms=400; peak=800; drv=12; box=passive radiator; in=lLS; dim=410,480,410; kg=25
+velodyne-vi-q-12 | https://velodyneacoustics.com/pdf/vi-q/VI-Q_Manual_EN-DE.pdf | fr=25-180@±3 dB; rms=500; peak=900; drv=12
+velodyne-microvee-x | https://velodyneacoustics.com/en/products/microvee-x/ | rms=300; peak=800; drv=6.5; box=passive radiator
+trinnov-amplitude-8 | https://www.trinnov.com/en/products/amplitude8/ | w8=225@8 ohm, 20 Hz-20 kHz, 0.05% THD+N, RMS; w4=375@4 ohm, 20 Hz-20 kHz, 0.05% THD+N, RMS; w2=500@2 ohm, 20 Hz-20 kHz, 0.05% THD+N, RMS; in=x
+trinnov-amplitude-8m | https://www.trinnov.com/en/products/amplitude8m/ | w8=200@8 ohm, 20 Hz-20 kHz, 0.05% THD+N, RMS; w4=300@4 ohm, 20 Hz-20 kHz, 0.05% THD+N, RMS; in=x
+trinnov-amplitude-16 | https://www.trinnov.com/en/products/amplitude16/ | w8=200@8 ohm, 1 kHz, 0.1% THD+N, ONE channel; w4=400@4 ohm, 1 kHz, 0.1% THD+N, ONE channel; in=x
+trinnov-amethyst | https://www.trinnov.com/site/assets/files/1693/amethyst_english_manual_v3_8.pdf | in=lxp; out=lx; mains=reg@240 V, or 130 V as an option
+quad-revela-1 | https://www.quad-hifi.co.uk/revela1/ | sens=86@2.83 V / 1 m; f6=40; spl=102; box=ported
+quad-revela-2 | https://quad-hifi.co.uk/products/revela2 | sens=89@2.83 V / 1 m
+quad-artera-solus-play | https://www.quad-hifi.co.uk/artera-solus-play/ | w8=75@8 ohm, maker's rated output
+quad-artera-solus-play | https://www.quad-hifi.co.uk/artera-solus/ | in=ocul; out=lxh
+quad-artera-stereo | https://quad-hifi.co.uk/products/artera-stereo | w8=140@maker's rated output, load not stated
+quad-303 | https://quad-hifi.co.uk/products/quad-303-90-collection | w8=50@8 ohm, maker's rated output; w4=70@4 ohm, maker's rated output
+quad-33 | https://quad-hifi.co.uk/products/quad-33 | in=lxpm; out=lx
+linn-majik-2100,linn-majik-3100,linn-majik-4100 | https://radio.linn.co.uk/speakers-and-amps/power-amps/majik | w4=100@4 ohm, maker's rated output
+linn-akurate-2200 | https://www.linn.co.uk/power-amps/akurate-power-amps | w8=111@8 ohm, maker's rated output; w4=200@4 ohm, maker's rated output
+elipson-a2700 | https://en.elipson.com/product-page/a2700 | w8=400@8 ohm, 1% THD, 2 channels driven; w4=710@4 ohm, 1% THD; in=lx
+hisense-ax5140q | https://uk.hisense.com/products/audio/home-audio/SOUNDBAR-SYSTEM-AX5140Q-HSN/p/000000000020016768 | in=oehb; mains=uni@100-240 V
+hisense-hs2000 | https://uk.hisense.com/products/audio/home-audio/SOUNDBAR-SYSTEM-HS2000-HSN/p/000000000020014893 | in=aobc; mains=uni@100-240 V
+hisense-ht-saturn | https://www.hisense.com/us/en/audio/hisense-ax5140q-5-1-4-ch-soundbar-with-wireless-subwoofer-and-re-ax5140q | in=eohb
+hisense-px3-pro | https://www.hisense.com/us/en/laser-cinema/laser-cinema-px3-pro-trichroma-laser-projector-px3-pro | out=eo
+beyerdynamic-dt-900-pro-x | https://north-america.beyerdynamic.com/p/dt-900-pro-x | znom=48
+beyerdynamic-dt-1770-pro-mkii | https://north-america.beyerdynamic.com/p/dt-1770-pro-mk-2 | znom=30
+beyerdynamic-t1-3rd-gen,beyerdynamic-t5-3rd-gen | https://support.beyerdynamic.com/hc/en-us/articles/360016220319-Why-do-T1-T5-3rd-generation-have-an-impedance-of-32-ohms | znom=32
+acoustic-energy-ae105 | https://www.acoustic-energy.co.uk/wp-content/uploads/Acoustic-Energy-AE105-Info-Sheet.pdf | sens=91@condition not stated by the maker; znom=6; fr=55-26000@tolerance not stated; dim=200,450,120; kg=4.7
+devialet-expert-140-pro | https://www.devialet.com/en-dk/expert-140-pro-amplifier/ | w6=140@6 ohm, RMS; mains=uni@90-240 V, 50/60 Hz
+devialet-expert-140-pro | https://help.devialet.com/hc/en-us/articles/22034703851922-How-to-configurate-my-Devialet-Amplifier | in=olpcn
+devialet-dione | https://www.devialet.com/en-us/soundbar/dione/ | in=eaobn; spl=101; mains=uni@100-240 V, 50/60 Hz
+chord-electronics-hugo-2 | https://chordelectronics.co.uk/product/hugo-2 | in=ucob; out=lh; psu=external
+chord-electronics-qutest | https://chordelectronics.co.uk/product/qutest | in=uoc; out=l; psu=external
+pro-ject-phono-box-ds3-b | https://www.project-audio.com/wp-content/uploads/2022/04/PhonoBoxDS3B-Manual.pdf | in=pm; out=lx
+pro-ject-debut-pro-b | https://www.project-audio.com/wp-content/uploads/2024/05/Pro-Ject-Product-Guide-2024-FINAL.pdf | out=mx
+klipsch-r-40pm | https://petertyson.co.uk/klipsch-r-40pm-powered-speakers | in=lupob
+klipsch-rp-500sa-ii | https://petertyson.co.uk/klipsch-rp-500sa-ii-atmos-speakers | box=sealed
+arendal-sound-1723-monitor-s-thx | https://arendalsound.com/product/1723-monitor-s-thx/tech/ | sens=88.7@2.83 V / 1 m; znom=4; fr=79-20000@±2.5 dB; f6=50
+arendal-sound-1723-monitor-thx | https://arendalsound.com/product/1723-monitor-thx/tech/ | sens=89@2.83 V / 1 m; znom=4; fr=50-20000@±2.5 dB; f6=35
+arendal-sound-1723-tower-s-thx | https://arendalsound.com/product/1723-tower-s-thx/tech/ | sens=89@2.83 V / 1 m; znom=4; fr=42-20000@±2.5 dB; f6=34
+arendal-sound-1723-tower-thx | https://arendalsound.com/product/1723-tower-thx/tech/ | sens=92@2.83 V / 1 m; znom=4; fr=48-20000@±2.5 dB; f6=37; dim=275,1150,400
+emotiva-xpa-9-gen3 | https://emotiva.com/products/xpa-9-gen3 | w8=65@8 ohm, 20 Hz-20 kHz, 0.1% THD, the four smaller channels (the other five: 200 W)
+emotiva-xpa-11-gen3 | https://emotiva.com/products/xpa-11-gen3 | w8=65@8 ohm, 20 Hz-20 kHz, 0.1% THD, ONE channel driven, the eight smaller channels; w4=100@4 ohm, 20 Hz-20 kHz, 0.2% THD, ONE channel driven, the eight smaller channels; in=lx; mains=uni@100-250 V, 50/60 Hz
+emotiva-xda-3 | https://emotiva.com/products/xda-3-differential-reference-dac | in=ucoalx
+emotiva-basx-mr1 | https://emotiva.com/products/basx-mr1-11-2-channel-dolby-atmos-dts-x-cinema-receiver | w8=160@8 ohm, 0.1% THD, ONE channel driven; w4=290@4 ohm, 0.1% THD, ONE channel driven; amps=11; proc=13; in=eh
+naim-nsc-222 | https://naimaudio.com/catalog-product/nsc-222 | in=ocpn; out=h
+naim-uniti-atom-headphone-edition | https://www.naimaudio.com/products/uniti-atom-headphone-edition | in=locn; out=hxlr
+naim-mu-so-2nd-generation | https://www.naimaudio.com/products/mu-so-2nd-generation | in=oanb
+sennheiser-hd-820 | https://global.sennheiser-hearing.com/collections/over-ear-headphones/products/hd-820 | znom=300
+sennheiser-hd-560s | https://en-ae.sennheiser.com/hd-560-s-audiophile-headphone-high-end-over-ear | znom=120
+sennheiser-hd-800-s | https://en-ie.sennheiser.com/high-resolution-headphones-3d-audio-hd-800-s | znom=300
+rel-tzero-mkiii | https://petertyson.co.uk/rel-tzero-mkiii-subwooofer | rms=100
+rel-classic-98 | https://petertyson.co.uk/rel-classic-98-subwoofer | rms=300
+rel-classic-99 | https://petertyson.co.uk/rel-classic-99-subwoofer | rms=450; drv=12
+rel-no-32 | https://petertyson.co.uk/rel-no-32 | rms=1000; box=sealed
+acoustic-energy-ae100 | https://www.acoustic-energy.co.uk/wp-content/uploads/Acoustic-Energy-AE100-2-Info-Sheet.pdf | sens=87@condition not stated by the maker; znom=6; fr=51-26000@tolerance not stated; spl=112; dim=165,290,250
+acoustic-energy-ae109 | https://www.acoustic-energy.co.uk/wp-content/uploads/Acoustic-Energy-AE109-2-Info-Sheet.pdf | znom=6; spl=115; dim=165,860,250; kg=16
+acoustic-energy-ae120 | https://www.acoustic-energy.co.uk/wp-content/uploads/Acoustic-Energy-AE120-2-Info-Sheet.pdf | znom=8; spl=116
+arendal-sound-1528-tower-8 | https://arendalsound.com/wp-content/uploads/2024/09/2024_09_Product_Handbook_Arendal_1528_Speakers_8_v2.1_WEB.pdf | sens=89.5@condition not stated by the maker; znom=4; fr=42-20000@±2 dB; f6=26; spl=118; dim=290,1350,548
+arendal-sound-1528-monitor-8 | https://arendalsound.com/wp-content/uploads/2024/09/2024_09_Product_Handbook_Arendal_1528_Speakers_8_v2.1_WEB.pdf | sens=85@condition not stated by the maker; znom=4; fr=38-20000@±2 dB; f6=22; spl=114
+arendal-sound-1528-bookshelf-8 | https://arendalsound.com/product/1528-bookshelf-8/tech/ | sens=84@2.83 V / 1 m; znom=4; fr=42-20000@±2 dB; f6=28; dim=290,555,368; kg=30
+arendal-sound-1528-center-8 | https://arendalsound.com/product/1528-center-8/tech/ | sens=85.7@2.83 V / 1 m, anechoic; znom=4; f6=33; dim=808,290,448; kg=47
+arendal-sound-1610-tower-8 | https://arendalsound.com/uploads/2026/08/Arendal-Sound-1610-Series-8-Engineering-Notes-Tech-Specs.pdf | sens=89.5@2.83 V; znom=4
+arendal-sound-1610-tower-8 | https://arendalsound.com/product/1610-tower-8/tech/ | f6=28; dim=265,1150,450; kg=45.4; box=ported
+arendal-sound-1610-bookshelf-8 | https://arendalsound.com/uploads/2026/08/Arendal-Sound-1610-Series-8-Engineering-Notes-Tech-Specs.pdf | sens=85@2.83 V
+arendal-sound-1610-bookshelf-8 | https://arendalsound.com/product/1610-bookshelf-8/tech/ | znom=4; f6=34; dim=265,477,300; kg=16.2; box=ported
+arendal-sound-1610-center-8 | https://arendalsound.com/uploads/2026/11/2026_11_Product_Handbook_Arendal_1610_Speakers_8_v3.2_WEB.pdf | sens=88.6@2.83 V / 1 m
+arendal-sound-1610-center-8 | https://arendalsound.com/product/1610-center-8/tech/ | znom=4; fr=52-20000@±2.5 dB; f6=40; dim=710,265,300; kg=24.2; box=ported
+arendal-sound-1723-center-s-thx | https://arendalsound.com/product/1723-center-s-thx/tech/ | sens=88.7@2.83 V / 1 m; znom=4; fr=79-20000@±2.5 dB; f6=50; dim=569,245,320; kg=18.7
+arendal-sound-1723-center-thx | https://arendalsound.com/product/1723-center-thx/tech/ | sens=89@2.83 V / 1 m; znom=4; fr=50-20000@±2.5 dB; f6=35; dim=635,275,400; kg=26.7
+arendal-sound-1723-bookshelf-s-thx | https://arendalsound.com/product/1723-bookshelf-s-thx/tech/ | sens=84@2.83 V / 1 m; znom=4; fr=79-20000@±2.5 dB; f6=60
+accuphase-e-3000 | https://www.accuphase.com/cat/e-3000_e.pdf | w8=100@8 ohm, maker's rated output; w4=150@4 ohm, maker's rated output
+accuphase-e-4000 | https://www.accuphase.com/model/e-4000.html | w8=180@8 ohm, maker's rated output; w4=260@4 ohm, maker's rated output
+accuphase-e-700 | https://www.accuphase.com/cat/general_cat_202510_en_1002.pdf | w8=35@8 ohm, class A, maker's rated output; w4=70@4 ohm, maker's rated output; w2=140@2 ohm, maker's rated output
+lyngdorf-tdai-2210 | https://lyngdorf.steinwaylyngdorf.com/lyngdorf-tdai-2210/ | w8=105@8 ohm, maker's rated output; w4=210@4 ohm, maker's rated output; in=eunl; eq=RoomPerfect
+lyngdorf-tdai-3400 | https://lyngdorf.steinwaylyngdorf.com/lyngdorf-tdai-3400/ | w8=200@8 ohm, RMS; w4=400@4 ohm, RMS; in=oculn; eq=RoomPerfect
+dali-sub-e-9-f | https://static.dali-speakers.com/en/products/subwoofers/sub-e-9-f/ | fr=37-200@±3 dB; rms=170; peak=220; drv=9; in=lL; spl=111
+dali-sub-e-12-f | https://www.dali-speakers.com/en/products/subwoofers/sub-e-12-f/ | fr=28-190@±3 dB; rms=170; peak=220; drv=12; in=lL; spl=112
+focal-sub-600p | https://www.focal.com/products/sub-600p | fr=28-270@±3 dB; f6=26; drv=12; box=sealed; in=lL
+focal-chora-600p | https://petertyson.co.uk/focal-chora-600p-subwoofer | rms=300; peak=600; drv=12
+svs-pb17-ultra-revolution | https://www.svsound.com/products/pb17-ultra-revolution-subwoofer | fr=14-220@±3 dB, standard mode; rms=2800; peak=6000; drv=17; box=ported; dsp=app with EQ, automatic room correction
+svs-pb-5000-revolution | https://www.svsound.com/products/pb-5000-revolution-subwoofer | fr=15-180@±3 dB, standard mode; rms=2000; peak=5000; drv=15; box=ported; dsp=app with EQ, automatic room correction
+svs-ultra-evolution-titan | https://www.svsound.com/products/ultra-evolution-titan | sens=88@2.83 V / 1 m, full space, 300 Hz-3 kHz; znom=6; fr=27-40000@±3 dB; ampw=20-300; dim=249,1197,439
+svs-ultra-evolution-nano | https://www.svsound.com/products/ultra-evolution-nano | sens=85@2.83 V / 1 m, full space, 300 Hz-3 kHz; znom=6; fr=44-40000@±3 dB; ampw=20-150; dim=190,314,243
+epson-eh-ls11000w | https://asm.epson.eu/en_EU/products/projector/home-cinema/eh-ls11000w/p/33204 | out=ea
+epson-eh-tw6250 | https://www.epson.eu/en_EU/products/projector/home-cinema/eh-tw6250,-affordable-4k-pro-uhd-projector,-android-tv,-3lcd,-2,800-lumens,-up-to-500%22,-2-year-warranty,-home-cinema,-gaming/p/36986 | out=al
+epson-eh-tw7100 | https://epson.eu/en_EU/products/projector/home-cinema/eh-tw7100/p/28496 | out=l; mains=uni@100-240 V, 50/60 Hz
+benq-tk700 | https://benq.com/en-us/projector/gaming/tk700/spec.html | out=el
+benq-tk710 | https://www.benq.com/en-us/projector/home-projectors/tk710/spec.html | out=el
+benq-x3100i,benq-x500i | https://www.benq.eu/en-uk/campaign/gaming-projector/resources/arc-and-earc-the-audio-feature-that-enhances-your-home-theater-experience.html | out=ea
+kef-reference-2-meta | https://us.kef.com/products/reference-2c-centre-channel-speaker | sens=86@2.83 V / 1 m; znom=4; zmin=3.2; fr=80-35000@±3 dB; f6=65; ampw=50-300; spl=113.5; box=sealed; dim=630,205,335; kg=22.8
+kef-reference-4-meta | https://us.kef.com/products/reference-4c-centre-channel-speaker | sens=88@2.83 V / 1 m; znom=4; zmin=3.2; fr=48-35000@±3 dB; ampw=50-400; spl=116; box=ported
+kef-q8-meta | https://us.kef.com/products/q8-meta?variant=49014964191479 | sens=86@2.83 V / 1 m; fr=105-20000@±3 dB; f6=96; ampw=10-150; box=sealed
+bowers-wilkins-607-s3 | https://petertyson.co.uk/bowers-wilkins-607-s3-5-1-home-cinema-speaker-package-607-s3-rears | sens=84@2.83 V / 1 m; znom=8; zmin=3.0; fr=52-28000@±3 dB; ampw=30-100
+bowers-wilkins-607-s3 | https://petertyson.co.uk/bowers-wilkins-607-s3-black | f6=40
+bowers-wilkins-htm6-s3 | https://petertyson.co.uk/bowers-wilkins-607-s3-5-1-home-cinema-speaker-package-607-s3-rears | sens=87@2.83 V / 1 m; znom=8; zmin=4.3; fr=72-28000@±3 dB; ampw=30-120
+bowers-wilkins-asw608 | https://petertyson.co.uk/bowers-wilkins-asw608-subwoofer | in=lS; drv=8; box=sealed; dim=260,288,330; kg=8.85
+bowers-wilkins-asw610 | https://petertyson.co.uk/bowers-wilkins-asw610-subwoofer | in=lS; rms=200; drv=10; fr=27-140@±3 dB, EQ position A
+bowers-wilkins-db4s | https://petertyson.co.uk/bowers-wilkins-db4s-subwoofer | rms=1000; drv=10; dim=360,337,368; kg=26
+q-acoustics-qsub80 | https://petertyson.co.uk/q-acoustics-q-sub-80-subwoofer-black | drv=8; box=sealed
+q-acoustics-qsub100 | https://petertyson.co.uk/q-acoustics-q-sub-100-subwoofer-white | f6=32; rms=250; peak=500; drv=10; box=sealed; spl=111
+q-acoustics-qsub120 | https://petertyson.co.uk/q-acoustics-q-sub-120-subwoofer-black | f6=28; rms=300; peak=600; drv=12; box=sealed; spl=114
+klipsch-r-50pm | https://petertyson.co.uk/klipsch-r-50pm-powered-speakers | in=oulpb
+klipsch-r-40pm | https://petertyson.co.uk/klipsch-r-40pm-powered-speakers | spl=100; mains=uni@100-240 V, 50/60 Hz; port=rear; box=ported
+klipsch-r-8sw | https://petertyson.co.uk/klipsch-r-8sw-subwoofer | in=lL; drv=8
+klipsch-rp-1600sw | https://petertyson.co.uk/klipsch-rp-1600sw-subwoofer | in=lL; drv=16; box=ported; port=front
+klipsch-flexus-core-100 | https://petertyson.co.uk/klipsch-flexus-core-100-2-1ch-dolby-atmos-soundbar | in=ebuo
+dynaudio-focus-10 | https://dynaudio.com/hubfs/Datasheet/2022_45538226b_dynaudiofocus_productinsert_200x267mm_web.pdf?hsLang=en | in=locn; out=s; fr=43-22000@±3 dB at 85 dB; box=sealed; mains=uni@100-240 V, 50/60 Hz
+dynaudio-focus-30 | https://dynaudio.com/hubfs/Datasheet/2022_45538226b_dynaudiofocus_productinsert_200x267mm_web.pdf?hsLang=en | in=locn; out=s; fr=30-22000@±3 dB at 85 dB; box=sealed; mains=uni@100-240 V, 50/60 Hz
+dynaudio-focus-50 | https://dynaudio.com/hubfs/Datasheet/2022_45538226b_dynaudiofocus_productinsert_200x267mm_web.pdf?hsLang=en | in=locn; out=s; fr=20-22000@±3 dB at 85 dB; box=sealed; mains=uni@100-240 V, 50/60 Hz
+dynaudio-focus-10,dynaudio-focus-30 | https://dynaudio.com/faq/focus-spl | spl=104
+dynaudio-focus-50 | https://dynaudio.com/faq/focus-spl | spl=111
+yamaha-hs5 | https://data.yamaha.com/files/download/other_assets/4/793644/VHM5490_HS8I_En_OM_D0_views.pdf | in=x; f3=74
+yamaha-hs8 | https://data.yamaha.com/files/download/other_assets/4/793644/VHM5490_HS8I_En_OM_D0_views.pdf | in=x; f3=47
+yamaha-a-s3200 | https://usa.yamaha.com/audio/home-audio/products/hifi-components/a-s3200/specs.html | w8=100@8 ohm, 20 Hz-20 kHz, 0.07% THD; w4=150@4 ohm, 20 Hz-20 kHz, 0.07% THD; in=lxpmM
+kali-audio-in-unf | https://www.kaliaudio.com/multimedia-in-unf | in=uol; spl=103
+sonus-faber-omnia | https://www.sonusfaber.com/en/products/omnia/tech-specs | in=alp; spl=108; fr=30-25000@tolerance not stated; box=sealed
+sonus-faber-duetto | https://www.sonusfaber.com/en/products/duetto/tech-specs | in=lpoeabn; out=s; spl=105; fr=37-30000@tolerance not stated; box=ported
+sonus-faber-sonetto-viii-g2 | https://petertyson.co.uk/sonus-faber-sonetto-8-g2-black | sens=90@2.83 V / 1 m; znom=4; ampw=50-400; dim=334,1179,480
+jbl-stage-200p | https://mm.jbl.com/subwoofers/200P.html | f6=28; rms=150; peak=300; drv=10; box=ported
+jbl-stage-220p | https://www.jbl.com/on/demandware.static/-/Sites-masterCatalog_Harman/default/dw55b0efd7/pdfs/Spec%20Sheet%20-%20JBL%20220P.pdf | f6=26; rms=250; peak=500; drv=12; in=L; box=ported; port=rear; mains=reg@120 V 60 Hz (US) or 220-230 V 50/60 Hz (EU) version
+jbl-stage-245c | https://mm.jbl.com/on/demandware.static/-/Sites-masterCatalog_Harman/default/dw9cb016e4/pdfs/Spec%20Sheet%20-%20JBL%20245C.pdf | sens=91@2.83 V / 1 m; znom=6; f6=55; ampw=20-150; box=ported; port=rear
