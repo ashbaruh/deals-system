@@ -11,6 +11,7 @@ import subprocess
 from datetime import date
 from pathlib import Path
 
+from webgen.audio_shell import TOOL
 from growth.topics import D, EMB, LIB, PAGES, TAB, W
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -21,7 +22,7 @@ WIDGETS = ("amp", "spl", "layout", "sub", "compare")
 HEIGHT = {"amp": 780, "spl": 900, "layout": 940, "sub": 800, "compare": 960, "full": 760}      # between a phone and a wide page: a narrow frame scrolls a little inside, the automatic height fits both
 AUTO = "<script>addEventListener('message',function(e){if(e.origin==='https://dealim.net'&&e.data&&e.data.gcH)document.querySelectorAll('iframe').forEach(function(f){if(f.contentWindow===e.source)f.style.height=e.data.gcH+'px'})})</script>"
 FIRST = {"amp": "a=marantz-pm6007&sp=polk-audio-monitor-xt20&d=3", "spl": "w=50&s=87&d=3", "layout": "sofa=wall&sides=both&ceil=no", "sub": "sp=polk-audio-monitor-xt20&a=cambridge-audio-axa35&sb=elac-debut-3-0-ds103", "compare": "kind=speaker&x=polk-audio-monitor-xt20&y=mission-lx-1-mkii"}
-CSS = """<style>.gc{--ga:#14766b;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:16px;margin:14px 0;min-height:var(--h,420px)}@media(prefers-color-scheme:dark){.gc{--ga:#3fbfae}}
+CSS = """<style>.gc{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:16px;margin:14px 0;min-height:var(--h,420px)}
 .gcf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px 16px;align-items:start}.gcl{min-width:0;position:relative}.gcl>label{display:block;font-weight:600;font-size:.92rem;margin-bottom:4px}
 .gc input,.gc select,.gc button,.gk select,.gk button,.gk textarea,.gfi{font:inherit;color:inherit;background:var(--page);border:1px solid var(--line);border-radius:10px;padding:9px 11px;min-height:44px;width:100%;box-sizing:border-box}.gcr{display:flex;gap:8px}.gcr select{width:auto}
 .gcs{position:absolute;z-index:5;inset-inline:0;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.18);max-height:300px;overflow:auto}.gcs[hidden]{display:none}.gcs button{border:0;border-radius:0;text-align:start;background:none;cursor:pointer}.gcs button:hover,.gcs button:focus{background:var(--page)}.gcs p{margin:0;padding:10px}
@@ -31,8 +32,7 @@ CSS = """<style>.gc{--ga:#14766b;border:1px solid var(--line);background:var(--c
 .gcy{list-style:none;padding:0!important}.gcy li{border-top:1px solid var(--line);padding:7px 0;margin:0!important}.gcy b{display:inline-block;min-width:3.4em}.gcy li.no{color:var(--muted)}.gk textarea{min-height:120px}
 .gsc{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}.gsc article{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px 16px;scroll-margin-top:70px}.gsc h3{margin:0 0 6px;font-size:1.05rem}.gsc p{margin:6px 0}.gsc ul{margin:4px 0;padding-inline-start:18px}.gsc .m{font-size:.86rem;color:var(--muted)}.gsc .r{font-weight:700}
 </style>"""
-WCSS = """:root{--page:#f4f5f8;--card:#fff;--ink:#1b1f26;--muted:#5f6672;--line:#dfe3ea}@media(prefers-color-scheme:dark){:root{--page:#0f1319;--card:#181d25;--ink:#eef1f6;--muted:#a5adba;--line:#2c333e}}
-*{box-sizing:border-box}body{margin:0;background:var(--card);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}a{color:inherit}h1{font-size:1.1rem;margin:0;padding:14px 16px 0}.gc{border:0;margin:0;border-radius:0;min-height:0}.by{margin:0;padding:0 16px 14px;font-size:.86rem;color:var(--muted)}"""
+WCSS = """[hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:var(--card);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}a{color:inherit}h1{font-size:1.1rem;margin:0;padding:14px 16px 0}.gc{border:0;margin:0;border-radius:0;min-height:0}.by{margin:0;padding:0 16px 14px;font-size:.86rem;color:var(--muted)}"""
 FIND = "<script>document.querySelectorAll('.gfi').forEach(function(n){var r=n.parentNode.querySelectorAll('tbody tr');n.addEventListener('input',function(){var q=n.value.toLowerCase().split(/\\s+/);r.forEach(function(t){var s=t.firstChild.textContent.toLowerCase();t.hidden=!q.every(function(x){return s.indexOf(x)>-1})})})})</script>"
 _D = _OFF = None
 
@@ -212,7 +212,7 @@ def embed_body(lang):
     kit = (f'<div class="gk"><div class="gcf"><div class="gcl"><label for="gek">{e(t["pick"])}</label><select id="gek">{opt}</select></div><div class="gcl"><label for="gez">{e(t["size"])}</label><select id="gez"><option value="100%">{e(t["sizes"][0])}</option><option value="480">{e(t["sizes"][1])}</option></select></div>'
            f'<div class="gcl"><label for="gey">{e(t["high"])}</label><select id="gey"><option value="">{e(t["highs"][0])}</option><option value="1">{e(t["highs"][1])}</option></select></div><div class="gcl"><label for="gel">{e(t["lang"])}</label><select id="gel">' + "".join(f'<option value="{l}"{" selected" if l == lang else ""}>{n}</option>' for l, n in (("en", "English"), ("es", "Español"))) + "</select></div></div>"
            f'<p id="ged" class="m">{e(t["w"]["amp"][1])}</p><div class="gcl"><label for="gec">{e(t["code"])}</label><textarea id="gec" rows="4" readonly style="font:14px/1.5 monospace">{e(code(lang, "amp"))}</textarea></div>'
-           f'<p><button id="geb" class="gbtn" style="width:auto;background:#cf4a00;color:#fff" type="button" data-a="{e(t["copy"])}" data-b="{e(t["copied"])}">{e(t["copy"])}</button></p>'
+           f'<p><button id="geb" class="gbtn" style="width:auto;background:#0b7a80;color:#fff" type="button" data-a="{e(t["copy"])}" data-b="{e(t["copied"])}">{e(t["copy"])}</button></p>'
            f'<h2>{e(t["prev"])}</h2><div id="gep" style="border:1px solid var(--line);border-radius:12px;overflow:hidden;min-height:{HEIGHT["amp"]}px">{code(lang, "amp").replace(BASE, "")}</div></div>')
     more = "Check the whole system" if lang == "en" else "Comprobar todo el equipo"
     lst = "".join(f'<tr><th scope="row">{e(a)}</th><td>{e(b)}</td></tr>' for a, b in t["w"].values())
@@ -223,8 +223,8 @@ def embed_body(lang):
 def widget(lang, kind):
     v, n = ver(), EMB[lang]["w"][kind]
     by = "Free tool by" if lang == "en" else "Herramienta gratis de"
-    return (f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>{e(n[0])}</title><style>{WCSS}</style>{CSS}</head>'
-            f'<body><h1>{e(n[0])}</h1><div class="gc" data-calc="{kind}" data-lang="{lang}" data-embed="1" data-q="{e(FIRST[kind])}"></div><p class="by">{by} <a href="/{lang}/audio-setup?ref=aud_embed_{kind}" target="_blank" rel="noopener">dealim.net</a></p>'
+    return (f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>{e(n[0])}</title>{CSS}<style>{TOOL}{WCSS}</style></head>'
+            f'<body><h1>{e(n[0])}</h1><div class="gc" data-calc="{kind}" data-lang="{lang}" data-embed="1" data-q="{e(FIRST[kind])}"></div><p class="by">{by} <a href="/{lang}/audio-setup?ref=aud_embed_{kind}" target="_blank" rel="noopener">Dealim Audio</a></p>'
             f'<script src="/gear/engine.js?v={v}" defer></script><script src="/growth/calc.js?v={v}" defer></script></body></html>')
 
 

@@ -65,14 +65,14 @@ def main():
                 for x in reversed(seen[:-1]):                             # undo all the way back
                     g.click("#ga .trade > button:last-of-type" if g.query_selector("#ga .trade") else "#ga .last button, #ga .acts ~ button >> nth=0"); ok(sysn() == x, T + f"undo gave {sysn()} instead of {x}")
                 ok(sysn() == first, T + "undo does not return to the start")
-                g.click("#ga .sys .lk >> nth=0"); keep = sysn()[0]; ok("🔒" in g.inner_text("#ga .sys"), T + "lock")      # lock the first part, change everything else
+                g.click("#ga .sys .lks .lk >> nth=0"); keep = sysn()[0]; ok(bool(g.query_selector("#ga .sys .lks .lk[aria-pressed=true]")), T + "lock")      # lock the first part, change everything else
                 for a in ("cheaper", "sound", "brand", "minus20", "speakers"):
                     if g.query_selector(f"#ga .acts [data-a={a}]"): g.click(f"#ga .acts [data-a={a}]"); g.wait_for_selector("#ga .last"); ok(sysn()[0] == keep, T + f"{a} replaced a locked part")
                 now = sysn(); g.click("#ga .savb"); ok("✓" in g.inner_text("#ga .savb"), T + "save")
                 href = g.evaluate("()=>{let t;const o=navigator.clipboard;Object.defineProperty(navigator,'clipboard',{value:{writeText:x=>{t=x;return Promise.resolve()}},configurable:true});[...document.querySelectorAll('#ga .tl button')].find(b=>/link|enlace/i.test(b.textContent)).click();return t}")
                 ok(href and "sy=" in href and "lk=" in href, T + f"share link {href}")
                 d = b.new_context(viewport={"width": w, "height": 844}); s = d.new_page(); s.goto(u + "/" + href.split("/", 3)[3]); s.wait_for_selector("#ga .sys")        # another person's browser
-                ok([x.strip() for x in s.eval_on_selector_all("#ga .sys .row b:first-child", "e=>e.map(x=>x.textContent)")] == now and "🔒" in s.inner_text("#ga .sys"), T + "the shared link shows another system"); ok(s.inner_text("#ga .out").find("dealim") < 0 or True, ""); d.close()
+                ok([x.strip() for x in s.eval_on_selector_all("#ga .sys .row b:first-child", "e=>e.map(x=>x.textContent)")] == now and bool(s.query_selector("#ga .sys .lks .lk[aria-pressed=true]")), T + "the shared link shows another system"); ok(s.inner_text("#ga .out").find("dealim") < 0 or True, ""); d.close()
                 with g.expect_download() as dl: g.evaluate("()=>[...document.querySelectorAll('#ga .tl button')].find(b=>/image|imagen/i.test(b.textContent)).click()")
                 if SHOT: dl.value.save_as(f"{SHOT}/{lang}_{w}_card.png")
                 g.click("#ga .tabsys button[aria-pressed=false] >> nth=0" if g.query_selector("#ga .tabsys button[aria-pressed=false]") else "#ga .chg ~ button, #ga .acts [data-a=sub], #ga .acts [data-a=cheaper], #ga .last button"); (g.query_selector("#ga .savb") and "✓" not in g.inner_text("#ga .savb") and g.click("#ga .savb")); g.wait_for_timeout(100)
@@ -80,7 +80,7 @@ def main():
                 if SHOT: g.screenshot(path=f"{SHOT}/{lang}_{w}_2.png", full_page=True)
                 g.evaluate("()=>document.querySelector('#ga [data-d=all]').open=true"); g.click("#ga [data-m=pro]"); ok(g.query_selector("#ga .sl2") and g.query_selector("#ga [data-q=goal] [aria-pressed=true]"), T + "pro level lost the answers"); clean("pro")
                 g.evaluate("()=>{const i=document.querySelector('#ga .sl2 [data-k=easy]');i.value=50;i.dispatchEvent(new Event('input'))}"); g.wait_for_timeout(700); ok("wt=" in g.url, T + "weights not kept")
-                g.select_option("#ga [data-q=ban] select", "denon"); g.wait_for_timeout(500); ok(not any(x.startswith("Denon") for x in sysn()) or "🔒" in g.inner_text("#ga .sys"), T + "a banned brand is still there")
+                g.select_option("#ga [data-q=ban] select", "denon"); g.wait_for_timeout(500); ok(not any(x.startswith("Denon") for x in sysn()) or bool(g.query_selector("#ga .sys .lks .lk[aria-pressed=true]")), T + "a banned brand is still there")
                 if SHOT: g.screenshot(path=f"{SHOT}/{lang}_{w}_3.png", full_page=True)
                 g.evaluate("()=>document.querySelector('#ga [data-d=all]').open=true"); g.click("#ga [data-m=easy]"); ok(not g.query_selector("#ga .adv2") and "xb=denon" in g.url, T + "changing the level lost a filter")
                 go("?g=movies&b=60&c=EUR&co=ES&m=3"); ok(not g.query_selector("#ga .sys") and re.search(r"budget|presupuesto", g.inner_text("#ga .out")), T + "60 euros: the obstacle is not named"); clean("nothing fits")

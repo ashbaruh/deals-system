@@ -165,6 +165,7 @@ class Visit:
 
     def audio(self, lang):
         self.ok(self.open(f"/{lang}/audio-setup") == 200, "does not open")
+        self.g.evaluate("()=>{const d=document.getElementById('oldf');if(d)d.open=true}")      # folded in en/es since the redesign of 29.12.2026
         opts = {g: self.g.eval_on_selector_all(f"#su button[data-g={g}]", "a=>a.map(x=>x.dataset.v)") for g in "sdb"}
         chains = 0
         for s in opts["s"]:

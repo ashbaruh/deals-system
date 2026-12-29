@@ -1003,13 +1003,14 @@ def build():
             shutil.copy(ROOT / "webgen" / "og" / f"audio-setup-{lang}.png", root / "audio-setup.png")
             adv = lang in GP.LANGS2   # audio advisor (Ash 28.12.2026): on top of the finder in en/es, Hebrew unchanged
             rate = c["currency_rate_from_usd"] if lang == "es" else LANGS["es"]["currency_rate_from_usd"]
-            (root / f"{AS.PATH}.html").write_text(page(
+            from webgen import audio_shell as AU   # look of the audio section in en/es (29.12.2026)
+            (root / f"{AS.PATH}.html").write_text((AU.make(globals()) if adv else page)(
                 lang, ap, f"{(GP.T if adv else AS.T)[lang]['title']} | dealim.net", (GP.T if adv else AS.T)[lang]["meta"],
                 GP.setup_body(lang, rate, AS.body(lang, SETTINGS)) if adv else AS.body(lang, SETTINGS), active="audio", focus=("audio",),
                 schema=GP.app_schema(lang, GP.T[lang]["title"], GP.T[lang]["meta"], f"/{lang}/{AS.PATH}") if adv else AS.schema(lang), og_image=f"{BASE}/{lang}/audio-setup.png"), encoding="utf-8")
             urls.append(ap)
             if adv:
-                urls += GP.build(OUT, lang, page, rate, CSS)
+                urls += GP.build(OUT, lang, AU.make(globals()), rate, CSS)
         if lang in ("es", "en"):   # Chi-Fi anchor guide (Ash 18.12.2026)
             from webgen import chifi_guide as CG
             if CG.items(SETTINGS):
@@ -1232,7 +1233,9 @@ var l=['he','es','en'].indexOf(s)>-1?s:(['he','es'].indexOf(b)>-1?b:'en');locati
     (OUT / "google70086153ac75eff1.html").write_text(
         "google-site-verification: google70086153ac75eff1.html", encoding="utf-8")
     from growth import pages as audio_growth   # audio question pages, scenario library, calculators to embed, audio sitemap (29.12.2026)
-    audio_growth.build(OUT, page)
+    from webgen import audio_shell as AU
+    AU.assets(OUT)
+    audio_growth.build(OUT, AU.make(globals()))
     from webgen import links   # last: no page links to a page that was not built (28.12.2026)
     gone = links.finish(OUT, DATA)
     if gone:

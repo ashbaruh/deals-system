@@ -7,8 +7,10 @@ import re
 import shutil
 from pathlib import Path
 
-from gear.draw import pictures
+from gear.draw import pictures as _pictures
 from gear.topics import TOPICS
+
+from webgen import audio_shell as AU  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://dealim.net"
@@ -80,7 +82,12 @@ CSS = """<style>#ga,.gp{--ga:#14766b;--dc:var(--card);--di:var(--ink)}@media(pre
 #ga .prt{border:1px solid var(--line);border-radius:12px;padding:2px 12px;margin:8px 0}#ga .prt summary b{margin-inline-end:8px}#ga .prt summary small{color:var(--muted);font-weight:400;margin-inline-end:8px}#ga .ln{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 0}#ga .ln select{max-width:62%}#ga .addp{border-style:dashed;border-color:var(--ga);font-weight:600;max-width:100%;margin:4px 0 16px}#ga .rig .q{margin-top:14px}#ga .gow{margin:4px 0 14px}#ga .gow .note{display:block;margin-top:6px}#ga .ans{border-top:1px solid var(--line);padding:9px 0}#ga .ans>b{display:block;margin-bottom:2px}#ga .ans ul{margin:4px 0;padding-inline-start:20px}#ga .two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}#ga .ndq{border:2px solid var(--ga);border-radius:12px;padding:12px;margin:12px 0}#ga .ndq .q{margin:0}#ga .trade .sec+.sec{margin-inline-start:8px}#ga .fork p{margin:4px 0}
 .gp h2{margin:22px 0 8px;font-size:1.2rem}.gp .ga{background:var(--card);border-inline-start:5px solid var(--ga);border-radius:10px;padding:14px 16px;font-size:1.06rem}.gp ol li{margin:0 0 10px}.gp figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}.gp figure svg{width:100%;height:auto;max-height:340px}.gp figcaption{color:var(--muted);font-size:.92rem}.gfig{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin:14px 0}
 .gp a:not(.gbtn),.gl a{text-decoration:underline}.gl{columns:2 280px;padding-inline-start:18px}.gl li{margin-bottom:8px;break-inside:avoid}.gp video{width:100%;max-width:820px;border-radius:12px;background:#000;height:auto}.gp .m{color:var(--muted);font-size:.9rem}.oldf>summary{cursor:pointer;font-weight:700;font-size:1.1rem;padding:14px 0}
-</style>"""
+</style><style>""" + (ROOT / "webgen" / "audio_ui" / "tool.css").read_text(encoding="utf-8") + "</style>"
+
+
+def pictures(lang):
+    """The drawings in the colours of the section. gear/draw.py itself stays as it is: the finished cards and videos use it."""
+    return {k: [(s.replace("#14766b", "var(--ga)").replace("#cf4a00", "#5b7fae"), c) for s, c in v] for k, v in _pictures(lang).items()}
 
 
 def slug(b):
@@ -117,7 +124,7 @@ def reviews():
 
 
 def ver():
-    return hashlib.sha1(b"".join((ROOT / "gear" / x).read_bytes() for x in ("engine.js", "i18n.js", "app.js", "catalog.json", "reviews.json"))).hexdigest()[:8]
+    return hashlib.sha1(b"".join((ROOT / "gear" / x).read_bytes() for x in ("engine.js", "i18n.js", "icons.js", "app.js", "catalog.json", "reviews.json"))).hexdigest()[:8]
 
 
 def url(lang, kind, key=""):
@@ -142,8 +149,8 @@ def stamped(x):
 
 # The form is drawn by script. Until it stands, its place is kept, so nothing below jumps (Ash, 29.12.2026).
 # Heights measured at 360, 390, 430, 600, 768, 1024 and 1280 px; gear/tests/ui.py fails when a page moves again.
-HOLD = {"": (430, 404, 385, 272, 190, 190, 105), "build": (980, 968, 901, 700, 688, 629, 606), "upgrade": (1187, 1180, 1150, 1051, 1010, 852, 824),
-        "check": (845, 845, 834, 749, 749, 749, 749), "fix": (554, 520, 520, 420, 333, 274, 274), "compare": (782, 782, 759, 715, 715, 715, 693)}
+HOLD = {"": (496, 480, 480, 413, 476, 389, 389), "build": (976, 950, 932, 832, 750, 663, 663), "upgrade": (1176, 1160, 1144, 1070, 1047, 886, 849),
+        "check": (846, 846, 846, 769, 797, 797, 797), "fix": (544, 495, 495, 375, 331, 272, 272), "compare": (784, 759, 759, 734, 762, 440, 440)}
 
 
 def hold(route):
@@ -153,7 +160,7 @@ def hold(route):
 
 def scripts():
     v = ver()
-    return f'<link rel="preload" as="fetch" crossorigin href="/gear/catalog.json?v={v}">' + "".join(f'<script src="/gear/{x}?v={v}" defer></script>' for x in ("engine.js", "i18n.js", "app.js"))
+    return f'<link rel="preload" as="fetch" crossorigin href="/gear/catalog.json?v={v}">' + "".join(f'<script src="/gear/{x}?v={v}" defer></script>' for x in ("engine.js", "i18n.js", "icons.js", "app.js"))
 
 
 def root(lang, rate, route=""):
@@ -169,21 +176,21 @@ def _links(lang, skip=""):
     q = "".join(f'<li><a href="{url(lang, "topic", k)}">{e(v[lang]["h1"])}</a></li>' for k, v in TOPICS.items() if k != skip)
     r = "".join(f'<li><a href="{url(lang, "route", k)}">{e(v[lang][1])}</a></li>' for k, v in ROUTES.items() if k != skip)
     x = "".join(f'<li><a href="{url(lang, k)}">{e(n)}</a></li>' for k, n in (("layouts", t["layouts"]), ("catalog", t["cat"]), ("embed", t["e_h"])) if k != skip)
-    return f'<section class="gp"><h2>{e(t["help"])}</h2><ul class="gl">{q}</ul><h2>{e(t["all"])}</h2><ul class="gl">{r}{x}</ul></section>'
+    return f'<section class="gp" id="guides"><h2>{e(t["help"])}</h2><ul class="gl">{q}</ul><h2>{e(t["all"])}</h2><ul class="gl">{r}{x}</ul></section>'
 
 
 def setup_body(lang, rate, old):
     """New advisor first, the 22.12 finder complete below it. An old link (?de=) shows the finder first."""
     t = T[lang]
     old = old.replace("<h1>", "<h2>", 1).replace("</h1>", "</h2>", 1)
-    return (CSS + f'<div id="adv"><section class="gh"><h1>{e(t["h1"])}</h1><p>{e(t["lead"])}</p></section>{root(lang, rate)}<p class="note">{e(t["by"])}</p></div>'
-            f'<div id="oldf"><h2 id="finder">{e(t["old"])}</h2><p>{e(t["oldp"])}</p>{old}</div>' + _links(lang) + scripts()
-            + '<script>if(/[?&](de|a|p)=/.test(location.search)&&!/[?&]r=/.test(location.search)){var o=document.getElementById("oldf"),n=document.getElementById("adv");n.parentNode.insertBefore(o,n)}</script>')
+    return (CSS + f'<div id="adv">{AU.hero(lang, t["h1"])}{root(lang, rate)}{AU.trust(lang)}<p class="note">{e(t["by"])}</p></div>'
+            f'<details class="shopz" id="oldf"><summary>{e(t["old"])}<small>{e(AU.W[lang]["tag"])}</small></summary><p id="finder">{e(t["oldp"])}</p>{old}</details>' + _links(lang) + scripts()
+            + '<script>(function(){var o=document.getElementById("oldf"),n=document.getElementById("adv");if(/[?&](de|a|p)=/.test(location.search)&&!/[?&]r=/.test(location.search)){o.open=true;n.parentNode.insertBefore(o,n)}if(location.hash==="#finder")o.open=true})()</script>')
 
 
 def route_body(lang, rate, r):
     t, v = T[lang], ROUTES[r][lang]
-    return CSS + f'<section class="gh"><h1>{e(v[1])}</h1><p>{e(v[2])}</p></section><p><b>{e(t["ex"])}:</b> {e(v[3])}</p>{root(lang, rate, r)}<p class="note">{e(t["by"])}</p>' + _links(lang, r) + scripts()
+    return CSS + f'<section class="gh"><h1>{e(v[1])}</h1><p>{e(v[2])}</p></section>{root(lang, rate, r)}<p class="exm"><b>{e(t["ex"])}:</b> {e(v[3])}</p><p class="note">{e(t["by"])}</p>' + _links(lang, r) + scripts()
 
 
 def media(lang, key):
@@ -412,7 +419,7 @@ def build(out, lang, page, rate, css):
     if lang == "en":
         g.mkdir(exist_ok=True)
         shutil.copy(ROOT / "gear" / "catalog.json", g / "catalog.json")
-        for x in ("engine.js", "i18n.js", "app.js"):
+        for x in ("engine.js", "i18n.js", "icons.js", "app.js"):
             (g / x).write_text(stamped(x), encoding="utf-8")
         (g / "catalog.json").write_text(json.dumps({**catalog(), "reviews": reviews()}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         if (ROOT / "gear_media").exists():
