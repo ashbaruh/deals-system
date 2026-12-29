@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 JS = r"""
 const E=require('./gear/engine.js'),C=require('./gear/catalog.json'),done=new Set(JSON.parse(process.argv[1])),out=[];
-const A=C.items.filter(p=>p.type==='amp'&&p.status!=='quarantine'&&E.has(p,'inputs','line')!==false&&!p.old),S=C.items.filter(p=>p.type==='speaker'&&(p.role||'')!=='center'&&p.status!=='quarantine'&&!p.old);
+const A=C.items.filter(p=>p.type==='amp'&&!p.kind&&p.status!=='quarantine'&&E.has(p,'inputs','line')!==false&&!p.old),S=C.items.filter(p=>p.type==='speaker'&&(p.role||'')!=='center'&&p.status!=='quarantine'&&!p.old);
 const usd=p=>p.f.price?p.f.price.v:0;
 for(const a of A)for(const s of S){const k=a.id+'__'+s.id;if(done.has(k)||!usd(a)||!usd(s))continue;const r=E.drive(a,s,3,'mid'),l=r.findings.find(x=>/^level_/.test(x.code)),z=r.findings.find(x=>/^z_/.test(x.code));
  if(!((s.f.znom&&s.f.znom.v>=6)||a.f.w4))continue;if(!l||r.findings.some(x=>/^z_.*unk$/.test(x.code))||l.data.est||l.data.assumed||r.findings.some(x=>x.code==='sens_conflict'))continue;const ratio=usd(s)/usd(a);if(ratio<.3||ratio>2.5)continue;

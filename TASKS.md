@@ -62,7 +62,7 @@
 - לכלול גם: כלי "בנה מערכת" (*_guide_setup, setup_share), *_bot_check, ומצב אינדוקס של /es/audio-setup ו-/en/audio-setup.
 - Search Console: המאפיין הוא https://dealim.net/ (ל-sc-domain אין גישה).
 
-- יועץ האודיו (28.12.2026): לקרוא מ-Cloudflare צפיות ב-`/en/audio`, `/es/audio`, `/ev/` (start, done, better, share, shared לכל מסלול ושפה) ומקורות `aud_*`, `tg_audio`, `tg_share`, `yt_audio`; לקרוא `gear/report.json`; ולכתוב שורה אחת ב-summary לפי מקור, שפה, נושא ופורמט. ב-Search Console לבדוק אינדוקס של `/en|es/audio/*`. צפייה בעמוד אחד = אירוע אחד, לא אדם אחד.
+- יועץ האודיו (28.12.2026): לקרוא מ-Cloudflare צפיות ב-`/en/audio`, `/es/audio`, `/ev/` (start, done, better, share, shared לכל מסלול ושפה) ו-`/ev/miss-*`, `/ev/gap-*` (מותגים ודגמים שחיפשו ולא נמצאו: לכתוב את חמשת הגבוהים עם מספר), ומקורות `aud_*`, `tg_audio`, `tg_share`, `yt_audio`; לקרוא `gear/report.json`; ולכתוב שורה אחת ב-summary לפי מקור, שפה, נושא ופורמט. ב-Search Console לבדוק אינדוקס של `/en|es/audio/*`. צפייה בעמוד אחד = אירוע אחד, לא אדם אחד.
 
 ## manual-links
 - באותה ריצה גם CHECKS.md סעיף ב (10 מוצרים לדוגמה).
@@ -99,6 +99,6 @@
 
 ## audio-advisor (חדש 28.12.2026, תדריך Ash; רץ בענן בלבד, בלי Chrome ובלי מחשב)
 - הפרסום השבועי וסרטון הזוג החודשי רצים לבד ב-GitHub (`gear.yml`). לא לשלוח ידנית.
-- המשימה החודשית בענן: git pull, לקרוא `gear/README.md`, `gear/report.json`, `gear/update_report.json`, `gear/quarantine.json`. בחודש זוגי: לתקן עד 20 רשומות שסומנו ולהוסיף עד 15 דגמים, קודם מותגים עם הכי הרבה בקשות ב-`/ev/miss-*`, רק ממקור שתנאיו מתירים קריאה אוטומטית, דרך `python -m gear.update apply`. כל חודש: לבחור שאלה אחת חדשה לפי נתונים, להוסיף אותה ל-`gear/topics.py` ול-`gear/scripts.py` בשתי השפות, רק אם אינה חוזרת על קיימת.
+- המשימה החודשית בענן: git pull, לקרוא `gear/README.md`, `gear/report.json`, `gear/update_report.json`, `gear/quarantine.json`. בחודש זוגי: לתקן עד 20 רשומות שסומנו ולהשלים או להוסיף עד 40 דגמים, לפי הסדר: מותגים שהתבקשו הכי הרבה (`/ev/miss-*` = אין מותג, `/ev/gap-*` = חסר דגם; המספרים בשורת המדידה השבועית ב-summary), ואז הרשימה של `python -m gear.update todo` (עובדות חסרות, מחיר חסר). מותר לקרוא רק ממקור שתנאיו מתירים קריאה אוטומטית, דרך `python -m gear.update apply`. כל חודש: לבחור שאלה אחת חדשה לפי נתונים, להוסיף אותה ל-`gear/topics.py` ול-`gear/scripts.py` בשתי השפות, רק אם אינה חוזרת על קיימת.
 - אחרי 30 ו-60 יום מ-28.12 (27.1 ו-26.2.2027): השוואה בסיכום חדר הפיקוד לפי מקור, שפה, נושא ופורמט. שינוי אחד בכל פעם. אין חשיפות: אינדוקס. יש צפיות בלי ביקורים: ההפניה. יש התחלות בלי סיום: איפה נושרים.
 - הודעה ל-Ash רק אם נדרשת פעולה שלו.

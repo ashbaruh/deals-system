@@ -30,24 +30,26 @@ T = {
     "en": {"h1": "Audio advisor: build, upgrade, check, fix, compare", "title": "Audio setup advisor: build, upgrade, check and fix your sound", "meta": "Free audio advisor: systems for your room and budget, compatibility and cables, step-by-step sound fixes and model comparison, with a source for every fact. No sign-up.",
            "lead": "What do you want to do? No sign-up, no ads in the results, and a source next to every fact.", "ex": "Example", "start": "Start", "old": "Quick cable finder: source, destination, budget", "oldp": "The original finder with AliExpress DACs and amplifiers. Its links are affiliate links; the advisor above has none.", "help": "Common questions", "all": "All five tools",
            "cat": "Catalogue and sources", "layouts": "2.0 to 7.1.4 explained", "ans": "Short answer", "upd": "Checked", "by": "Recommendations follow published specifications and written rules. No commission changes the order, and there are no buy links in the advisor.", "load": "Loading the tool…", "video": "Watch", "src": "Sources", "ai": "Video narrated by a synthetic voice.",
-           "c_t": "Audio catalogue: verified models and sources", "c_m": "Every model the audio advisor knows, with its sources, date checked, missing facts and coverage against our target.", "c_h": "Audio catalogue and sources", "c_p": "{n} models from {b} brands, {f} facts, each with a source and a date. Our working target was 200 models and about 40 brands; brands are {gap} short of it. This says nothing about the share of the market we cover.",
-           "c_miss": "Not covered yet: {m}. For the first ones, the maker's terms do not allow automated reading, so we did not import their data. You can type any missing model into the tool yourself.", "c_rev": "Owner reviews: not enough information. We have no source of owner reviews whose terms allow a summary, so we show none.", "c_q": "How it stays current: every two months a cloud run checks sources and adds models. A record that fails its checks is set aside and the last good version stays online.", "c_cols": ["Model", "Type", "Facts", "Price on file", "Sources"], "c_old": "earlier model", "none": "none",
+           "c_t": "Audio catalogue: verified models and sources", "c_m": "Every model the audio advisor knows, with its sources, date checked, prices by country and coverage by brand.", "c_h": "Audio catalogue and sources", "c_p": "{n} models from {b} brands, {f} facts, each with a source and a date. {r} models have enough verified facts for our matching rules; the rest are identified, and the tool says which fact is missing. {p} have a shop price with country, currency, unit and date. This says nothing about the share of the market we cover.",
+           "c_br": "Brands and how far we got", "c_brp": "Full: every model on file has the facts the rules need. Partial: some do. Missing: no record yet. The state is worked out from the records on every build.", "c_brc": ["Brand", "State", "Models", "Ready to match", "With a price"], "c_st": {"full": "full", "partial": "partial", "missing": "missing"},
+           "c_miss": "No record yet: {m}. You can type any missing model into the tool yourself.", "c_why": {"terms": "the maker's terms do not allow automated reading or reuse", "down": "the maker's site could not be read", "": "no suitable source yet"},
+           "c_rev": "Owner reviews: not enough information. We have no source of owner reviews whose terms allow a summary, so we show none.", "c_q": "How it stays current: every two months a cloud run checks sources and adds models. A record that fails its checks is set aside and the last good version stays online.", "c_cols": ["Model", "Type", "Facts", "Price on file", "Sources"], "c_old": "earlier model", "none": "none",
            "e_t": "Add the amplifier and speaker checker to your site", "e_m": "Free embeddable audio compatibility checker: copy one iframe. No link requirement, no tracking of your readers.", "e_h": "Embed the compatibility checker", "e_p": "Copy the code and paste it into a page or post that accepts HTML. It is free, needs no account, and we do not ask for a link. The frame contains one visible line that opens the full tool.", "e_c": "Copy code", "e_d": "Live demo", "open": "Open the full audio advisor",
            "l_t": "2.0, 2.1, 5.1, 7.1.4: what each speaker layout adds", "l_m": "Ear-level speakers, bass channel and height channels explained with drawings, plus what your receiver decodes against what it can power.", "l_h": "2.0 to 7.1.4: what each layout adds", "l_s": "The first number is speakers at ear height, the second is the bass channel, the third is speakers above you. Go up only when you have a place for the extra speakers: a good 3.1 beats a badly placed 7.1.",
            "l_n": ["“9.2” on a receiver usually means nine amplifier channels and two subwoofer sockets. Two sockets can carry the same signal; they do not add a second bass channel to the film.", "Decoding is not powering. A receiver can decode 11 channels and have amplifiers for 9; the other two need an external amplifier and pre-outs.", "Height channels are the third number. 7.1.2 and 9.1 both use nine amplifier channels and are different layouts."], "rec": ["Layout", "Ear height", "Bass", "Height", "Amplifier channels", "Needs"], "need": {"2.0": "space either side of the TV", "2.1": "a place for one subwoofer", "3.1": "a place under or over the TV", "5.1": "a place at both sides of the sofa", "7.1": "a metre or more behind the sofa", "9.1": "space between front and side speakers; few receivers", "5.1.2": "ceiling, high wall or up-firing speakers", "7.1.4": "all of the above and four height positions"}},
     "es": {"h1": "Asesor de audio: montar, mejorar, comprobar, arreglar, comparar", "title": "Asesor de audio: monta, mejora, comprueba y arregla tu sonido", "meta": "Asesor de audio gratis: sistemas para tu salón y presupuesto, compatibilidad y cables, arreglos paso a paso y comparador, con fuente en cada dato. Sin registro.",
            "lead": "¿Qué quieres hacer? Sin registro, sin publicidad en los resultados y con la fuente junto a cada dato.", "ex": "Ejemplo", "start": "Empezar", "old": "Buscador rápido de cables: origen, destino, presupuesto", "oldp": "El buscador original con DAC y amplificadores de AliExpress. Sus enlaces son de afiliado; el asesor de arriba no lleva ninguno.", "help": "Preguntas frecuentes", "all": "Las cinco herramientas",
            "cat": "Catálogo y fuentes", "layouts": "De 2.0 a 7.1.4, explicado", "ans": "Respuesta corta", "upd": "Comprobado", "by": "Las recomendaciones siguen especificaciones publicadas y reglas escritas. Ninguna comisión cambia el orden y el asesor no lleva enlaces de compra.", "load": "Cargando la herramienta…", "video": "Ver", "src": "Fuentes", "ai": "Vídeo narrado con voz sintética.",
-           "c_t": "Catálogo de audio: modelos verificados y fuentes", "c_m": "Todos los modelos que conoce el asesor de audio, con sus fuentes, fecha de comprobación, datos que faltan y cobertura frente al objetivo.", "c_h": "Catálogo de audio y fuentes", "c_p": "{n} modelos de {b} marcas y {f} datos, cada uno con fuente y fecha. Nuestro objetivo de trabajo eran 200 modelos y unas 40 marcas; faltan {gap} marcas. Esto no dice qué parte del mercado cubrimos.",
-           "c_miss": "Todavía sin cubrir: {m}. En las primeras, las condiciones del fabricante no permiten la lectura automática y no importamos sus datos. Puedes escribir tú cualquier modelo que falte.", "c_rev": "Opiniones de propietarios: no hay información suficiente. No tenemos una fuente cuyas condiciones permitan resumirlas, así que no mostramos ninguna.", "c_q": "Cómo se actualiza: cada dos meses, un proceso en la nube revisa las fuentes y añade modelos. Si un registro falla, se aparta y sigue publicada la última versión buena.", "c_cols": ["Modelo", "Tipo", "Datos", "Precio guardado", "Fuentes"], "c_old": "modelo anterior", "none": "ninguno",
+           "c_t": "Catálogo de audio: modelos verificados y fuentes", "c_m": "Todos los modelos que conoce el asesor de audio, con sus fuentes, fecha de comprobación, precios por país y cobertura por marca.", "c_h": "Catálogo de audio y fuentes", "c_p": "{n} modelos de {b} marcas y {f} datos, cada uno con fuente y fecha. {r} modelos tienen datos verificados suficientes para nuestras reglas; los demás están identificados y la herramienta dice qué dato falta. {p} tienen precio de tienda con país, moneda, unidad y fecha. Esto no dice qué parte del mercado cubrimos.",
+           "c_br": "Marcas y hasta dónde hemos llegado", "c_brp": "Completa: todos los modelos guardados tienen los datos que piden las reglas. Parcial: algunos. Falta: aún sin registros. El estado se calcula con los registros en cada publicación.", "c_brc": ["Marca", "Estado", "Modelos", "Listos para comprobar", "Con precio"], "c_st": {"full": "completa", "partial": "parcial", "missing": "falta"},
+           "c_miss": "Aún sin registros: {m}. Puedes escribir tú cualquier modelo que falte.", "c_why": {"terms": "las condiciones del fabricante no permiten la lectura automática o la reutilización", "down": "no se pudo leer la web del fabricante", "": "aún sin fuente adecuada"},
+           "c_rev": "Opiniones de propietarios: no hay información suficiente. No tenemos una fuente cuyas condiciones permitan resumirlas, así que no mostramos ninguna.", "c_q": "Cómo se actualiza: cada dos meses, un proceso en la nube revisa las fuentes y añade modelos. Si un registro falla, se aparta y sigue publicada la última versión buena.", "c_cols": ["Modelo", "Tipo", "Datos", "Precio guardado", "Fuentes"], "c_old": "modelo anterior", "none": "ninguno",
            "e_t": "Añade a tu web el comprobador de amplificador y altavoces", "e_m": "Comprobador de compatibilidad de audio gratis para insertar: copia un iframe. Sin enlace obligatorio y sin rastrear a tus lectores.", "e_h": "Inserta el comprobador de compatibilidad", "e_p": "Copia el código y pégalo en una página o entrada que acepte HTML. Es gratis, no pide cuenta y no exigimos ningún enlace. El marco incluye una línea visible que abre la herramienta completa.", "e_c": "Copiar código", "e_d": "Demostración", "open": "Abrir el asesor de audio completo",
            "l_t": "2.0, 2.1, 5.1, 7.1.4: qué añade cada configuración", "l_m": "Altavoces a la altura del oído, canal de graves y canales de altura con dibujos, y qué descodifica tu receptor frente a lo que puede alimentar.", "l_h": "De 2.0 a 7.1.4: qué añade cada configuración", "l_s": "El primer número son los altavoces a la altura del oído, el segundo el canal de graves y el tercero los altavoces por encima de ti. Sube solo si tienes sitio para los altavoces extra: un buen 3.1 vale más que un 7.1 mal colocado.",
            "l_n": ["«9.2» en un receptor suele indicar nueve canales de amplificación y dos tomas de subwoofer. Las dos tomas pueden llevar la misma señal; no añaden un segundo canal de graves a la película.", "Descodificar no es alimentar. Un receptor puede descodificar 11 canales y tener amplificadores para 9; los otros dos piden un amplificador externo y salidas previas.", "Los canales de altura son el tercer número. 7.1.2 y 9.1 usan nueve canales de amplificación y son configuraciones distintas."], "rec": ["Configuración", "Oído", "Graves", "Altura", "Canales de amplificación", "Necesita"], "need": {"2.0": "sitio a cada lado de la tele", "2.1": "sitio para un subwoofer", "3.1": "sitio debajo o encima de la tele", "5.1": "sitio a los dos lados del sofá", "7.1": "un metro o más detrás del sofá", "9.1": "espacio entre frontales y laterales; pocos receptores", "5.1.2": "techo, pared alta o altavoces de rebote", "7.1.4": "todo lo anterior y cuatro puntos de altura"}},
 }
 SLUGS = {"catalog": {"en": "catalogue", "es": "catalogo"}, "embed": {"en": "embed", "es": "insertar"}, "layouts": {"en": "speaker-layouts", "es": "configuraciones-de-altavoces"}}
 LAY = [("2.0", 2, 0, 0), ("2.1", 2, 1, 0), ("3.1", 3, 1, 0), ("5.1", 5, 1, 0), ("7.1", 7, 1, 0), ("9.1", 9, 1, 0), ("5.1.2", 5, 1, 2), ("7.1.4", 7, 1, 4)]
-NOT_COVERED = "Klipsch, Onkyo, Q Acoustics, REL, WiiM; Rega, Sonos"
-
 CSS = """<style>#ga,.gp{--ga:#14766b;--dc:var(--card);--di:var(--ink)}@media(prefers-color-scheme:dark){#ga,.gp{--ga:#3fbfae}}
 .gh{background:linear-gradient(135deg,#0d1b2a,#14766b);color:#fff;padding:22px 20px;border-radius:14px;margin:14px 0}.gh h1{margin:0 0 6px;font-size:clamp(1.35rem,4.6vw,2rem);line-height:1.2}.gh p{margin:0;color:#fff}
 #ga h3{margin:0 0 8px;font-size:1.12rem}#ga h4{margin:14px 0 4px}#ga button,.gbtn{font:inherit;cursor:pointer;color:inherit;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;min-height:44px}
@@ -70,7 +72,22 @@ CSS = """<style>#ga,.gp{--ga:#14766b;--dc:var(--card);--di:var(--ink)}@media(pre
 </style>"""
 
 
-MISS = ["Klipsch", "Onkyo", "Q Acoustics", "REL", "WiiM", "Rega", "Sonos", "Bose", "Bowers & Wilkins", "Focal", "Paradigm", "Definitive Technology", "Triangle", "Harman Kardon", "Edifier", "Technics", "Audio-Technica", "Arcam", "Schiit", "Emotiva", "Hisense", "Other"]
+def slug(b):
+    return "-".join(re.findall(r"[a-z0-9]+", b.lower()))
+
+
+def brand_state():
+    """{brand: {n, ready, priced, state}} from the records (gear/validate.py). Nothing about coverage is typed by hand."""
+    from gear.validate import brands
+    return brands(catalog()["items"])
+
+
+def missing():
+    """Brands a visitor can ask for: wanted ones without a record, then other known makers."""
+    from gear.validate import plan
+    st = brand_state()
+    have = {slug(b) for b, x in st.items() if x["n"]}
+    return [b for b in [*(b for b, x in st.items() if not x["n"]), *plan()["watch"]] if slug(b) not in have]
 
 
 def catalog():
@@ -95,7 +112,10 @@ def scripts():
 
 
 def root(lang, rate, route=""):
-    cfg = {"fx": rate, "d": catalog()["imported"], "data": f"/gear/catalog.json?v={ver()}", "miss": MISS}
+    st, miss = brand_state(), missing()
+    fx = json.loads((ROOT / "data" / "fx.json").read_text(encoding="utf-8"))
+    cfg = {"fx": {"EUR": rate, "GBP": fx.get("GBP", 0)}, "d": catalog()["imported"], "data": f"/gear/catalog.json?v={ver()}", "miss": [*sorted(set(miss), key=str.lower), "Other"], "check": url(lang, "route", "check"),
+           "brands": [[slug(b), 1] for b, x in st.items() if x["n"]] + [[slug(b), 0] for b in dict.fromkeys(miss)]}
     return f'<div id="ga" data-route="{route}" data-cfg="{e(json.dumps(cfg))}"><p>{e(T[lang]["load"])}</p></div>'
 
 
@@ -182,8 +202,8 @@ def layouts_body(lang):
             f'<h2>{e(t["src"])}</h2><ul>{"".join(f"<li><a href=\'{e(u)}\' rel=\'noopener\'>{e(n)}</a></li>" for n, u in TOPICS["sofa51"]["src"])}</ul></article>' + _links(lang, "layouts"))
 
 
-TYPES = {"en": {"speaker": "Speakers", "amp": "Amplifiers", "sub": "Subwoofers", "avr": "AV receivers", "soundbar": "Soundbars", "dac": "DACs", "streamer": "Streamers", "phono": "Phono preamps", "active": "Active speakers", "tv": "TVs", "turntable": "Turntables"},
-         "es": {"speaker": "Altavoces", "amp": "Amplificadores", "sub": "Subwoofers", "avr": "Receptores AV", "soundbar": "Barras de sonido", "dac": "DAC", "streamer": "Reproductores en red", "phono": "Previos de phono", "active": "Altavoces activos", "tv": "Teles", "turntable": "Tocadiscos"}}
+TYPES = {"en": {"speaker": "Speakers", "amp": "Amplifiers", "sub": "Subwoofers", "avr": "AV receivers", "soundbar": "Soundbars", "dac": "DACs", "streamer": "Streamers", "phono": "Phono preamps", "active": "Active speakers", "tv": "TVs", "turntable": "Turntables", "cartridge": "Cartridges", "headphone": "Headphones", "projector": "Projectors", "player": "Media players", "calib": "Measuring and correction"},
+         "es": {"speaker": "Altavoces", "amp": "Amplificadores", "sub": "Subwoofers", "avr": "Receptores AV", "soundbar": "Barras de sonido", "dac": "DAC", "streamer": "Reproductores en red", "phono": "Previos de phono", "active": "Altavoces activos", "tv": "Teles", "turntable": "Tocadiscos", "cartridge": "Cápsulas", "headphone": "Auriculares", "projector": "Proyectores", "player": "Reproductores multimedia", "calib": "Medición y corrección"}}
 
 
 def catalog_body(lang):
@@ -202,13 +222,21 @@ def catalog_body(lang):
         rows = ""
         for p in ps:
             f = p["f"]
-            pr = " / ".join(f'{f[x]["v"]:g} {f[x].get("u", "")} ({f[x].get("m", "")}, {p["src"][f[x].get("s", 0)]["d"]})' for x in ("price", "price_eu") if x in f) or t["none"]
+            pr = " / ".join(f'{f[x]["v"]:,.10g} {f[x].get("u", "")} {f[x]["c"]} ({f[x].get("m", "")}, {p["src"][f[x].get("s", 0)]["d"]})' for x in ("price", "price_eu", "price_uk") if x in f) or t["none"]
             src = " · ".join(f'<a href="{e(s["u"])}" rel="noopener nofollow">{e(s["u"].split("/")[2].removeprefix("www."))}</a>' for s in p["src"])
             rows += f'<tr><td>{e(p["brand"])} {e(p["model"])}{" (" + e(t["c_old"]) + ")" if p.get("old") else ""}</td><td>{len(f)}</td><td>{e(pr)}</td><td>{src}</td></tr>'
         h = t["c_cols"]
         out += f'<details class="oldf"><summary>{e(TYPES[lang][k])} ({len(ps)})</summary><div class="gscr"><table class="gt"><thead><tr><th>{e(h[0])}</th><th>{e(h[2])}</th><th>{e(h[3])}</th><th>{e(h[4])}</th></tr></thead><tbody>{rows}</tbody></table></div></details>'
-    return (CSS + f'<article class="gp"><section class="gh"><h1>{e(t["c_h"])}</h1></section><p class="ga">{e(t["c_p"].format(n=cov["models"], b=cov["brands"], f=cov["fields"], gap=max(0, 40 - cov["brands"])))}</p>'
-            f'<p>{e(t["c_miss"].format(m=NOT_COVERED))}</p><p>{e(t["c_rev"])}</p><p>{e(t["c_q"])}</p>{out}</article>' + _links(lang, "catalog"))
+    st, why = brand_state(), json.loads((ROOT / "gear" / "coverage.json").read_text(encoding="utf-8"))["why"]
+    gone = {}
+    for b, x in st.items():
+        if not x["n"]:
+            gone.setdefault(why.get(b, ""), []).append(b)
+    miss = "; ".join(f'{", ".join(v)} ({t["c_why"][k]})' for k, v in gone.items())
+    br = "".join(f'<tr><td>{e(b)}</td><td>{e(t["c_st"][x["state"]])}</td><td>{x["n"]}</td><td>{x["ready"]}</td><td>{x["priced"]}</td></tr>' for b, x in st.items())
+    tb = f'<h2>{e(t["c_br"])}</h2><p>{e(t["c_brp"])}</p><details class="oldf"><summary>{e(t["c_br"])} ({sum(x["n"] > 0 for x in st.values())})</summary><div class="gscr"><table class="gt" id="cov"><thead><tr>{"".join(f"<th>{e(x)}</th>" for x in t["c_brc"])}</tr></thead><tbody>{br}</tbody></table></div></details>'
+    return (CSS + f'<article class="gp"><section class="gh"><h1>{e(t["c_h"])}</h1></section><p class="ga">{e(t["c_p"].format(n=cov["models"], b=cov["brands"], f=cov["fields"], r=cov["ready"], p=cov["priced"]))}</p>'
+            + (f'<p>{e(t["c_miss"].format(m=miss))}</p>' if miss else "") + f'<p>{e(t["c_rev"])}</p><p>{e(t["c_q"])}</p>{tb}{out}</article>' + _links(lang, "catalog"))
 
 
 def embed_code(lang):
@@ -291,9 +319,9 @@ def build(out, lang, page, rate, css):
     for r in ROUTES:
         for x in ("start", "done", "better", "share", "shared"):   # one page view = one event, no cookie, no id
             (ev / f"{lang}-{r}-{x}.html").write_text(f'<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>{lang} {r} {x}</title>', encoding="utf-8")
-    for b in MISS:           # demand for missing brands: one page view per request, nothing about the visitor
-        n = "-".join(re.findall(r"[a-z0-9]+", b.lower()))
-        (ev / f"miss-{n}.html").write_text(f'<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>miss {n}</title>', encoding="utf-8")
+    want = [f"gap-{slug(b)}" for b, x in brand_state().items() if x["n"]] + [f"miss-{slug(b)}" for b in missing()] + ["miss-other"]
+    for n in want:           # demand for missing models: brand only, one page view per request, nothing typed is sent
+        (ev / f"{n}.html").write_text(f'<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>{n}</title>', encoding="utf-8")
     g = out / "gear"
     if lang == "en":
         g.mkdir(exist_ok=True)

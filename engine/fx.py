@@ -7,7 +7,7 @@ import urllib.request
 
 from .core import DATA, LANGS, today_iso
 
-URL = "https://api.frankfurter.dev/v1/latest?base=USD&symbols=ILS,EUR"
+URL = "https://api.frankfurter.dev/v1/latest?base=USD&symbols=ILS,EUR,GBP"
 
 
 def _sane(new: float, cur: float) -> bool:
@@ -27,8 +27,10 @@ def refresh() -> dict:
     if not (_sane(new_ils, ils) and _sane(new_eur, eur)):
         print(f"[fx] ignored {new_ils} / {new_eur} (current {ils} / {eur})", flush=True)
         return {"ILS": ils, "EUR": eur}
+    old = DATA / "fx.json"
+    gbp = got.get("GBP") or (json.loads(old.read_text(encoding="utf-8")).get("GBP") if old.exists() else None)   # only the audio advisor's UK prices use it
     LANGS["he"]["currency_rate_from_usd"] = new_ils
-    out = {"ILS": new_ils, "EUR": new_eur if abs(new_eur / eur - 1) >= 0.01 else eur, "day": today_iso()}
+    out = {"ILS": new_ils, "EUR": new_eur if abs(new_eur / eur - 1) >= 0.01 else eur, "day": today_iso(), **({"GBP": round(float(gbp), 4)} if gbp else {})}
     (DATA / "fx.json").write_text(json.dumps(out), encoding="utf-8")
     print(f"[fx] {out}", flush=True)
     return out
