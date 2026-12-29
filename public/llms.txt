@@ -18,7 +18,7 @@
 - [Feeds](https://dealim.net/he/feed.xml), [ES](https://dealim.net/es/feed.xml), [EN](https://dealim.net/en/feed.xml)
 
 ## Audio advisor (neutral, no buy links, a source for every fact)
-- [Build a sound system for your room and budget](https://dealim.net/en/audio/build-a-system), [ES](https://dealim.net/es/audio/montar-un-sistema): Up to three systems that fit your room, use and budget: stereo, soundbar or home theatre, with where the money goes and how it connects.
+- [Build a sound system for your room and budget](https://dealim.net/en/audio/build-a-system), [ES](https://dealim.net/es/audio/montar-un-sistema): Up to three systems that fit your room, use and budget. Then change them with one press: cheaper, more bass, smaller speakers, or built around what you own.
 - [What should I upgrade first in my audio system?](https://dealim.net/en/audio/upgrade), [ES](https://dealim.net/es/audio/mejorar-mi-equipo): Enter what you own, new or old. See what to keep, what to try for free, what limits you and the next purchase, if one is justified.
 - [Will this amp, speaker, sub and TV work together?](https://dealim.net/en/audio/check-compatibility), [ES](https://dealim.net/es/audio/comprobar-compatibilidad): Check a whole chain: sockets, cables, impedance, loudness at your seat and subwoofer outputs. Proven mismatches and unknown facts are kept apart.
 - [Fix a sound problem, one change at a time](https://dealim.net/en/audio/fix-sound-problem), [ES](https://dealim.net/es/audio/resolver-problema-de-sonido): Unclear speech, boomy bass, wrong side, late sound or tiring treble: one reversible change, compare, keep it or undo it.
