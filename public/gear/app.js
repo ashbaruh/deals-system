@@ -1,4 +1,4 @@
-(function(){var me=document.currentScript,want=((me&&me.src||"").match(/[?&]v=(\w+)/)||[])[1],V=self.GearV||{},mine="41209571",bad=[];if(want&&!self.GearTry){["engine.js","i18n.js"].forEach(function(f){if(V[f]!==want)bad.push(f)});if(mine!==want||bad.length)bad.push("app.js")}if(bad.length){self.GearTry=1;bad.forEach(function(f){var s=document.createElement("script");s.async=false;s.src="/gear/"+f+"?v="+want+"&fresh="+Date.now();document.head.appendChild(s)});return}
+(function(){var me=document.currentScript,want=((me&&me.src||"").match(/[?&]v=(\w+)/)||[])[1],V=self.GearV||{},mine="ef850836",bad=[];if(want&&!self.GearTry){["engine.js","i18n.js"].forEach(function(f){if(V[f]!==want)bad.push(f)});if(mine!==want||bad.length)bad.push("app.js")}if(bad.length){self.GearTry=1;bad.forEach(function(f){var s=document.createElement("script");s.async=false;s.src="/gear/"+f+"?v="+want+"&fresh="+Date.now();document.head.appendChild(s)});return}
 /* Screens of the audio advisor. Needs gear/engine.js and gear/i18n.js. No account, no cookies, nothing leaves the page:
    answers live in the address bar (so a result can be shared on purpose) and in localStorage (so a visitor can come back). */
 (function () {
@@ -81,7 +81,27 @@ function cnd(c) { if (L === "es" && c) CND.forEach(function (x) { c = c.split(x[
 function sync() { try { history.replaceState(null, "", address()); } catch (e) {} store("last_" + route, S); store("url", location.search); }
 function get(id) { return id ? X[id] || by(id) : null; }
 /* Counting without a person behind it: opening /ev/<lang>-<route>-<event> is one page view in Cloudflare's cookieless statistics. */
-function count(ev) { var k = route + ev; if (counted[k] || store("me") || navigator.globalPrivacyControl || navigator.webdriver || !/(^|\.)dealim\.net$/.test(location.hostname)) return; counted[k] = 1; var f = document.createElement("iframe"); f.src = "/ev/" + (/^(miss|gap|want)-/.test(ev) ? ev : L + "-" + route + "-" + ev); f.title = ""; f.setAttribute("aria-hidden", "true"); f.tabIndex = -1; f.style.cssText = "position:absolute;width:1px;height:1px;border:0;opacity:0;pointer-events:none"; document.body.appendChild(f); setTimeout(function () { f.remove(); }, 9000); }
+function count(ev) { var k = route + ev; if (counted[k] || store("me") || SRC === "test" || navigator.globalPrivacyControl || navigator.webdriver || !/(^|\.)dealim\.net$/.test(location.hostname)) return; counted[k] = 1; ping("/ev/" + (/^(miss|gap|want)-/.test(ev) ? ev : L + "-" + route + "-" + ev)); }
+function ping(u) { var f = document.createElement("iframe"); f.src = u; f.title = ""; f.setAttribute("aria-hidden", "true"); f.tabIndex = -1; f.style.cssText = "position:absolute;width:1px;height:1px;border:0;opacity:0;pointer-events:none"; document.body.appendChild(f); setTimeout(function () { f.remove(); }, 9000); }
+/* Steps by channel (approved by Ash 29.12.2026): /ev/src/<lang>-<route|hub>-<channel>-<visit|start|done>. The channel is a name from this closed list, never the code itself.
+   Each step once per browser session (sessionStorage, gone when the tab closes): changing a recommendation, undo or reload never count twice. "done" needs an answer given by the visitor, so an opened link that only shows a result is a visit.
+   ?ref=gx_test is our own controlled test: channel "test", counted even on a device marked ?me=1, and the ordinary events above stay silent. */
+var CHANNELS = "none other test aud_share aud_embed aud_video aud_short tg yt tt dc qa fb fba fbb li s_google s_bing s_ddg ai_gpt ai_pplx ai_gemini r_fb r_quora r_yt r_tt r_other gx_reddit gx_quora gx_fb gx_yt gx_tt gx_x gx_li gx_ig gx_pin gx_forum gx_press gx_blog gx_mail gx_embed gx_dir gx_other".split(" ");
+function channel(r) {
+  r = String(r || "").toLowerCase().replace(/[^\w-]/g, "").slice(0, 24); if (!r) return "none"; if (/^gx_test/.test(r)) return "test";
+  var g = /^gx_([a-z]+)/.exec(r), b = g ? "gx_" + g[1] : r.replace(/\d+[a-z]?$/, ""), m = /^(tg|yt|tt|dc|fb|aud_embed)(?=[a-z]?$|_)/.exec(b); if (CHANNELS.indexOf(b) < 0 && m) b = m[1]; if (b === "test" || b === "none") return "other";
+  return CHANNELS.indexOf(b) > -1 ? b : g ? "gx_other" : /^r_/.test(b) ? "r_other" : "other";
+}
+var SEEN = { k: {} }, SRC = (function () {
+  try { SEEN = JSON.parse(sessionStorage.getItem("ga_ev")) || SEEN; } catch (e) {}
+  var r = q0.get("ref"), o; if (r) return SEEN.s = channel(r); if (SEEN.s) return SEEN.s;                  // one session, one channel, unless a new outside link is opened
+  try { o = JSON.parse(localStorage.getItem("src2")); } catch (e) {} return SEEN.s = o && Date.now() - o.t < 18e5 ? channel(o.r) : "none";   // landed on another page of the site in the last 30 minutes
+})();
+function track(step) {
+  var b = L + "-" + (route || "hub") + "-" + SRC + "-", k = b + step; if (SEEN.k[k] || step === "done" && !SEEN.k[b + "start"]) return;
+  if (store("me") && SRC !== "test" || navigator.globalPrivacyControl || navigator.webdriver || !/(^|\.)dealim\.net$/.test(location.hostname)) return;
+  SEEN.k[k] = 1; try { sessionStorage.setItem("ga_ev", JSON.stringify(SEEN)); } catch (e) {} ping("/ev/src/" + k);
+}
 
 /* ---- form parts ---- */
 function choice(k, dk) {
@@ -199,7 +219,7 @@ function card(title, sub) { var s = el("section", null, "box res"); if (title) a
 var out;
 function result(keep) {
   if (!shown && !keep) return; out.textContent = ""; sync(); if (X.shared && route === "build") { var sh = card(U.sharedh, U.sharedp); sh.appendChild(btn(U.sharedb, function () { X.shared = 0; H = []; LAST = PREV = SHOW = null; S = lists({ cur: S.cur, country: S.country }); shown = false; view(); sync(); root.scrollIntoView({ block: "start" }); }, "sec")); out.appendChild(sh); } var r = { build: rBuild, upgrade: rUpgrade, check: rCheck, fix: rFix, compare: rCompare }[route]();
-  if (r) { add(out, tools(r.title, r.lines, r.sys)); count("done"); }
+  if (r) { add(out, tools(r.title, r.lines, r.sys)); count("done"); track("done"); }
 }
 function parts(ps) { var m = [], c = {}; ps.forEach(function (p) { if (c[p.id]) c[p.id].n++; else m.push(c[p.id] = { p: p, n: 1 }); }); return m; }
 /* ---- build: one system on screen, changed with one press ---- */
@@ -567,10 +587,11 @@ function rFix() {
 /* ---- screens ---- */
 if (q0.get("me")) store("me", q0.get("me") === "1" ? 1 : null);          // ?me=1 on a device of ours: nothing it does is counted. ?me=0 undoes it
 var tm = 0;
-function changed(now) { count("start"); saveHome(); if (route === "fix" && S.what) shown = true; if (route === "build" && shown && PREV && !X._dirty) { X._dirty = 1; step(); } if (route === "build") { S.sys = []; LAST = null; } if (!shown) return sync(); clearTimeout(tm); tm = setTimeout(function () { if (BUSY) { X._again = 1; return; } busy(function () { result(); }); }, now ? 0 : 250); }
-function go() { busy(function () { shown = true; result(); show1(); }); }
+function changed(now) { count("start"); track("start"); saveHome(); if (route === "fix" && S.what) shown = true; if (route === "build" && shown && PREV && !X._dirty) { X._dirty = 1; step(); } if (route === "build") { S.sys = []; LAST = null; } if (!shown) return sync(); clearTimeout(tm); tm = setTimeout(function () { if (BUSY) { X._again = 1; return; } busy(function () { result(); }); }, now ? 0 : 250); }
+function go() { track("start"); busy(function () { shown = true; result(); show1(); }); }
 function show1() { out.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); }
 function view() {
+  track("visit");
   useOwn(); clearTimeout(tm); var tall = root.offsetHeight; if (root.dataset.ready) root.style.minHeight = tall + "px";      // rebuilt in place: the page keeps its height until the new one stands
   root.textContent = ""; out = el("div", null, "out"); out.setAttribute("aria-live", "polite");
   if (!FIXED) { var tabs = el("div", null, "tabs5"); ROUTES.forEach(function (r) { var b = btn("", function () { route = r; shown = false; var o = store("last_" + r); if (o && !LINK) { S = lists(o); } loadHome(); if (r === "check" && S.rig.length && !S.box && !S.spk && !S.sub) S.ck = "rig"; H = []; LAST = PREV = SHOW = null; view(); sync(); root.scrollIntoView({ block: "start" }); }); add(b, el("b", U.t[r]), el("small", U.s[r])); b.setAttribute("aria-pressed", String(r === route)); b.dataset.r = r; tabs.appendChild(b); }); root.appendChild(tabs); if (!route) { root.style.minHeight = ""; return; } }
