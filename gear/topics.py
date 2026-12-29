@@ -1,4 +1,4 @@
-"""Help library: five real questions, English and Spanish. Used by the help pages, the cards and the videos.
+"""Help library: real questions, English and Spanish. Used by the help pages, the cards and the videos.
 Every topic ends in a working route of the tool. Numbers are rules of thumb and are called that.
 src: pages the reader can check. key order = order on the site."""
 DOLBY = "https://www.dolby.com/about/support/guide/dolby-atmos-speaker-setup/"
@@ -123,4 +123,81 @@ TOPICS = {
      ["Corte en 80 Hz", "Frontales en Small y 80 Hz en el receptor. Sin receptor, usa el mando de corte del sub."]],
    "more_h": "Lo que no lo arregla", "more": ["Los paneles finos de espuma no absorben graves profundos. Apagan los agudos.", "Las puntas y los cables caros no cambian las resonancias de la sala.", "Un segundo subwoofer puede igualar los graves entre asientos, pero solo después de probar posiciones."],
    "cta": "Empezar la prueba de graves", "card": ["Inclínate 40 cm adelante", "¿Retumba menos?", "Mueve el sub o el asiento", "Primero, fuera de la esquina"]}},
+
+ "mains": {
+  "route": "check", "d": "2026-12-29", "q": "", "src": [("IEC World Plugs", "https://www.iec.ch/world-plugs"), ("Denon AVC-X4700H manual, EU: 230 V", "https://manuals.denon.com/avcx4700h/eu/en/GFNFSYbsjxinov.php"), ("Denon AVR-S570BT manual, North America: 120 V", "https://manuals.denon.com/avrs570bt/NA/EN/GFNFSYbsjxinov.php")],
+  "en": {"slug": "can-i-use-120v-amplifier-in-europe", "title": "Can I use a 120 V amplifier or receiver in Europe?", "h1": "Can I use a 120 V receiver or amplifier in Europe?",
+   "meta": "Buying audio gear abroad: how to read the voltage on the back, which models take any mains, which are sold in regional versions, and when a transformer makes sense.",
+   "short": "Only if the label on the back says 100–240 V, or the maker gives you a voltage selector. A unit marked 120 V only will be damaged by 230 V. A plug adapter changes the shape of the plug, never the voltage. Passive speakers have no mains lead, so they work anywhere.",
+   "steps_h": "Read the label, then decide", "steps": [
+     ["Find the rating beside the mains socket", "Look for V and Hz. “100–240 V ~ 50/60 Hz” works anywhere with a plug adapter or another lead."],
+     ["Only one voltage printed?", "“120 V ~ 60 Hz” is a North American version; “230 V” is a European one. The same model name can hide both, so ask the seller for a photo of the label."],
+     ["Look for a selector", "Some amplifiers have a 115/230 V switch, at times behind a panel. Unplug it first and follow the manual. If the setting is internal, leave it to a technician."],
+     ["Check frequency too", "Motors and some older gear depend on 50 or 60 Hz. A turntable with an AC motor can run at the wrong speed."],
+     ["Ask about the warranty", "Makers often honour it only in the region of sale, and a repair abroad can cost more than you saved."]],
+   "more_h": "Transformers and regional versions", "more": ["A step-down transformer can feed a 120 V amplifier from 230 V. It has to be rated for the amplifier's maximum draw with room to spare; it is heavy, can hum, and does not change the frequency.", "The other direction is just as wrong: a 230 V amplifier on 120 V will not reach its power, or won't start.", "Japan uses 100 V, and Brazil has 127 V and 220 V in different places. Check the address, not only the country."],
+   "table": "Models whose maker states the mains", "tp": "From our catalogue. If a model is missing here, we have not found a statement from its maker, and the tool says “not verified”.", "th": ["Model", "Mains", "Maker's condition", "Source"], "kinds": {"uni": "any mains", "sel": "voltage selector", "reg": "regional versions", "120": "120 V only", "230": "230 V version"},
+   "cta": "Check a system with your country", "card": ["Read the label at the back", "100–240 V: works anywhere", "120 V only: not on 230 V", "A plug adapter is not a transformer"]},
+  "es": {"slug": "usar-amplificador-120v-en-europa", "title": "¿Puedo usar un amplificador o receptor de 120 V en Europa?", "h1": "¿Puedo usar en Europa un receptor o amplificador de 120 V?",
+   "meta": "Comprar audio en otro país: cómo leer el voltaje de la etiqueta, qué modelos admiten cualquier red, cuáles tienen versión regional y cuándo sirve un transformador.",
+   "short": "Solo si la etiqueta trasera dice 100–240 V o el fabricante ofrece un selector de voltaje. Un aparato marcado solo 120 V se daña con 230 V. Un adaptador cambia la forma del enchufe, nunca el voltaje. Los altavoces pasivos no van a la red, así que sirven en cualquier país.",
+   "steps_h": "Lee la etiqueta y decide", "steps": [
+     ["Busca los datos junto a la toma de corriente", "Fíjate en V y Hz. «100–240 V ~ 50/60 Hz» sirve en todas partes con un adaptador u otro cable."],
+     ["¿Solo aparece un voltaje?", "«120 V ~ 60 Hz» es la versión norteamericana; «230 V», la europea. El mismo nombre puede esconder las dos: pide al vendedor una foto de la etiqueta."],
+     ["Busca un selector", "Algunos amplificadores tienen un interruptor 115/230 V, a veces tras una tapa. Desenchufa antes y sigue el manual. Si el ajuste es interno, déjalo a un técnico."],
+     ["Mira también la frecuencia", "Los motores y algunos aparatos antiguos dependen de 50 o 60 Hz. Un tocadiscos con motor de corriente alterna puede girar a otra velocidad."],
+     ["Pregunta por la garantía", "Muchos fabricantes solo la atienden en la región de venta, y reparar desde otro país puede costar más de lo ahorrado."]],
+   "more_h": "Transformadores y versiones regionales", "more": ["Un transformador reductor puede alimentar un amplificador de 120 V desde 230 V. Debe soportar el consumo máximo con margen; pesa, puede zumbar y no cambia la frecuencia.", "Al revés tampoco vale: un amplificador de 230 V a 120 V no da su potencia o no arranca.", "Japón usa 100 V, y Brasil tiene 127 V y 220 V según el lugar. Comprueba la dirección, no solo el país."],
+   "table": "Modelos cuyo fabricante indica la red", "tp": "De nuestro catálogo. Si un modelo no aparece, no hemos encontrado el dato de su fabricante y la herramienta dice «no verificado».", "th": ["Modelo", "Red", "Condición del fabricante", "Fuente"], "kinds": {"uni": "cualquier red", "sel": "selector de voltaje", "reg": "versiones regionales", "120": "solo 120 V", "230": "versión de 230 V"},
+   "cta": "Comprobar un equipo con tu país", "card": ["Lee la etiqueta trasera", "100–240 V: sirve en todas partes", "Solo 120 V: no a 230 V", "Un adaptador no es un transformador"]}},
+ "roomeq": {
+  "route": "check", "d": "2026-12-29", "q": "", "src": [("Dirac: Denon models", "https://www.dirac.com/brands/denon"), ("Dirac: Marantz models", "https://www.dirac.com/brands/marantz"), ("Dirac Live Room Correction", "https://www.dirac.com/products/room-correction"), ("Dirac Live ART", "https://www.dirac.com/products/art"), ("Audyssey MultEQ-X", "https://audyssey.com/2021/12/15/audyssey-multeq-x-brings-powerful-new-room-equalization-capabilities-to-home-theater-and-audio-enthusiasts/"), ("Room EQ Wizard", "https://www.roomeqwizard.com/")],
+  "en": {"slug": "audyssey-dirac-ypao-arc-included-or-paid", "title": "Audyssey, Dirac, YPAO, ARC: what is included and what costs extra", "h1": "Audyssey, Dirac, YPAO or ARC: what do you get in the box?",
+   "meta": "Room correction by receiver model: which system is built in, which is a paid licence on top, what third-party software adds, and what none of them can fix.",
+   "short": "Most current receivers have some correction built in, but “supports Dirac” often means a paid licence plus a microphone you buy yourself. Run the free built-in system first, place the speakers well, and pay for more only if the bass at your seat is still uneven.",
+   "steps_h": "Work out what you really have", "steps": [
+     ["Find your built-in system", "Use the table below or the setup menu. Audyssey has three levels in current receivers: MultEQ, XT and XT32. The last one treats the bass in most detail."],
+     ["Separate “built in” from “supported”", "On Denon and Marantz, Dirac Live is a licence bought from Dirac. The limited licence works up to 500 Hz; the full one covers 20 Hz to 20 kHz."],
+     ["Know the add-ons", "Dirac Bass Control and ART are further licences and need Room Correction first. Some models take only the first: the Denon AVR-X2900H is one."],
+     ["Place first, measure second", "Move the sub and the seat before you run it. Repeat the measurement after every move."],
+     ["Compare on and off", "Same track, same volume. Keep the one you prefer; the result is not automatically better."]],
+   "more_h": "Third-party tools, and the limits", "more": ["REW is free software that shows what happens at your seat. It needs a measuring microphone, and it only shows the problem: you still need a receiver, sub or processor that can take the filters.", "Audyssey MultEQ-X is a Windows program with a licence for one receiver. The mobile editor app is a cheaper, separate purchase. Check that your model is on their lists.", "No correction fills a deep dip caused by the position of the seat, stops sound reaching the neighbours or replaces a missing centre speaker.", "Licence prices change, so we link to the maker instead of listing them."],
+   "table": "Correction by model", "tp": "From our catalogue: “built in” comes with the unit; “paid” means you buy a licence.", "th": ["Model", "Built in", "Paid upgrade", "Source"],
+   "cta": "Check my receiver", "card": ["Use the built-in system first", "“Supports Dirac” often = paid licence", "Place the sub, then measure", "Compare on and off"]},
+  "es": {"slug": "audyssey-dirac-ypao-arc-incluido-o-de-pago", "title": "Audyssey, Dirac, YPAO, ARC: qué viene incluido y qué se paga", "h1": "Audyssey, Dirac, YPAO o ARC: ¿qué viene en la caja?",
+   "meta": "Corrección de sala por modelo de receptor: qué sistema viene incluido, cuál es una licencia de pago, qué aporta el software externo y qué no arregla ninguno.",
+   "short": "Casi todos los receptores actuales traen alguna corrección, pero «compatible con Dirac» suele significar una licencia de pago y un micrófono que compras tú. Usa primero el sistema incluido, coloca bien los altavoces y paga más solo si los graves siguen desiguales en tu asiento.",
+   "steps_h": "Averigua qué tienes de verdad", "steps": [
+     ["Busca el sistema incluido", "En la tabla de abajo o en el menú de ajustes. Audyssey tiene tres niveles en los receptores actuales: MultEQ, XT y XT32. El último es el que trata los graves con más detalle."],
+     ["Separa «incluido» de «compatible»", "En Denon y Marantz, Dirac Live es una licencia que se compra a Dirac. La limitada llega hasta 500 Hz; la completa cubre de 20 Hz a 20 kHz."],
+     ["Conoce los añadidos", "Dirac Bass Control y ART son otras licencias y piden antes Room Correction. Algunos modelos solo admiten la primera: el Denon AVR-X2900H es uno."],
+     ["Primero coloca, luego mide", "Mueve el sub y el asiento antes de medir. Repite la medición después de cada cambio."],
+     ["Compara con y sin corrección", "La misma canción al mismo volumen. Quédate con la que prefieras: el resultado no es mejor por definición."]],
+   "more_h": "Herramientas externas y sus límites", "more": ["REW es un programa gratuito que muestra qué pasa en tu asiento. Necesita un micrófono de medición y solo enseña el problema: hace falta un receptor, sub o procesador que admita los filtros.", "Audyssey MultEQ-X es un programa de Windows con licencia para un solo receptor. La app de edición para el móvil es otra compra, más barata. Comprueba que tu modelo está en sus listas.", "Ninguna corrección rellena un hueco profundo causado por la posición del asiento, evita que el sonido llegue a los vecinos ni sustituye un altavoz central.", "Los precios de las licencias cambian, así que enlazamos al fabricante en lugar de copiarlos."],
+   "table": "Corrección por modelo", "tp": "De nuestro catálogo: «incluido» viene con el aparato; «de pago» es una licencia que compras.", "th": ["Modelo", "Incluido", "Mejora de pago", "Fuente"],
+   "cta": "Comprobar mi receptor", "card": ["Usa primero el sistema incluido", "«Compatible con Dirac»: a menudo de pago", "Coloca el sub y luego mide", "Compara con y sin corrección"]}},
+ "opensub": {
+  "route": "build", "d": "2026-12-29", "q": "g=movies&op=yes", "src": [("Dolby speaker placement", DOLBY)],
+  "en": {"slug": "subwoofer-for-open-plan-living-room", "title": "Subwoofer for an open-plan living room: size and position", "h1": "Which subwoofer suits an open-plan living room?",
+   "meta": "One side open to the kitchen? Why the bass gets thin, how to count the real size of the space, when two subs help, and what to test before you buy.",
+   "short": "Count the open kitchen as part of the room: the sub has to fill both. Look for a 10–12 inch or larger driver before you look at watts, place it near the closed corner, and test positions first. A small sub can still be enough at low volume.",
+   "steps_h": "Before you spend anything", "steps": [
+     ["Add up the whole space", "A 16 m² living room open to a 15 m² kitchen behaves in the bass like about 31 m²."],
+     ["Use the closed side", "Two walls near the sub add level. Start close to the closed front corner and move out if it booms."],
+     ["Check it at your seat", "Put the sub at your seat, play a slow bass line and walk around. Where it sounds even is a good place for the sub."],
+     ["Raise the crossover with care", "80 Hz is a sensible start. Much higher and you start to hear where the sub is, above all if it stands beside you."],
+     ["Decide on the size last", "Films at high volume in an open space call for a big driver or two subs. Music at normal volume often does not."]],
+   "more_h": "What the open side changes elsewhere", "more": ["Left and right can sound different, because only one speaker has a wall beside it. Move the wall-side speaker further from its wall before you touch the balance.", "There may be no place for a right surround. A stand or a ceiling position can work; otherwise a good 3.1 is better than a surround in the wrong place.", "Two smaller subs even out the bass between seats. They are not automatically louder than one large sub.", "Neighbours below hear the lowest notes first. A night mode or a lower sub level does more than an isolation pad."],
+   "cta": "See systems for an open room", "card": ["Count the kitchen too", "Start by the closed corner", "Test at your seat", "Size comes last"]},
+  "es": {"slug": "subwoofer-para-salon-abierto", "title": "Subwoofer para un salón abierto a la cocina: tamaño y posición", "h1": "¿Qué subwoofer va bien en un salón abierto?",
+   "meta": "¿Un lado abierto a la cocina? Por qué faltan graves, cómo contar el espacio real, cuándo ayudan dos subs y qué probar antes de comprar.",
+   "short": "Cuenta la cocina abierta como parte de la sala: el sub tiene que llenar las dos. Busca un cono de 10–12 pulgadas o más antes que vatios, colócalo cerca de la esquina cerrada y prueba posiciones. A volumen bajo, un sub pequeño puede bastar.",
+   "steps_h": "Antes de gastar nada", "steps": [
+     ["Suma todo el espacio", "Un salón de 16 m² abierto a una cocina de 15 m² se comporta en graves como unos 31 m²."],
+     ["Aprovecha el lado cerrado", "Dos paredes cerca del sub añaden nivel. Empieza junto a la esquina frontal cerrada y sepáralo si retumba."],
+     ["Compruébalo en tu asiento", "Pon el sub en tu asiento, reproduce una línea de bajo lenta y camina por la sala. Donde suene uniforme es buen sitio para el sub."],
+     ["Sube el corte con cuidado", "80 Hz es un buen comienzo. Mucho más arriba empiezas a notar dónde está el sub, sobre todo si está a tu lado."],
+     ["El tamaño, al final", "El cine a volumen alto en un espacio abierto pide un cono grande o dos subs. La música a volumen normal, a menudo no."]],
+   "more_h": "Qué más cambia el lado abierto", "more": ["Izquierda y derecha pueden sonar distinto, porque solo un altavoz tiene pared al lado. Separa ese altavoz de la pared antes de tocar el balance.", "Quizá no haya sitio para el envolvente derecho. Un pie o el techo pueden servir; si no, un buen 3.1 vale más que un envolvente mal puesto.", "Dos subs más pequeños igualan los graves entre asientos. No suenan por fuerza más alto que uno grande.", "Los vecinos de abajo oyen primero las notas más graves. Un modo noche o bajar el sub hace más que una base aislante."],
+   "cta": "Ver equipos para un salón abierto", "card": ["Cuenta también la cocina", "Empieza en la esquina cerrada", "Prueba en tu asiento", "El tamaño, al final"]}},
 }

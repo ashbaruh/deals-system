@@ -35,7 +35,7 @@ jobs:
           echo "auto=$([ "$TASK" = auto ] || [ "$TASK" = all ] || { [ "$TASK" = scheduled ] && [ $FIRST = 1 ]; } && echo 1 || echo 0)" >> "$GITHUB_OUTPUT"
           echo "check=$([ "$TASK" = check ] || [ "$TASK" = all ] || { [ "$TASK" = scheduled ] && [ $FIRST = 1 ] && [ $((M % 2)) = 0 ]; } && echo 1 || echo 0)" >> "$GITHUB_OUTPUT"
       - name: Tests
-        run: node gear/tests/engine.test.js && python -m gear.validate && python -m gear.publish drill && python -m gear.update test
+        run: node gear/tests/engine.test.js && node gear/tests/acceptance.js && python -m gear.validate && python -m gear.publish drill && python -m gear.update test
       - name: Voice model
         if: steps.w.outputs.auto == '1'
         id: c

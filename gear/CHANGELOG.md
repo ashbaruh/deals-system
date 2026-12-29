@@ -1,4 +1,30 @@
 ## 2026-12-29
+- updated hegel-h30a
+- saved the previous version as 2026-12-29bbbbbbb
+- coverage: 1699 models, 129 brands
+
+## 2026-12-29
+- updated denon-avr-a10h
+- updated denon-avr-a1h
+- updated denon-avr-x3800h
+- updated denon-avr-x3900h
+- updated denon-avr-x4800h
+- updated denon-avr-x6800h
+- updated denon-avr-x2900h
+- updated marantz-av-10
+- updated marantz-av-20
+- updated marantz-av-30
+- updated marantz-cinema-30
+- updated marantz-cinema-40
+- updated marantz-cinema-50
+- updated marantz-cinema-50-series-2
+- updated marantz-cinema-60-series-2
+- updated marantz-cinema-70s-series-2
+- updated marantz-model-m1
+- saved the previous version as 2026-12-29bbbbbb
+- coverage: 1699 models, 129 brands
+
+## 2026-12-29
 - updated denon-pma-3000ne
 - updated denon-pma-1700ne
 - updated denon-pma-900hne

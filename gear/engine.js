@@ -27,6 +27,7 @@ function home(m, c) { var k = MARKET[m]; return !!c && (k === c || k === "EU" &&
 function lowMarket(m) { return m === "US" ? true : MARKET[m] ? false : null; }                  // null: a shop that sends the plug you choose
 var PLUGGED = { amp: 1, avr: 1, soundbar: 1, active: 1, sub: 1, dac: 1, streamer: 1, phono: 1, turntable: 1, tv: 1, projector: 1, player: 1 };
 function near(m, g) { return m === "120" ? g.v !== 120 : g.hz !== 50; }      // same class, not the same figure: 100, 110 and 127 V countries, or 60 Hz with 220 V
+function far(g) { return g.low && g.v < 108; }                                                // Japan, 100 V: a 120 V unit is more than 10% away
 function markets(p) { return ["price", "price_eu", "price_uk"].map(function (k) { return p.f[k]; }).filter(Boolean); }
 function mains(p, c) {                              // null: nothing to plug in, or the visitor's own typed-in unit
   if (!p || p.generic || p.custom || !PLUGGED[p.type]) return null;
@@ -35,18 +36,20 @@ function mains(p, c) {                              // null: nothing to plug in,
   if (!g) return m === "120" || m === "230" ? f("mains_ask", "cond", d, s) : f("mains_ask", "cond", d);
   if (m === "sel") return f("mains_sel", "cond", d, s);
   if (g.mixed) return f("mains_mixed", "cond", d);
-  if (m === "reg") return f("mains_reg", "cond", d, s);
+  if (m === "reg") return far(g) && !/\b100\b/.test(d.note) ? f("mains_ver2", "unk", d, s) : f("mains_reg", "cond", d, s);
   if (m === "120" || m === "230") {
     if ((m === "120") === g.low) return near(m, g) ? f("mains_near", "cond", { c: d.c, v: d.v, hz: d.hz, m: m }, s) : f("mains_ok", "ok", d, s);
-    return ms.some(function (x) { return lowMarket(x) === g.low; }) || /\bversion\b/.test(d.note) ? f("mains_ver", "cond", d, s) : f("mains_no", "no", { c: d.c, v: d.v, hz: d.hz, m: m }, s);
+    if (!far(g) && ms.some(function (x) { return lowMarket(x) === g.low; })) return f("mains_ver", "cond", d, s);
+    return /\bversion\b/.test(d.note) ? f("mains_ver2", "unk", d, s) : f("mains_no", "no", { c: d.c, v: d.v, hz: d.hz, m: m }, s);
   }
   if (ms.some(function (x) { return home(x, c); })) return f("mains_home", "ok", d);
-  if (ms.some(function (x) { return lowMarket(x) === g.low; })) return f("mains_same", "cond", d);
+  if (ms.some(function (x) { return lowMarket(x) === g.low; })) return far(g) ? f("mains_near", "cond", { c: d.c, v: d.v, hz: d.hz, m: "120" }) : f("mains_same", "cond", d);
   if (val(p, "psu") === "external" || ms.length && ms.every(function (x) { return lowMarket(x) === null; })) return f("mains_psu", "cond", d);
   return ms.length ? f("mains_other", "unk", d) : f("mains_unk", "unk", d);
 }
 function plugOk(p, c) { var m = mains(p, c); if (m && m.code === "mains_ask" && (val(p, "mains") === "120" || markets(p).length && markets(p).every(function (x) { return lowMarket(x.m) === true; }))) return false;      // no country given: a 120 V unit is the one that gets destroyed in the wrong socket
-  return !m || m.level !== "no" && m.code !== "mains_other" && m.code !== "mains_unk"; }     // may it be recommended?
+  var g = grid(c), v = val(p, "mains"); if (m && g && (m.code === "mains_near" && far(g) || g.mixed && v !== "uni" && v !== "sel" && v !== "reg")) return false;      // Japan and Brazil: only what fits any socket, has a selector or comes in versions
+  return !m || m.level !== "no" && m.code !== "mains_other" && m.code !== "mains_unk" && m.code !== "mains_ver2"; }     // may it be recommended?
 
 /* ---- level at the seat ----
    Makers' sensitivity (2.83 V / 1 m) + amplifier voltage, two speakers playing, loss with distance between 3 dB (reflective room) and 6 dB
@@ -287,7 +290,7 @@ function build(c, q) {                              // q {goal,use,budget,cur,di
     if (q.budget && t.v > q.budget) return;
     var fs = notes || [], mn = parts.map(function (p) { return mains(p, q.country); }).filter(Boolean); if (mn.some(function (x) { return x.level === "no"; }) && !must) return;
     parts.forEach(function (p) { if (p.type === "sub") { var z = subFit(p, q); if (z) { fs = fs.concat(z); score -= .3; } } });
-    var fit = q.budget ? Math.min(t.v / q.budget, 1) : 0.5;                                // among equals, use the budget; it never lifts a worse fit
+    var fit = q.budget ? Math.min(t.v / q.budget / .85, 1) : 0.5;                          // among equals, use the budget, up to 85% of it: cables and stands cost too, and a higher price is no proof of better sound
     cand.push({ kind: kind, parts: parts, total: t.v, est: t.est, score: score * 100 + fit * 30 - (t.est ? 12 : 0), notes: fs, mains: mn, layout: lay });
   }
   var W = { speech: { bar: 3, act: 2, st: 1, th: 3 }, movies: { bar: 2, act: 1, st: 1, th: 4 }, music: { bar: 0, act: 3, st: 4, th: 1 }, both: { bar: 1, act: 3, st: 3, th: 4 }, simple: { bar: 4, act: 3, st: 1, th: 0 } }[q.goal || "both"];
@@ -306,7 +309,7 @@ function build(c, q) {                              // q {goal,use,budget,cur,di
       if (!can(a, s) || must && a !== must && s !== must) return;
       var d = drive(a, s, q.dist, loud, q); if (d.verdict === "no") return;
       var sc = W.st - (ampPower(a) ? 0 : .2) + (d.verdict === "ok" ? .5 : d.verdict === "cond" ? .1 : -.8) + (q.use !== "music" && q.goal !== "music" ? (tvReady(a) ? .3 : -1.2) : 0);
-      if (big && s.role === "tower") sc += .3; if (small && s.role === "tower") sc -= .4;
+      if (big && s.role === "tower") sc += .3; if (small && s.role === "tower") sc -= .4; if (cost(a) > 2 * cost(s)) sc -= .6;      // rule of thumb: speakers and room decide more than the amplifier, so not two thirds of the money on the box
       push("st", [a, s], sc, d.findings, "2.0");
     });
   });
@@ -316,7 +319,7 @@ function build(c, q) {                              // q {goal,use,budget,cur,di
     books.concat(big || must && must.role === "tower" ? towers : []).forEach(function (s) {
       if (!can(a, s) || must && must.role !== "center" && must.type !== "sub" && a !== must && s !== must) return;
       var ce = cens.filter(function (x) { return x.brand === s.brand && line(x) === line(s); })[0]; if (!ce) return;
-      var d = drive(a, s, q.dist, loud, q), sc = W.th + (d.verdict === "ok" ? .5 : d.verdict === "cond" ? .1 : -.8), base = [a, s, ce];
+      var d = drive(a, s, q.dist, loud, q), sc = W.th + (d.verdict === "ok" ? .5 : d.verdict === "cond" ? .1 : -.8), base = [a, s, ce]; if (cost(a) > 2 * (cost(s) + (cost(ce) || 0))) sc -= .6;
       var sb = subs.filter(function (x) { return x.brand === s.brand && price(x, q.cur, q.own, q.fx, q.country).v != null; }).sort(function (x, y) { return price(x, q.cur, q.own, q.fx, q.country).v - price(y, q.cur, q.own, q.fx, q.country).v; });
       var sides = q.sides !== "none" && avrLayout(a, "5.1").verdict === "ok", su = books.filter(function (x) { return x.brand === s.brand && line(x) === line(s); })[0] || by("speaker", "surround").filter(function (x) { return x.brand === s.brand; })[0];
       push("th", base, sc - .5, d.findings, "3.0");

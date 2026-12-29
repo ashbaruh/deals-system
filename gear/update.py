@@ -13,6 +13,7 @@ import sys
 import tempfile
 import time
 import urllib.request
+import urllib.robotparser
 from datetime import date
 from pathlib import Path
 
@@ -20,6 +21,10 @@ from gear.validate import coverage, problems
 
 G = Path(__file__).resolve().parent
 KEEP = 8                    # saved versions
+UA = "Mozilla/5.0 (compatible; dealim-gear/1; +https://dealim.net/en/audio/catalogue)"
+# Terms forbid automated reading or reuse. Never opened by a program, whatever a record or a prompt says.
+BANNED = ("klipsch.com", "onkyo.com", "qacoustics.com", "rel.net", "fosiaudio.com", "wiimhome.com", "bowerswilkins.com", "revelspeakers.com", "tannoy.com", "edifier.com", "powersoundaudio.com", "doukaudio.com", "minidsp.com", "neumann.com", "audiophonics.fr", "supersonido.es")
+OLD_PRICE = 150             # days: after this a price is listed for a new look
 
 
 def _read(p):
@@ -90,22 +95,60 @@ def _numbers(p, k):
     return [f"{x:g}"] if isinstance(x, (int, float)) else []
 
 
+def allowed(u, bots):
+    """robots.txt of the site, read once per host. No answer from the site = not allowed. Shop search pages are never opened (both UK shops forbid them)."""
+    h = u.split("/")[2]
+    if any(h == b or h.endswith("." + b) for b in BANNED) or "/catalogsearch/" in u:
+        return False
+    if h not in bots:
+        r = urllib.robotparser.RobotFileParser()
+        try:
+            with urllib.request.urlopen(urllib.request.Request(f"https://{h}/robots.txt", headers={"User-Agent": UA}), timeout=20) as x:
+                r.parse(x.read(500_000).decode("utf-8", "replace").splitlines())
+        except urllib.error.HTTPError as x:
+            r.allow_all = x.code in (404, 410)
+            r.disallow_all = not r.allow_all
+        except Exception:  # noqa: BLE001
+            r.disallow_all = True
+        bots[h] = r
+    return bots[h].can_fetch(UA, u)
+
+
+def known(c, today=None):
+    """What needs a person's or the AI review's eye, found without opening any page: contradictions, old prices, records that lost an anchor."""
+    today = today or date.today()
+    out = {"conflicts": [], "old_prices": []}
+    for i in c["items"]:
+        for k, x in i["f"].items():
+            if x.get("alt"):
+                out["conflicts"].append(f"{i['id']}.{k}")
+            if k.startswith("price") and (today - date.fromisoformat(i["src"][x.get("s", 0)]["d"])).days > OLD_PRICE:
+                out["old_prices"].append(f"{i['id']}.{k}")
+    return out
+
+
 def check():
-    c, pages, rep = _read(G / "catalog.json"), {}, {"day": str(date.today()), "gone": [], "changed": [], "blocked": [], "ok": 0}
+    c, pages, bots, rep = _read(G / "catalog.json"), {}, {}, {"day": str(date.today()), "gone": [], "changed": [], "blocked": [], "not_allowed": 0, "review_links_gone": [], "ok": 0}
     for i in c["items"]:
         for n, s in enumerate(i["src"]):
             pages.setdefault(s["u"], []).append((i, n))
+    links = {x["u"] for v in _read(G / "reviews.json").values() for x in v}
+    for u in links:                                         # review pages: only "is it still there", nothing is read from them
+        pages.setdefault(u, [])
     host = {}
     for u, users in pages.items():
         h = u.split("/")[2]
         if host.get(h, 0) >= 3:                             # three refusals: leave the site alone
             rep["blocked"].append(u)
             continue
+        if not allowed(u, bots):
+            rep["not_allowed"] += 1
+            continue
         try:
-            with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0 (compatible; dealim-gear/1; +https://dealim.net/en/audio/catalogue)"}), timeout=40) as r:
-                t = re.sub(r"<[^>]+>", " ", r.read(4_000_000).decode("utf-8", "replace"))
+            with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": UA}), timeout=40) as r:
+                t = re.sub(r"<[^>]+>", " ", r.read(4_000_000).decode("utf-8", "replace")) if users else ""
         except urllib.error.HTTPError as e:
-            (rep["gone"] if e.code in (404, 410) else rep["blocked"]).append(u)
+            (rep["review_links_gone"] if u in links and e.code in (404, 410) else rep["gone"] if e.code in (404, 410) else rep["blocked"]).append(u)
             host[h] = host.get(h, 0) + (e.code not in (404, 410))
             continue
         except Exception:  # noqa: BLE001
@@ -119,8 +162,9 @@ def check():
             else:
                 rep["ok"] += 1
         time.sleep(1.5)
+    rep.update(known(c))
     _write(G / "update_report.json", rep)
-    log([f"source check: {rep['ok']} ok, {len(rep['changed'])} to read again (numbers not found in the plain page), {len(rep['gone'])} gone, {len(rep['blocked'])} not reachable. No value was changed."])
+    log([f"source check: {rep['ok']} ok, {len(rep['changed'])} to read again (numbers not found in the plain page), {len(rep['gone'])} gone, {len(rep['blocked'])} not reachable, {rep['not_allowed']} not opened (robots.txt or terms), {len(rep['review_links_gone'])} review links gone, {len(rep['conflicts'])} contradictions on file, {len(rep['old_prices'])} prices older than {OLD_PRICE} days. No value was changed."])
     print({k: v if isinstance(v, (int, str)) else len(v) for k, v in rep.items()})
 
 
@@ -153,6 +197,12 @@ def test():
         assert (ok, q) == (1, 2) and "test-new" in ids and "test-bad" not in ids and ids[good["id"]]["f"]["sens"]["v"] == good["f"]["sens"]["v"]
         restore(sorted(p.stem for p in (g / "versions").glob("*.json"))[0], g)
         assert [i["id"] for i in _read(g / "catalog.json")["items"]] == [i["id"] for i in c["items"]]
+    r = urllib.robotparser.RobotFileParser()
+    r.parse(["User-agent: *", "Disallow: /private/"])
+    b = {"shop.example": r}
+    assert allowed("https://shop.example/a", b) and not allowed("https://shop.example/private/a", b) and not allowed("https://shop.example/catalogsearch/result/?q=x", b) and not allowed("https://www.rel.net/a", b)
+    k = known({"items": [{"id": "x", "src": [{"d": "2026-01-01"}], "f": {"price": {"v": 1}, "sens": {"v": 86, "alt": [{"v": 88}]}}}]}, date(2026, 12, 29))
+    assert k == {"conflicts": ["x.sens"], "old_prices": ["x.price"]}
     print("OK update test: one bad and one suspicious record isolated, a good one added, previous version restored")
 
 

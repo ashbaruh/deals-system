@@ -60,6 +60,9 @@ def run(path, dry=False):
                 bad.append(f"{n}: no record {one}")
                 continue
             host = url.split("/")[2]
+            if any(host == b or host.endswith("." + b) for b in update.BANNED):
+                bad.append(f"{n}: {host} forbids reuse")
+                continue
             s = next((k for k, x in enumerate(i["src"]) if x["u"] == url), None)
             if s is None:
                 i["src"].append({"u": url, "d": day, "k": KIND.get(host, "maker")})

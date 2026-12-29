@@ -33,7 +33,7 @@ T = {
            "c_t": "Audio catalogue: verified models and sources", "c_m": "Every model the audio advisor knows, with its sources, date checked, prices by country and coverage by brand.", "c_h": "Audio catalogue and sources", "c_p": "{n} models from {b} brands, {f} facts, each with a source and a date. {r} models have enough verified facts for our matching rules; the rest are identified, and the tool says which fact is missing. {p} have a shop price with country, currency, unit and date. This says nothing about the share of the market we cover.",
            "c_br": "Brands and how far we got", "c_brp": "Full: every model on file has the facts the rules need. Partial: some do. Missing: no record yet. The state is worked out from the records on every build.", "c_brc": ["Brand", "State", "Models", "Ready to match", "With a price"], "c_st": {"full": "full", "partial": "partial", "missing": "missing"},
            "c_miss": "No record yet: {m}. You can type any missing model into the tool yourself.", "c_why": {"terms": "the maker's terms do not allow automated reading or reuse", "down": "the maker's site could not be read", "": "no suitable source yet"},
-           "c_rev": "Owner reviews: not enough information. We have no source of owner reviews whose terms allow a summary, so we show none.", "c_q": "How it stays current: every two months a cloud run checks sources and adds models. A record that fails its checks is set aside and the last good version stays online.", "c_cols": ["Model", "Type", "Facts", "Price on file", "Sources"], "c_old": "earlier model", "none": "none",
+           "c_rev": "Reviews: for some models we link to independent measurements and professional reviews. We copy no text, score or number from them, because their terms do not allow it. Owner reviews: not enough information; we found no source whose terms allow a summary.", "c_q": "How it stays current: every two months a cloud run checks the sources, and a separate review completes facts, prices and new models. A record that fails its checks is set aside and the last good version stays online.", "c_cols": ["Model", "Type", "Facts", "Price on file", "Sources"], "c_old": "earlier model", "none": "none",
            "e_t": "Add the amplifier and speaker checker to your site", "e_m": "Free embeddable audio compatibility checker: copy one iframe. No link requirement, no tracking of your readers.", "e_h": "Embed the compatibility checker", "e_p": "Copy the code and paste it into a page or post that accepts HTML. It is free, needs no account, and we do not ask for a link. The frame contains one visible line that opens the full tool.", "e_c": "Copy code", "e_d": "Live demo", "open": "Open the full audio advisor",
            "l_t": "2.0, 2.1, 5.1, 7.1.4: what each speaker layout adds", "l_m": "Ear-level speakers, bass channel and height channels explained with drawings, plus what your receiver decodes against what it can power.", "l_h": "2.0 to 7.1.4: what each layout adds", "l_s": "The first number is speakers at ear height, the second is the bass channel, the third is speakers above you. Go up only when you have a place for the extra speakers: a good 3.1 beats a badly placed 7.1.",
            "l_n": ["“9.2” on a receiver usually means nine amplifier channels and two subwoofer sockets. Two sockets can carry the same signal; they do not add a second bass channel to the film.", "Decoding is not powering. A receiver can decode 11 channels and have amplifiers for 9; the other two need an external amplifier and pre-outs.", "Height channels are the third number. 7.1.2 and 9.1 both use nine amplifier channels and are different layouts."], "rec": ["Layout", "Ear height", "Bass", "Height", "Amplifier channels", "Needs"], "need": {"2.0": "space either side of the TV", "2.1": "a place for one subwoofer", "3.1": "a place under or over the TV", "5.1": "a place at both sides of the sofa", "7.1": "a metre or more behind the sofa", "9.1": "space between front and side speakers; few receivers", "5.1.2": "ceiling, high wall or up-firing speakers", "7.1.4": "all of the above and four height positions"}},
@@ -43,7 +43,7 @@ T = {
            "c_t": "Catálogo de audio: modelos verificados y fuentes", "c_m": "Todos los modelos que conoce el asesor de audio, con sus fuentes, fecha de comprobación, precios por país y cobertura por marca.", "c_h": "Catálogo de audio y fuentes", "c_p": "{n} modelos de {b} marcas y {f} datos, cada uno con fuente y fecha. {r} modelos tienen datos verificados suficientes para nuestras reglas; los demás están identificados y la herramienta dice qué dato falta. {p} tienen precio de tienda con país, moneda, unidad y fecha. Esto no dice qué parte del mercado cubrimos.",
            "c_br": "Marcas y hasta dónde hemos llegado", "c_brp": "Completa: todos los modelos guardados tienen los datos que piden las reglas. Parcial: algunos. Falta: aún sin registros. El estado se calcula con los registros en cada publicación.", "c_brc": ["Marca", "Estado", "Modelos", "Listos para comprobar", "Con precio"], "c_st": {"full": "completa", "partial": "parcial", "missing": "falta"},
            "c_miss": "Aún sin registros: {m}. Puedes escribir tú cualquier modelo que falte.", "c_why": {"terms": "las condiciones del fabricante no permiten la lectura automática o la reutilización", "down": "no se pudo leer la web del fabricante", "": "aún sin fuente adecuada"},
-           "c_rev": "Opiniones de propietarios: no hay información suficiente. No tenemos una fuente cuyas condiciones permitan resumirlas, así que no mostramos ninguna.", "c_q": "Cómo se actualiza: cada dos meses, un proceso en la nube revisa las fuentes y añade modelos. Si un registro falla, se aparta y sigue publicada la última versión buena.", "c_cols": ["Modelo", "Tipo", "Datos", "Precio guardado", "Fuentes"], "c_old": "modelo anterior", "none": "ninguno",
+           "c_rev": "Reseñas: en algunos modelos enlazamos mediciones independientes y análisis profesionales. No copiamos textos, notas ni cifras, porque sus condiciones no lo permiten. Opiniones de propietarios: no hay información suficiente; no hemos encontrado una fuente que permita resumirlas.", "c_q": "Cómo se actualiza: cada dos meses, un proceso en la nube revisa las fuentes y una revisión aparte completa datos, precios y modelos nuevos. Si un registro falla, se aparta y sigue publicada la última versión buena.", "c_cols": ["Modelo", "Tipo", "Datos", "Precio guardado", "Fuentes"], "c_old": "modelo anterior", "none": "ninguno",
            "e_t": "Añade a tu web el comprobador de amplificador y altavoces", "e_m": "Comprobador de compatibilidad de audio gratis para insertar: copia un iframe. Sin enlace obligatorio y sin rastrear a tus lectores.", "e_h": "Inserta el comprobador de compatibilidad", "e_p": "Copia el código y pégalo en una página o entrada que acepte HTML. Es gratis, no pide cuenta y no exigimos ningún enlace. El marco incluye una línea visible que abre la herramienta completa.", "e_c": "Copiar código", "e_d": "Demostración", "open": "Abrir el asesor de audio completo",
            "l_t": "2.0, 2.1, 5.1, 7.1.4: qué añade cada configuración", "l_m": "Altavoces a la altura del oído, canal de graves y canales de altura con dibujos, y qué descodifica tu receptor frente a lo que puede alimentar.", "l_h": "De 2.0 a 7.1.4: qué añade cada configuración", "l_s": "El primer número son los altavoces a la altura del oído, el segundo el canal de graves y el tercero los altavoces por encima de ti. Sube solo si tienes sitio para los altavoces extra: un buen 3.1 vale más que un 7.1 mal colocado.",
            "l_n": ["«9.2» en un receptor suele indicar nueve canales de amplificación y dos tomas de subwoofer. Las dos tomas pueden llevar la misma señal; no añaden un segundo canal de graves a la película.", "Descodificar no es alimentar. Un receptor puede descodificar 11 canales y tener amplificadores para 9; los otros dos piden un amplificador externo y salidas previas.", "Los canales de altura son el tercer número. 7.1.2 y 9.1 usan nueve canales de amplificación y son configuraciones distintas."], "rec": ["Configuración", "Oído", "Graves", "Altura", "Canales de amplificación", "Necesita"], "need": {"2.0": "sitio a cada lado de la tele", "2.1": "sitio para un subwoofer", "3.1": "sitio debajo o encima de la tele", "5.1": "sitio a los dos lados del sofá", "7.1": "un metro o más detrás del sofá", "9.1": "espacio entre frontales y laterales; pocos receptores", "5.1.2": "techo, pared alta o altavoces de rebote", "7.1.4": "todo lo anterior y cuatro puntos de altura"}},
@@ -119,7 +119,7 @@ def scripts():
 def root(lang, rate, route=""):
     st, miss = brand_state(), missing()
     fx = json.loads((ROOT / "data" / "fx.json").read_text(encoding="utf-8"))
-    cfg = {"fx": {"EUR": rate, "GBP": fx.get("GBP", 0)}, "d": catalog()["imported"], "data": f"/gear/catalog.json?v={ver()}", "miss": [*sorted(set(miss), key=str.lower), "Other"], "check": url(lang, "route", "check"), "up": url(lang, "route", "upgrade"),
+    cfg = {"fx": {"EUR": rate, "GBP": fx.get("GBP", 0)}, "d": catalog()["imported"], "data": f"/gear/catalog.json?v={ver()}", "miss": [*sorted(set(miss), key=str.lower), "Other"], "check": url(lang, "route", "check"), "up": url(lang, "route", "upgrade"), "eq": url(lang, "topic", "roomeq"), "mains": url(lang, "topic", "mains"),
            "brands": [[slug(b), 1] for b, x in st.items() if x["n"]] + [[slug(b), 0] for b in dict.fromkeys(miss)]}
     return f'<div id="ga" data-route="{route}" data-cfg="{e(json.dumps(cfg))}"><p>{e(T[lang]["load"])}</p></div>'
 
@@ -184,6 +184,31 @@ def _examples(lang):
         return []
 
 
+MAINS_ES = [("the maker's manual", "el manual del fabricante"), (" only in ", " solo en "), ("European version", "versión europea"), ("UK version", "versión británica"), ("US version", "versión de EE. UU."), ("depending on the country", "según el país"), ("version, not automatic", "según la versión, no automático"),
+            ("versions", "según la versión"), ("version", "según la versión"), ("when set accordingly", "si se ajusta"), ("changed only by a Naim service centre", "solo lo cambia un servicio técnico de Naim"), ("changed only by ATC", "solo lo cambia ATC"), ("external supply", "fuente externa"), ("automatic", "automático"),
+            ("set at the factory", "ajustado en fábrica"), ("set internally", "ajuste interno"), ("selector behind the panel", "selector tras la tapa"), ("switch", "interruptor"), ("as an option", "como opción"), ("North America", "Norteamérica"), ("Europe", "Europa"), ("US, Canada", "EE. UU., Canadá"), ("(UK", "(Reino Unido"), ("(US)", "(EE. UU.)"), ("(EU)", "(UE)"), (" or ", " o "), ("extra", "extra")]
+
+
+def es_mains(x):
+    for a, b in MAINS_ES:
+        x = x.replace(a, b)
+    return x
+
+
+def topic_table(lang, key):
+    """Our own data as a table: mains per model, room correction per model. Empty for the other topics."""
+    v = TOPICS[key][lang]
+    if "table" not in v:
+        return ""
+    k, rows = {"mains": "mains", "roomeq": "eq"}[key], ""
+    for p in sorted((p for p in catalog()["items"] if k in p["f"] and p.get("status") != "quarantine"), key=lambda p: (p["brand"].lower(), p["model"].lower())):
+        x, s = p["f"][k], p["src"][p["f"][k].get("s", 0)]
+        paid = [z for z in x["v"] if "(paid" in z] if k == "eq" else []
+        a, b = (v["kinds"][x["v"]], es_mains(x.get("c") or "") if lang == "es" else x.get("c") or "") if k == "mains" else (", ".join(z for z in x["v"] if z not in paid) or "–", ", ".join(re.sub(r" \(paid.*", "", z) for z in paid) or "–")
+        rows += f'<tr><td>{e(p["brand"])} {e(p["model"])}</td><td>{e(a)}</td><td>{e(b)}</td><td><a href="{e(s["u"])}" rel="noopener nofollow">{e(s["u"].split("/")[2].removeprefix("www."))}</a>, {s["d"]}</td></tr>'
+    return f'<h2>{e(v["table"])}</h2><p>{e(v["tp"])}</p><div class="gscr"><table class="gt"><thead><tr>{"".join(f"<th>{e(h)}</th>" for h in v["th"])}</tr></thead><tbody>{rows}</tbody></table></div>'
+
+
 def topic_body(lang, key):
     t, v = T[lang], TOPICS[key][lang]
     figs = "".join(f"<figure>{s}<figcaption>{e(c)}</figcaption></figure>" for s, c in pictures(lang)[key])
@@ -194,8 +219,8 @@ def topic_body(lang, key):
     src = "".join(f'<li><a href="{e(u)}" rel="noopener">{e(n)}</a></li>' for n, u in TOPICS[key]["src"])
     return (CSS + f'<article class="gp"><section class="gh"><h1>{e(v["h1"])}</h1></section><p class="ga"><b>{e(t["ans"])}:</b> {e(v["short"])}</p>'
             f'<p><a class="gbtn" href="{tool_link(lang, key).replace("&", "&amp;")}">{e(v["cta"])}</a></p><div class="gfig">{figs}</div>'
-            f'<h2>{e(v["steps_h"])}</h2><ol>{steps}</ol>{ex}<h2>{e(v["more_h"])}</h2><ul>{"".join(f"<li>{e(x)}</li>" for x in v["more"])}</ul>{video_html(lang, key) or shorts_html(lang, key)}'
-            + (f'<h2>{e(t["src"])}</h2><ul>{src}</ul>' if src else "") + f'<p class="m">{e(t["upd"])}: 2026-12-28. {e(t["by"])}</p></article>' + _links(lang, key))
+            f'<h2>{e(v["steps_h"])}</h2><ol>{steps}</ol>{ex}<h2>{e(v["more_h"])}</h2><ul>{"".join(f"<li>{e(x)}</li>" for x in v["more"])}</ul>{topic_table(lang, key)}{video_html(lang, key) or shorts_html(lang, key)}'
+            + (f'<h2>{e(t["src"])}</h2><ul>{src}</ul>' if src else "") + f'<p class="m">{e(t["upd"])}: {TOPICS[key].get("d", "2026-12-28")}. {e(t["by"])}</p></article>' + _links(lang, key))
 
 
 def layouts_body(lang):
@@ -280,7 +305,7 @@ def app_schema(lang, name, desc, u):
 
 def art_schema(lang, key):
     v = TOPICS[key][lang]
-    s = {"@context": "https://schema.org", "@type": "Article", "headline": v["h1"], "description": v["meta"], "datePublished": "2026-12-28", "dateModified": "2026-12-28", "inLanguage": lang, "author": {"@type": "Organization", "name": "dealim.net"}, "mainEntityOfPage": BASE + url(lang, "topic", key)}
+    s = {"@context": "https://schema.org", "@type": "Article", "headline": v["h1"], "description": v["meta"], "datePublished": TOPICS[key].get("d", "2026-12-28"), "dateModified": TOPICS[key].get("d", "2026-12-28"), "inLanguage": lang, "author": {"@type": "Organization", "name": "dealim.net"}, "mainEntityOfPage": BASE + url(lang, "topic", key)}
     if (ROOT / "gear_media" / f"card-{key}-{lang}.jpg").exists():
         s["image"] = f"{BASE}/gear/media/card-{key}-{lang}.jpg"
     x = next((x for x in media(lang, key) if x["format"] == "long"), None)
