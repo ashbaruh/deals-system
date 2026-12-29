@@ -86,6 +86,10 @@ function ampPower(a) {                              // 8 ohm watts and how good 
   var w6 = val(a, "w6"); if (w6) return { w: w6 * 6 / 8, c: cond(a, "w6"), k: "w6", est: true };
   return null;
 }
+function intoLoad(a, w, z, low) {                  // w = 8 ohm watts. An amplifier with a published 4 ohm rating that does not double cannot hold its 8 ohm voltage into a low load (output transformers, limited supplies).
+  var w4 = val(a, "w4"), h = low && !(z >= 4) ? 4 : z; if (!w4 || !h || h >= 8 || w4 >= 2 * w) return w;
+  return w * Math.pow(w4 / (2 * w), h <= 4 ? 1 : Math.log(8 / h) / Math.LN2);      // 8 ohm watts with the same voltage; between 4 and 8 ohm in proportion
+}
 function noPower(a) { return a && (a.kind === "pre" || a.kind === "proc"); }
 function drive(a, sp, dist, loud, room) {
   if (noPower(a)) return { verdict: "need", findings: [f("needs_power_amp", "need", {}, a.src && a.src[0])], level: null };
@@ -99,7 +103,7 @@ function drive(a, sp, dist, loud, room) {
   if (!p) out.push(f("w_unk", "unk", {}));
   else if (!known(sp, "sens")) out.push(f("sens_unk", "unk", { w: p.w }));
   else {
-    L = level(sp, p.w, d, room); if (!dist) L.assumed = true;
+    L = level(sp, intoLoad(a, p.w, z, low), d, room); if (!dist) L.assumed = true;
     var data = { lo: round(L.lo), hi: round(L.hi), need: need, w: round(p.w), dist: d, assumed: !dist, usual: !loud, slo: round(L.sens.lo * 10) / 10, shi: round(L.sens.hi * 10) / 10, est: !!p.est };
     if (/ONE channel|headline|condition not/.test(p.c)) data.weak = true;
     out.push(f(L.lo >= need ? "level_ok" : L.hi >= need ? "level_edge" : "level_short", L.lo >= need ? "ok" : "cond", data, src(sp, "sens")));
@@ -841,4 +845,4 @@ function custom(type, d) {
 }
 return { full: full, subsRel: subsRel, leader: leader, bassCmp: bassCmp, bassWay: bassWay, partsWhy: partsWhy, partsCon: partsCon, losses: losses, proven: proven, ROLES: ROLES, EARS: EARS, KINDS: KINDS, SETUPS: SETUPS, rolesOf: rolesOf, count: count, rigName: rigName, first: first, allOf: allOf, subsCheck: subsCheck, rigCheck: rigCheck, advise: advise, offers: offers, ASKS: ASKS, AREAS: AREAS, build: build, evaluate: evaluate, tweak: tweak, acts: acts, ACTS: ACTS, diff: diff, metrics: metrics, weights: weights, TRACKS: TRACKS, COMPS: COMPS, tasteUsed: tasteUsed, pool: pool, calRank: calRank, upgrade: upgrade, check: check, compare: compare, fix: fix, FIX: FIX, drive: drive, level: level, sensRange: sensRange, place: place, avrLayout: avrLayout, hybrid: hybrid, subTo: subTo, tvTo: tvTo, ttTo: ttTo, playerTo: playerTo, projTo: projTo, srcTo: srcTo, cartTo: cartTo, headTo: headTo, line: line, rate: rate, crossover: crossover, price: price, total: total, mains: mains, plugOk: plugOk, grid: grid, GRID: GRID, home: home, subFit: subFit, loss: loss, confidence: confidence, unknowns: unknowns, growth: growth, future: future, roomTips: roomTips, WANT: WANT, custom: custom, LAYOUTS: LAYOUTS, GOALS: GOALS, NEED: NEED, val: val, has: has, worst: worst, needs: needs };
 });
-;self.GearV=self.GearV||{};self.GearV["engine.js"]="9e875309";
+;self.GearV=self.GearV||{};self.GearV["engine.js"]="43224baf";
