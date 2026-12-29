@@ -1,0 +1,124 @@
+# AUDIO_HANDOFF: כלי האודיו, למי שעובד על הקידום
+
+עודכן: 29.12.2026. נכתב ע"י Claude (אחראי על הפיתוח, האמינות, התיקונים והתחזוקה). המסמך מיועד לבינה שעובדת על מחקר, קידום והפצה בינלאומית.
+התאמת מצב: מה שמסומן "אומת" נבדק ב-29.12. השאר לפי המסמכים במאגר.
+
+## 1. חלוקת עבודה
+| מי | מה |
+|---|---|
+| Claude | קוד הכלי, נתוני המוצרים, כללי ההתאמה, תקלות, בדיקות, תחזוקה, והקידום שכבר רץ (סעיף 7) |
+| הבינה של הקידום | מחקר, קידום והפצה בינלאומית. לא משנה קוד, כתובות או מדידה |
+
+Claude לא מתחיל כרגע פרויקט קידום חדש. שינוי בכתובות, במבנה קישורי השיתוף או במדידה: רק בתיאום, דרך Ash.
+
+## 2. כתובות (כולן תחת https://dealim.net)
+| עמוד | EN | ES |
+|---|---|---|
+| הכלי המלא, כל המסלולים | /en/audio-setup | /es/audio-setup |
+| בנייה | /en/audio/build-a-system | /es/audio/montar-un-sistema |
+| שדרוג | /en/audio/upgrade | /es/audio/mejorar-mi-equipo |
+| בדיקת התאמה | /en/audio/check-compatibility | /es/audio/comprobar-compatibilidad |
+| פתרון תקלה | /en/audio/fix-sound-problem | /es/audio/resolver-problema-de-sonido |
+| השוואה | /en/audio/compare | /es/audio/comparar |
+| עזרה: dialogue | /en/audio/cant-hear-dialogue-on-tv | /es/audio/no-entiendo-los-dialogos-de-la-tele |
+| עזרה: sofa51 | /en/audio/5-1-with-sofa-against-the-wall | /es/audio/5-1-con-el-sofa-contra-la-pared |
+| עזרה: ampmatch | /en/audio/can-my-amp-drive-my-speakers | /es/audio/puede-mi-amplificador-con-mis-altavoces |
+| עזרה: barstereo | /en/audio/soundbar-or-stereo-for-living-room | /es/audio/barra-de-sonido-o-estereo-para-el-salon |
+| עזרה: boomy | /en/audio/why-does-my-bass-sound-boomy | /es/audio/por-que-retumban-los-graves |
+| עזרה: mains | /en/audio/can-i-use-120v-amplifier-in-europe | /es/audio/usar-amplificador-120v-en-europa |
+| עזרה: roomeq | /en/audio/audyssey-dirac-ypao-arc-included-or-paid | /es/audio/audyssey-dirac-ypao-arc-incluido-o-de-pago |
+| עזרה: opensub | /en/audio/subwoofer-for-open-plan-living-room | /es/audio/subwoofer-para-salon-abierto |
+| תצורות רמקולים | /en/audio/speaker-layouts | /es/audio/configuraciones-de-altavoces |
+| קטלוג ומקורות | /en/audio/catalogue | /es/audio/catalogo |
+| הטמעה | /en/audio/embed | /es/audio/insertar |
+
+- גרסה להטמעה: /en/audio/widget, /es/audio/widget (noindex בכוונה, לא לקדם כעמוד).
+- פיד: /en/audio/feed.xml, /es/audio/feed.xml. נתונים: /gear/catalog.json.
+- /he/audio-setup הוא כלי הכבלים הישן בעברית בלבד. היועץ החדש לא קיים בעברית.
+- כלי הכבלים הישן נמצא גם בתחתית /en|es/audio-setup, עם קישורי שותפים. קישור ישן (`?de=&a=&p=&ref=`) פותח אותו ראשון. לא לשבור.
+
+## 3. מה הכלי יודע
+- חמישה מסלולים: לבנות מערכת, לשפר קיימת (12 שאלות), לבדוק התאמה, לפתור תקלה צעד-צעד, להשוות 2–3 דגמים.
+- תשובה ראשונה אחרי 2–3 שאלות, הכול ניתן לדילוג, בלי שמות דגמים ובלי הרשמה. ההרחבות מקופלות.
+- "My current system": תיאור אחד של המערכת, נשמר רק במכשיר, משמש את כל המסלולים. כמה סאבים, מגבר חיצוני, תצורות עד 9.2.4.
+- מתח חשמל לפי מדינה, מחירים מתוארכים ב-USD/EUR/GBP (המרה מסומנת "estimate"), רמת ביטחון לכל תשובה ומקור לכל נתון.
+- 1,700 דגמים, 129 מותגים. לא כל דגם מוכן להתאמה או מתומחר.
+- כללים כתובים, בלי בינה בזמן השימוש. ביועץ אין קישורי קנייה ואין השפעה של עמלות.
+
+### מה מותר ומה אסור לטעון בפרסום
+| מותר | אסור |
+|---|---|
+| חינם, בלי הרשמה, EN+ES | "AI ממליץ", "מודד את החדר שלך" |
+| מבוסס על נתוני יצרן וחנות עם מקור ותאריך | "בדקנו", "האזנו", "המלצת מומחה" |
+| אומר גם כשלא צריך לקנות | "המחיר הזול ביותר", "מחיר בזמן אמת" |
+| היועץ בלי קישורי קנייה | "אין קישורי שותפים בעמוד" (בכלי הישן שבתחתית יש) |
+| מספר הדגמים והמותגים, עם תאריך | ציטוט ביקורות או ציונים של אחרים |
+
+שפה: אנגלית וספרדית בלבד, בכל העמודים שלמעלה. קהלים בשפות אחרות יגיעו לאנגלית; לא להבטיח תרגום.
+
+## 4. שיתוף והטמעה
+- "Copy link to this result": קישור שמשחזר תשובות, מערכת, נעילות ובחירות. מוסיף `ref=aud_share`. מחירים ושמות שהוקלדו ביד לא נכנסים לקישור.
+- "Share…" (בנייד), "Save as image" (כרטיס PNG), "Copy as text".
+- הטמעה: iframe אחד מעמוד /en/audio/embed או /es/audio/insertar. עד 28.12 לא נרשמה התקנה.
+- קישור מוכן לתרחיש: `/en/audio-setup?r=build&g=movies&b=1200&c=USD&co=US&m=3`.
+  `r` מסלול (build, upgrade, check, fix, compare); `g` מטרה (movies, music, both, speech, simple); `b` תקציב; `c` מטבע; `co` מדינה; `m` מרחק במטרים; `x` תקלה (speech, bass, place, lr, sync, tired); `bx`/`sp`/`sb` מזהי דגמים בבדיקת התאמה; `ma`/`mb`/`mc` בהשוואה.
+  תמיד לפתוח את הקישור ולראות תוצאה לפני הפרסום.
+- קובצי וידאו וכרטיסים מוכנים בשתי השפות: תיקיית `gear_media/` (רשימה ב-`index.json`).
+
+## 5. מדידה
+| מה | איך |
+|---|---|
+| מקור חיצוני | `?ref=<קוד>` בקישור מבחוץ בלבד (עד 24 תווים: אותיות, ספרות, `_`, `-`). נשמר 7 ימים ונרשם כ-SubID1 ב-Admitad כשיש קליק לחנות. קישור פנימי: `?slot=`, אף פעם לא `ref` |
+| ביקורים לפי מקור | Cloudflare, לפי האתר המפנה. האם הפרמטר `ref` עצמו מוצג שם: לא אומת |
+| ביקורים ואירועים | Cloudflare Web Analytics, בלי עוגיות. אירוע = צפייה בעמוד ריק `/ev/<שפה>-<מסלול>-<אירוע>` |
+| אירועים בכל מסלול | start, done, better, share, shared, rig |
+| נוספים ב-build | rec, tweak, tw-<פעולה>, lock, save, cmp, fork, trade |
+| ביקוש לדגמים חסרים | `/ev/miss-<מותג>`, `/ev/gap-<מותג>`, `/ev/want-<מזהה>` |
+| קליקים לחנות (רק הכלי הישן) | Admitad, לפי SubID |
+| אינדוקס | Search Console, המאפיין https://dealim.net/ |
+
+- קודי `ref` תפוסים: aud_share, aud_embed, aud_video, aud_short, tg_audio, tg_share, yt_audio, dc_audio, tt, yt, qa<MMDD>, fba<MMDD>, fbb<MMDD>, ytp<MMDD>, li<MMDD>.
+- קידומת פנויה לקידום החדש: `gx_<ערוץ><MMDD>`, למשל `gx_reddit0105`. כך התוצאות לא מתערבבות.
+- לפני בדיקה של הכלי במכשיר שלנו: לפתוח פעם אחת עם `?me=1`, אחרת הבדיקה נספרת. `?me=0` מבטל.
+- עדיין אין די נתונים למסקנות. נקודות השוואה מתוכננות: 27.1 ו-26.2.2027.
+
+## 6. כללים שחלים גם על הקידום
+- PLATFORM_RULES.md, FORUMS.md ו-LINKEDIN.md: לקרוא לפני פרסום בפלטפורמה שמופיעה שם.
+- Ash: אפס הוצאה נוספת, בלי קמפיינים בתשלום, בלי פורומים ישראליים, בלי אנשי קשר פרטיים, בלי חשבונות חלופיים, מעורבות מלאכותית או עקיפת חסימות.
+- יוטיוב (העלאות), בלוסקיי, פינטרסט ואינסטגרם אוטומטי: כבויים בהחלטת Ash. לא להפעיל בלעדיו.
+- גילוי נאות: זה האתר של Ash.
+
+## 7. קידום שכבר רץ (לא לשכפל, לא לעצור)
+שעון ישראל. המשימות המסומנות ✓ נראו פעילות ב-29.12.
+
+| ערוץ | קצב | קישור | |
+|---|---|---|---|
+| טלגרם ES ו-EN, טיפ מהיועץ | שלישי 18:37 (GitHub, gear.yml), אחד בשבוע לכל ערוץ | tg_audio | לפי הקוד |
+| סרטון זוג דגמים חדש | השבוע הראשון בכל חודש, אוטומטי | aud_short | לפי הקוד |
+| TikTok, סרטון יומי (דילים, לפעמים כלי) | כל יום 11:37 | tt | ✓ |
+| Quora | 3 תשובות ביום 15:43 | qa* | ✓ |
+| פורומי אודיו, תשובות בלי קישור | כל יום 14:22, 2 בשבוע לכל פורום | אין | ✓ |
+| יוטיוב, פוסט שאלה | יום א', באותה משימה | ytp* | ✓ |
+| מדריכי קנייה באתר | א', ג', ה' 13:19 (מק 14:04) | subid למדריך | ✓ |
+| קבוצות אודיו בפייסבוק | 10:10 ו-17:10 | fba*, fbb* | לפי PROJECT_STATE.md |
+| /audio בבוט הטלגרם ובדיסקורד | תמיד, רק כששואלים | tg_audio, dc_audio | לפי הקוד |
+| מדידה שבועית | א' 10:13 (מק 10:58) | | ✓ |
+| תחזוקת מאגר ושאלה חדשה | 8 בכל חודש 20:43 | | ✓ |
+
+חשוב: אותן קבוצות, פורומים ושאלות ב-Quora כבר מכוסים. לפני פרסום שם לבדוק ב-summary של projects/dealim בלוח הפיקוד וב-FORUMS.md מה פורסם. כדאי להתמקד במה שלא מכוסה: אתרים ובלוגים בספרדית ובאנגלית, ניוזלטרים, ספריות כלים, הטמעות.
+
+## 8. קבצים שלא עורכים במקביל
+| קבצים | סיבה |
+|---|---|
+| `gear/**` (engine.js, app.js, i18n.js, catalog.json, facts, tests, topics.py) | הכלי עצמו, בעריכה פעילה של Claude |
+| `webgen/gear_pages.py`, `webgen/build.py` | העמודים, הכתובות והמדידה |
+| `gear_media/**`, `gear/targets.json`, `gear/ledger.json` | תור הפרסום; עריכה ידנית גורמת לכפילות |
+| `.github/workflows/**`, `cloudflare/**` | הריצות האוטומטיות |
+| `public/**`, `data/**` | נוצרים מחדש בכל ריצת דילים, שינוי ידני נמחק |
+| `CLAUDE.md`, `TASKS.md`, `PROJECT_STATE.md`, `CHECKS.md`, `LESSONS.md` | הוראות למשימות הפעילות |
+
+לבינה של הקידום: לכתוב בקובץ חדש משלה, `PROMO_AUDIO.md` (יומן: תאריך, ערוץ, קישור, ref, תוצאה, ובקשות לפיתוח בסופו). Claude יקרא אותו לפני כל עבודה על הכלי.
+אם יש לה גישת כתיבה: commit שמתחיל ב-`[CF-Pages-Skip]`, ו-`git pull --rebase` לפני push. יש מכסה של 500 פרסומי אתר בחודש.
+
+## 9. בקשות לפיתוח
+תקלה בכלי: הקישור המלא של התוצאה, מה הוצג, מה היה צריך להיות, שפה ומכשיר. דף נחיתה, תרגום או קישור מוכן: לרשום ב-`PROMO_AUDIO.md`, ו-Ash מחליט.

@@ -4,7 +4,7 @@ Neutral audio tool in English and Spanish, its catalogue, its videos and its dis
 
 | Part | File |
 |---|---|
-| Rules (verdicts, no AI, no commission) | `engine.js`, tests in `tests/engine.test.js`, visitors in `tests/acceptance.js` (88 scenarios, `... table` prints the answers) |
+| Rules (verdicts, no AI, no commission) | `engine.js`, tests in `tests/engine.test.js`, visitors in `tests/acceptance.js` (97 scenarios, `... table` prints the answers) |
 | Texts EN/ES | `i18n.js`, `topics.py` (help pages), `scripts.py` (videos) |
 | Screens | `app.js`; pages and routes in `webgen/gear_pages.py` |
 | Catalogue | `catalog.json` (value, unit, condition, source, date per field), `validate.py` |
@@ -50,6 +50,7 @@ Kept outside `data/` because the Deals run rewrites that folder.
   - `advise()`: one question, one answer (yes / one condition / no / one missing fact), then keep, free, add, replace, cost of the addition only, expected gain and confidence. A high satisfaction score or a loved trait stops a purchase.
   - `subsCheck()`: `subs` = sockets, `subout` = `own` or `same` signal (from the manual; missing = said so). Louder, deeper and evener are three different answers. `rear` on a soundbar = speakers that must stand behind the seat.
   - Counting: also `rig` on every route, `fork` and `trade` on build.
+- **Outside review, 29.12.2026.** An answer that recommends always names the part and a cost (exact models, or the lowest dated price of its kind plus the one fact still missing); "no" never carries a purchase. `answered()` = the 3.1 and 5.1 cards are the systems the next screen shows. `asm` (flag d) = 2.0 is our starting point, not a fact; `rel` (flags s, v, k) = two subs alike, different, not sure; without it they are never called identical. A high overall score only stops us from looking for something; a named question or area is always answered. `th_sides_*`, `th_ceil_*` = places nobody confirmed are conditions.
 - **Room.** open side, furnishing, size and distance only widen or move an estimate. No text may say the room was measured.
 - **Confidence** = how many of the facts the rules want are on file and from where. It is not a promise about the sound.
 - **Reviews.** Link only: Spinorama, Audio Science Review and Erin's data are CC BY-NC-SA (no commercial use), magazines reserve their rights. No score, number or sentence is copied; the engine never reads the links.
