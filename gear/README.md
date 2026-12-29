@@ -4,7 +4,7 @@ Neutral audio tool in English and Spanish, its catalogue, its videos and its dis
 
 | Part | File |
 |---|---|
-| Rules (verdicts, no AI, no commission) | `engine.js`, tests in `tests/engine.test.js`, visitors in `tests/acceptance.js` (45 scenarios, `... table` prints the answers) |
+| Rules (verdicts, no AI, no commission) | `engine.js`, tests in `tests/engine.test.js`, visitors in `tests/acceptance.js` (73 scenarios, `... table` prints the answers) |
 | Texts EN/ES | `i18n.js`, `topics.py` (help pages), `scripts.py` (videos) |
 | Screens | `app.js`; pages and routes in `webgen/gear_pages.py` |
 | Catalogue | `catalog.json` (value, unit, condition, source, date per field), `validate.py` |
@@ -22,9 +22,25 @@ Kept outside `data/` because the Deals run rewrites that folder.
 - No value without a source. Conflicts are kept side by side (`alt`), never averaged. PB-2000 / PB-2000 Pro and SV-237MK / MKII are separate records.
 - **Sources.** Allowed: a maker's or shop's page whose terms do not ban automated reading or reuse (read the terms before the first page of a site). Not read, terms ban it: klipsch.com, onkyo.com, qacoustics.com, rel.net, fosiaudio.com, wiimhome.com, bowerswilkins.com, revelspeakers.com, tannoy.com, edifier.com, powersoundaudio.com, doukaudio.com, minidsp.com, neumann.com (text and data mining reserved), audiophonics.fr and supersonido.es (reproduction forbidden). Their models come only from shops that allow it: petertyson.co.uk, audioaffair.co.uk (it may show a bot check: then stop), soundimports.eu. A refusal is recorded in `coverage.json` (`why`), never worked around.
 - **robots.txt.** Every program obeys it (`update.allowed`), and never opens `/catalogsearch/` (both UK shops forbid it to robots; the 28.12 import used such addresses by mistake). Pages are read one at a time. A bulk read of product pages in the cloud was refused on 29.12 and is not to be tried another way.
-- **Mains (29.12.2026, after a 120 V receiver was recommended in Spain).** The country is asked, never taken from language or currency. `mains`: `uni` any mains, `sel` selector, `reg` regional versions, `120`, `230`; `psu`: external. Facts from a manual or label only. `mains_no`, unknown mains, a version for another voltage and, in Japan and Brazil, single-voltage units are never recommended. Without a country a 120 V-only unit is never recommended. Do not loosen this to get more answers.
+- **Mains (29.12.2026, after a 120 V receiver was recommended in Spain).** The country is asked, never taken from language or currency. `mains`: `uni` any mains, `sel` selector, `reg` regional versions, `120`, `230`; `psu`: external. Facts from a manual or label only. `mains_no`, a version for another voltage and, in Japan and Brazil, single-voltage units are never recommended. Without a country a 120 V-only unit is never recommended. Since the second brief of 29.12 an unverified voltage is allowed with a short note, four points less and never "high" confidence; a shop in the country is a hint, not a proof (`mains_home` is conditional).
 - **Price kinds.** typed by the visitor / shop in the visitor's country / shop elsewhere in the same currency / converted estimate / launch price / none. A conversion is never called a local price and never "within budget" without a warning.
-- **Three roles.** balanced, value, future (or "other"); fewer when nothing fits, with the reason. Up to 85% of the budget is used among equals. The amplifier may not cost more than twice the speakers without losing points (rule of thumb).
+- **Match and priorities (second brief of 29.12.2026).** Hard limits first (mains, sockets, load, hard budget, locks, filters): what fails gets no score. Then eight components, each 0–1 from stored facts and answers: need, tech, room, value, taste, reviews, grow, easy. `TRACKS` in `engine.js` holds the weights; a second priority mixes 70/30; Pro sliders (`wt`) replace them.
+
+| Priority | need | tech | room | value | taste | reviews | grow | easy |
+|---|---|---|---|---|---|---|---|---|
+| balanced (default) | 30 | 25 | 15 | 15 | 10 | 5 | 0 | 0 |
+| value | 25 | 20 | 10 | 35 | 5 | 5 | 0 | 0 |
+| sound | 20 | 40 | 15 | 5 | 15 | 5 | 0 | 0 |
+| cinema | 35 | 25 | 20 | 10 | 5 | 5 | 0 | 0 |
+| future | 25 | 20 | 10 | 10 | 5 | 5 | 25 | 0 |
+| simple | 20 | 10 | 10 | 10 | 5 | 5 | 0 | 40 |
+| personal | 20 | 20 | 15 | 10 | 30 | 5 | 0 | 0 |
+
+  - A component without data (reviews always, taste and room when not answered) is `null`: its weight goes to the others. Inside `tech`, an unpublished bass, loudness or calibration figure counts as middling (.45): leaving it out made the least documented product win.
+  - Price counts only in `value`, and only downwards. A 10% difference moves the match by about two points. Never add a bonus for price, brand or income. An amplifier dearer than twice the speakers loses in `value` (rule of thumb).
+  - No tone data exists. "Warm", "bright", "detail", "natural", "separation" never pick a brand or model: they lead to adjustable tone, to free advice, or to a sentence that we could not use the wish. Genres are not asked for the same reason.
+  - `thin()` drops products that at least five others beat on every known point, for speed. `tweak()` = the one-press changes; it keeps locks, limits and as many parts as it can, and `diff()` says what improves and what is given up, only from figures on file.
+  - A link holds answers, priorities, weights, filters, the system itself (`sy`), locks (`lk`) and owned parts (`hv`). Typed prices and typed-in models stay on the device and are not in the link.
 - **Room.** open side, furnishing, size and distance only widen or move an estimate. No text may say the room was measured.
 - **Confidence** = how many of the facts the rules want are on file and from where. It is not a promise about the sound.
 - **Reviews.** Link only: Spinorama, Audio Science Review and Erin's data are CC BY-NC-SA (no commercial use), magazines reserve their rights. No score, number or sentence is copied; the engine never reads the links.
@@ -34,6 +50,7 @@ Kept outside `data/` because the Deals run rewrites that folder.
 - **Coverage** (full / partial / missing) is computed by `validate.brands()` on every build and shown on the catalogue page. `coverage.json` holds only the wanted brands, the reason for a gap and the brands we count requests for. No target in models; about 110 brands is the working target.
 - Owner reviews: no source allows a summary, so the pages say there is not enough information.
 - Two-monthly round: the cloud run only reports (`update_report.json`: gone, changed, contradictions, old prices, dead review links). It cannot read meaning or find new models; that is the AI review in Ash's existing plan (TASKS.md, audio-advisor). No paid API.
+- Counting, build route also: `rec` (a system was shown), `tweak` and `tw-<action>`, `lock`, `save`, `cmp`; `/ev/want-<id>` = someone picked a model we know but cannot match yet. Our own devices: open any advisor page once with `?me=1` and nothing is counted there (`?me=0` undoes it); automated browsers are never counted.
 - Counting: `/ev/<lang>-<route>-<start|done|better|share|shared>` `/ev/miss-<brand>` (no record of that brand) and `/ev/gap-<brand>` (brand known, model not) are empty pages; one view = one event in Cloudflare Web Analytics. No cookie, no id, no typed text: only a brand from our own list, or `miss-other`.
 
 ## Restore
@@ -46,4 +63,4 @@ Kept outside `data/` because the Deals run rewrites that folder.
 Put the names listed under `env` in GitHub > Settings > Secrets, set `"on": true`, `"status": "active"`, start the workflow with task `publish`, read `gear/report.json`.
 
 ## Check
-`node gear/tests/engine.test.js`, `node gear/tests/acceptance.js`, `python -m gear.validate`, `python -m gear.publish drill`, `python -m gear.update test`, `python -m tools.user_check` (step `advisor`).
+`node gear/tests/engine.test.js`, `node gear/tests/acceptance.js`, `PYTHONPATH=. python -m gear.tests.ui` (real browser, after a build), `python -m gear.validate`, `python -m gear.publish drill`, `python -m gear.update test`, `python -m tools.user_check` (step `advisor`).

@@ -13,10 +13,11 @@ from gear.topics import TOPICS
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://dealim.net"
 LANGS2 = ("en", "es")
+ACTS = ("cheaper", "sound", "bass", "tight", "dialog", "cinema", "warm", "detail", "smaller", "cables", "quiet", "amp", "speakers", "sub", "brand", "plus10", "minus20")   # same list as engine.js
 e = html.escape
 ROUTES = {
-    "build": {"en": ("build-a-system", "Build a sound system for your room and budget", "Up to three systems that fit your room, use and budget: stereo, soundbar or home theatre, with where the money goes and how it connects.", "“Films and music, $1,200, sofa on the wall” returns a receiver package, a stereo package and a cheaper way, each with its cables and its main drawback."),
-              "es": ("montar-un-sistema", "Monta un sistema de sonido para tu salón y tu presupuesto", "Hasta tres sistemas que encajan en tu salón, uso y presupuesto: estéreo, barra o cine en casa, con el reparto del dinero y las conexiones.", "«Cine y música, 1.000 €, sofá contra la pared» devuelve un conjunto con receptor, uno estéreo y una vía más barata, cada uno con sus cables y su pega principal.")},
+    "build": {"en": ("build-a-system", "Build a sound system for your room and budget", "Up to three systems that fit your room, use and budget. Then change them with one press: cheaper, more bass, smaller speakers, or built around what you own.", "“Films and music, $1,200, sofa on the wall” returns a receiver package, a stereo package and a cheaper way, each with its cables and its main drawback."),
+              "es": ("montar-un-sistema", "Monta un sistema de sonido para tu salón y tu presupuesto", "Hasta tres sistemas para tu salón, uso y presupuesto. Después cámbialos con un toque: más barato, más graves, altavoces más pequeños o a partir de lo que ya tienes.", "«Cine y música, 1.000 €, sofá contra la pared» devuelve un conjunto con receptor, uno estéreo y una vía más barata, cada uno con sus cables y su pega principal.")},
     "upgrade": {"en": ("upgrade", "What should I upgrade first in my audio system?", "Enter what you own, new or old. See what to keep, what to try for free, what limits you and the next purchase, if one is justified.", "Old speakers and a receiver with weak bass: you get three free position tests before any subwoofer is mentioned."),
                 "es": ("mejorar-mi-equipo", "¿Qué mejoro primero en mi equipo de sonido?", "Escribe lo que tienes, nuevo o antiguo. Verás qué conservar, qué probar gratis, qué te limita y la próxima compra, si se justifica.", "Altavoces antiguos y un receptor con graves flojos: verás tres pruebas gratis de posición antes de que aparezca ningún subwoofer.")},
     "check": {"en": ("check-compatibility", "Will this amp, speaker, sub and TV work together?", "Check a whole chain: sockets, cables, impedance, loudness at your seat and subwoofer outputs. Proven mismatches and unknown facts are kept apart.", "TV → receiver → speakers → sub: each link gets its cable, a verdict and the source it is based on."),
@@ -67,6 +68,12 @@ CSS = """<style>#ga,.gp{--ga:#14766b;--dc:var(--card);--di:var(--ink)}@media(pre
 #ga .dia{max-width:440px;margin:14px 0}#ga .dia svg{width:100%;height:auto}#ga .dia .n{fill:var(--page);stroke:var(--line);stroke-width:2}#ga .dia .t{font-size:17px;font-weight:600;fill:var(--ink)}#ga .dia .s{font-size:14px;fill:var(--muted)}#ga .dia .c{font-size:14px;fill:var(--ink)}
 #ga .lays{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px}#ga .ly{display:flex;gap:12px;border:1px solid var(--line);border-radius:12px;padding:10px}#ga .ly>div:first-child{flex:none}#ga .ly small{display:block;color:var(--muted)}#ga .ly p{margin:4px 0}#ga .ly b{margin-inline-end:8px}
 #ga .scr,.gscr{overflow-x:auto}#ga table,.gt{border-collapse:collapse;width:100%;font-size:.92rem}#ga th,#ga td,.gt th,.gt td{border-bottom:1px solid var(--line);padding:8px;text-align:start;vertical-align:top}#ga td small{display:block;color:var(--muted)}#ga .tl{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}#ga .tl details{width:100%}#ga .tl textarea{width:100%}
+#ga .lvl,#ga .tabsys{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column;gap:8px;margin:0 0 18px}#ga .lvl button,#ga .tabsys button{padding:8px 10px;text-align:center}#ga .lvl b,#ga .lvl small,#ga .tabsys b,#ga .tabsys small{display:block}#ga .lvl small,#ga .tabsys small{font-size:.78rem;color:var(--muted)}#ga .tabsys{margin:12px 0}@media(max-width:560px){#ga .lvl small{display:none}#ga .tabsys{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}}
+#ga .opt button b{font-weight:500}#ga .trk{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}#ga .trk button{display:flex;gap:8px;text-align:start;align-items:flex-start}#ga .trk small{display:block;color:var(--muted);font-size:.82rem}#ga .trk b{font-weight:700}@media(max-width:560px){#ga .trk{grid-template-columns:repeat(2,minmax(0,1fr))}#ga .trk button{padding:9px}}
+#ga .acts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}#ga .acts button{border-radius:999px;padding:9px 14px}@media(max-width:560px){#ga .acts{display:grid;grid-template-columns:1fr 1fr}#ga .acts button{border-radius:14px;padding:8px 10px;text-align:start;font-size:.93rem;line-height:1.25}#ga .trk small{display:none}}#ga .lks{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}#ga .lk{min-height:36px;padding:5px 11px;font-size:.86rem;border-radius:999px}#ga .match{background:#14766b;color:#fff}
+#ga .last{border:2px solid var(--ga);outline:0}#ga .chg ul{margin:4px 0 10px;padding-inline-start:20px}#ga .up li::marker{content:"+ ";color:#0c8a4a;font-weight:700}#ga .dn li::marker{content:"− ";color:#c4461b;font-weight:700}
+#ga .cb{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;margin:8px 0;font-size:.93rem}#ga .cb i{display:block;width:100%;height:8px;border-radius:4px;background:var(--line);overflow:hidden}#ga .cb u{display:block;height:8px;background:var(--ga)}#ga h5{margin:14px 0 4px;font-size:1rem}
+#ga .flex{display:block;margin-top:8px}#ga .flex input,#ga .row input[type=checkbox]{min-height:0;width:auto;margin:0 4px 0 0}#ga .sl2 label{display:grid;grid-template-columns:minmax(0,1fr) minmax(90px,1.2fr) 34px;gap:10px;align-items:center;margin:6px 0}#ga .sl2 input{width:100%;padding:0;accent-color:#14766b}#ga .adv2{border-top:1px solid var(--line);padding-top:12px}#ga .savb{margin:8px 0}
 .gp h2{margin:22px 0 8px;font-size:1.2rem}.gp .ga{background:var(--card);border-inline-start:5px solid var(--ga);border-radius:10px;padding:14px 16px;font-size:1.06rem}.gp ol li{margin:0 0 10px}.gp figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}.gp figure svg{width:100%;height:auto;max-height:340px}.gp figcaption{color:var(--muted);font-size:.92rem}.gfig{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin:14px 0}
 .gp a:not(.gbtn),.gl a{text-decoration:underline}.gl{columns:2 280px;padding-inline-start:18px}.gl li{margin-bottom:8px;break-inside:avoid}.gp video{width:100%;max-width:820px;border-radius:12px;background:#000;height:auto}.gp .m{color:var(--muted);font-size:.9rem}.oldf>summary{cursor:pointer;font-weight:700;font-size:1.1rem;padding:14px 0}
 </style>"""
@@ -88,6 +95,12 @@ def missing():
     st = brand_state()
     have = {slug(b) for b, x in st.items() if x["n"]}
     return [b for b in [*(b for b, x in st.items() if not x["n"]), *plan()["watch"]] if slug(b) not in have]
+
+
+def thin_ids():
+    """Models on file that cannot be matched yet. Picking one is counted (/ev/want-<id>), so the next update starts with what people ask for."""
+    from gear.validate import ready
+    return "~" + "~".join(i["id"] for i in catalog()["items"] if not ready(i) and i.get("status") != "quarantine") + "~"
 
 
 def catalog():
@@ -120,7 +133,7 @@ def root(lang, rate, route=""):
     st, miss = brand_state(), missing()
     fx = json.loads((ROOT / "data" / "fx.json").read_text(encoding="utf-8"))
     cfg = {"fx": {"EUR": rate, "GBP": fx.get("GBP", 0)}, "d": catalog()["imported"], "data": f"/gear/catalog.json?v={ver()}", "miss": [*sorted(set(miss), key=str.lower), "Other"], "check": url(lang, "route", "check"), "up": url(lang, "route", "upgrade"), "eq": url(lang, "topic", "roomeq"), "mains": url(lang, "topic", "mains"),
-           "brands": [[slug(b), 1] for b, x in st.items() if x["n"]] + [[slug(b), 0] for b in dict.fromkeys(miss)]}
+           "thin": thin_ids(), "brands": [[slug(b), 1] for b, x in st.items() if x["n"]] + [[slug(b), 0] for b in dict.fromkeys(miss)]}
     return f'<div id="ga" data-route="{route}" data-cfg="{e(json.dumps(cfg))}"><p>{e(T[lang]["load"])}</p></div>'
 
 
@@ -347,9 +360,9 @@ def build(out, lang, page, rate, css):
     ev = out / "ev"
     ev.mkdir(exist_ok=True)
     for r in ROUTES:
-        for x in ("start", "done", "better", "share", "shared"):   # one page view = one event, no cookie, no id
+        for x in ("start", "done", "better", "share", "shared", *(("rec", "tweak", "lock", "save", "cmp", *(f"tw-{a}" for a in ACTS)) if r == "build" else ())):   # one page view = one event, no cookie, no id
             (ev / f"{lang}-{r}-{x}.html").write_text(f'<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>{lang} {r} {x}</title>', encoding="utf-8")
-    want = [f"gap-{slug(b)}" for b, x in brand_state().items() if x["n"]] + [f"miss-{slug(b)}" for b in missing()] + ["miss-other"]
+    want = [f"gap-{slug(b)}" for b, x in brand_state().items() if x["n"]] + [f"miss-{slug(b)}" for b in missing()] + ["miss-other"] + [f"want-{i}" for i in thin_ids().strip("~").split("~")]
     for n in want:           # demand for missing models: brand only, one page view per request, nothing typed is sent
         (ev / f"{n}.html").write_text(f'<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>{n}</title>', encoding="utf-8")
     g = out / "gear"
