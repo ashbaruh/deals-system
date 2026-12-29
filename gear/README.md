@@ -4,7 +4,7 @@ Neutral audio tool in English and Spanish, its catalogue, its videos and its dis
 
 | Part | File |
 |---|---|
-| Rules (verdicts, no AI, no commission) | `engine.js`, tests in `tests/engine.test.js`, visitors in `tests/acceptance.js` (73 scenarios, `... table` prints the answers) |
+| Rules (verdicts, no AI, no commission) | `engine.js`, tests in `tests/engine.test.js`, visitors in `tests/acceptance.js` (88 scenarios, `... table` prints the answers) |
 | Texts EN/ES | `i18n.js`, `topics.py` (help pages), `scripts.py` (videos) |
 | Screens | `app.js`; pages and routes in `webgen/gear_pages.py` |
 | Catalogue | `catalog.json` (value, unit, condition, source, date per field), `validate.py` |
@@ -41,6 +41,15 @@ Kept outside `data/` because the Deals run rewrites that folder.
   - No tone data exists. "Warm", "bright", "detail", "natural", "separation" never pick a brand or model: they lead to adjustable tone, to free advice, or to a sentence that we could not use the wish. Genres are not asked for the same reason.
   - `thin()` drops products that at least five others beat on every known point, for speed. `tweak()` = the one-press changes; it keeps locks, limits and as many parts as it can, and `diff()` says what improves and what is given up, only from figures on file.
   - A link holds answers, priorities, weights, filters, the system itself (`sy`), locks (`lk`) and owned parts (`hv`). Typed prices and typed-in models stay on the device and are not in the link.
+- **Third brief, 29.12.2026.** Simple first: three questions and one button, every extra folded. Keep it so; the browser test fails when anything is open for a first visitor.
+  - *Current system* (`rig`): parts with role, number, model or none, owned, keep. Address `rg=role_number_model_flags~…` (n = not bought yet, r = may be replaced), kind `rk`. One copy per device (`localStorage ga_home`), used by all five tools; opening someone's link never overwrites it. Names typed by hand stay on the device.
+  - The number of speakers never decides the roles: the assumed roles are written out and can be changed.
+  - `bassCmp()` is the only place that compares two bass figures. Same stated tolerance and same place of measuring, or a gap of 1.5 times ("probably"), or no claim. Comparison, reasons and change buttons all use it.
+  - `partsWhy()` / `partsCon()` write explanations from the parts present. `losses()` + `trade`: a change that would remove the centre, surrounds, heights, sub or the cinema itself is shown first and waits for a yes. `proven()`: an owned part is replaced only for a gain that can be shown.
+  - `fork`: places at the sides unknown = 3.1 and a conditional 5.1 side by side. `step`: heights or a second sub, offered below the answer, never as the answer because the budget allows it.
+  - `advise()`: one question, one answer (yes / one condition / no / one missing fact), then keep, free, add, replace, cost of the addition only, expected gain and confidence. A high satisfaction score or a loved trait stops a purchase.
+  - `subsCheck()`: `subs` = sockets, `subout` = `own` or `same` signal (from the manual; missing = said so). Louder, deeper and evener are three different answers. `rear` on a soundbar = speakers that must stand behind the seat.
+  - Counting: also `rig` on every route, `fork` and `trade` on build.
 - **Room.** open side, furnishing, size and distance only widen or move an estimate. No text may say the room was measured.
 - **Confidence** = how many of the facts the rules want are on file and from where. It is not a promise about the sound.
 - **Reviews.** Link only: Spinorama, Audio Science Review and Erin's data are CC BY-NC-SA (no commercial use), magazines reserve their rights. No score, number or sentence is copied; the engine never reads the links.

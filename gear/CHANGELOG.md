@@ -1,4 +1,19 @@
 ## 2026-12-29
+- updated denon-avr-x4700h
+- updated denon-avr-x3800h
+- updated denon-avr-x1800h
+- updated denon-avr-x2800h
+- updated jbl-bar-1000mk2
+- updated jbl-bar-1300xmk2
+- saved the previous version as 2026-12-29
+- coverage: 1700 models, 129 brands
+
+## 2026-12-29
+- new dune-hd-max-8k
+- saved the previous version as 2026-12-29bbbbbbbb
+- coverage: 1700 models, 129 brands
+
+## 2026-12-29
 - updated hegel-h30a
 - saved the previous version as 2026-12-29bbbbbbb
 - coverage: 1699 models, 129 brands

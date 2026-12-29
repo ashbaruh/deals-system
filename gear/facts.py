@@ -35,7 +35,7 @@ def value(k, v):
         return [OUT[c] for c in v]
     if k in ("eq", "fmt", "dim"):
         return [num(x) if k == "dim" else x.strip() for x in v.split(",")]
-    if k in ("box", "port", "mains", "psu", "proc", "pre", "trim", "dsp", "place", "channels", "design", "use", "cta"):
+    if k in ("box", "port", "mains", "psu", "proc", "pre", "subout", "rear", "trim", "dsp", "place", "channels", "design", "use", "cta"):
         return v
     return num(v)
 

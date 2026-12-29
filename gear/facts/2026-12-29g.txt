@@ -1,0 +1,7 @@
+# Subwoofer outputs: own = level and distance per output, same = one signal on every socket. rear = speakers that have to stand at or behind the seat
+denon-avr-x4700h | https://manuals.denon.com/avrx4700h/na/en/DRDZSYrhoargxb.php | subout=own@level and distance set separately for subwoofer 1 and 2
+denon-avr-x3800h | https://manuals.denon.com/AVRX3800H/NA/EN/DRDZSYrhoargxb.php | subout=own@level and distance set separately for four subwoofers
+denon-avr-x1800h | https://manuals.denon.com/AVRX1800H/eu/en/DRDZSYrhoargxb.php | subout=same@the same signal on both sockets
+denon-avr-x2800h | https://manuals.denon.com/AVRX2800H/EU/EN/DRDZSYrhoargxb.php | subout=same@the same signal on both sockets
+jbl-bar-1000mk2 | https://mm.jbl.com/soundbars/BAR-1000MK2.html | rear=detachable@placed behind the seat, battery powered
+jbl-bar-1300xmk2 | https://global.jbl.com/stories/best-soundbar-placement.html | rear=detachable@placed slightly behind the seat
