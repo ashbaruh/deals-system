@@ -34,3 +34,4 @@
 @media(min-width:1000px){#ga [data-f=compare]{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 22px;align-items:start}#ga [data-f=compare] input[type=text]{width:100%}#ga [data-f=compare] [data-q=country],#ga [data-f=compare] .gow,#ga [data-f=compare] [data-q=mine]{grid-column:1/-1}#ga [data-f=compare] .sub{grid-column:1/-1}}
 #ga .duel dd small{display:block;color:var(--muted);font-size:.84rem;line-height:1.35}
 #ga .pts .row:first-child{border-top:0}
+#ga .lay{margin:4px 0 10px;font-size:.96rem;color:var(--muted)}#ga .lay b{display:inline;font-size:inherit;color:var(--ink)}#ga .volt{padding:14px 18px}#ga .volt>p{margin:0 0 8px}#ga .volt .q{margin:0}
