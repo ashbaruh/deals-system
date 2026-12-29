@@ -7,3 +7,11 @@
   X-Robots-Tag: noindex
 /gear/catalog.json
   X-Robots-Tag: noindex
+/en/audio/w/*
+  Cache-Control: public, max-age=3600, no-transform
+  X-Robots-Tag: noindex
+/es/audio/w/*
+  Cache-Control: public, max-age=3600, no-transform
+  X-Robots-Tag: noindex
+/growth/lite.json
+  X-Robots-Tag: noindex

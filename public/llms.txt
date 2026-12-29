@@ -33,3 +33,13 @@
 - [Which subwoofer suits an open-plan living room?](https://dealim.net/en/audio/subwoofer-for-open-plan-living-room), [ES](https://dealim.net/es/audio/subwoofer-para-salon-abierto)
 - [Speaker layouts 2.0 to 7.1.4](https://dealim.net/en/audio/speaker-layouts), [Catalogue and sources](https://dealim.net/en/audio/catalogue)
 
+## Audio answers with our own data
+- [How many watts do my speakers need?](https://dealim.net/en/audio/how-many-watts-for-my-speakers), [ES](https://dealim.net/es/audio/cuantos-vatios-necesitan-mis-altavoces)
+- [Do I need a second subwoofer?](https://dealim.net/en/audio/do-i-need-a-second-subwoofer), [ES](https://dealim.net/es/audio/necesito-un-segundo-subwoofer)
+- [Which amplifiers and receivers are rated for 4-ohm speakers?](https://dealim.net/en/audio/4-ohm-speakers-which-amplifiers), [ES](https://dealim.net/es/audio/altavoces-4-ohmios-que-amplificador)
+- [What crossover should I set for my speakers?](https://dealim.net/en/audio/subwoofer-crossover-by-speaker), [ES](https://dealim.net/es/audio/frecuencia-de-corte-del-subwoofer-por-altavoz)
+- [Why is my turntable so quiet?](https://dealim.net/en/audio/turntable-too-quiet-phono-preamp), [ES](https://dealim.net/es/audio/tocadiscos-se-oye-bajo-previo-de-phono)
+- [How do I add a subwoofer to a stereo amplifier?](https://dealim.net/en/audio/add-subwoofer-to-stereo-amplifier), [ES](https://dealim.net/es/audio/conectar-subwoofer-a-amplificador-estereo)
+- [39 example sound systems and checks, with the reason](https://dealim.net/en/audio/example-sound-systems), [ES](https://dealim.net/es/audio/ejemplos-de-equipos-de-sonido)
+- [Free calculators to embed](https://dealim.net/en/audio/embed), [ES](https://dealim.net/es/audio/insertar)
+

@@ -38,7 +38,7 @@ var en = {
     z_low_unk: "The speakers are a low load ({z}{zm}), and we found no 4 ohm rating for this amplifier. Check the impedance printed next to its speaker terminals before playing loud.",
     z_unk: "The impedance of these speakers is not in our sources. Look at the label on the back: it must not be lower than what the amplifier allows.",
     w_unk: "We have no verified power figure for this amplifier, so we do not calculate loudness.",
-    sens_unk: "The maker does not publish the sensitivity of these speakers, so {w} W on its own says nothing about how loud they will play.",
+    sens_unk: "We found no sensitivity figure for these speakers in our sources, so {w} W on its own says nothing about how loud they will play.",
     level_ok: "Loud enough: about {lo}–{hi} dB peaks at {dist} m, for a need of about {need} dB. Assumes {slo}–{shi} dB sensitivity and {w} W per speaker.",
     level_edge: "Probably loud enough: about {lo}–{hi} dB peaks at {dist} m, for a need of about {need} dB. A soft, open room lands at the low end.",
     level_short: "May run out of power for loud scenes: about {lo}–{hi} dB peaks at {dist} m, for a need of about {need} dB. Fine for normal evenings.",
@@ -244,7 +244,7 @@ var es = {
     z_low_unk: "Los altavoces son una carga baja ({z}{zm}) y no encontramos potencia a 4 ohmios para este amplificador. Mira la impedancia impresa junto a sus bornes antes de subir el volumen.",
     z_unk: "La impedancia de estos altavoces no está en nuestras fuentes. Mira la etiqueta trasera: no debe ser menor de lo que admite el amplificador.",
     w_unk: "No tenemos una potencia verificada de este amplificador, así que no calculamos el volumen.",
-    sens_unk: "El fabricante no publica la sensibilidad de estos altavoces. Por sí solos, {w} W no dicen cuánto van a sonar.",
+    sens_unk: "No hemos encontrado la sensibilidad de estos altavoces en nuestras fuentes. Por sí solos, {w} W no dicen cuánto van a sonar.",
     level_ok: "Suena de sobra: picos de unos {lo}–{hi} dB a {dist} m, para unos {need} dB necesarios. Con sensibilidad de {slo}–{shi} dB y {w} W por altavoz.",
     level_edge: "Probablemente suficiente: picos de unos {lo}–{hi} dB a {dist} m, para unos {need} dB necesarios. En un salón abierto y blando te quedas en la parte baja.",
     level_short: "Puede quedarse corto en escenas fuertes: picos de unos {lo}–{hi} dB a {dist} m, para unos {need} dB necesarios. Para una noche normal, vale.",
@@ -655,4 +655,4 @@ plus(es, {
 function fill(s, d) { return String(s).replace(/\{(\w+)\}/g, function (m, k) { return d && d[k] != null ? d[k] : ""; }).replace(/ +/g, " ").replace(/ \./g, ".").replace(/(^|[^\d.,])(\d+(?:[.,]\d+)?)–\2(?![\d.,]\d|\d)/g, "$1$2"); }
 return { en: en, es: es, fill: fill };
 });
-;self.GearV=self.GearV||{};self.GearV["i18n.js"]="ef850836";
+;self.GearV=self.GearV||{};self.GearV["i18n.js"]="7bdc43f2";
