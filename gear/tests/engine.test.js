@@ -87,6 +87,7 @@ for (const b of C.items.filter(x => ["amp", "avr", "soundbar", "active", "stream
 { // 29.12: MC275 is rated 75 W into 4, 8 or 16 ohms; only the 8 ohm number had been copied. A figure on file must be used, a missing one must still be said.
   const lo = g("sonus-faber-electa-amator-iii"), one = (a, c) => E.drive(a, lo, 3, "mid").findings.find(x => x.code === c), mc = g("mcintosh-mc275"), z = one(mc, "z_low_ok");
   ok(z && z.data.w4 === 75 && /mcintoshlabs/.test(z.src.u) && !one(mc, "z_low_unk"), "MC275 + Electa Amator III: the published 4 ohm rating is not used");
+  for (const [i, w] of [["mc152", 150], ["mc303", 300], ["mc312", 300], ["mc462", 450], ["mc611", 600], ["mi128", 150], ["mi254", 300], ["mi502", 800]]) ok((one(g("mcintosh-" + i), "z_low_ok") || { data: {} }).data.w4 === w, "4 ohm rating lost: " + i);
   const bare = JSON.parse(JSON.stringify(mc)); delete bare.f.w4; ok(one(bare, "z_low_unk"), "a missing 4 ohm rating is no longer said");
   for (const a of [...by("amp"), ...by("avr")].filter(x => !E.noPower || !E.noPower(x))) if (a.kind !== "pre" && a.kind !== "proc") { const c = a.f.w4 || a.f.minload && a.f.minload.v <= 4; ok(!!one(a, "z_low_unk") === !c, "4 ohm warning does not follow the data: " + a.id); }
 }

@@ -1,4 +1,16 @@
 ## 2026-12-29
+- updated mcintosh-mc152
+- updated mcintosh-mc303
+- updated mcintosh-mc312
+- updated mcintosh-mc462
+- updated mcintosh-mc611
+- updated mcintosh-mi128
+- updated mcintosh-mi254
+- updated mcintosh-mi502
+- saved the previous version as 2026-12-29
+- coverage: 1700 models, 129 brands
+
+## 2026-12-29
 - updated mcintosh-mc275
 - saved the previous version as 2026-12-29
 - coverage: 1700 models, 129 brands

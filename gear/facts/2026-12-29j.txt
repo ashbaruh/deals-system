@@ -1,0 +1,9 @@
+# The other McIntosh amplifiers entered in the same round with the 8 ohm number only. Each product page read on 29.12.
+mcintosh-mc152 | https://www.mcintoshlabs.com/products/amplifiers/MC152 | w8=150@8 ohm, maker's rated output; w4=150@4 ohm, maker's rated output; w2=150@2 ohm, maker's rated output
+mcintosh-mc303 | https://www.mcintoshlabs.com/products/amplifiers/MC303 | w8=300@8 ohm, maker's rated output; w4=300@4 ohm, maker's rated output; w2=300@2 ohm, maker's rated output
+mcintosh-mc312 | https://www.mcintoshlabs.com/products/amplifiers/MC312 | w8=300@8 ohm, maker's rated output; w4=300@4 ohm, maker's rated output; w2=300@2 ohm, maker's rated output
+mcintosh-mc462 | https://www.mcintoshlabs.com/products/amplifiers/MC462 | w8=450@8 ohm, maker's rated output; w4=450@4 ohm, maker's rated output; w2=450@2 ohm, maker's rated output
+mcintosh-mc611 | https://www.mcintoshlabs.com/products/amplifiers/MC611 | w8=600@8 ohm, maker's rated output; w4=600@4 ohm, maker's rated output; w2=600@2 ohm, maker's rated output; ch=1
+mcintosh-mi128 | https://www.mcintoshlabs.com/products/amplifiers/MI128 | w8=120@8 ohm, maker's rated output; w4=150@4 ohm, maker's rated output
+mcintosh-mi254 | https://www.mcintoshlabs.com/products/amplifiers/MI254 | w8=250@8 ohm, maker's rated output; w4=300@4 ohm, maker's rated output
+mcintosh-mi502 | https://www.mcintoshlabs.com/products/amplifiers/MI502 | w8=500@8 ohm, maker's rated output; w4=800@4 ohm, maker's rated output
