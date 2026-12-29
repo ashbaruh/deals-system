@@ -54,4 +54,5 @@
 
 ## יועץ האודיו (28.12.2026)
 - אחרי כל שינוי ב-`gear/` או ב-`webgen/gear_pages.py`: `node gear/tests/engine.test.js`, `node gear/tests/acceptance.js` (97 תרחישים, כולל סתירות בין המנועים, כולל מתח, מסלולים, נעילה ו-200 לחיצות אקראיות), `PYTHONPATH=. python -m gear.tests.ui` (דפדפן אמיתי: שינוי, ביטול, נעילה, קישור, תמונה), `python -m gear.validate`, `python -m gear.publish drill`, `python -m gear.update test`, ואז סעיף ד. השלב `advisor` ב-`tools/user_check.py` לוחץ על חמשת המסלולים בשתי השפות.
+- אחרי שינוי ב-`growth/`, ב-`gear/` או ב-`webgen/gear_pages.py`: גם `node growth/test.js` ו-`PYTHONPATH=. python -m growth.ui` (אחרי בנייה).
 - בריצה השבועית: לקרוא `gear/report.json`, ולהשלים ממדדי Cloudflare את `/ev/` ואת `?ref=aud_*`, `tg_audio`, `yt_audio` (צפייה אחת בעמוד = אירוע אחד).

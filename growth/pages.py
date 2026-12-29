@@ -6,6 +6,7 @@ Rules: no buy links, `?ref=` for other sites, `?slot=` inside ours, the widgets 
 import hashlib
 import html
 import json
+import re
 import subprocess
 from datetime import date
 from pathlib import Path
@@ -77,9 +78,24 @@ def ready():
     return not _OFF
 
 
+def keep_last(out, ref="HEAD"):
+    """The figures could not be computed today: the pages, calculators and data of the last published build stay (Ash, 29.12.2026: these pages must not disappear in a deals run).
+    public/ is committed, so the last version is always in git. Returns the number of files put back."""
+    want = [f"{url(l, k)[1:]}.html" for l in LANGS for k in [*PAGES, "lib"]] + [f"{l}/audio/w/{k}.html" for l in LANGS for k in WIDGETS] + [f"ev/{l}-calc-{k}.html" for l in LANGS for k in WIDGETS] + ["en/audio/embed.html", "es/audio/insertar.html", "growth/calc.js", "growth/lite.json"]
+    n = 0
+    for p in want:
+        r = subprocess.run(["git", "show", f"{ref}:public/{p}"], cwd=ROOT, capture_output=True)
+        if r.returncode == 0 and r.stdout:
+            (out / p).parent.mkdir(parents=True, exist_ok=True)
+            (out / p).write_bytes(r.stdout)
+            n += 1
+    print(f"audio growth pages: kept the last published version, {n} of {len(want)} files")
+    return n
+
+
 def link_list(lang, skip=""):
     """Added to the list of common questions of every audio page: the internal way to these pages."""
-    return "".join(f'<li><a href="{url(lang, k)}">{e(PAGES[k][lang]["h1"])}</a></li>' for k in PAGES if k != skip) + ("" if skip == "lib" else f'<li><a href="{url(lang, "lib")}">{e(title(lang, "lib"))}</a></li>')
+    return "".join(f'<li><a href="{url(lang, k)}">{e(PAGES[k][lang]["h1"])}</a></li>' for k in PAGES if k != skip) + ("" if skip == "lib" or not ready() else f'<li><a href="{url(lang, "lib")}">{e(title(lang, "lib"))}</a></li>')
 
 
 def scripts():
@@ -236,6 +252,12 @@ def sitemap(out):
             rows += f'<url><loc>{BASE}{p}</loc><lastmod>{now[p]["d"]}</lastmod></url>'
     if now != old:
         reg.write_text(json.dumps(now, indent=0, sort_keys=True), encoding="utf-8")
+    main = out / "sitemap.xml"                # the audio addresses that are in both files say the same true date in both
+    if main.exists():
+        t = main.read_text(encoding="utf-8")
+        for p, o in now.items():
+            t = re.sub(rf"(<loc>{re.escape(BASE + p)}</loc><lastmod>)[^<]*", rf"\g<1>{o['d']}", t)
+        main.write_text(t, encoding="utf-8")
     (out / "sitemap-audio.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{rows}</urlset>', encoding="utf-8")
     return len(now)
 
@@ -253,8 +275,15 @@ def llms():
 def build(out, page):
     """Last step: everything the rest of the build wrote stays as it is, apart from the embed page, which gets the new kit at the same address."""
     from webgen import gear_pages as GP
-    if not ready():
+    if ready():
+        write(out, page)
+    elif not keep_last(out):
         return
+    finish(out)
+
+
+def write(out, page):
+    from webgen import gear_pages as GP
     d = data()
     for lang in LANGS:
         def put(path, t, desc, body, sch, alts):
@@ -272,18 +301,23 @@ def build(out, page):
     (out / "growth").mkdir(exist_ok=True)
     (out / "growth" / "calc.js").write_bytes((ROOT / "growth" / "calc.js").read_bytes())
     (out / "growth" / "lite.json").write_text(json.dumps(d["lite"], ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+
+def finish(out):
+    """Links from the other audio pages, headers, robots, sitemap: the same for a fresh build and for a kept one."""
     skip = {url(l, k) + ".html": k for l in LANGS for k in [*PAGES, "lib"]}
     for lang in LANGS:                        # every audio page ends with GP._links: our pages join its first list
         for p in [out / lang / "audio-setup.html", *(out / lang / "audio").glob("*.html")]:
             s = p.read_text(encoding="utf-8")
             a = s.find('<ul class="gl">')
             b = s.find("</ul>", a)
-            if a > 0:
+            if a > 0 and url(lang, "watts") not in s[a:b]:
                 p.write_text(s[:b] + link_list(lang, skip.get("/" + p.relative_to(out).as_posix(), "")) + s[b:], encoding="utf-8")
     h = out / "_headers"
     h.write_text(h.read_text(encoding="utf-8") + "".join(f"/{l}/audio/w/*\n  Cache-Control: public, max-age=3600, no-transform\n  X-Robots-Tag: noindex\n" for l in LANGS) + "/growth/lite.json\n  X-Robots-Tag: noindex\n", encoding="utf-8")
     r = out / "robots.txt"
     r.write_text(r.read_text(encoding="utf-8") + f"Sitemap: {BASE}/sitemap-audio.xml\n", encoding="utf-8")
     t = out / "llms.txt"
-    t.write_text(t.read_text(encoding="utf-8") + llms(), encoding="utf-8")
-    print("audio growth:", 2 * (len(PAGES) + 2), "pages,", len(d["scenarios"]), "scenarios,", sitemap(out), "urls in sitemap-audio.xml")
+    if ready():
+        t.write_text(t.read_text(encoding="utf-8") + llms(), encoding="utf-8")
+    print("audio growth:", 2 * (len(PAGES) + 2), "pages,", len(data()["scenarios"]) if ready() else "?", "scenarios,", sitemap(out), "urls in sitemap-audio.xml")

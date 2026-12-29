@@ -13,7 +13,8 @@ Question pages, scenario library, small calculators to embed, audio sitemap. Eng
 | `growth/ui.py` | `PYTHONPATH=. python3 -m growth.ui`, after a build: every page and calculator in a real browser, EN+ES, phone and desktop |
 | `data/audio_lastmod.json` | True last-change dates for `sitemap-audio.xml`, written by the build |
 
-- If the engine or catalogue breaks something here, the build prints it, leaves these pages out and publishes the rest of the site.
+- If the engine or catalogue breaks something here, the build prints it and puts the last published version of these pages back from git (`keep_last`). `growth` in tools/user_check.py makes the gate keep the previous site when a page or calculator is missing.
+- Addresses that are in both sitemaps get the same true date (`sitemap()` corrects sitemap.xml).
 - A letter changed in `KEYS` of `gear/app.js`: change it in `KEYS` of `growth/scenarios.js` and in `toolLink` of `growth/calc.js`. The test compares them.
 - A new text code in the engine is picked up by prefix (`CODES` in `data.js`).
 - `HOLD` in `scenarios.js`: records with a known error, kept out of cases and calculators until the catalogue is corrected. A socket is "no" only where the catalogue says the source counts that side (`full`, see gear/README.md); otherwise "not verified". An empty output list without `full` counts as not verified.

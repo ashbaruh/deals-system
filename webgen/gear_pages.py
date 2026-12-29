@@ -360,6 +360,17 @@ def slot_link(lang, slot):
     return f'<a class="box" style="display:block;border:2px solid #14766b;border-radius:14px;padding:12px 16px;margin:14px 0" href="{url(lang, "route", "check")}?slot={slot}"><b>{e(a)}</b><br><span>{e(b)} →</span></a>'
 
 
+HOME = {"en": ("Free audio advisor", "Which speakers, amp or subwoofer fits your room, and what to fix first. No shop links."),
+        "es": ("Asesor de audio gratis", "Qué altavoces, amplificador o subwoofer encajan en tu salón y qué arreglar primero. Sin enlaces de tienda."),
+        "he": ("מה מחבר את ציוד האודיו שלך?", "כלי חינם: בוחרים מקור ורמקולים ורואים איזה DAC, מגבר וכבל חסרים.")}
+
+
+def home_link(lang):
+    """From the home page of each language to the audio tool (Ash 29.12.2026). Internal, so ?slot=."""
+    a, b = HOME[lang]
+    return f'<a class="box audio-home" style="display:block;border:2px solid #14766b;border-radius:14px;padding:12px 16px;margin:14px 0" href="/{lang}/audio-setup?slot=home_audio"><b>🎧 {e(a)}</b><br><span>{e(b)}</span></a>'
+
+
 def build(out, lang, page, rate, css):
     """Writes everything under /{lang}/audio/ and returns the sitemap paths."""
     d = out / lang / "audio"

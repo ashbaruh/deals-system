@@ -872,7 +872,8 @@ def build():
         sn = " & ".join(sorted({store_name(d) for d in jm}))
         joom_rail = (f'<h2>🟣 {esc({"es": "Novedades en ", "en": "New on ", "he": "חדש ב-"}[lang] + sn)}</h2>'
                      f'<div class="hotbar"><div class="rail">{"".join(card(d) for d in jm)}</div></div>') if len(jm) >= 4 else ""
-        body = f"""{hot_rail(sorted([d for d in live if not d.get("showcase")], key=rank, reverse=True)[:12], lang)}{talia_rail(lang)}{joom_rail}
+        from webgen import gear_pages as GP
+        body = f"""{hot_rail(sorted([d for d in live if not d.get("showcase")], key=rank, reverse=True)[:12], lang)}{talia_rail(lang)}{joom_rail}{GP.home_link(lang)}
 <div class="layout"><section><h1 class="sr" style="font-size:1.3rem;margin:22px 0 4px">{esc(s['latest'])}</h1>{listing(ordered[:80], lang)}</section>{sidebar(lang)}</div>"""
         (root / "index.html").write_text(
             page(lang, f"/{lang}/", c["site_title"], c["meta_description"], body, active="all", top=strip, og_image=next((d.get("image") for d in ordered if not d.get("expired") and d.get("image")), "")), encoding="utf-8")

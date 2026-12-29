@@ -235,6 +235,23 @@ class Visit:
         self.ok(self.g.evaluate("document.getElementById('oldf').compareDocumentPosition(document.getElementById('adv'))&4"), "an old link no longer shows the cable finder first")
         self.ok(not self.js, f"script error {self.js[:1]}")
 
+    def growth(self, lang):
+        """Question pages, case library and small calculators (29.12.2026): if one is gone or dead, the previous version of the site stays online."""
+        from growth import pages as P
+        m = self.g.evaluate("()=>fetch('/sitemap-audio.xml').then(r=>r.ok?r.text():'')")
+        for k in [*P.PAGES, "lib"]:
+            u = P.url(lang, k)
+            self.ok(self.open(u) == 200 and P.BASE + u + "<" in m, f"{u} is missing")
+            if k != "lib" and P.PAGES[k]["calc"]:
+                self.g.wait_for_selector(".gc .gca a", timeout=9000)
+        self.ok(self.n(".gsc article") >= 25, "the case library is nearly empty")
+        for k in P.WIDGETS:
+            self.ok(self.open(f"/{lang}/audio/w/{k}") == 200, f"calculator {k} is missing")
+            self.g.wait_for_selector(".gc .gca a", timeout=9000)
+        self.open(f"/{lang}/")
+        self.ok(self.g.query_selector("a.audio-home"), "the home page does not link to the audio tool")
+        self.ok(not self.js, f"script error {self.js[:1]}")
+
     def discord(self, lang):
         self.ok(self.open(f"/{lang}/discord") == 200, "does not open")
         self.ok(self.g.query_selector("main a[href*='discord.com/oauth2/authorize?client_id=']"), "no install button")
@@ -266,7 +283,7 @@ def run(base: str) -> list:
             for lang in ("he", "es", "en"):
                 v = Visit(c.new_page(), base)
                 for s in ("home", "search", "tabs", "language", "coupons") + (("categories", "guides", "missing") if name == "phone" else ()) + (("advisor",) if lang != "he" else ()) \
-                        + (("audio",) + (("discord",) if lang != "he" else ()) if name == "computer" else ()):
+                        + (("audio",) + (("discord", "growth") if lang != "he" else ()) if name == "computer" else ()):
                     v.do(f"{name}/{lang}/{s}", getattr(v, s), lang)
                 out += v.bad
                 v.g.close()
