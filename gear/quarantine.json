@@ -1,0 +1,47 @@
+[
+ {
+  "day": "2026-12-29",
+  "why": [
+   "w8: 1100 outside 5-1000"
+  ],
+  "record": {
+   "id": "hegel-h30a",
+   "brand": "Hegel",
+   "model": "H30A",
+   "type": "amp",
+   "src": [
+    {
+     "u": "https://www.hegel.com/en/products/power/h30a",
+     "d": "2026-12-29",
+     "k": "maker"
+    }
+   ],
+   "f": {
+    "inputs": {
+     "v": [
+      "main_in",
+      "line",
+      "xlr"
+     ]
+    },
+    "w8": {
+     "v": 1100,
+     "s": 0,
+     "u": "W",
+     "c": "8 ohm, 1 kHz, 1% THD, mono"
+    },
+    "minload": {
+     "v": 1,
+     "s": 0,
+     "u": "ohm"
+    },
+    "mains": {
+     "v": "reg",
+     "s": 0,
+     "c": "100, 120 or 230 V versions"
+    }
+   },
+   "kind": "power"
+  }
+ }
+]
