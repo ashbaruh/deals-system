@@ -356,9 +356,10 @@ function tasteScore(x, m, q) {
 function tasteUsed(q) {                             // which wishes moved the order, and which we could not use
   var y = [], n = []; if (q.tone === "power") y.push("power"); if (q.tone === "warm" || q.tone === "bright") n.push(q.tone); (q.love || []).forEach(function (k) { (k === "deep" || k === "tight" || k === "live" || k === "stage" ? y : n).push(k); }); (q.hate || []).forEach(function (k) { (k === "nodetail" ? n : y).push(k); }); return { yes: y, no: n };
 }
+function needOf(x, m, q) { var g = FITS[q.goal] ? q.goal : "both", n = needScore(x, m, q, g), film = q.prio === "cinema" ? .6 : q.prio2 === "cinema" ? .3 : 0; return film ? n * (1 - film) + needScore(x, m, q, "movies") * film : n; }
 function comps(x, q) {
-  var m = x.m = metrics(x), g = FITS[q.goal] ? q.goal : "both", n = needScore(x, m, q, g), film = q.prio === "cinema" ? .6 : q.prio2 === "cinema" ? .3 : 0; if (film) n = n * (1 - film) + needScore(x, m, q, "movies") * film;
-  return { need: n, tech: techScore(m), room: roomScore(x, m, q), value: valueScore(x.total, q, x), taste: tasteScore(x, m, q), reviews: null, grow: clamp(m.grow / 3), easy: clamp(1.1 - m.boxes * .1 - m.plugs * .08 - (x.kind === "th" ? .1 : 0)) };   // reviews: no source lets us use owners' words or scores, so its weight goes to the others
+  var m = x.m = metrics(x);
+  return { need: needOf(x, m, q), tech: techScore(m), room: roomScore(x, m, q), value: valueScore(x.total, q, x), taste: tasteScore(x, m, q), reviews: null, grow: clamp(m.grow / 3), easy: clamp(1.1 - m.boxes * .1 - m.plugs * .08 - (x.kind === "th" ? .1 : 0)) };   // reviews: no source lets us use owners' words or scores, so its weight goes to the others
 }
 function lockOf(q) { var l = (q.lock || []).slice(); if (q.must && l.indexOf(q.must) < 0) l.push(q.must); return l.filter(Boolean); }
 function pz(q, p) { if (!q.memo) return price(p, q.cur, q.own, q.fx, q.country); return q.memo[p.id] || (q.memo[p.id] = price(p, q.cur, q.own, q.fx, q.country)); }
@@ -452,8 +453,11 @@ function bare(x, w) { return mix(x.comp, Object.assign({}, w, { value: 0 })) - r
 function good(set) { var g = set.filter(function (x) { return x.comp.need >= .4 && x.drive !== "unk"; }); return g.length ? g : set.filter(function (x) { return x.comp.need >= .4; }); }
 /* The same candidates judged again as if the place at the sides were known: the card then shows the very system, price and reasons the next screen shows. */
 function answered(set, q, sides, w, locks) {
-  var z = Object.assign({}, q, { sides: sides, memo: {}, mm: {} }), l = set.filter(function (x) { return sides === "both" || !(x.kind === "th" && x.m.ears >= 5); }).map(function (x) { var y = assemble(x.parts, z, x.kind, x.layout, { verdict: x.drive, findings: x.notes.filter(function (n) { return n.code && !/^(th_|bar_)/.test(n.code); }), level: x.level }); y.comp = comps(y, z); y.score = mix(y.comp, w) - risk(y); return y; }), g = good(l); if (!g.length && locks.length) g = l; g.sort(rank);
-  var m = leader(g, z), want = function (x) { return x.kind === "th" && (sides === "both" ? x.m.ears >= 5 : x.m.ears < 5); }; if (!m) return null; if (!want(m)) m = g.filter(want)[0]; return m ? finish(m, z) : null;
+  var z = Object.assign({}, q, { sides: sides, memo: {}, mm: {} }), g = [], raw = [];
+  function light(x) { var c = Object.assign({}, x.comp, { need: needOf(x, x.kind === "bar" ? metrics(Object.assign({}, x, { noside: sides === "none" })) : x.m, z), room: roomScore(x, x.m, z) }), y = { src: x, parts: x.parts, total: x.total, kind: x.kind, layout: x.layout, m: x.m, drive: x.drive, mains: x.mains, comp: c }; y.score = mix(c, w) - risk(y); return y; }
+  set.forEach(function (x) { if (sides === "none" && x.kind === "th" && x.m.ears >= 5) return; raw.push(light(x)); }); g = good(raw); if (!g.length && locks.length) g = raw; if (!g.length) return null;
+  var top = function (l) { return l.reduce(function (m, y) { return !m || rank(m, y) > 0 ? y : m; }, null); }, want = function (x) { return x.kind === "th" && (sides === "both" ? x.m.ears >= 5 : x.m.ears < 5); }, m = (q.have || []).length || (q.brands || []).length ? leader(g.sort(rank), z) : top(g); if (!m || !want(m)) m = top(g.filter(want)); if (!m) return null;
+  var x = m.src, y = assemble(x.parts, z, x.kind, x.layout, { verdict: x.drive, findings: x.notes.filter(function (n) { return n.code && !/^(th_|bar_)/.test(n.code); }), level: x.level }); y.comp = comps(y, z); y.score = mix(y.comp, w) - risk(y); return finish(y, z);
 }
 function leader(g, q) {                             // the first recommendation
   var main = q.brands && q.brands.length ? g.filter(function (x) { return x.parts.some(function (p) { return q.brands.indexOf(p.brand) > -1; }); })[0] || g[0] : g[0]; if (!main) return null;

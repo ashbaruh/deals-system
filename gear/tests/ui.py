@@ -121,6 +121,9 @@ def main():
                 hub("check", "&bx=denon-avr-x4700h&sp=neat-acoustics-momentum-sx3i&sb=svs-pb-2000&a2=vincent-sv-237mk&m=3"); ok("HDMI" in g.inner_text("#ga .out"), T + "an old check link"); clean("old check link")
                 ok(g.evaluate("()=>!localStorage.ga_home"), T + "opening a link changed the visitor's own system")
                 ok(not js, T + f"script error {js[:1]}"); c.close()
+        old = '(function(){self.GearText={en:{},es:{},fill:String}})();self.GearV=self.GearV||{};self.GearV["i18n.js"]="old";'      # an old file under the new address
+        c = b.new_context(); c.route("**/*", lambda r: r.fulfill(body=old, content_type="text/javascript") if "i18n.js" in r.request.url and "fresh=" not in r.request.url else r.continue_() if r.request.url.startswith(u) else r.abort()); g = c.new_page(); g.goto(u + "/en/audio-setup?r=check&ck=rig&rk=cinema&rg=avr_1__~front_2__~sub_2__")
+        g.wait_for_selector("#ga .res[data-k=subs]", timeout=9000); ok("ms_" not in g.inner_text("#ga .out"), "an outdated text file is not replaced"); c.close()
         b.close()
     print(f"{len(bad)} of {n} failed" if bad else f"OK: {n} screen checks"); sys.exit(1 if bad else 0)
 

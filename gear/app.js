@@ -202,6 +202,8 @@ function undo() { var h = H.pop(); if (!h) return; S = JSON.parse(h.s); LAST = h
 function slugB(b) { return b.toLowerCase().replace(/[^a-z0-9]+/g, "-"); }
 var BR = null; function brandsOn() { if (!BR) { BR = {}; C.items.forEach(function (p) { if (/^(speaker|amp|avr|active|soundbar|sub)$/.test(p.type)) BR[slugB(p.brand)] = p.brand; }); } return BR; }
 function wtOf() { var a = (S.wt || "").split("-").map(Number), o = {}; if (a.length !== E.COMPS.length || a.some(isNaN)) return null; E.COMPS.forEach(function (k, i) { o[k] = a[i]; }); return o; }
+var BC = {};                                        // the same answers give the same systems: no second calculation for a redraw, an undo or a card
+function buildOf(q) { var k = JSON.stringify([q, Object.keys(X).filter(function (z) { return /^x-/.test(z); })], function (a, v) { return a === "lock" && Array.isArray(v) ? v.map(function (p) { return p.id || p; }) : v; }); if (!BC[k]) { if (Object.keys(BC).length > 11) BC = {}; BC[k] = E.build(C, q); } return Object.assign({}, BC[k]); }
 function ask() {                                    // answers -> question for the engine
   var b = brandsOn(), names = function (l) { return l.map(function (x) { return b[x]; }).filter(Boolean); };
   return Object.assign({}, S, { own: own, fx: CFG.fx, must: null, country: cc(), lock: S.lock.map(get).filter(Boolean), brands: names(S.brands), ban: names(S.ban), wt: wtOf() });
@@ -273,7 +275,7 @@ function sysCard(x, r) {
 function crossP(x) { var sp = x.parts.filter(function (p) { return p.type === "speaker" && p.role !== "center"; })[0], c = sp && E.crossover(sp); return c ? el("p", "Crossover. " + fill(U.crossn, c)) : null; }
 function prefName(k) { var n = k; ["tone", "love", "hate"].forEach(function (g) { T.pref[g][1].forEach(function (o) { if (o[0] === k) n = o[2]; }); }); return n; }
 function rBuild() {
-  var q = ask(), r = E.build(C, q), cur = S.sys.length ? E.evaluate(C, q, S.sys) : null, hit = cur && r.picks.filter(function (p) { return same(p, S.sys); })[0], tabs = r.picks.slice(), gone = S.sys.filter(function (i) { return !by(i); }).length;
+  var q = ask(), r = buildOf(q), cur = S.sys.length ? E.evaluate(C, q, S.sys) : null, hit = cur && r.picks.filter(function (p) { return same(p, S.sys); })[0], tabs = r.picks.slice(), gone = S.sys.filter(function (i) { return !by(i); }).length;
   if (hit) cur = hit; else if (cur) tabs.push(cur); if (cur && cur.miss && cur.miss.length && !hit) r.needPrice = r.needPrice || cur.miss[0]; PREV = snap(); X._dirty = 0;
   if (gone) out.appendChild(card(null, U.gone));
   if (r.needPrice && !(cur && !cur.miss.length)) { var np = r.needPrice, h = card(fill(U.np1, { p: nm(np) })), lk = el("a", U.chk); lk.href = (CFG.check || "") + "?" + (np.type === "speaker" || np.type === "headphone" ? "sp=" : np.type === "sub" ? "sb=" : "bx=") + np.id; add(h, el("p", U.np2), pcell(np), btn(U.mine, function () { step(); S.have.push(np.id); if (S.lock.indexOf(np.id) < 0) S.lock.push(np.id); view(); }, "sec"), add(el("p"), lk)); out.appendChild(h); if (!cur) return { title: fill(U.np1, { p: nm(np) }), lines: [U.np2] }; }
@@ -469,7 +471,7 @@ function rigPanel(o) {                              // o.kind: the first questio
 function lockable() { return rigOf().items.filter(function (o) { return o.p && !o.p.custom && by(o.id) && o.own && o.keep && /^(front|center|surr|sub|avr|amp|bar|active)$/.test(o.role); }); }
 function aroundMine() {                             // the parts to build around; what the calculation cannot hold is named, not dropped in silence
   var l = lockable(), one = {}, both = l.some(function (o) { return o.role === "avr"; }) && l.some(function (o) { return o.role === "amp"; }), pickd = l.filter(function (o) { if (one[o.role] || both && o.role === (S.goal === "music" ? "avr" : "amp")) return false; one[o.role] = 1; return true; });
-  [[], ["surr"], ["surr", "center"], ["surr", "center", "sub"]].some(function (no, i) { var t = pickd.filter(function (o) { return no.indexOf(o.role) < 0; }); S.lock = t.map(function (o) { return o.id; }); S.have = S.lock.slice(); if (i === 3 || !t.length) return true; return E.build(C, ask()).picks.length > 0; });
+  [[], ["surr"], ["surr", "center"], ["surr", "center", "sub"]].some(function (no, i) { var t = pickd.filter(function (o) { return no.indexOf(o.role) < 0; }); S.lock = t.map(function (o) { return o.id; }); S.have = S.lock.slice(); if (i === 3 || !t.length) return true; return buildOf(ask()).picks.length > 0; });
   X._left = rigOf().items.filter(function (o) { return o.own && o.keep && S.lock.indexOf(o.id) < 0 && !/^(tv|player|calib|streamer|tt|phono|dac|cd)$/.test(o.role); }).map(nameOf);
 }
 /* ---- upgrade: one question, one answer ---- */
@@ -504,7 +506,7 @@ function rRig() {
 }
 /* ---- build: a choice that is the visitor's, not ours ---- */
 function forkBox(k) {
-  var w = card(U.forkh, U.forkp), g = el("div", null, "two"), side = function (x, h, t, v, b) { var d = el("div"), a = x.layout.split("."); add(d, drawing({ front: 2, center: +a[0] % 2, surr: +a[0] >= 5 ? 2 : 0, sub: +a[1] || 0, height: +a[2] || 0 }, x.layout, 130), el("b", h), el("p", t), el("p", (x.est ? "≈ " : "") + money(x.total), "tot"), el("p", parts(x.parts).map(function (o) { return nm(o.p) + (o.n > 1 ? " ×" + o.n : ""); }).join(" + "), "note"), btn(b, function () { step(); var o0 = idsOf(x); S.sides = v; S.sys = []; LAST = null; var r0 = E.build(C, ask()).picks[0]; if (!r0 || !same(r0, o0)) S.sys = o0; count("fork"); saveHome(); view(); }, "sec")); return d; };
+  var w = card(U.forkh, U.forkp), g = el("div", null, "two"), side = function (x, h, t, v, b) { var d = el("div"), a = x.layout.split("."); add(d, drawing({ front: 2, center: +a[0] % 2, surr: +a[0] >= 5 ? 2 : 0, sub: +a[1] || 0, height: +a[2] || 0 }, x.layout, 130), el("b", h), el("p", t), el("p", (x.est ? "≈ " : "") + money(x.total), "tot"), el("p", parts(x.parts).map(function (o) { return nm(o.p) + (o.n > 1 ? " ×" + o.n : ""); }).join(" + "), "note"), btn(b, function () { step(); var o0 = idsOf(x); S.sides = v; S.sys = []; LAST = null; var r0 = buildOf(ask()).picks[0]; if (!r0 || !same(r0, o0)) S.sys = o0; count("fork"); saveHome(); view(); }, "sec")); return d; };
   w.classList.add("fork"); return add(w, add(g, side(k.a, U.f3h, U.f3p, "none", U.f3b), side(k.b, U.f5h, U.f5p, "both", U.f5b)), el("p", U.forkn, "note"));
 }
 function stepBox(x) { var w = card(fill(U.steph, { l: x.layout }), U.stepp); w.appendChild(diffBox(x.diff)); w.appendChild(btn(U.look, function () { step(); S.sys = idsOf(x); LAST = null; view(); }, "sec")); return w; }

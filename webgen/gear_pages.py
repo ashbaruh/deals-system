@@ -127,6 +127,18 @@ def url(lang, kind, key=""):
     return f"/{lang}/audio/{SLUGS[kind][lang]}"
 
 
+def stamped(x):
+    """During a deploy a server can answer the new address with the old file, and browsers keep it (seen live 29.12.2026: new screens, old sentences).
+    Every file carries its version; the app compares them with the address it was loaded from and fetches a wrong one once more."""
+    v, s = ver(), (ROOT / "gear" / x).read_text(encoding="utf-8")
+    if x != "app.js":
+        return s + f';self.GearV=self.GearV||{{}};self.GearV["{x}"]="{v}";\n'
+    return ('(function(){var me=document.currentScript,want=((me&&me.src||"").match(/[?&]v=(\\w+)/)||[])[1],V=self.GearV||{},mine="' + v + '",bad=[];'
+            'if(want&&!self.GearTry){["engine.js","i18n.js"].forEach(function(f){if(V[f]!==want)bad.push(f)});if(mine!==want||bad.length)bad.push("app.js")}'
+            'if(bad.length){self.GearTry=1;bad.forEach(function(f){var s=document.createElement("script");s.async=false;s.src="/gear/"+f+"?v="+want+"&fresh="+Date.now();document.head.appendChild(s)});return}\n'
+            + s + "\n})();\n")
+
+
 def scripts():
     v = ver()
     return "".join(f'<script src="/gear/{x}?v={v}" defer></script>' for x in ("engine.js", "i18n.js", "app.js"))
@@ -371,8 +383,9 @@ def build(out, lang, page, rate, css):
     g = out / "gear"
     if lang == "en":
         g.mkdir(exist_ok=True)
-        for x in ("engine.js", "i18n.js", "app.js", "catalog.json"):
-            shutil.copy(ROOT / "gear" / x, g / x)
+        shutil.copy(ROOT / "gear" / "catalog.json", g / "catalog.json")
+        for x in ("engine.js", "i18n.js", "app.js"):
+            (g / x).write_text(stamped(x), encoding="utf-8")
         (g / "catalog.json").write_text(json.dumps({**catalog(), "reviews": reviews()}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         if (ROOT / "gear_media").exists():
             shutil.copytree(ROOT / "gear_media", g / "media", dirs_exist_ok=True, ignore=shutil.ignore_patterns("*.txt", "*.srt"))
