@@ -94,8 +94,13 @@ def catalog():
     return json.loads((ROOT / "gear" / "catalog.json").read_text(encoding="utf-8"))
 
 
+def reviews():
+    """Links to independent measurements and reviews. Address, name and kind only: no text, score or number of theirs is stored."""
+    return json.loads((ROOT / "gear" / "reviews.json").read_text(encoding="utf-8"))
+
+
 def ver():
-    return hashlib.sha1(b"".join((ROOT / "gear" / x).read_bytes() for x in ("engine.js", "i18n.js", "app.js", "catalog.json"))).hexdigest()[:8]
+    return hashlib.sha1(b"".join((ROOT / "gear" / x).read_bytes() for x in ("engine.js", "i18n.js", "app.js", "catalog.json", "reviews.json"))).hexdigest()[:8]
 
 
 def url(lang, kind, key=""):
@@ -114,7 +119,7 @@ def scripts():
 def root(lang, rate, route=""):
     st, miss = brand_state(), missing()
     fx = json.loads((ROOT / "data" / "fx.json").read_text(encoding="utf-8"))
-    cfg = {"fx": {"EUR": rate, "GBP": fx.get("GBP", 0)}, "d": catalog()["imported"], "data": f"/gear/catalog.json?v={ver()}", "miss": [*sorted(set(miss), key=str.lower), "Other"], "check": url(lang, "route", "check"),
+    cfg = {"fx": {"EUR": rate, "GBP": fx.get("GBP", 0)}, "d": catalog()["imported"], "data": f"/gear/catalog.json?v={ver()}", "miss": [*sorted(set(miss), key=str.lower), "Other"], "check": url(lang, "route", "check"), "up": url(lang, "route", "upgrade"),
            "brands": [[slug(b), 1] for b, x in st.items() if x["n"]] + [[slug(b), 0] for b in dict.fromkeys(miss)]}
     return f'<div id="ga" data-route="{route}" data-cfg="{e(json.dumps(cfg))}"><p>{e(T[lang]["load"])}</p></div>'
 
@@ -327,6 +332,7 @@ def build(out, lang, page, rate, css):
         g.mkdir(exist_ok=True)
         for x in ("engine.js", "i18n.js", "app.js", "catalog.json"):
             shutil.copy(ROOT / "gear" / x, g / x)
+        (g / "catalog.json").write_text(json.dumps({**catalog(), "reviews": reviews()}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         if (ROOT / "gear_media").exists():
             shutil.copytree(ROOT / "gear_media", g / "media", dirs_exist_ok=True, ignore=shutil.ignore_patterns("*.txt", "*.srt"))
     return urls

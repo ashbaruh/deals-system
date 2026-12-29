@@ -1,0 +1,270 @@
+{
+ "kef-ls50-meta": [
+  {
+   "n": "Stereophile, measurements",
+   "k": "lab",
+   "u": "https://www.stereophile.com/content/kef-ls50-meta-loudspeaker-measurements",
+   "d": "2026-12-29"
+  },
+  {
+   "n": "Stereophile",
+   "k": "press",
+   "u": "https://www.stereophile.com/content/kef-ls50-meta-loudspeaker",
+   "d": "2026-12-29"
+  }
+ ],
+ "kef-q-concerto-meta": [
+  {
+   "n": "Erin's Audio Corner",
+   "k": "lab",
+   "u": "https://erinsaudiocorner.com/loudspeakers/kef_concerto_q_meta/",
+   "d": "2026-12-29"
+  }
+ ],
+ "kef-r3-meta": [
+  {
+   "n": "Erin's Audio Corner",
+   "k": "lab",
+   "u": "https://erinsaudiocorner.com/loudspeakers/kef_r3_meta/",
+   "d": "2026-12-29"
+  }
+ ],
+ "arendal-sound-1723-bookshelf-s-thx": [
+  {
+   "n": "Erin's Audio Corner",
+   "k": "lab",
+   "u": "https://www.erinsaudiocorner.com/reviews/Arendal_1723_THX_S.html",
+   "d": "2026-12-29"
+  }
+ ],
+ "arendal-sound-1723-monitor-s-thx": [
+  {
+   "n": "Erin's Audio Corner",
+   "k": "lab",
+   "u": "https://www.erinsaudiocorner.com/reviews/arendal_1723_thx_s_monitor.html",
+   "d": "2026-12-29"
+  }
+ ],
+ "arendal-sound-1723-monitor-thx": [
+  {
+   "n": "Audioholics (copy on the maker's site)",
+   "k": "lab",
+   "u": "https://arendalsound.com/reviews/1723-monitor-thx-review-audioholics/",
+   "d": "2026-12-29"
+  }
+ ],
+ "polk-audio-reserve-r200": [
+  {
+   "n": "Erin's Audio Corner",
+   "k": "lab",
+   "u": "https://www.erinsaudiocorner.com/reviews/Polk_r200.html",
+   "d": "2026-12-29"
+  }
+ ],
+ "svs-sb-1000-pro": [
+  {
+   "n": "Audioholics",
+   "k": "lab",
+   "u": "https://www.audioholics.com/subwoofer-reviews/svs-pb-1000-pro-sb-1000-pro",
+   "d": "2026-12-29"
+  },
+  {
+   "n": "Sound & Vision",
+   "k": "press",
+   "u": "https://www.soundandvision.com/content/svs-sb-1000-pro-and-pb-1000-pro-subwoofers-review",
+   "d": "2026-12-29"
+  }
+ ],
+ "svs-pb-1000-pro": [
+  {
+   "n": "Audioholics",
+   "k": "lab",
+   "u": "https://www.audioholics.com/subwoofer-reviews/svs-pb-1000-pro-sb-1000-pro",
+   "d": "2026-12-29"
+  },
+  {
+   "n": "Sound & Vision",
+   "k": "press",
+   "u": "https://www.soundandvision.com/content/svs-sb-1000-pro-and-pb-1000-pro-subwoofers-review",
+   "d": "2026-12-29"
+  }
+ ],
+ "svs-pb-2000-pro": [
+  {
+   "n": "Audioholics",
+   "k": "lab",
+   "u": "https://www.audioholics.com/subwoofer-reviews/svs-pb-2000-pro-1",
+   "d": "2026-12-29"
+  }
+ ],
+ "svs-pb-2000": [
+  {
+   "n": "Audioholics",
+   "k": "lab",
+   "u": "https://www.audioholics.com/subwoofer-reviews/sv-sound-svs-sb-pb-2000",
+   "d": "2026-12-29"
+  },
+  {
+   "n": "Sound & Vision",
+   "k": "press",
+   "u": "https://www.soundandvision.com/content/svs-sb-2000-and-pb-2000-subwoofers",
+   "d": "2026-12-29"
+  }
+ ],
+ "svs-sb-2000": [
+  {
+   "n": "Audioholics",
+   "k": "lab",
+   "u": "https://www.audioholics.com/subwoofer-reviews/sv-sound-svs-sb-pb-2000",
+   "d": "2026-12-29"
+  }
+ ],
+ "svs-pb17-ultra-revolution": [
+  {
+   "n": "Secrets of Home Theater",
+   "k": "lab",
+   "u": "https://go.svsound.com/3Z78Orj",
+   "d": "2026-12-29"
+  }
+ ],
+ "denon-avr-x3800h": [
+  {
+   "n": "Audio Science Review, list of measurements",
+   "k": "lab",
+   "u": "https://www.audiosciencereview.com/asrdata/ElectronicsallList?pageno=1&recperpage=ALL",
+   "d": "2026-12-29"
+  }
+ ],
+ "wiim-vibelink-amp": [
+  {
+   "n": "Audio Science Review, list of measurements",
+   "k": "lab",
+   "u": "https://www.audiosciencereview.com/asrdata/ElectronicsallList?pageno=1&recperpage=ALL",
+   "d": "2026-12-29"
+  }
+ ],
+ "wiim-amp-pro": [
+  {
+   "n": "Audio Science Review, list of measurements",
+   "k": "lab",
+   "u": "https://www.audiosciencereview.com/asrdata/ElectronicsallList?pageno=1&recperpage=ALL",
+   "d": "2026-12-29"
+  }
+ ],
+ "denon-avr-x4700h": [
+  {
+   "n": "Denon's article on independent measurements",
+   "k": "maker",
+   "u": "https://www.denon.com/en-ca/inside-denon/tech-stories/benchmarking-denon-avr-x3600h-against-avr-x4700h.html",
+   "d": "2026-12-29"
+  }
+ ],
+ "neat-acoustics-iota-ii": [
+  {
+   "n": "What Hi-Fi?",
+   "k": "press",
+   "u": "https://www.whathifi.com/speakers/hi-fi-speakers/neat-iota-ii",
+   "d": "2026-12-29"
+  }
+ ],
+ "quad-revela-2": [
+  {
+   "n": "Hi-Fi News (copy on the maker's site)",
+   "k": "lab",
+   "u": "https://quad-hifi.co.uk/cdn/shop/files/HFN_Aug_24_Quad_Revela_2_Reprint.pdf",
+   "d": "2026-12-29"
+  }
+ ],
+ "arendal-sound-1610-tower-8": [
+  {
+   "n": "Audioholics (copy on the maker's site)",
+   "k": "lab",
+   "u": "https://arendalsound.com/reviews/1610-tower-8-audioholics/",
+   "d": "2026-12-29"
+  }
+ ],
+ "dynaudio-emit-20": [
+  {
+   "n": "Erin's Audio Corner",
+   "k": "lab",
+   "u": "https://erinsaudiocorner.com/loudspeakers/dynaudio_emit_20",
+   "d": "2026-12-29"
+  }
+ ],
+ "klipsch-rp-600m-ii": [
+  {
+   "n": "Erin's Audio Corner",
+   "k": "lab",
+   "u": "https://www.erinsaudiocorner.com/loudspeakers/klipsch_rp_600m_ii/",
+   "d": "2026-12-29"
+  },
+  {
+   "n": "Stereophile",
+   "k": "press",
+   "u": "https://www.stereophile.com/content/klipsch-reference-premiere-rp-600m-loudspeaker-rp-600m-ii-august-2023",
+   "d": "2026-12-29"
+  }
+ ],
+ "svs-ultra-evolution-pinnacle": [
+  {
+   "n": "Erin's Audio Corner",
+   "k": "lab",
+   "u": "https://www.erinsaudiocorner.com/loudspeakers/svs_ultra_evolution_pinnacle/",
+   "d": "2026-12-29"
+  }
+ ],
+ "elac-debut-3-0-df63": [
+  {
+   "n": "Erin's Audio Corner",
+   "k": "lab",
+   "u": "https://www.erinsaudiocorner.com/loudspeakers/elac_df63/",
+   "d": "2026-12-29"
+  }
+ ],
+ "elac-debut-2-0-b6-2": [
+  {
+   "n": "Erin's Audio Corner",
+   "k": "lab",
+   "u": "https://www.erinsaudiocorner.com/reviews/ELAC_DB62.html",
+   "d": "2026-12-29"
+  }
+ ],
+ "wharfedale-super-linton": [
+  {
+   "n": "Erin's Audio Corner",
+   "k": "lab",
+   "u": "https://www.erinsaudiocorner.com/loudspeakers/wharfedale_super_linton/",
+   "d": "2026-12-29"
+  }
+ ],
+ "hegel-h190v": [
+  {
+   "n": "SoundStage! Network, lab",
+   "k": "lab",
+   "u": "https://soundstagenetwork.com/index.php?Itemid=154&catid=97&id=3013%3Ahegel-music-systems-h190v-integrated-amplifier-measurements&option=com_content&view=article",
+   "d": "2026-12-29"
+  },
+  {
+   "n": "SoundStage! Hi-Fi",
+   "k": "press",
+   "u": "https://www.soundstagehifi.com/index.php/equipment-reviews/1941-hegel-music-systems-h190v-streaming-integrated-amplifier",
+   "d": "2026-12-29"
+  }
+ ],
+ "marantz-model-40n": [
+  {
+   "n": "Stereophile, measurements",
+   "k": "lab",
+   "u": "https://www.stereophile.com/content/marantz-model-40n-integrated-amplifier-measurements",
+   "d": "2026-12-29"
+  }
+ ],
+ "arcam-sa30": [
+  {
+   "n": "SoundStage! Network, lab",
+   "k": "lab",
+   "u": "https://soundstagenetwork.com/index.php?Itemid=154&amp=&amp=&amp=&amp=&catid=97%3Aamplifier-measurements&id=2630%3Aarcam-sa30-integrated-amplifier-dac&option=com_content&view=article",
+   "d": "2026-12-29"
+  }
+ ]
+}

@@ -26,17 +26,18 @@ var MARKET = { US: "US", UK: "GB", ES: "ES", DE: "DE", EU: "EU", "EU launch pric
 function home(m, c) { var k = MARKET[m]; return !!c && (k === c || k === "EU" && EU.indexOf(c) > -1); }
 function lowMarket(m) { return m === "US" ? true : MARKET[m] ? false : null; }                  // null: a shop that sends the plug you choose
 var PLUGGED = { amp: 1, avr: 1, soundbar: 1, active: 1, sub: 1, dac: 1, streamer: 1, phono: 1, turntable: 1, tv: 1, projector: 1, player: 1 };
+function near(m, g) { return m === "120" ? g.v !== 120 : g.hz !== 50; }      // same class, not the same figure: 100, 110 and 127 V countries, or 60 Hz with 220 V
 function markets(p) { return ["price", "price_eu", "price_uk"].map(function (k) { return p.f[k]; }).filter(Boolean); }
 function mains(p, c) {                              // null: nothing to plug in, or the visitor's own typed-in unit
   if (!p || p.generic || p.custom || !PLUGGED[p.type]) return null;
   var m = val(p, "mains"), g = grid(c), s = src(p, "mains"), ms = markets(p).map(function (x) { return x.m; }), d = { c: c || "", v: g ? g.v : 0, hz: g ? g.hz : 0, note: cond(p, "mains") };
   if (m === "uni") return f("mains_uni", "ok", d, s);
-  if (!g) return f("mains_ask", "cond", d);
+  if (!g) return m === "120" || m === "230" ? f("mains_ask", "cond", d, s) : f("mains_ask", "cond", d);
   if (m === "sel") return f("mains_sel", "cond", d, s);
   if (g.mixed) return f("mains_mixed", "cond", d);
   if (m === "reg") return f("mains_reg", "cond", d, s);
   if (m === "120" || m === "230") {
-    if ((m === "120") === g.low) return f("mains_ok", "ok", d, s);
+    if ((m === "120") === g.low) return near(m, g) ? f("mains_near", "cond", { c: d.c, v: d.v, hz: d.hz, m: m }, s) : f("mains_ok", "ok", d, s);
     return ms.some(function (x) { return lowMarket(x) === g.low; }) || /\bversion\b/.test(d.note) ? f("mains_ver", "cond", d, s) : f("mains_no", "no", { c: d.c, v: d.v, hz: d.hz, m: m }, s);
   }
   if (ms.some(function (x) { return home(x, c); })) return f("mains_home", "ok", d);
@@ -44,7 +45,8 @@ function mains(p, c) {                              // null: nothing to plug in,
   if (val(p, "psu") === "external" || ms.length && ms.every(function (x) { return lowMarket(x) === null; })) return f("mains_psu", "cond", d);
   return ms.length ? f("mains_other", "unk", d) : f("mains_unk", "unk", d);
 }
-function plugOk(p, c) { var m = mains(p, c); return !m || m.level !== "no" && m.code !== "mains_other" && m.code !== "mains_unk"; }     // may it be recommended?
+function plugOk(p, c) { var m = mains(p, c); if (m && m.code === "mains_ask" && (val(p, "mains") === "120" || markets(p).length && markets(p).every(function (x) { return lowMarket(x.m) === true; }))) return false;      // no country given: a 120 V unit is the one that gets destroyed in the wrong socket
+  return !m || m.level !== "no" && m.code !== "mains_other" && m.code !== "mains_unk"; }     // may it be recommended?
 
 /* ---- level at the seat ----
    Makers' sensitivity (2.83 V / 1 m) + amplifier voltage, two speakers playing, loss with distance between 3 dB (reflective room) and 6 dB
@@ -57,7 +59,7 @@ function sensRange(sp) {
     var v = x.v, c = x.c || "", a = 0, b = 0;
     if (/2\.0 V/.test(c)) a = b = 20 * log10(2.83 / 2);                              // measured with 2 V
     else if (/1 W \/ 1 m at 4 ohm/.test(c)) a = b = 0;                               // maker's note equals 2.83 V into 4 ohm in its own table
-    else if (/in-room/.test(c)) a = -4;                                                    // a room adds level: the free-field figure is lower
+    else if (/in-room/.test(c)) { a = -8; b = -2; vague = true; }        // a room adds level: independent free-field measurements land up to 8 dB below such figures
     else if (/impedance not stated|voltage not stated|condition not/.test(c)) { vague = true; b = 0; a = -1.5; }
     lo = Math.min(lo, v + a); hi = Math.max(hi, v + b);
   });
@@ -431,7 +433,7 @@ function check(q) {                                 // q {source:'tv'|'tt'|'pc'|
   var feed = q.amp2 || bx;
   if (feed && q.spk) { var t = spkTo(feed, q.spk); steps.push({ a: feed, b: q.spk, r: t || drive(feed, q.spk, q.dist, q.loud, q), k: "spk" }); }
   (q.subs || (q.sub ? [q.sub] : [])).forEach(function (w) { if (bx) { var sr = subTo(bx, w), z = subFit(w, q); if (z) { sr.findings = sr.findings.concat(z); sr.verdict = worst(sr.findings); } steps.push({ a: bx, b: w, r: sr, k: "sub" }); } });
-  if (q.country !== undefined) [bx, q.amp2, q.spk, q.src].concat(q.subs || [q.sub]).forEach(function (p) { var m = p && mains(p, q.country || ""); if (m) steps.push({ a: p, b: p, r: { verdict: m.level, findings: [m] }, k: "mains" }); });
+  if (q.country !== undefined && q.local === "yes") { if ([bx, q.amp2].concat(q.subs || [q.sub]).some(function (p) { return p && mains(p, ""); })) steps.push({ a: bx || q.sub, b: bx || q.sub, r: { verdict: "ok", findings: [f("mains_own", "ok", {})] }, k: "mains" }); } else if (q.country !== undefined) [bx, q.amp2, q.spk, q.src].concat(q.subs || [q.sub]).forEach(function (p) { var m = p && mains(p, q.country || ""); if (m) steps.push({ a: p, b: p, r: { verdict: m.level, findings: [m] }, k: "mains" }); });
   var v = steps.length ? worst(steps.map(function (x) { return { level: x.r.verdict }; })) : "unk";
   return { verdict: v, steps: steps, cross: q.spk && (q.sub || q.subs && q.subs.length) ? crossover(q.spk) : null };
 }

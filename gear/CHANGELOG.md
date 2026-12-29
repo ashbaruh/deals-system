@@ -1,4 +1,47 @@
 ## 2026-12-29
+- updated denon-pma-3000ne
+- updated denon-pma-1700ne
+- updated denon-pma-900hne
+- updated marantz-cinema-70s
+- updated marantz-cinema-50
+- updated marantz-nr1510
+- updated marantz-cinema-50-series-2
+- updated marantz-cinema-70s-series-2
+- updated marantz-cinema-60
+- updated marantz-cinema-40
+- updated marantz-cinema-30
+- updated marantz-pm6007
+- updated denon-avr-s670h
+- updated polk-audio-signature-elite-es55
+- updated polk-audio-signature-elite-es50
+- updated polk-audio-signature-elite-es60
+- updated polk-audio-reserve-r700
+- updated polk-audio-signature-elite-es10
+- updated polk-audio-reserve-r900
+- saved the previous version as 2026-12-29bbbbb
+- coverage: 1699 models, 129 brands
+
+## 2026-12-29
+- new denon-avc-s670h
+- saved the previous version as 2026-12-29bbbb
+- coverage: 1699 models, 129 brands
+
+## 2026-12-29
+- 0 new
+- 88 updated
+- saved the previous version as 2026-12-29bbb
+- coverage: 1698 models, 129 brands
+
+## 2026-12-29
+- updated neat-acoustics-elite-classic
+- updated neat-acoustics-iota-ii
+- updated neat-acoustics-mystique-classic
+- updated neat-acoustics-petite-classic
+- updated neat-acoustics-momentum-js
+- saved the previous version as 2026-12-29bb
+- coverage: 1698 models, 129 brands
+
+## 2026-12-29
 - 0 new
 - 139 updated
 - saved the previous version as 2026-12-29b
