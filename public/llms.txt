@@ -28,5 +28,8 @@
 - [Can this amp drive my speakers?](https://dealim.net/en/audio/can-my-amp-drive-my-speakers), [ES](https://dealim.net/es/audio/puede-mi-amplificador-con-mis-altavoces)
 - [Soundbar or stereo for my living room?](https://dealim.net/en/audio/soundbar-or-stereo-for-living-room), [ES](https://dealim.net/es/audio/barra-de-sonido-o-estereo-para-el-salon)
 - [Why does my bass sound boomy?](https://dealim.net/en/audio/why-does-my-bass-sound-boomy), [ES](https://dealim.net/es/audio/por-que-retumban-los-graves)
+- [Can I use a 120 V receiver or amplifier in Europe?](https://dealim.net/en/audio/can-i-use-120v-amplifier-in-europe), [ES](https://dealim.net/es/audio/usar-amplificador-120v-en-europa)
+- [Audyssey, Dirac, YPAO or ARC: what do you get in the box?](https://dealim.net/en/audio/audyssey-dirac-ypao-arc-included-or-paid), [ES](https://dealim.net/es/audio/audyssey-dirac-ypao-arc-incluido-o-de-pago)
+- [Which subwoofer suits an open-plan living room?](https://dealim.net/en/audio/subwoofer-for-open-plan-living-room), [ES](https://dealim.net/es/audio/subwoofer-para-salon-abierto)
 - [Speaker layouts 2.0 to 7.1.4](https://dealim.net/en/audio/speaker-layouts), [Catalogue and sources](https://dealim.net/en/audio/catalogue)
 
