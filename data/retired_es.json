@@ -1,5 +1,55 @@
 [
  {
+  "pid": "aliexpress:1005013803747391",
+  "store": "aliexpress",
+  "title": "1562PCS Santa Mansion Winter Village Model Custom Building Blocks Christmas Snow Scene Architecture DIY Assembly Toy Gift",
+  "price_usd": 57.81,
+  "old_price_usd": 231.23,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013803747391.html%253Fpdp_npi%253D6%252540dis%252521USD%252521231.23%25252157.81%252521%252521%2525211537.42%252521384.35%252521%25254021013cc017984170966123932e0f84%25252112000062224211465%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/Sb017ea7b03f3418d93278651a846308dH.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Building & Construction Toys",
+  "niche": "christmas",
+  "ships_to": [],
+  "title_local": "Modelo de mansion de Santa 1562PCS",
+  "commission": 0.0538,
+  "why": "Bloques de construccion de pueblo invernal",
+  "lang": "es",
+  "median_30d": 230.31,
+  "discount": 0.749,
+  "heat": 73.8,
+  "history": [
+   [
+    "2026-12-18",
+    96.66
+   ],
+   [
+    "2026-12-19",
+    96.66
+   ],
+   [
+    "2026-12-20",
+    96.73
+   ],
+   [
+    "2026-12-21",
+    96.73
+   ],
+   [
+    "2026-12-22",
+    96.73
+   ]
+  ],
+  "slug": "1562pcs-santa-mansion-winter-village-model-custom-building-b-3803747391",
+  "day": "2026-12-22",
+  "seen": "2026-12-28",
+  "entry_price": 96.73,
+  "mod": "2026-12-26",
+  "expired": true,
+  "ended": "2026-12-28"
+ },
+ {
   "pid": "aliexpress:1005013535174631",
   "store": "aliexpress",
   "title": "UGREEN CM955-75294 SWITCH 4 Port 2.5G 2 Port 10G Fiber Unmanaged Steel Shell for NAS Data Center",
@@ -99033,60 +99083,6 @@
    ]
   ],
   "slug": "baseus-stylus-lite-with-led-for-apple-pencil-ipad-palm-rejec-1851691417",
-  "day": "2026-11-30",
-  "expired": true
- },
- {
-  "pid": "aliexpress:1005013656635548",
-  "store": "aliexpress",
-  "title": "Dual-Frequency Satellite GPS Sports Smart Watch Compass Barometer Bluetooth 100+sport Mode Waterproof Swim Bracelet SmartWatch",
-  "price_usd": 55.59,
-  "old_price_usd": 150.23,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013656635548.html%253Fpdp_npi%253D6%252540dis%252521USD%252521150.23%25252155.59%252521%252521%252521995.55%252521368.35%252521%252540210152bd17960063556326091e0f08%25252112000061838022176%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S7c8a09465bb4414482720121ca5fef0er.jpg",
-  "rating": null,
-  "orders": null,
-  "category": "Smart Electronics",
-  "niche": "watch",
-  "ships_to": [],
-  "title_local": "Reloj Deportivo GPS con Doble Frecuencia",
-  "commission": 0.0538,
-  "why": "Modos multideporte y resistencia al agua para natación.",
-  "lang": "es",
-  "median_30d": 150.23,
-  "discount": 0.63,
-  "heat": 78.6,
-  "history": [
-   [
-    "2026-11-24",
-    58.19
-   ],
-   [
-    "2026-11-25",
-    58.19
-   ],
-   [
-    "2026-11-26",
-    55.62
-   ],
-   [
-    "2026-11-27",
-    55.62
-   ],
-   [
-    "2026-11-28",
-    50.2
-   ],
-   [
-    "2026-11-29",
-    50.2
-   ],
-   [
-    "2026-11-30",
-    55.59
-   ]
-  ],
-  "slug": "dual-frequency-satellite-gps-sports-smart-watch-compass-baro-3656635548",
   "day": "2026-11-30",
   "expired": true
  }
