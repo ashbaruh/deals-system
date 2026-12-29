@@ -1,0 +1,56 @@
+# PROPOSAL, OFF. It does nothing from this folder. After Ash approves: copy to .github/workflows/audio-shorts.yml
+# and set the repository variable AUDIO_SHORTS to "on". Without the variable the job is skipped.
+# It renders and checks. It publishes nothing, uses no paid service and needs no secret. Standard runners are free for public repositories; in a private one it uses included minutes (about 20 for a full set).
+name: Audio shorts
+on:
+  workflow_dispatch:
+    inputs:
+      what:
+        description: "verify | make | next (one new video from the tool's own answers)"
+        default: "verify"
+  # schedule:                       # weekly check that every video is still true; remove the two # signs to turn on
+  #   - cron: "20 5 * * 1"
+permissions:
+  contents: read
+concurrency:
+  group: audio-shorts
+jobs:
+  run:
+    if: vars.AUDIO_SHORTS == 'on'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      WHAT: ${{ inputs.what || 'verify' }}
+      KOKORO_DIR: kokoro
+      SHORTS_OUT: out/audio_shorts
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v4
+        with:
+          path: kokoro
+          key: kokoro-v1.0-int8
+      - name: Tools
+        run: |
+          mkdir -p kokoro && cd kokoro
+          for f in kokoro-v1.0.int8.onnx voices-v1.0.bin; do [ -s $f ] || curl -sfLO "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/$f"; done
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji
+          pip install -q kokoro-onnx soundfile numpy pillow playwright
+          [ -x /usr/bin/google-chrome ] || python -m playwright install --with-deps chromium > /dev/null
+      - name: Still true?
+        run: python -m audio_shorts.verify
+      - name: New one
+        if: env.WHAT == 'next'
+        run: python -m audio_shorts.auto next 1
+      - name: Render what is missing or changed
+        if: env.WHAT != 'verify'
+        run: python -m audio_shorts.film make all && python -m audio_shorts.export out/audio_shorts
+      - uses: actions/upload-artifact@v4
+        if: env.WHAT != 'verify'
+        with:
+          name: audio-shorts
+          path: |
+            out/audio_shorts
+            audio_shorts/auto.json
