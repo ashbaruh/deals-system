@@ -1,0 +1,43 @@
+/* Audio growth pages: node growth/test.js  (after a build it also checks the files in public/)
+   1 letters equal gear/app.js  2 every scenario runs in both languages  3 calculators with the slim list = engine with the full catalogue
+   4 every sentence exists EN+ES  5 pages: canonical, hreflang pair, JSON-LD, one h1, no unfilled {…}, no buy links, internal links exist, sitemap */
+"use strict";
+const fs = require("fs"), path = require("path"), assert = require("assert"), R = path.join(__dirname, ".."), read = p => fs.readFileSync(path.join(R, p), "utf8");
+const E = require("../gear/engine.js"), K = require("./calc.js"), S = require("./scenarios.js"), G = require("./data.js"), C = require("../gear/catalog.json"), T = require("../gear/i18n.js");
+let n = 0; const ok = (c, m) => { n++; assert(c, m); };
+
+const app = read("gear/app.js"), m = app.match(/KEYS = (\{[^}]*\})/); ok(m, "KEYS not found in app.js");
+const keys = Function("return " + m[1])(); Object.keys(S.KEYS).forEach(k => ok(keys[k] === S.KEYS[k], `key ${k}: app.js has ${keys[k]}, scenarios.js ${S.KEYS[k]}`));
+const letters = Object.values(keys); K.KINDS.forEach(k => ["en", "es"].forEach(L => { const u = K.toolLink(k, L, { a: "A", sp: "B", sb: "C", d: 3, v: "mid", sofa: "wall", sides: "one", ceil: "no", nb: "yes", x: "X", y: "Y" }); new URLSearchParams(u.split("?")[1]).forEach((v, q) => ok(letters.includes(q), `calc ${k}: unknown letter ${q}`)); }));
+
+const all = S.all(); ok(all.length >= 30, "30 scenarios"); ok(new Set(all.map(x => x.id)).size === all.length, "ids");
+all.forEach(x => ["en", "es"].forEach(L => { const o = x.out[L]; ok(o.title && o.head && o.tip && o.parts.length, x.id + " " + L); ok(!/undefined|NaN|\{\w+\}/.test(JSON.stringify(o)), x.id + " " + L + " has a hole"); }));
+all.forEach(x => ok(!S.HOLD.some(h => JSON.stringify([x.ids, x.link]).includes(h)), x.id + " uses a record on hold")); S.HOLD.forEach(h => ok(!G.items.some(p => p.id === h), "on hold: " + h));
+all.filter(x => x.r === "build").forEach(x => ok(x.total <= x.q.budget * 1.151, x.id + " over budget"));
+
+const full = {}; C.items.forEach(p => full[p.id] = G.clean(p)); const of = t => G.items.filter(p => t.test(p.type)), amps = of(/^(amp|avr)$/), spk = of(/^speaker$/), subs = of(/^sub$/), strip = r => JSON.stringify(r.map(x => [x.code, x.level, x.data]));
+for (let i = 0; i < 6000; i++) {
+  const a = amps[i * 37 % amps.length], s = spk[i * 101 % spk.length], b = subs[i * 13 % subs.length], y = spk[(i * 53 + 7) % spk.length], v = ["low", "mid", "high"][i % 3], d = 2 + i % 4, r = K.amp({ a, sp: s, d, v });
+  ok(strip(r.findings) === strip(E.drive(full[a.id], full[s.id], d, v, {}).findings), a.id + " + " + s.id); ok(strip(K.sub({ sp: s, box: a, sb: b }).findings.filter(x => x.code !== "sub_small")) === strip(E.subTo(full[a.id], full[b.id]).findings), a.id + " + " + b.id);
+  ok(JSON.stringify(E.crossover(s)) === JSON.stringify(E.crossover(full[s.id])), "crossover " + s.id);
+  const q = { cur: "USD", fx: { EUR: .9, GBP: .8 }, own: {} }; if (s !== y) ok(strip(K.compare(Object.assign({ x: s, y }, q)).notes) === strip(E.compare([full[s.id], full[y.id]], q).notes), "compare " + s.id);
+  ["en", "es"].forEach(L => r.findings.concat(E.subTo(a, b).findings, s !== y ? K.compare(Object.assign({ x: s, y }, q)).notes : []).forEach(x => { const t = K.say(x, G.text[L], L, ["A", "B"]); ok(t && !/\{|undefined|NaN/.test(t), x.code + " " + L); }));
+}
+const p = K.spl({ w: 50, s: 88, d: 3, v: "mid" }), w = K.spl({ w: p.wsafe, s: 88, d: 3, v: "mid" }); ok(Math.abs(w.lo - w.need) < .01, "watts needed give the level needed"); ok(K.spl({ w: 100, s: 88, d: 3 }).lo - p.lo > 3 && K.spl({ w: 100, s: 88, d: 3 }).lo - p.lo < 3.02, "double power = 3 dB");
+ok(JSON.stringify(Object.keys(K.U.en).sort()) === JSON.stringify(Object.keys(K.U.es).sort()), "calc texts EN = ES");
+
+const pub = path.join(R, "public"), built = fs.existsSync(path.join(pub, "sitemap-audio.xml")); if (!built) console.log("NOTE: public/ holds no growth pages, page checks skipped. Run python3 -m webgen.build first.");
+if (built) {
+  const has = u => { const f = path.join(pub, u.split(/[?#]/)[0]); return fs.existsSync(f + ".html") || fs.existsSync(f) || fs.existsSync(path.join(f, "index.html")); }, locs = [...read("public/sitemap-audio.xml").matchAll(/<loc>https:\/\/dealim\.net([^<]+)/g)].map(x => x[1]);
+  ok(locs.length >= 46, "sitemap-audio"); ["en", "es"].forEach(L => ["/audio-setup", L === "en" ? "/audio/build-a-system" : "/audio/montar-un-sistema"].forEach(u => ok(read("public/" + L + u + ".html").includes(L === "en" ? "/en/audio/how-many-watts-for-my-speakers" : "/es/audio/cuantos-vatios-necesitan-mis-altavoces"), "no internal link from /" + L + u))); ok(/sitemap-audio\.xml/.test(read("public/robots.txt")) && /no-transform/.test(read("public/_headers")), "robots, headers"); const titles = {}, descs = {};
+  locs.forEach(u => {
+    ok(has(u), "in sitemap, not built: " + u); const h = read("public" + u + ".html"), t = h.match(/<title>([^<]*)/)[1], d = h.match(/name="description" content="([^"]*)/)[1], L = u.slice(1, 3);
+    ok(h.includes(`rel="canonical" href="https://dealim.net${u}"`), "canonical " + u); ok((h.match(/<h1/g) || []).length === 1, "h1 " + u); ok(!titles[t] && !descs[d], "same title or description: " + u); titles[t] = descs[d] = 1;
+    const o = L === "en" ? "es" : "en", a = h.match(new RegExp(`hreflang="${o}" href="https://dealim\\.net([^"]+)"`)); ok(a && locs.includes(a[1]), "hreflang " + u); ok(read("public" + a[1] + ".html").includes(`hreflang="${L}" href="https://dealim.net${u}"`), "hreflang not returned " + u);
+    [...h.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].forEach(x => ok(JSON.parse(x[1]), "json-ld " + u));
+  });
+  const mine = locs.filter(u => /data-calc=|class="gsc"|id="gek"|slot=art_/.test(read("public" + u + ".html"))); ok(mine.length >= 16, "growth pages " + mine.length);
+  mine.forEach(u => { const h = read("public" + u + ".html"), b = h.slice(h.indexOf('class="gh"'), h.lastIndexOf('class="gl"')); ok(!/\{[a-z]\w*\}/.test(b.replace(/<script.*?<\/script>/gs, "").replace(/<style.*?<\/style>/gs, "")), "unfilled text " + u); ok(!/aliexpress|s\.click|amazon\.|admitad/i.test(b), "shop link " + u); [...b.matchAll(/href="(\/[^"]+)"/g)].forEach(x => ok(has(x[1].replace(/&amp;/g, "&")), u + " links to " + x[1])); });
+  ["en", "es"].forEach(L => K.KINDS.forEach(k => { const h = read(`public/${L}/audio/w/${k}.html`); ok(/name="robots" content="noindex"/.test(h) && h.includes("ref=aud_embed_" + k) && !/fonts\.g|cloudflareinsights|\/ev\//.test(h), "widget " + L + k); ok(has(`/ev/${L}-calc-${k}`), "event page"); }));
+}
+console.log("growth:", n, "checks, ok");
