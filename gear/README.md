@@ -64,6 +64,7 @@ Kept outside `data/` because the Deals run rewrites that folder.
 - Owner reviews: no source allows a summary, so the pages say there is not enough information.
 - Two-monthly round: the cloud run only reports (`update_report.json`: gone, changed, contradictions, old prices, dead review links). It cannot read meaning or find new models; that is the AI review in Ash's existing plan (TASKS.md, audio-advisor). No paid API.
 - Counting, build route also: `rec` (a system was shown), `tweak` and `tw-<action>`, `lock`, `save`, `cmp`; `/ev/want-<id>` = someone picked a model we know but cannot match yet. Our own devices: open any advisor page once with `?me=1` and nothing is counted there (`?me=0` undoes it); automated browsers are never counted.
+- Steps by channel (29.12.2026, approved by Ash): `/ev/src/<lang>-<route|hub>-<channel>-<visit|start|done>`, `track()` in app.js. Closed list `CHANNELS` (the build makes the empty pages from it), each step once per browser session, `done` only after an answer by the visitor, `ref=gx_test` = our own controlled test. The Admitad source (`src2`, REF_JS) is read, never written. Test: `PYTHONPATH=. python -m gear.tests.measure` after a build.
 - Counting: `/ev/<lang>-<route>-<start|done|better|share|shared>` `/ev/miss-<brand>` (no record of that brand) and `/ev/gap-<brand>` (brand known, model not) are empty pages; one view = one event in Cloudflare Web Analytics. No cookie, no id, no typed text: only a brand from our own list, or `miss-other`.
 
 ## Restore

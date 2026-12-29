@@ -389,6 +389,11 @@ def build(out, lang, page, rate, css):
     for r in ROUTES:
         for x in ("start", "done", "better", "share", "shared", "rig", *(("fork", "trade", "rec", "tweak", "lock", "save", "cmp", *(f"tw-{a}" for a in ACTS)) if r == "build" else ())):   # one page view = one event, no cookie, no id
             (ev / f"{lang}-{r}-{x}.html").write_text(f'<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>{lang} {r} {x}</title>', encoding="utf-8")
+    (ev / "src").mkdir(exist_ok=True)     # steps by channel, apart from the events above: filter "path starts with /ev/src/"
+    for r in ("hub", *ROUTES):
+        for c in re.search(r'var CHANNELS = "([^"]+)"', (ROOT / "gear" / "app.js").read_text(encoding="utf-8"))[1].split():
+            for x in ("visit",) if r == "hub" else ("visit", "start", "done"):
+                (ev / "src" / f"{lang}-{r}-{c}-{x}.html").write_text(f'<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>src {lang} {r} {c} {x}</title>', encoding="utf-8")
     want = [f"gap-{slug(b)}" for b, x in brand_state().items() if x["n"]] + [f"miss-{slug(b)}" for b in missing()] + ["miss-other"] + [f"want-{i}" for i in thin_ids().strip("~").split("~")]
     for n in want:           # demand for missing models: brand only, one page view per request, nothing typed is sent
         (ev / f"{n}.html").write_text(f'<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>{n}</title>', encoding="utf-8")
