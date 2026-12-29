@@ -6,8 +6,8 @@
 "use strict";
 const fs = require("fs"), path = require("path"), E = require("../gear/engine.js"), T = require("../gear/i18n.js"), C0 = require("../gear/catalog.json"), K_ = require("./calc.js");
 /* Records with a known error on file: no case and no calculator uses them until gear/catalog.json is corrected. Then take the line out.
-   ES10 subwoofer: its price is that of the ES10 surround pair (seen on polkaudio.com 29.12.2026). */
-const HOLD = ["polk-audio-signature-elite-es10"], C = Object.assign({}, C0, { items: C0.items.filter(p => HOLD.indexOf(p.id) < 0) });
+   Empty since 29.12.2026: the ES10 subwoofer price was corrected at its source. */
+const HOLD = [], C = Object.assign({}, C0, { items: C0.items.filter(p => HOLD.indexOf(p.id) < 0) });
 const fx0 = JSON.parse(fs.readFileSync(path.join(__dirname, "../data/fx.json"), "utf8")), FX = { EUR: fx0.EUR, GBP: fx0.GBP };
 const g = i => { const x = C.items.find(p => p.id === i); if (!x) throw Error("no record " + i); return x; }, nm = p => p.brand + " " + p.model;
 

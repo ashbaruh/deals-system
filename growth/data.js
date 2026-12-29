@@ -2,15 +2,15 @@
    lite = the slim model list for the small calculators; tables = our own data for the pages. No figure on those pages is typed by hand. */
 "use strict";
 const fs = require("fs"), path = require("path"), E = require("../gear/engine.js"), T = require("../gear/i18n.js"), C = require("../gear/catalog.json"), K = require("./calc.js"), S = require("./scenarios.js");
-/* An amplifier with an empty output list may be a list nobody filled in: Cambridge AXR100 and Marantz PM6007 have a subwoofer output at their makers (29.12.2026).
-   Empty counts as "not verified" here, except for the two checked at the maker. */
-const NONE = ["cambridge-audio-axa25", "cambridge-audio-axa35"], clean = p => p.f.outputs && !p.f.outputs.v.length && NONE.indexOf(p.id) < 0 ? Object.assign({}, p, { f: Object.assign({}, p.f, { outputs: undefined }) }) : p;
+/* Complete or only "seen" (29.12.2026): a list of sockets is complete only when the source counts them (field "full", see gear/README.md). An empty list without it is a gap in our data, and a socket that is not in a partial list is "not verified", never "no". */
+const full = (p, k) => !!p.f.full && p.f.full.v.indexOf(k) > -1, clean = p => p.f.outputs && !p.f.outputs.v.length && !full(p, "outputs") ? Object.assign({}, p, { f: Object.assign({}, p.f, { outputs: undefined }) }) : p;
 const I = C.items.filter(p => p.status !== "quarantine" && S.HOLD.indexOf(p.id) < 0).map(clean), v = (p, k) => p.f[k] ? p.f[k].v : null, nm = p => p.brand + " " + p.model, has = (p, k, x) => (v(p, k) || []).indexOf(x) > -1;
 const by = (a, b) => nm(a).toLowerCase() < nm(b).toLowerCase() ? -1 : 1, src = (p, k) => { const s = p.src[(p.f[k] || {}).s || 0] || p.src[0]; return [s.u, s.d]; };
 const inBox = p => p.type === "avr" || p.type === "amp" && !/^(pre|proc|power)$/.test(p.kind || "");      // it has inputs and speaker terminals
+const sock = (p, k, x) => has(p, k, x) ? "yes" : full(p, k) ? "no" : "nv";
 
 /* slim list: only what E.drive, E.crossover, E.subTo, E.subFit and E.compare read */
-const KEEP = { speaker: ["sens", "znom", "zmin", "fr", "ampw", "compat"], amp: ["w8", "w6", "w4", "minload", "outputs"], avr: ["w8", "w6", "w4", "minload", "amps", "subs"], sub: ["fr", "rms", "drv", "inputs"] }, PR = ["price", "price_eu", "price_uk"], COND = { sens: 1, fr: 1, w8: 1, w6: 1 };
+const KEEP = { speaker: ["sens", "znom", "zmin", "fr", "ampw", "compat"], amp: ["w8", "w6", "w4", "minload", "outputs", "full"], avr: ["w8", "w6", "w4", "minload", "amps", "subs"], sub: ["fr", "rms", "drv", "inputs"] }, PR = ["price", "price_eu", "price_uk"], COND = { sens: 1, fr: 1, w8: 1, w6: 1 };
 const items = I.filter(p => KEEP[p.type]).map(p => {
   const o = { id: p.id, brand: p.brand, model: p.model, type: p.type, src: [{ u: p.src[0].u, d: p.src[0].d }], f: {} }; if (p.role) o.role = p.role; if (p.kind) o.kind = p.kind; if (p.one) o.one = p.one;
   KEEP[p.type].concat(PR).forEach(k => { const x = p.f[k]; if (!x) return; const y = o.f[k] = { v: x.v }; if (COND[k] && x.c) y.c = x.c; if (x.alt) y.alt = x.alt.map(a => ({ v: a.v, c: a.c })); if (/^price/.test(k)) { y.u = x.u; y.m = x.m; if (x.c) y.c = x.c; } }); return o;
@@ -26,14 +26,14 @@ const tables = {
   watts: sens.map(s => [s, ...dist.map(d => { const r = K.spl({ w: 50, s, d, v: "mid" }); return [K.watt(r.wmin), K.watt(r.wsafe)]; })]),
   ohm4: low.filter(p => v(p, "w4") || v(p, "minload") && v(p, "minload") <= 4).sort(by).map(p => [nm(p), p.type, v(p, "w8"), v(p, "w4"), v(p, "minload"), ...src(p, v(p, "w4") ? "w4" : "minload")]),
   cross: I.filter(p => p.type === "speaker" && /^(bookshelf|tower|center)$/.test(p.role) && v(p, "fr")).sort(by).map(p => { const c = E.crossover(p); return [nm(p), p.role, c.from, measured(c.cond), c.hz, ...src(p, "fr")]; }),
-  phono: boxes.filter(p => has(p, "inputs", "phono") || has(p, "inputs", "phono_mc")).sort(by).map(p => [nm(p), p.type, has(p, "inputs", "phono"), has(p, "inputs", "phono_mc"), ...src(p, "inputs")]),
+  phono: boxes.filter(p => has(p, "inputs", "phono") || has(p, "inputs", "phono_mc")).sort(by).map(p => [nm(p), p.type, sock(p, "inputs", "phono"), sock(p, "inputs", "phono_mc"), ...src(p, "inputs")]),
   ttline: I.filter(p => p.type === "turntable" && has(p, "outputs", "line")).sort(by).map(p => [nm(p), ...src(p, "outputs")]),
-  subout: boxes.filter(p => p.type === "amp" && (has(p, "outputs", "sub") || has(p, "outputs", "pre"))).sort(by).map(p => [nm(p), has(p, "outputs", "sub"), has(p, "outputs", "pre"), ...src(p, "outputs")]),
+  subout: boxes.filter(p => p.type === "amp" && (has(p, "outputs", "sub") || has(p, "outputs", "pre"))).sort(by).map(p => [nm(p), sock(p, "outputs", "sub"), sock(p, "outputs", "pre"), ...src(p, "outputs")]),
   subhigh: I.filter(p => p.type === "sub" && has(p, "inputs", "speaker")).sort(by).map(p => [nm(p), ...src(p, "inputs")]),
   twosubs: I.filter(p => p.type === "avr" && v(p, "subs") >= 2).sort(by).map(p => [nm(p), v(p, "subs"), v(p, "subout") || "", ...src(p, "subs")]),
 };
 const n = { spk: spk.length, s10: q(.1), s50: q(.5), s90: q(.9), sx: Math.round(Math.pow(10, (q(.9) - q(.1)) / 10)), ohm4: tables.ohm4.length, ohm4avr: tables.ohm4.filter(x => x[1] === "avr").length, avr: I.filter(p => p.type === "avr").length, z: z.length, z4: z.filter(p => v(p, "znom") <= 4).length, dip: dip.length, dipn: dip.filter(p => v(p, "zmin") < 3.6).length,
-  cross: tables.cross.length, phono: tables.phono.length, phonoall: boxes.filter(p => v(p, "inputs")).length, mc: tables.phono.filter(x => x[3]).length, ttline: tables.ttline.length, ttall: I.filter(p => p.type === "turntable" && v(p, "outputs")).length,
-  subout: tables.subout.filter(x => x[1]).length, preonly: tables.subout.filter(x => !x[1]).length, outall: boxes.filter(p => p.type === "amp" && v(p, "outputs")).length, subhigh: tables.subhigh.length, twosubs: tables.twosubs.length, own: tables.twosubs.filter(x => x[2] === "own").length, same: tables.twosubs.filter(x => x[2] === "same").length };
+  cross: tables.cross.length, phono: tables.phono.length, phonoall: boxes.filter(p => v(p, "inputs")).length, mc: tables.phono.filter(x => x[3] === "yes").length, ttline: tables.ttline.length, ttall: I.filter(p => p.type === "turntable" && v(p, "outputs")).length,
+  subout: tables.subout.filter(x => x[1] === "yes").length, preonly: tables.subout.filter(x => x[1] !== "yes").length, outall: boxes.filter(p => p.type === "amp" && v(p, "outputs")).length, subhigh: tables.subhigh.length, twosubs: tables.twosubs.length, own: tables.twosubs.filter(x => x[2] === "own").length, same: tables.twosubs.filter(x => x[2] === "same").length };
 module.exports = { clean, items, tables, n, codes: CODES, text: { en: cut("en"), es: cut("es") } };
 if (require.main === module) console.log(JSON.stringify({ n, tables, scenarios: S.all(true), day: fx.day, lite: { items, t: { en: cut("en"), es: cut("es") }, fx: { EUR: fx.EUR, GBP: fx.GBP } } }));

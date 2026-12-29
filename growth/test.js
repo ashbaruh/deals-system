@@ -26,6 +26,12 @@ for (let i = 0; i < 6000; i++) {
 const p = K.spl({ w: 50, s: 88, d: 3, v: "mid" }), w = K.spl({ w: p.wsafe, s: 88, d: 3, v: "mid" }); ok(Math.abs(w.lo - w.need) < .01, "watts needed give the level needed"); ok(K.spl({ w: 100, s: 88, d: 3 }).lo - p.lo > 3 && K.spl({ w: 100, s: 88, d: 3 }).lo - p.lo < 3.02, "double power = 3 dB");
 ok(JSON.stringify(Object.keys(K.U.en).sort()) === JSON.stringify(Object.keys(K.U.es).sort()), "calc texts EN = ES");
 
+/* Partial data is never shown as complete (Ash, 29.12.2026): "no" only where the source counts the sockets, and the slim list keeps that flag. */
+const cat = {}; C.items.forEach(p => cat[p.brand + " " + p.model] = p); const cnt = (p, k) => !!p.f.full && p.f.full.v.includes(k), got = (p, k, x) => ((p.f[k] || {}).v || []).includes(x) ? "yes" : cnt(p, k) ? "no" : "nv";
+G.tables.phono.forEach(r => ok(r[2] === got(cat[r[0]], "inputs", "phono") && r[3] === got(cat[r[0]], "inputs", "phono_mc"), "phono table " + r[0])); G.tables.subout.forEach(r => ok(r[1] === got(cat[r[0]], "outputs", "sub") && r[2] === got(cat[r[0]], "outputs", "pre"), "sub table " + r[0]));
+amps.filter(p => p.type === "amp").forEach(p => { const c = C.items.find(x => x.id === p.id); ok(E.full(p, "outputs") === cnt(c, "outputs"), "slim list lost the completeness of " + p.id); subs.slice(0, 40).forEach(b => ok(cnt(c, "outputs") || !E.subTo(p, b).findings.some(f => f.code === "sub_no_out"), "says no output on partial data: " + p.id)); });
+[["turntable-no-phono", "inputs"], ["sub-no-output", "outputs"], ["sub-speaker-level", "outputs"]].forEach(x => { const b = all.find(y => y.id === x[0]); ok(b && cnt(C.items.find(p => p.id === b.q.box), x[1]), x[0] + ": the title says the socket is missing, the source does not"); });
+
 const pub = path.join(R, "public"), built = fs.existsSync(path.join(pub, "sitemap-audio.xml")); if (!built) console.log("NOTE: public/ holds no growth pages, page checks skipped. Run python3 -m webgen.build first.");
 if (built) {
   const has = u => { const f = path.join(pub, u.split(/[?#]/)[0]); return fs.existsSync(f + ".html") || fs.existsSync(f) || fs.existsSync(path.join(f, "index.html")); }, locs = [...read("public/sitemap-audio.xml").matchAll(/<loc>https:\/\/dealim\.net([^<]+)/g)].map(x => x[1]);

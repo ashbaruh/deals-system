@@ -98,7 +98,7 @@ def host(u, d):
 def table(lang, key):
     w, (h, cols, note) = W[lang], TAB[lang][key]
     rows, num = data()["tables"][key], (lambda x: str(x).replace(".", ",") if lang == "es" else str(x))
-    yn = lambda x: w["yes"] if x else "–"
+    yn = lambda x: w[x]
     if key == "watts":
         cols = [*cols, *(f"{m} m" + (f" ({round(m / .3048)} ft)" if lang == "en" else "") for m in (2, 3, 4, 5))]
         cells = [[f"{r[0]} dB", *(f"{a}–{b} W" if a != b else f"{a} W" for a, b in r[1:])] for r in rows]
