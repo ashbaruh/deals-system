@@ -78,3 +78,9 @@ Put the names listed under `env` in GitHub > Settings > Secrets, set `"on": true
 
 ## Check
 `node gear/tests/engine.test.js`, `node gear/tests/acceptance.js`, `PYTHONPATH=. python -m gear.tests.ui` (real browser, after a build), `python -m gear.validate`, `python -m gear.publish drill`, `python -m gear.update test`, `python -m tools.user_check` (step `advisor`).
+
+## Look of the section (Dealim Audio, 29.12.2026)
+- Frame (header, footer, hero, trust lines) in `webgen/audio_shell.py`; styles in `webgen/audio_ui/` (`shell.css` = frame, `tool.css` = tool, articles, calculators and embeds). Only en/es audio pages use them; every other page keeps `page()` in build.py. Deals search, coupons and Telegram live in the footer; nothing floats over the tool.
+- `gear/icons.js`: line icons shown in place of the emoji in the texts (`icons()` in app.js). A new emoji in i18n.js needs a line there, or it shows as it is.
+- `stage()`, `options()`, `duel()` in app.js only draw what the engine returned. After a change of form height: measure again and update `HOLD` in gear_pages.py.
+- Font: Hanken Grotesk, own file (OFL, licence next to it). Icons: Lucide (ISC).
