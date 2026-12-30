@@ -5,6 +5,7 @@
 **סרטונים, 29.12: turntable-en ו-turntable-es מסומנים להפקה מחדש, לא להעלות.** שאר ה-44 תואמים לכלי. כל 46 הסרטונים מגובים בתיקיית Google Drive פרטית של Ash (קישור בלוח הפיקוד, projects/dealim).
 **עמודי הצמיחה באוויר מ-29.12** (16 עמודים, 5 מחשבונים, 39 תרחישים, sitemap-audio.xml): קוד ב-`growth/`, מוזג מהענף claude/audio-growth-merge. לא למזג את audio-growth-seo, הוא ישן. הגנה מהיעלמות: אם החישוב נכשל, הבנייה מחזירה את הגרסה האחרונה מ-git (`keep_last`), והשלב `growth` ב-tools/user_check.py חוסם פרסום שחסר בו עמוד או מחשבון.
 **גוגל, 29.12:** שתי המפות הוגשו ונקראו (sitemap.xml 2,522 כתובות, sitemap-audio.xml 48). בקשת אינדוקס התקבלה ל-10: audio-setup, build-a-system / montar-un-sistema, דף התרחישים ודף הוואטים (EN+ES), conectar-subwoofer-a-amplificador-estereo, 4-ohm-speakers-which-amplifiers. **אף אחד מהם לא היה באינדקס באותו יום.** לשאר העמודים החדשים עוד לא התבקש.
+**גוגל, 30.12:** בעמודי הכלי (audio-setup וחמשת המסלולים, EN+ES) יש עכשיו תשובות קצרות, דוגמאות מחושבות ומקורות בתוך ה-HTML (growth/pages.py, SHOW). קישור ליועץ מתחתית כל עמודי האתר. בקשת אינדוקס התקבלה גם ל-check-compatibility / comprobar-compatibilidad ול-fix-sound-problem / resolver-problema-de-sonido. עדיין לא באינדקס.
 **עיצוב Dealim Audio, 29.12 (אושר ע"י Ash, פורסם אחר הצהריים):** מראה חדש לעמודי האודיו בלבד (webgen/audio_shell.py, webgen/audio_ui/, gear/icons.js). כתובות, קישורי שיתוף, הטמעות, מדידה וכלי הכבלים לא השתנו. ליד כל תצורה (למשל 3.0) יש הסבר במילים פשוטות. צילומי מסך ישנים של הכלי מראים את המראה הקודם.
 
 התאמת מצב: מה שמסומן "אומת" נבדק ב-29.12. השאר לפי המסמכים במאגר.
