@@ -6,7 +6,7 @@ DOLBY51 = "https://professionalsupport.dolby.com/s/article/5-1-4-Speaker-Placeme
 
 TOPICS = {
  "dialogue": {
-  "route": "fix", "q": "x=speech", "src": [],
+  "route": "fix", "q": "x=speech", "src": [("Samsung: the centre channel carries most speech", "https://www.samsung.com/hk_en/support/tv-audio-video/use-voice-enhance-mode-with-your-samsung-soundbar-and-smart-tv/"), ("Which?: how a TV mixes five channels down to two", "https://www.which.co.uk/reviews/televisions/article/how-to-hear-your-tv-better-aFF1F8u79FNV")],
   "en": {"slug": "cant-hear-dialogue-on-tv", "title": "Can't hear dialogue on TV? Change these settings first", "h1": "Can't hear dialogue on TV?",
    "meta": "Voices too quiet, effects too loud? Seven free, reversible changes in the right order, how to undo each one, and when a centre speaker or soundbar is worth it.",
    "short": "Turn on the speech mode of your TV or soundbar, then switch the TV's sound output from Auto to PCM (stereo) and compare the same scene. Most TVs without a real centre speaker mix the voice channel down, and those two settings are where it usually gets lost.",
@@ -58,7 +58,7 @@ TOPICS = {
    "more_h": "¿Un lado abierto a la cocina?", "more": ["Usa un soporte de pie en el lado abierto, a la misma distancia que el altavoz del lado con pared, y deja que la calibración del receptor iguale los niveles.", "Si el soporte estorba, un buen 3.1 vale más que un 5.1 con un envolvente mal puesto.", "Si puedes adelantar el sofá 30 o 50 cm, hazlo antes de nada. Es gratis y calma los graves."],
    "cta": "Planear mi salón", "card": ["5.1 sí, 7.1 no", "Envolventes a los lados", "¿Un lado abierto? Mejor 3.1"]}},
  "ampmatch": {
-  "route": "check", "q": "s=tv", "src": [],
+  "route": "check", "q": "s=tv", "src": [("KEF: sensitivity and doubling the power", "https://us.kef.com/blogs/news/sensitivity"), ("TV Technology: level, power and distance", "https://tvtechnology.com/opinions/playing-with-loudspeaker-sensitivity")],
   "en": {"slug": "can-my-amp-drive-my-speakers", "title": "Can this amp drive my speakers? How to check in three steps", "h1": "Can this amp drive my speakers?",
    "meta": "Watts alone don't answer it. Check impedance, then sensitivity and distance, with worked examples from published specifications and the limits of the calculation.",
    "short": "Check three things in this order: the speakers' impedance is not below what the amplifier allows, the speakers' sensitivity, and how far you sit. A 3 dB more sensitive speaker saves as much as doubling the watts.",
@@ -100,7 +100,7 @@ TOPICS = {
    "more_h": "Conectar el estéreo a la tele", "more": ["Lo más fácil: un amplificador o altavoces activos con HDMI ARC. Un cable, y el mando de la tele controla el volumen.", "Con entrada óptica: funciona, aunque quizá necesites otro mando.", "Amplificador solo con entradas RCA: pon un DAC pequeño entre la salida óptica de la tele y el amplificador."],
    "cta": "Ver mis opciones", "card": ["Tele y un cable: barra", "Música y espacio: estéreo", "Las dos: receptor + 2 altavoces", "El central, más adelante"]}},
  "boomy": {
-  "route": "fix", "q": "x=bass", "src": [],
+  "route": "fix", "q": "x=bass", "src": [("Polk Audio: subwoofer placement and room modes", "https://www.polkaudio.com/en-us/polklore/how-to/perfect-subwoofer-placement.html"), ("Audioholics: walls, corners and your seat", "https://www.audioholics.com/subwoofer-setup/subwoofer-placement-guidelines")],
   "en": {"slug": "why-does-my-bass-sound-boomy", "title": "Why does my bass sound boomy? Fix it without buying anything", "h1": "Why does my bass sound boomy?",
    "meta": "Boomy bass usually comes from the room: corners, walls and your seat. Five reversible tests in order, plus crossover and phase settings worth trying.",
    "short": "Usually the room, not the speaker. Corners and walls make some bass notes much stronger, and a seat against the wall sits in the strongest spot. Lean 40 cm forward while the bass plays: if the boom drops, position is your fix.",

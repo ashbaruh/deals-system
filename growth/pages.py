@@ -184,6 +184,36 @@ def card(lang, s):
             + f'<p><a class="gbtn" style="padding:10px 16px" href="{e(scn_url(lang, s))}">{e(t["open"])}</a></p><p class="m">{e(t["src"])}: {src}</p></article>')
 
 
+# Answers and worked examples inside the tool pages themselves (30.12.2026): the tool is drawn by a script, so without them a reader or a crawler without scripts saw only "Loading the tool…".
+# (topics whose short answer is shown, scenarios of the library). Texts: gear/topics.py. Results: the engine, on every build. "" = /audio-setup.
+SHOW = {"": (("ampmatch", "dialogue", "barstereo"), {"en": ("us-1000-both", "four-ohm-receiver", "more-watts"), "es": ("es-1000-films-open", "four-ohm-receiver", "more-watts")}),
+        "build": (("barstereo", "sofa51"), {"en": ("us-1000-both", "us-1500-music", "us-2000-films"), "es": ("es-1000-films-open", "es-800-music-flat", "es-2000-films")}),
+        "upgrade": (("boomy", "dialogue"), ("more-watts", "second-sub-sofa", "atmos-before-surround")),
+        "check": (("ampmatch", "mains"), ("four-ohm-receiver", "turntable-no-phono", "active-on-amp")),
+        "fix": (("dialogue", "boomy"), ()),
+        "compare": ((), ("two-bookshelf", "sealed-or-ported-sub", "35-or-100-watts"))}
+SHOW_T = {"en": ("Short answers", "Worked examples", "Calculated by the advisor from the sources listed in each example.", "Steps, sources and limits", "All {n} examples"),
+          "es": ("Respuestas cortas", "Ejemplos resueltos", "Calculados por el asesor con las fuentes de cada ejemplo.", "Pasos, fuentes y límites", "Los {n} ejemplos")}
+
+
+def shown(lang, r):
+    from gear.topics import TOPICS
+    from webgen import gear_pages as GP
+    t, (topics, ids), out = SHOW_T[lang], SHOW[r], ""
+    for k in topics:
+        v = TOPICS[k][lang]
+        src = " · ".join(f'<a href="{e(u)}" rel="noopener">{e(n)}</a>' for n, u in TOPICS[k]["src"][:2])
+        steps = f'<ol>{"".join(f"<li><b>{e(a.rstrip('.'))}{"" if a.endswith("?") else "."}</b> {e(b)}</li>" for a, b in v["steps"])}</ol>' if r == "fix" else ""      # on the fixing page the steps are the example
+        out += f'<h3>{e(v["h1"])}</h3><p>{e(v["short"])}</p>{steps}<p class="m"><a href="{GP.url(lang, "topic", k)}">{e(t[3])}</a>{" · " + src if src else ""}</p>'
+    out = f"<h2>{e(t[0])}</h2>{out}" if out else ""
+    cards = [card(lang, s) for s in map(scn, ids[lang] if isinstance(ids, dict) else ids) if s]
+    if cards:
+        d = data()
+        out += f'<h2>{e(t[1])}</h2><p class="m">{e(t[2])}{" " + e(LIB[lang]["price"].format(day=d["day"])) if r in ("", "build") else ""} <a href="{url(lang, "lib")}">{e(t[4].format(n=len(d["scenarios"])))}</a></p><div class="gsc">{"".join(cards)}</div>'
+    css = "<style>" + next(x for x in CSS.split("\n") if x.startswith(".gsc")).replace("</style>", "") + "</style>"
+    return f'{css}<section class="gp" id="answers">{out}</section>'
+
+
 def lib_body(lang):
     from webgen import gear_pages as GP
     t, d = LIB[lang], data()
@@ -264,7 +294,7 @@ def sitemap(out):
 
 def sources():
     r = lambda *x: "".join((ROOT / p).read_text(encoding="utf-8") for p in x)
-    return {"tool": r("gear/app.js", "gear/engine.js", "gear/i18n.js"), "topics": r("gear/topics.py"), "catalog": r("gear/catalog.json", "growth/scenarios.js"), "growth": r("growth/topics.py", "growth/calc.js")}
+    return {"tool": r("gear/app.js", "gear/engine.js", "gear/i18n.js", "gear/topics.py") + str(SHOW), "topics": r("gear/topics.py"), "catalog": r("gear/catalog.json", "growth/scenarios.js"), "growth": r("growth/topics.py", "growth/calc.js")}
 
 
 def llms():
@@ -303,6 +333,11 @@ def write(out, page):
     (out / "growth" / "lite.json").write_text(json.dumps(d["lite"], ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 
+def GP_url(lang, route):
+    from webgen import gear_pages as GP
+    return GP.url(lang, "route", route)
+
+
 def finish(out):
     """Links from the other audio pages, headers, robots, sitemap: the same for a fresh build and for a kept one."""
     skip = {url(l, k) + ".html": k for l in LANGS for k in [*PAGES, "lib"]}
@@ -313,6 +348,13 @@ def finish(out):
             b = s.find("</ul>", a)
             if a > 0 and url(lang, "watts") not in s[a:b]:
                 p.write_text(s[:b] + link_list(lang, skip.get("/" + p.relative_to(out).as_posix(), "")) + s[b:], encoding="utf-8")
+        if ready():
+            for k in SHOW:
+                p = out / ((GP_url(lang, k) if k else f"/{lang}/audio-setup") + ".html")[1:]
+                s = p.read_text(encoding="utf-8")
+                mark = '<section class="gp" id="guides">'
+                if 'id="answers"' not in s and s.count(mark) == 1:
+                    p.write_text(s.replace(mark, shown(lang, k) + mark), encoding="utf-8")
     h = out / "_headers"
     h.write_text(h.read_text(encoding="utf-8") + "".join(f"/{l}/audio/w/*\n  Cache-Control: public, max-age=3600, no-transform\n  X-Robots-Tag: noindex\n" for l in LANGS) + "/growth/lite.json\n  X-Robots-Tag: noindex\n", encoding="utf-8")
     r = out / "robots.txt"

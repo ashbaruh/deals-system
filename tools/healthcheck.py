@@ -31,9 +31,9 @@ def get(path: str) -> str:
 # The check runs right after the commit, while Cloudflare is still publishing the previous version (it failed for
 # that reason on 13.12, 18.12 and 21.12). A problem counts only if it is still there after 5 more minutes.
 def site_checks() -> int:
-    cfg, today = C.cfg(), C.local_today()
-    expired = {x["code"] for b in ("public", "new_user") if today > cfg[b]["valid_until"] for x in cfg[b]["codes"]}
+    cfg = C.cfg()
     for lang in ("he", "es", "en"):
+        expired = {x["code"] for b in ("public", "new_user") if C.market_day(lang) > cfg[b]["valid_until"] for x in cfg[b]["codes"]}      # by the clock of that market, as on the page
         home = get(f"/{lang}/")
         links = len(re.findall(r"(?:rzekl\.com|xnmik\.com)/g/", home))
         if home and links < 20:

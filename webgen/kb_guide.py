@@ -24,6 +24,13 @@ PICKS = [
      "Usas mucho las flechas o las teclas de función: en un 60 % hay que combinarlas con Fn.", "Bluetooth / USB"),
     ("aliexpress:1005013798408963", "Cable, hot-swap, 8 kHz", "Quien juega en línea a nivel competitivo y quiere una baja latencia anunciada.",
      "No juegas: las cifras de latencia y de frecuencia (8000 Hz) son del anuncio y no las hemos medido.", "Cable"),
+    # 30.12.2026: four of the five above ended and the page vanished (404) although Google shows it. Live models, facts from their titles only.
+    ("aliexpress:1005012873164184", "68 teclas, cable, hot-swap", "Quien quiere un compacto barato y poder cambiar los interruptores sin soldar.",
+     "Necesitas teclado numérico o conexión inalámbrica.", "Cable"),
+    ("aliexpress:1005009665757290", "60 %, magnético, cable, hot-swap", "Quien juega a nivel competitivo y busca interruptores magnéticos con Rapid Trigger.",
+     "Usas mucho las flechas o las teclas de función, o quieres Bluetooth.", "Cable"),
+    ("aliexpress:1005010800747238", "Cable, con reposamuñecas", "Quien quiere un teclado para jugar que incluya reposamuñecas.",
+     "Quieres Bluetooth: el título lo describe como de cable.", "Cable"),
 ]
 
 # (fact es, source name, url)
@@ -103,7 +110,10 @@ def body(deals: list, money, click_url, rate: float) -> str:
             ("Quiero el precio más bajo", "Ajazz NK68 (68 teclas)", "1005013767462167"),
             ("Quiero teclado numérico", "Ajazz NK98 (98 teclas)", "1005012043053006"),
             ("Quiero cambiar interruptores sin soldar, con cable", "Ajazz AK820", "1005013794816542"),
-            ("Juego en línea a nivel competitivo", "Attack Shark X65HE (magnético, cable)", "1005013798408963")]
+            ("Juego en línea a nivel competitivo", "Attack Shark X65HE (magnético, cable)", "1005013798408963"),
+            ("Quiero cambiar interruptores sin soldar, compacto y barato", "Ajazz NK68 V2", "1005012873164184"),
+            ("Quiero interruptores magnéticos en 60 %", "Attack Shark X68 HE", "1005009665757290"),
+            ("Quiero reposamuñecas incluido", "Ajazz AK680V2", "1005010800747238")]
     byp = {i[0]["pid"].split(":")[1]: i[0] for i in its}
     cell = 'style="padding:7px 4px;border-bottom:1px solid #dfe7e5;text-align:start;vertical-align:top"'
     trs = ""

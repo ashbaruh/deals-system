@@ -98,7 +98,9 @@ class Visit:
         self.g.type("#q", word)
         self.g.wait_for_selector("#found .hcard", timeout=8000)
         hits = self.g.eval_on_selector_all("#found .hcard", "a=>a.map(x=>[x.getAttribute('href'),x.querySelector('.t').textContent,x.querySelector('.price').textContent])")
-        extra = {i[1]: (i[0] + " " + i[5]).lower() for i in items}
+        extra = {}
+        for i in items:                          # the hand-picked audio gear shares one address (the audio category), so its texts are read together: 30.12.2026 a right result failed here and held the site back
+            extra[i[1]] = extra.get(i[1], "") + " " + (i[0] + " " + i[5]).lower()
         self.ok(all(word.lower() in extra.get(h[0].split("/deal/")[-1], extra.get(h[0], h[1].lower())) for h in hits), f"results that do not match '{word}'")
         self.ok(any(h[0].endswith(x[1]) for h in hits) or len(hits) >= 60, "a deal of the site is not found")
         self.ok(self.n(".deal-row") == 0, "all the other deals stay on the screen")
@@ -153,6 +155,9 @@ class Visit:
         self.ok(self.open(f"/{lang}/coupons") == 200, "does not open")
         shown, promise = self.n(".cpwrap"), re.search("קודים פעילים|códigos activos|Active Now", self.g.title())
         self.ok(shown or not promise, "the title promises active codes and there are none")
+        text = self.g.evaluate("()=>{const b=document.body.cloneNode(true);b.querySelectorAll('script,style').forEach(x=>x.remove());return b.textContent}")      # hidden text too: a crawler reads it (30.12.2026)
+        ended = re.search("אין לנו קוד פעיל|הקודים של השבוע הסתיימו|ningún código activo|códigos de esta semana han terminado|no active AliExpress code|week's codes have ended", text)
+        self.ok(bool(shown) != bool(ended), "the page says both that there are codes and that there are none, or neither")
         if not shown or not self.g.query_selector("#cs") or not self.n("#calc"):
             return
         k = sorted(json.loads(self.g.text_content("#cd"))["k"], key=lambda x: x["m"])

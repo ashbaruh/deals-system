@@ -1,6 +1,6 @@
 """AliExpress coupon codes page (/<lang>/coupons). Codes live in config/coupons.json (refresh weekly)."""
 import json
-from datetime import date, datetime
+from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 from pathlib import Path
 from html import escape as esc
@@ -53,14 +53,88 @@ TITLE_NONE = {"he": "קופונים לאליאקספרס {m} {y} – קודים 
               "en": "AliExpress Coupon Codes {m} {y} – New Codes Soon"}
 
 
+TITLE_NEW = {"he": "קודים ללקוחות חדשים באליאקספרס {m} {y} – קודים פעילים", "es": "Códigos AliExpress para nuevos usuarios {m} {y} – códigos activos",
+             "en": "AliExpress New User Codes {m} {y} – Active Now"}
+LEAD_NONE = {"he": "כרגע אין לנו קוד פעיל לאליאקספרס. בדיקה אחרונה: {d}.", "es": "Ahora mismo no tenemos ningún código activo de AliExpress España. Última comprobación: {d}.",
+             "en": "We have no active AliExpress code right now. Last checked: {d}."}
+
+
+def market_day(lang: str) -> str:
+    """The day whose codes are still valid in this market: it changes when ENDS says the last day is over, not at midnight in Israel (30.12.2026)."""
+    e = datetime.fromisoformat("2026-01-01" + ENDS[lang])
+    return (datetime.now(e.tzinfo) + timedelta(days=1) - timedelta(hours=e.hour, minutes=e.minute)).date().isoformat()
+
+
+def state(lang: str) -> str:
+    """all = a code anyone can use, new = only codes for new customers, none. Title, description, text and share image all follow it."""
+    c, t = cfg(), market_day(lang)
+    ad = admitad_codes(lang, c, t)
+    if _active(c["public"], t, lang) or any("NEW" not in x["code"].upper() for x in ad):
+        return "all"
+    return "new" if ad or _active(c["new_user"], t, lang) else "none"
+
+
 def any_active(lang: str) -> bool:
-    c, t = cfg(), local_today()
-    return bool(_active(c["public"], t, lang) or _active(c["new_user"], t, lang) or admitad_codes(lang, c, t))
+    return state(lang) != "none"
+
+
+def _title(lang: str, st: str) -> str:
+    y, m, _ = market_day(lang).split("-")
+    return {"all": TITLE, "new": TITLE_NEW, "none": TITLE_NONE}[st][lang].format(m=MONTHS[lang].split()[int(m) - 1], y=y)
 
 
 def title(lang: str) -> str:
-    d = date.today()
-    return (TITLE if any_active(lang) else TITLE_NONE)[lang].format(m=MONTHS[lang].split()[d.month - 1], y=d.year)
+    return _title(lang, state(lang))
+
+
+def checked(lang: str) -> str:
+    c, t = cfg(), market_day(lang)
+    pub = _active(c["public"], t, lang)
+    ad = {r["code"] for r in c.get("admitad", {}).get("by_lang", {}).get(lang, [])}
+    return c["checked"] if pub and not {x["code"] for x in pub} <= ad else max(c["checked"], c.get("admitad", {}).get("checked") or "")   # codes come from the Admitad export
+
+
+def meta(lang: str) -> str:
+    """Description that says what is really on the page today."""
+    c, t, st = cfg(), market_day(lang), state(lang)
+    if st == "none":
+        return LEAD_NONE[lang].format(d=_fmt_date(checked(lang))) + " " + {"he": "כאן מופיעים קודים חדשים כשהם נפתחים, עם סכום מינימום ותאריך סיום.", "es": "Aquí aparecen los códigos nuevos cuando se activan, con importe mínimo y fecha de fin.",
+                                                                          "en": "New codes appear here when they open, with minimum spend and end date."}[lang]
+    rows = [dict(x, until=c["public"]["valid_until"]) for x in _active(c["public"], t, lang)] + [dict(x, until=c["new_user"]["valid_until"]) for x in _active(c["new_user"], t, lang)] + admitad_codes(lang, c, t)
+    n, u = len(rows), max((x.get("until") or "" for x in rows), default="")
+    who = {"he": ("", "ללקוחות חדשים "), "es": ("", " para nuevos usuarios"), "en": ("", " for new US customers")}[lang][st == "new"]
+    s = {"he": f"{n} קודי קופון פעילים {who}לאליאקספרס, עם סכום מינימום לכל קוד", "es": f"{n} códigos activos de AliExpress{who}, con el importe mínimo de cada uno", "en": f"{n} active AliExpress codes{who}, with the minimum spend for each"}[lang]
+    if u:
+        s += {"he": ", בתוקף עד {}", "es": ", válidos hasta el {}", "en": ", valid until {}"}[lang].format(_fmt_date(u))
+    return s + {"he": ". נבדק ב-{}.", "es": ". Comprobado el {}.", "en": ". Checked {}."}[lang].format(_fmt_date(checked(lang)))
+
+
+FAQ_H = {"he": "שאלות נפוצות", "es": "Preguntas frecuentes", "en": "Common questions"}
+
+
+def faq(lang: str) -> list:
+    """Questions and answers shown on the page (and the same text in the FAQPage data). The first one follows today's codes."""
+    st, now = state(lang), meta(lang)
+    return {
+        "he": [("יש עכשיו קוד קופון פעיל לאליאקספרס?", now),
+               ("איך משתמשים בקוד?", "מוסיפים לסל מוצרים בסכום המינימום של הקוד, ובקופה מדביקים את הקוד בשדה הקופון ולוחצים על החלה. ההנחה צריכה להופיע לפני התשלום; אם היא לא מופיעה, הקוד לא חל על הסל הזה."),
+               ("למה הקוד לא עובד לי?", "הסיבות הנפוצות: הסל מתחת לסכום המינימום, המוצר לא משתתף במבצע, הקוד מיועד ללקוחות חדשים בלבד או למדינה אחרת, או שהתוקף נגמר."),
+               ("מאיפה הקודים ומה אנחנו בודקים?", "הקודים מגיעים מעמודי המבצעים של אליאקספרס ומתוכנית השותפים שלה. אנחנו רושמים סכום, מינימום ותאריך סיום, וקוד שהסתיים יורד מהעמוד. אנחנו לא מנסים כל קוד על כל מוצר.")],
+        "es": [("¿Hay ahora algún código activo de AliExpress?", now),
+               ("¿Cómo se usa un código?", "Llega al importe mínimo del código con los productos de la cesta, pega el código en el campo de cupón al pagar y aplícalo. El descuento debe verse antes de pagar; si no aparece, el código no vale para esa cesta."),
+               ("¿Por qué no me funciona el código?", "Lo más habitual: la cesta no llega al mínimo, el producto no participa, el código es solo para nuevos usuarios o para otro país, o ya ha caducado."),
+               ("¿De dónde salen los códigos y qué comprobamos?", "De las páginas de promociones de AliExpress y de su programa de afiliados. Anotamos descuento, mínimo y fecha de fin, y retiramos los caducados. No probamos cada código con cada producto.")],
+        "en": [("Is there an active AliExpress code right now?", now),
+               ("How do I use a code?", "Reach the code's minimum with the products in your cart, paste the code into the coupon field at checkout and apply it. The discount should show before you pay; if it does not, the code does not cover that cart."),
+               ("Why is my code not working?", "The usual reasons: the cart is under the minimum, the product does not take part, the code is only for new customers or for another country, or it has expired."),
+               ("Where do the codes come from, and what do we check?", "From AliExpress's own promotion pages and its affiliate programme. We record the discount, the minimum and the end date, and take expired codes down. We do not try every code on every product.")],
+    }[lang]
+
+
+def schema(lang: str) -> list:
+    u = f"https://dealim.net/{lang}/coupons"
+    return [{"@context": "https://schema.org", "@type": "WebPage", "name": title(lang), "description": meta(lang), "url": u, "inLanguage": lang, "dateModified": checked(lang)},
+            {"@context": "https://schema.org", "@type": "FAQPage", "url": u, "inLanguage": lang, "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq(lang)]}]
 
 
 def local_today() -> str:
@@ -97,6 +171,11 @@ def admitad_codes(lang: str, c: dict, today: str) -> list:
 def _fmt_date(iso: str) -> str:
     y, m, d = iso.split("-")
     return f"{d}.{m}.{y}"
+
+
+def _until(b: dict) -> str:
+    """Full date with the year, and the hour when the label has one."""
+    return " ".join([_fmt_date(b["valid_until"]), *b.get("until_label", "").split()[1:]])
 
 
 def picks(live: list, minimum: float, n: int = 4) -> list:
@@ -168,7 +247,7 @@ a.appendChild(i);a.appendChild(el('div',y.t));a.appendChild(el('b',m(y.p)));a.ap
 
 def page_body(lang: str, live: list, card_fn, click=None) -> str:
     t, c = T[lang], cfg()
-    today = local_today()
+    today, st = market_day(lang), state(lang)
     pub, nu = _active(c["public"], today, lang), _active(c["new_user"], today, lang)
 
     go = {"he": "לאליאקספרס", "es": "Ir a AliExpress", "en": "Go to AliExpress"}[lang]
@@ -186,22 +265,22 @@ def page_body(lang: str, live: list, card_fn, click=None) -> str:
                 f'<p>{esc(t["off"].format(o=x["off"], m=x["min"]))}</p>'
                 f'<button class="btn" type="button" data-code="{esc(x["code"])}" data-ok="{esc(t["copied"])}">{esc(t["copy"])}</button>{golink(x)}</div>')
 
-    lead = t["sub_new"] if nu and not pub and not admitad_codes(lang, c, today) else t["sub"]
-    ad_codes = {r["code"] for r in c.get("admitad", {}).get("by_lang", {}).get(lang, [])}
-    chk = c["checked"] if pub and not {x["code"] for x in pub} <= ad_codes else max(c["checked"], c.get("admitad", {}).get("checked") or "")   # codes come from the Admitad export
+    lead, chk = {"all": t["sub"], "new": t["sub_new"], "none": LEAD_NONE[lang]}[st], checked(lang)
     where = f"<p><b>{esc(WHERE[lang])}</b></p>" if lang in WHERE and (pub or nu or admitad_codes(lang, c, today)) else ""
-    out = [f'<section class="hero"><h1>🎟️ {esc(title(lang))}</h1><p>{esc(lead.format(d=_fmt_date(chk)))}</p>{where}</section>']
+    out = [f'<section class="hero"><h1>🎟️ {esc(title(lang))}</h1><p id="cpl">{esc(lead.format(d=_fmt_date(chk)))}</p>{where}</section>']
     if not pub and not nu and not admitad_codes(lang, c, today):
         out.append(f'<div class="box"><p>{esc(t["none_all"])}</p></div>')
     else:
-        out.append(f'<div class="box" id="allout" hidden><p>{esc(t["none_all"])}</p></div>')
+        # what the page says when the last code ends between two builds: only a script holds it, so the page never tells a crawler both things
+        over = json.dumps([_title(lang, "none"), LEAD_NONE[lang].format(d=_fmt_date(chk)), t["none_all"]], ensure_ascii=False).replace("</", "<\\/")
+        out.append(f'<div class="box" id="allout" hidden><p></p></div><script id="cov" type="application/json">{over}</script>')
     allc = [dict(x, cur="$", until=c["public"]["valid_until"]) for x in pub] + [
         x for x in admitad_codes(lang, c, today) if x.get("off") and x.get("min") and x.get("cur") == {"he": "$", "es": "€"}.get(lang)]
     out.append(calculator(lang, live, allc, click))
     from webgen import check_box
     out.append(check_box.box(lang, "coupons"))   # paste-a-link bot (22.12)
     if pub:
-        out.append(f'<h2>{esc(t["pub"])}</h2><p>{esc(t["pub_s"].format(u=c["public"]["until_label"]))}</p><div class="cpgrid">')
+        out.append(f'<h2>{esc(t["pub"])}</h2><p>{esc(t["pub_s"].format(u=_until(c["public"])))}</p><div class="cpgrid">')
         for x in pub:
             ps = picks(live, x["min"])
             blk = tile(x)
@@ -210,7 +289,7 @@ def page_body(lang: str, live: list, card_fn, click=None) -> str:
             out.append(f'<div class="cpwrap" data-until="{c["public"]["valid_until"]}{ENDS[lang]}">{blk}{rail}</div>')
         out.append("</div>")
     if nu:
-        out.append(f'<h2>{esc(t["nu"])}</h2><p>{esc(t["nu_s"].format(u=c["new_user"]["until_label"]))}</p><div class="cpgrid">'
+        out.append(f'<h2>{esc(t["nu"])}</h2><p>{esc(t["nu_s"].format(u=_until(c["new_user"])))}</p><div class="cpgrid">'
                    + "".join(f'<div class="cpwrap" data-until="{c["new_user"]["valid_until"]}{ENDS[lang]}">{tile(x, t["new"])}</div>' for x in nu) + "</div>")
     ad = admitad_codes(lang, c, today)
     if ad:
@@ -223,10 +302,11 @@ def page_body(lang: str, live: list, card_fn, click=None) -> str:
                     f'<button class="btn" type="button" data-code="{esc(x["code"])}" data-ok="{esc(t["copied"])}">{esc(t["copy"])}</button>{golink(x)}</div></div>')
         out.append(f'<h2>{esc(h)}</h2><div class="cpgrid">' + "".join(adtile(x) for x in ad) + "</div>")
     out.append("<ul>" + "".join(f"<li>{esc(n)}</li>" for n in t["notes"]) + "</ul>")
+    out.append(f'<section id="faq"><h2>{esc(FAQ_H[lang])}</h2>' + "".join(f'<h3 style="margin:14px 0 4px;font-size:1.05rem">{esc(q)}</h3><p style="margin:0">{esc(a)}</p>' for q, a in faq(lang)) + "</section>")
     out.append("""<style>.cpgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}.cpwrap{min-width:0}
 .cp .cpt{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.cpc{font-size:1.4rem;letter-spacing:1px;direction:ltr}.cp p{margin:8px 0}</style>
 <script>(function(){var w=[].slice.call(document.querySelectorAll('.cpwrap')),n=0;w.forEach(function(x){if(x.dataset.until&&Date.parse(x.dataset.until)<Date.now())x.hidden=true;else n++});
-if(w.length&&!n){var e=document.getElementById('allout'),c=document.getElementById('calc');if(e)e.hidden=false;if(c)c.hidden=true}})();
+if(w.length&&!n){var e=document.getElementById('allout'),c=document.getElementById('calc');var v=document.getElementById('cov');if(v&&e){v=JSON.parse(v.textContent);document.title=v[0]+' | dealim.net';document.querySelector('.hero h1').textContent='🎟️ '+v[0];document.getElementById('cpl').textContent=v[1];e.firstChild.textContent=v[2];e.hidden=false;var q=document.querySelector('#faq p');if(q)q.textContent=v[1]}if(c)c.hidden=true}})();
 document.querySelectorAll('[data-code]').forEach(function(b){b.addEventListener('click',function(){var c=b.dataset.code;
 function ok(){var o=b.textContent;b.textContent=b.dataset.ok;setTimeout(function(){b.textContent=o},1500)}
 if(navigator.clipboard){navigator.clipboard.writeText(c).then(ok,ok)}else{ok()}})})</script>""")

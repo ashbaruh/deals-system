@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import html
+import hashlib
 import json
 import os
 import re
@@ -212,6 +213,7 @@ def clean_urls(html_: str) -> str:
     return _HTML_LINK.sub(r'\1"', html_)
 
 
+FOOT_AUDIO = {"he": "מה מחבר את ציוד האודיו", "es": "Asesor de audio gratis", "en": "Free audio advisor"}   # one plain link from every page (30.12.2026)
 ALL_CATS = {"he": "כל הקטגוריות", "es": "Todas las categorías", "en": "All categories"}
 
 
@@ -268,7 +270,7 @@ def page(lang: str, path: str, title: str, desc: str, body: str, alt_paths: dict
 <div class="tgfab" id="tgfab" hidden>{fab}<button type="button" aria-label="close" onclick="this.parentNode.hidden=true;try{{localStorage.setItem('tgfab','x')}}catch(e){{}}">×</button></div>
 <script>(function(){{var f=document.getElementById("tgfab");var x=null;try{{x=localStorage.getItem("tgfab")}}catch(e){{}}if(x)return;var shown=false;function on(){{if(!shown&&scrollY>500){{f.hidden=false;shown=true}}}}addEventListener("scroll",on,{{passive:true}});setTimeout(function(){{if(!shown){{f.hidden=false;shown=true}}}},12000)}})()</script>
 <footer><div class="wrap foot"><p><b>{esc(s.get('not_store', ''))}</b></p><p>{esc(s['disclosure'])}</p>
-<p><a href="/{lang}/about.html">{esc(s.get('about_title', 'About'))}</a> &nbsp; <a href="/{lang}/how.html">{esc(s['how_title'])}</a> &nbsp; <a href="{tg}">{esc(s['join_channel'])}</a> &nbsp; <a href="{bot}">🔔 {esc(s.get('alert_cta', 'Alerts'))}</a>{f' &nbsp; <a href="/{lang}/bot.html">🤖 {esc(BOTP[lang]["nav"])}</a>' if lang in BOTP else ''} &nbsp; <a href="{CHECKB.url(lang, 'footer')}" rel="noopener">🔎 {esc(CHECKB.T[lang]['f'])}</a></p></div></footer>
+<p><a href="/{lang}/about.html">{esc(s.get('about_title', 'About'))}</a> &nbsp; <a href="/{lang}/how.html">{esc(s['how_title'])}</a> &nbsp; <a href="/{lang}/audio-setup.html">🎧 {esc(FOOT_AUDIO[lang])}</a> &nbsp; <a href="{tg}">{esc(s['join_channel'])}</a> &nbsp; <a href="{bot}">🔔 {esc(s.get('alert_cta', 'Alerts'))}</a>{f' &nbsp; <a href="/{lang}/bot.html">🤖 {esc(BOTP[lang]["nav"])}</a>' if lang in BOTP else ''} &nbsp; <a href="{CHECKB.url(lang, 'footer')}" rel="noopener">🔎 {esc(CHECKB.T[lang]['f'])}</a></p></div></footer>
 {JS}{REF_JS}<script>try{{localStorage.setItem("lang","{lang}")}}catch(e){{}}</script></body></html>""")
 
 
@@ -771,15 +773,33 @@ def load_archive(lang: str) -> list[dict]:
 
 
 def _long_ended(d: dict) -> bool:
-    """Ended more than 14 days ago (by "ended"; older records have only the day they were posted)."""
+    """Ended more than 3 days ago (by "ended"; older records have only the day they were posted). 14 days until 30.12.2026: Search Console showed 3,000 pages waiting for a crawl
+    or left out, and not one search visit to an ended deal, while the advisor and coupon pages were still waiting."""
     when = d.get("ended") or d.get("day")
-    return bool(d.get("expired") and when and when < (date.today() - timedelta(days=14)).isoformat())
+    return bool(d.get("expired") and when and when < (date.today() - timedelta(days=3)).isoformat())
 
 
 def load_retired(lang: str) -> list[dict]:
     """Ended deals trimmed from the archive: page kept (as ended), not listed, not in the sitemap."""
     f = DATA / f"retired_{lang}.json"
     return [dict(d, expired=True) for d in json.loads(f.read_text(encoding="utf-8"))] if f.exists() else []
+
+
+def static_days(urls: list, lastmod: dict, built: str) -> None:
+    """lastmod of pages that are not deals: the day their own content (<main>) changed, by fingerprint in data/page_lastmod.json. Until 30.12.2026 they all claimed the build day."""
+    reg = DATA / "page_lastmod.json"
+    old = json.loads(reg.read_text(encoding="utf-8")) if reg.exists() else {}
+    now = {}
+    for u in urls:
+        if u in lastmod or "/audio" in u and "/niche/" not in u and not u.startswith("/he/"):      # the audio pages have their own list (growth/pages.py)
+            continue
+        f = OUT / (u.strip("/") + "/index.html" if u.endswith("/") else u[1:])
+        m = re.search(r"<main.*?</main>", f.read_text(encoding="utf-8"), re.S)
+        h = hashlib.sha1(re.sub(r"<script.*?</script>|<[^>]+>", " ", m[0] if m else "", flags=re.S).encode()).hexdigest()[:12]
+        now[u] = old[u] if old.get(u, {}).get("h") == h else {"h": h, "d": built}
+        lastmod[u] = now[u]["d"]
+    if now != old:
+        reg.write_text(json.dumps(now, indent=0, sort_keys=True), encoding="utf-8")
 
 
 EV_OVER = {"he": ("המבצע הסתיים.", "הדילים של האירוע כבר לא בתוקף. הנה מה שחם עכשיו:", "כל הדילים"),
@@ -1087,7 +1107,7 @@ def build():
                     alt_paths={"en": ip, "es": "/es/niche/audio.html", "he": "/he/niche/audio.html"}), encoding="utf-8")
                 urls.append(ip)
         (root / "coupons.html").write_text(page(lang, f"/{lang}/coupons.html", f"{COUPONS.title(lang)} | dealim.net",
-                                                COUPONS.T[lang]["meta"], COUPONS.page_body(lang, live, card, click_url), active="coupons", focus=(), og_image=f"{BASE}/og/coupons-{lang}.png" if COUPONS.any_active(lang) else ""), encoding="utf-8")
+                                                COUPONS.meta(lang), COUPONS.page_body(lang, live, card, click_url), active="coupons", schema=COUPONS.schema(lang), focus=(), og_image=f"{BASE}/og/coupons-{lang}.png" if COUPONS.any_active(lang) else ""), encoding="utf-8")
         urls.append(f"/{lang}/coupons.html")
         how =f'<section class="hero"><h1>{esc(s["how_title"])}</h1><p>{esc(s["how_body"])}</p><p>{esc(s["disclosure"])}</p></section>'
         (root / "how.html").write_text(page(lang, f"/{lang}/how.html", s["how_title"], s["how_body"][:150], how),
@@ -1099,21 +1119,21 @@ def build():
         if lang in BP.P:                       # free deals bot for other people's communities (Ash 21.12.2026)
             (root / "bot.html").write_text(page(lang, f"/{lang}/bot.html", f"{BP.P[lang]['title']} | dealim.net", BP.P[lang]["meta"],
                                                 BP.body(lang, c["niches"], ICONS, live, money), schema=BP.schema(lang), focus=(), og_image=f"{BASE}/og/bot-{lang}.png",
-                                                alt_paths={l: f"/{l}/bot.html" if l in BP.P else f"/{l}/" for l in LANGS}), encoding="utf-8")
+                                                alt_paths={l: f"/{l}/bot.html" if l in BP.P else f"/{l}/" for l in LANGS}, no_he="he" not in BP.P), encoding="utf-8")
             urls.append(f"/{lang}/bot.html")
         from webgen import discord_page as DP
         dc_app = str(json.loads((ROOT / "config" / "settings.json").read_text(encoding="utf-8")).get("discord_app_id") or "")
         if dc_app and lang in DP.P:            # the Discord app (25.12.2026)
             (root / "discord.html").write_text(page(lang, f"/{lang}/discord.html", f"{DP.P[lang]['title']} | dealim.net", DP.P[lang]["meta"],
                                                     DP.body(lang, dc_app), schema=DP.schema(lang), focus=(),
-                                                    alt_paths={l: f"/{l}/discord.html" if l in DP.P else f"/{l}/" for l in LANGS}), encoding="utf-8")
+                                                    alt_paths={l: f"/{l}/discord.html" if l in DP.P else f"/{l}/" for l in LANGS}, no_he="he" not in DP.P), encoding="utf-8")
             urls.append(f"/{lang}/discord.html")
         (root / "about.html").write_text(page(lang, f"/{lang}/about.html", s["about_title"], s["about_1"][:150], about),
                                          encoding="utf-8")
         urls.append(f"/{lang}/about.html")
 
     # Root: send visitors straight to their language (last one used, else the browser's);
-    # the picker stays for crawlers / no-JS, and hreflang alternates tell Google the rest.
+    # the picker stays for crawlers / no-JS. No hreflang here: the language homes list each other and not this page (30.12).
     picker = "".join(
         f'<section class="box" lang="{l}" dir="{c["dir"]}" style="text-align:start"><h2 style="margin:0 0 4px">{esc(c["site_title"])}</h2>'
         f'<p>{esc(c["site_tagline"])}</p>'
@@ -1127,12 +1147,12 @@ var l=['he','es','en'].indexOf(s)>-1?s:(['he','es'].indexOf(b)>-1?b:'en');locati
     root_html = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="p:domain_verify" content="1e16ad74537698ca877e7bbcb5a11d91"/>
 <title>Deals · דילים · Ofertas</title><meta name="description" content="{esc(root_desc)}"><link rel="canonical" href="{BASE}/">
 <meta property="og:type" content="website"><meta property="og:url" content="{BASE}/"><meta property="og:title" content="Deals · דילים · Ofertas"><meta property="og:description" content="{esc(root_desc)}">
-<meta name="twitter:card" content="summary">{''.join(f'<link rel="alternate" hreflang="{l}" href="{BASE}/{l}/">' for l in LANGS)}
-<link rel="alternate" hreflang="x-default" href="{BASE}/en/"><style>{CSS}</style></head>
+<meta name="twitter:card" content="summary"><style>{CSS}</style></head>
 <body>{script}<main class="wrap" style="max-width:560px;padding:40px 16px"><h1 style="text-align:center">🔥 Deals · דילים · Ofertas</h1>{picker}</main></body></html>"""
     (OUT / "index.html").write_text(root_html, encoding="utf-8")
 
     built = date.today().isoformat()
+    static_days(urls, lastmod, built)
     sm = "".join(f"<url><loc>{BASE}{u.removesuffix('.html')}</loc><lastmod>{lastmod.get(u, built)}</lastmod></url>" for u in urls)
     (OUT / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>',
@@ -1180,6 +1200,7 @@ var l=['he','es','en'].indexOf(s)>-1?s:(['he','es'].indexOf(b)>-1?b:'en');locati
         f"- [Audio picks (Hebrew)]({BASE}/he/niche/audio): DACs, amplifiers and players from official brand stores\n"
         f"- [Audio setup builder: which DAC or amp connects your gear]({BASE}/en/audio-setup), [ES]({BASE}/es/audio-setup), [HE]({BASE}/he/audio-setup)\n"
         f"- [Coupon codes and cart calculator (Spain)]({BASE}/es/coupons), [Israel]({BASE}/he/coupons), [US new customers]({BASE}/en/coupons)\n"
+        + "".join(f"  - {n}: {COUPONS.meta(l)}\n" for l, n in (("es", "Spain"), ("he", "Israel"), ("en", "United States"))) +
         f"- [Guide: DACs and amplifiers by budget]({BASE}/en/guide/aliexpress-dac-amplifier-guide), [ES]({BASE}/es/guide/aliexpress-dac-amplifier-guide)\n"
         f"- [Guide: budget IEMs under $100]({BASE}/en/guide/best-budget-iems-under-100-aliexpress)\n"
         f"- [Guía: Attack Shark R5 Ultra y ratones ligeros]({BASE}/es/guide/attack-shark-r5-ultra-merece-la-pena-alternativas)\n"
