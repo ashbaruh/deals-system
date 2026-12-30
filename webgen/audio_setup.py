@@ -218,7 +218,7 @@ def ready(settings: dict) -> bool:
 
 
 def strip(lang: str, slot: str) -> str:
-    return (f'<a href="/{lang}/{PATH}.html?slot={slot}" style="display:block;margin:16px 0;padding:14px 18px;border-radius:14px;'
+    return (f'<a href="/{lang}/{PATH}?slot={slot}" style="display:block;margin:16px 0;padding:14px 18px;border-radius:14px;'
             f'background:linear-gradient(90deg,#0d1b2a,#1b998b);color:#fff;font-weight:700;text-decoration:none">{html.escape(T[lang]["strip"])}</a>')
 
 
