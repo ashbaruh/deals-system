@@ -12,7 +12,7 @@ from datetime import date
 from pathlib import Path
 
 from webgen.audio_shell import TOOL
-from growth.topics import D, EMB, LIB, PAGES, TAB, W
+from growth.topics import D, EMB, HOW, LIB, PAGES, TAB, W
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://dealim.net"
@@ -45,6 +45,8 @@ def data():
         for k, s in (("88", 88), ("82", 82)):       # figures quoted in the text come from the same table: 3 m
             a, b = next(r for r in _D["tables"]["watts"] if r[0] == s)[2]
             n[f"w{k}a"], n[f"w{k}b"] = a, b
+        p, x = _D["tables"]["power"], next((r for r in _D["tables"]["power"] if r[8] == "kef-ls50-meta"), _D["tables"]["power"][0])      # the worked example of the method, from the same table
+        n.update(pwx=n["spk"] - n["pw"], pwt=len(_D["tables"]["powertop"]), pwlo=_D["tables"]["powertop"][0][2], pwhi=_D["tables"]["powertop"][-1][2], ex=x[0], exs=x[2], exa=x[4][1][0], exb=x[4][1][1])
     return _D
 
 
@@ -118,6 +120,8 @@ def table(lang, key):
     if key == "watts":
         cols = [*cols, *(f"{m} m" + (f" ({round(m / .3048)} ft)" if lang == "en" else "") for m in (2, 3, 4, 5))]
         cells = [[f"{r[0]} dB", *(f"{a}–{b} W" if a != b else f"{a} W" for a, b in r[1:])] for r in rows]
+    elif key in ("power", "powertop"):
+        cells = [[r[0], *(f"{a}–{b}\u00a0W" if a != b else f"{a}\u00a0W" for a, b in r[4]), f"{num(r[2])} dB", f"{num(r[3])} Ω", f"{r[5][0]} W / {r[5][1]} Ω", (r[6], r[7])] for r in rows]
     elif key == "ohm4":
         cells = [[r[0], f"{num(r[2])} W" if r[2] else "–", f"{num(r[3])} W" if r[3] else "–", f"{num(r[4])} Ω" if r[4] else "–", (r[5], r[6])] for r in rows]
     elif key == "cross":
@@ -132,9 +136,9 @@ def table(lang, key):
         cells = [[r[0], (r[1], r[2])] for r in rows]
     body = "".join(f'<tr><th scope="row">{e(r[0])}</th>' + "".join(f"<td>{host(*c) if isinstance(c, tuple) else e(c)}</td>" for c in r[1:]) + "</tr>" for r in cells)
     t = f'<div class="gscr"><table class="gt"><thead><tr>{"".join(f"<th scope=col>{e(c)}</th>" for c in cols)}</tr></thead><tbody>{body}</tbody></table></div>'
-    if len(cells) > 12:                       # long lists stay in the page for readers and crawlers, folded and searchable
+    if len(cells) > 12 and key != "powertop":                       # long lists stay in the page for readers and crawlers, folded and searchable
         t = f'<details class="oldf"><summary>{e(w["show"].format(n=len(cells)))}</summary><input class="gfi" type="search" placeholder="{e(w["find"])}" aria-label="{e(w["find"])}">{t}</details>'
-    return f'<h2>{e(f(h))}</h2>' + (f"<p>{e(note)}</p>" if note else "") + t
+    return f'<h2>{e(f(h))}</h2>' + (f"<p>{e(f(note))}</p>" if note else "") + t
 
 
 def scn(i):
@@ -156,10 +160,11 @@ def page_body(lang, key):
     rel = "".join(f'<li><a href="{url(lang, "lib")}#{i}">{e(scn(i)["out"][lang]["title"])}</a>: {e(scn(i)["out"][lang]["head"])}</li>' for i in p["scn"] if scn(i))
     tabs = [table(lang, t) for t in p["tables"]]
     if key == "watts":                        # the short table answers the question by itself, so it comes before the text
-        secs, tabs = tabs[0] + secs, []
+        how = "".join(f'<h2>{e(h)}</h2><ul>{"".join(f"<li>{e(f(x))}</li>" for x in xs)}</ul>' for h, xs in HOW[lang])
+        secs, tabs = tabs[0] + tabs[1] + tabs[2] + how + secs, []
     return (GP.CSS + CSS + f'<article class="gp"><section class="gh"><h1>{e(v["h1"])}</h1></section><p class="ga"><b>{e(w["ans"])}:</b> {e(f(v["short"]))}</p>{top}{secs}{"".join(tabs)}'
             f'<h2>{e(w["rel"])}</h2><ul>{rel}</ul><h2>{e(w["src"])}</h2><ul>{"".join(f"<li><a href={chr(34)}{e(u)}{chr(34)} rel=noopener>{e(n)}</a></li>" for n, u in p["src"])}</ul>'
-            f'<p class="m">{e(w["upd"])}: {D}. {e(GP.T[lang]["by"])}</p></article>' + GP._links(lang, key) + (scripts() if p["calc"] else "") + (FIND if tabs else ""))
+            f'<p class="m">{e(w["upd"])}: {p.get("d", D)}. {e(GP.T[lang]["by"])}</p></article>' + GP._links(lang, key) + (scripts() if p["calc"] else "") + (FIND if tabs or key == "watts" else ""))
 
 
 def card(lang, s):
@@ -265,7 +270,7 @@ def schema(lang, key):
     if key == "lib":
         return [{"@context": "https://schema.org", "@type": "CollectionPage", "name": title(lang, key), "description": LIB[lang]["meta"], "inLanguage": lang, "url": u, "dateModified": D}, crumb]
     v = PAGES[key][lang]
-    return [{"@context": "https://schema.org", "@type": "Article", "headline": v["h1"], "description": f(v["meta"]), "datePublished": D, "dateModified": D, "inLanguage": lang, "author": {"@type": "Organization", "name": "dealim.net", "url": BASE}, "mainEntityOfPage": u, "image": f"{BASE}/{lang}/audio-setup.png", "citation": [x for _, x in PAGES[key]["src"]]}, crumb]
+    return [{"@context": "https://schema.org", "@type": "Article", "headline": v["h1"], "description": f(v["meta"]), "datePublished": D, "dateModified": PAGES[key].get("d", D), "inLanguage": lang, "author": {"@type": "Organization", "name": "dealim.net", "url": BASE}, "mainEntityOfPage": u, "image": f"{BASE}/{lang}/audio-setup.png", "citation": [x for _, x in PAGES[key]["src"]]}, crumb]
 
 
 def sitemap(out):
@@ -276,7 +281,7 @@ def sitemap(out):
     src = {k: hashlib.sha1(v.encode()).hexdigest()[:12] for k, v in sources().items()}
     now, rows = {}, ""
     for lang in LANGS:
-        for p, k in [(f"/{lang}/audio-setup", "tool"), *((GP.url(lang, "route", r), "tool") for r in GP.ROUTES), *((GP.url(lang, "topic", t), "topics") for t in GP.TOPICS), (GP.url(lang, "layouts"), "topics"), (GP.url(lang, "catalog"), "catalog"), (GP.url(lang, "embed"), "growth"), *((url(lang, x), "growth" if x != "lib" else "catalog") for x in [*PAGES, "lib"])]:
+        for p, k in [(f"/{lang}/audio-setup", "tool"), *((GP.url(lang, "route", r), "tool") for r in GP.ROUTES), *((GP.url(lang, "topic", t), "topics") for t in GP.TOPICS), (GP.url(lang, "layouts"), "topics"), (GP.url(lang, "catalog"), "catalog"), (GP.url(lang, "embed"), "growth"), *((url(lang, x), "power" if x == "watts" else "growth" if x != "lib" else "catalog") for x in [*PAGES, "lib"])]:
             o = old.get(p, {})
             now[p] = o if o.get("h") == src[k] else {"h": src[k], "d": date.today().isoformat()}
             rows += f'<url><loc>{BASE}{p}</loc><lastmod>{now[p]["d"]}</lastmod></url>'
@@ -294,7 +299,8 @@ def sitemap(out):
 
 def sources():
     r = lambda *x: "".join((ROOT / p).read_text(encoding="utf-8") for p in x)
-    return {"tool": r("gear/app.js", "gear/engine.js", "gear/i18n.js", "gear/topics.py") + str(SHOW), "topics": r("gear/topics.py"), "catalog": r("gear/catalog.json", "growth/scenarios.js"), "growth": r("growth/topics.py", "growth/calc.js")}
+    return {"tool": r("gear/app.js", "gear/engine.js", "gear/i18n.js", "gear/topics.py") + str(SHOW), "topics": r("gear/topics.py"), "catalog": r("gear/catalog.json", "growth/scenarios.js"), "growth": r("growth/topics.py", "growth/calc.js"),
+            "power": str([data()["tables"][k] for k in ("watts", "power")]) + r("growth/topics.py")}
 
 
 def llms():

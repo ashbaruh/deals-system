@@ -212,6 +212,10 @@ jobs:
       - name: Health check
         shell: bash
         run: python tools/healthcheck.py 2>&1 | tee -a "$RUNNER_TEMP/alert.txt"
+      - name: IndexNow (audio pages that changed)
+        continue-on-error: true
+        timeout-minutes: 6
+        run: python -m tools.indexnow
       - name: Report
         if: always()
         env:

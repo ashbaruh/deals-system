@@ -18,11 +18,19 @@ const items = I.filter(p => KEEP[p.type]).map(p => {
 const CODES = Object.keys(T.en.code).filter(k => /^(z_|w_|level_|sens_|sub_|cmp_|needs_power)/.test(k)), cut = L => ({ code: Object.fromEntries(CODES.map(k => [k, T[L].code[k]])), why: T[L].why, gap: T[L].gap, lay: T[L].lay, lv: T[L].lv });
 const fx = JSON.parse(fs.readFileSync(path.join(__dirname, "../data/fx.json"), "utf8"));
 
+/* Amplifier power per speaker at 2, 3 and 4 m (30.12.2026). Only rows that can be compared: the maker's own page, sensitivity at 2.83 V / 1 m, no conflicting or in-room figure, nominal impedance published. The engine's own formula, both ends of its room range. */
+const POWER = I.filter(p => p.type === "speaker" && /^(bookshelf|tower)$/.test(p.role) && p.f.sens && !p.f.sens.alt && /^2\.83 V/.test(p.f.sens.c || "") && !/in-room|not stated|not read/.test(p.f.sens.c) && (p.src[p.f.sens.s || 0] || p.src[0]).k === "maker" && v(p, "znom"));
+const need = (p, d) => { const L = E.level(p, 50, d), w = x => 50 * Math.pow(10, (E.NEED.mid - x) / 10); return [w(L.hi), w(L.lo)]; };
+const PICK = ["harbeth-p3esr-xd2", "dynaudio-evoke-10", "kef-ls50-meta", "kef-q1-meta", "elac-debut-3-0-db63", "wharfedale-diamond-12-0i", "monitor-audio-silver-300-8g", "svs-prime-pinnacle", "kef-q11-meta", "jbl-stage-260f", "fyne-audio-f501", "magnat-signature-607", "fyne-audio-f703", "fyne-audio-f1-12"];
+/* [name, role, dB, ohm, [[2 m],[3 m],[4 m]] in watts at 8 ohm, rating to look for at 3 m: [watts, into ohm], source, day, id] */
+const power = POWER.sort((a, b) => v(a, "sens") - v(b, "sens") || by(a, b)).map(p => { const z4 = v(p, "znom") <= 4, s3 = need(p, 3)[1]; return [nm(p), p.role, v(p, "sens"), v(p, "znom"), [2, 3, 4].map(d => need(p, d).map(K.watt)), z4 ? [K.watt(s3 * 2), 4] : [K.watt(s3), 8], ...src(p, "sens"), p.id]; });
+
 /* tables */
 const sens = [82, 85, 88, 91, 94, 97], dist = [2, 3, 4, 5], spk = I.filter(p => p.type === "speaker" && /^(bookshelf|tower)$/.test(p.role) && v(p, "sens")).map(p => v(p, "sens")).sort((a, b) => a - b), q = x => spk[Math.floor(x * (spk.length - 1))];
 const measured = c => /-6/.test(c || "") ? "6" : /3 dB/.test(c || "") && !/not stated|not read/.test(c) ? "3" : "";
 const boxes = I.filter(inBox), low = I.filter(p => (p.type === "amp" || p.type === "avr") && !/^(pre|proc)$/.test(p.kind || "")), z = I.filter(p => p.type === "speaker" && v(p, "znom")), dip = z.filter(p => v(p, "znom") >= 6 && v(p, "zmin"));
 const tables = {
+  power, powertop: power.filter(r => PICK.indexOf(r[8]) > -1),
   watts: sens.map(s => [s, ...dist.map(d => { const r = K.spl({ w: 50, s, d, v: "mid" }); return [K.watt(r.wmin), K.watt(r.wsafe)]; })]),
   ohm4: low.filter(p => v(p, "w4") || v(p, "minload") && v(p, "minload") <= 4).sort(by).map(p => [nm(p), p.type, v(p, "w8"), v(p, "w4"), v(p, "minload"), ...src(p, v(p, "w4") ? "w4" : "minload")]),
   cross: I.filter(p => p.type === "speaker" && /^(bookshelf|tower|center)$/.test(p.role) && v(p, "fr")).sort(by).map(p => { const c = E.crossover(p); return [nm(p), p.role, c.from, measured(c.cond), c.hz, ...src(p, "fr")]; }),
@@ -32,7 +40,7 @@ const tables = {
   subhigh: I.filter(p => p.type === "sub" && has(p, "inputs", "speaker")).sort(by).map(p => [nm(p), ...src(p, "inputs")]),
   twosubs: I.filter(p => p.type === "avr" && v(p, "subs") >= 2).sort(by).map(p => [nm(p), v(p, "subs"), v(p, "subout") || "", ...src(p, "subs")]),
 };
-const n = { spk: spk.length, s10: q(.1), s50: q(.5), s90: q(.9), sx: Math.round(Math.pow(10, (q(.9) - q(.1)) / 10)), ohm4: tables.ohm4.length, ohm4avr: tables.ohm4.filter(x => x[1] === "avr").length, avr: I.filter(p => p.type === "avr").length, z: z.length, z4: z.filter(p => v(p, "znom") <= 4).length, dip: dip.length, dipn: dip.filter(p => v(p, "zmin") < 3.6).length,
+const n = { spk: spk.length, s10: q(.1), s50: q(.5), s90: q(.9), pw: power.length, pwb: new Set(POWER.map(p => p.brand)).size, sx: Math.round(Math.pow(10, (q(.9) - q(.1)) / 10)), ohm4: tables.ohm4.length, ohm4avr: tables.ohm4.filter(x => x[1] === "avr").length, avr: I.filter(p => p.type === "avr").length, z: z.length, z4: z.filter(p => v(p, "znom") <= 4).length, dip: dip.length, dipn: dip.filter(p => v(p, "zmin") < 3.6).length,
   cross: tables.cross.length, phono: tables.phono.length, phonoall: boxes.filter(p => v(p, "inputs")).length, mc: tables.phono.filter(x => x[3] === "yes").length, ttline: tables.ttline.length, ttall: I.filter(p => p.type === "turntable" && v(p, "outputs")).length,
   subout: tables.subout.filter(x => x[1] === "yes").length, preonly: tables.subout.filter(x => x[1] !== "yes").length, outall: boxes.filter(p => p.type === "amp" && v(p, "outputs")).length, subhigh: tables.subhigh.length, twosubs: tables.twosubs.length, own: tables.twosubs.filter(x => x[2] === "own").length, same: tables.twosubs.filter(x => x[2] === "same").length };
 module.exports = { clean, items, tables, n, codes: CODES, text: { en: cut("en"), es: cut("es") } };

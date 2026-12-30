@@ -1253,6 +1253,8 @@ var l=['he','es','en'].indexOf(s)>-1?s:(['he','es'].indexOf(b)>-1?b:'en');locati
     # Google Search Console ownership file: must stay published or the site loses verification
     (OUT / "google70086153ac75eff1.html").write_text(
         "google-site-verification: google70086153ac75eff1.html", encoding="utf-8")
+    from tools.indexnow import KEY as _IK
+    (OUT / f"{_IK}.txt").write_text(_IK, encoding="utf-8")      # IndexNow: proves the address list comes from this site
     from growth import pages as audio_growth   # audio question pages, scenario library, calculators to embed, audio sitemap (29.12.2026)
     from webgen import audio_shell as AU
     AU.assets(OUT)

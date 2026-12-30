@@ -23,6 +23,11 @@ for (let i = 0; i < 6000; i++) {
   const q = { cur: "USD", fx: { EUR: .9, GBP: .8 }, own: {} }; if (s !== y) ok(strip(K.compare(Object.assign({ x: s, y }, q)).notes) === strip(E.compare([full[s.id], full[y.id]], q).notes), "compare " + s.id);
   ["en", "es"].forEach(L => r.findings.concat(E.subTo(a, b).findings, s !== y ? K.compare(Object.assign({ x: s, y }, q)).notes : []).forEach(x => { const t = K.say(x, G.text[L], L, ["A", "B"]); ok(t && !/\{|undefined|NaN/.test(t), x.code + " " + L); }));
 }
+/* 30.12.2026: power at 2, 3 and 4 m, against the formula printed on the page, worked out here without the engine */
+{ const D0 = require("./data.js"), cat = require("../gear/catalog.json").items, W0 = (s, z, d, k) => 2.83 * 2.83 / 8 * Math.pow(10, (95 - 3 - s + k * Math.log2(d)) / 10);
+  ok(D0.tables.power.length >= 150 && D0.tables.powertop.length >= 10, "too few comparable speakers");
+  D0.tables.power.forEach(r => { const p = cat.find(x => x.id === r[8]), S = p.src[p.f.sens.s || 0] || p.src[0]; ok(S.k === "maker" && /^2\.83 V/.test(p.f.sens.c) && !p.f.sens.alt && p.f.znom, r[0] + ": not comparable"); ok(r[2] === p.f.sens.v && r[6] === S.u, r[0] + ": figure or source");
+    [2, 3, 4].forEach((d, i) => ok(r[4][i][0] === K.watt(W0(r[2], r[3], d, 3)) && r[4][i][1] === K.watt(W0(r[2], r[3], d, 6)), r[0] + ": " + d + " m")); ok(r[5][1] === (r[3] <= 4 ? 4 : 8) && r[5][0] === K.watt(W0(r[2], r[3], 3, 6) * (r[3] <= 4 ? 2 : 1)), r[0] + ": rating"); }); }
 const p = K.spl({ w: 50, s: 88, d: 3, v: "mid" }), w = K.spl({ w: p.wsafe, s: 88, d: 3, v: "mid" }); ok(Math.abs(w.lo - w.need) < .01, "watts needed give the level needed"); ok(K.spl({ w: 100, s: 88, d: 3 }).lo - p.lo > 3 && K.spl({ w: 100, s: 88, d: 3 }).lo - p.lo < 3.02, "double power = 3 dB");
 ok(JSON.stringify(Object.keys(K.U.en).sort()) === JSON.stringify(Object.keys(K.U.es).sort()), "calc texts EN = ES");
 
