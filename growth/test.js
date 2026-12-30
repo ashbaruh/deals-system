@@ -23,6 +23,11 @@ for (let i = 0; i < 6000; i++) {
   const q = { cur: "USD", fx: { EUR: .9, GBP: .8 }, own: {} }; if (s !== y) ok(strip(K.compare(Object.assign({ x: s, y }, q)).notes) === strip(E.compare([full[s.id], full[y.id]], q).notes), "compare " + s.id);
   ["en", "es"].forEach(L => r.findings.concat(E.subTo(a, b).findings, s !== y ? K.compare(Object.assign({ x: s, y }, q)).notes : []).forEach(x => { const t = K.say(x, G.text[L], L, ["A", "B"]); ok(t && !/\{|undefined|NaN/.test(t), x.code + " " + L); }));
 }
+/* 30.12.2026: figures typed into the small tables */
+{ const E1 = require("../gear/engine.js"), t = read("gear/topics.py"), L = (id, sides) => E1.place({ sofa: "wall", sides, ceil: "yes" }).find(x => x.id === id).level;
+  ok(["2.0", "2.1", "3.1"].every(i => L(i, "both") === "ok" && L(i, "one") === "ok") && ["5.1", "5.1.2"].every(i => L(i, "both") === "cond" && L(i, "none") === "no") && ["7.1", "7.1.4"].every(i => L(i, "both") === "no"), "sofa table and engine disagree");
+  [[2.5, 69, 137], [3, 57, 114], [4, 43, 86], [5, 34, 69], [6, 29, 57]].forEach(([m, a, b]) => { ok(Math.round(343 / 2 / m) === a && Math.round(343 / m) === b, "room resonance " + m); ok(t.split('"' + a + ' Hz", "' + b + ' Hz"').length === 3, "resonance row " + m); });
+  ok((10 * Math.log10(100 / 60)).toFixed(1) === "2.2", "60 or 100 W"); }
 /* 30.12.2026: power at 2, 3 and 4 m, against the formula printed on the page, worked out here without the engine */
 { const D0 = require("./data.js"), cat = require("../gear/catalog.json").items, W0 = (s, z, d, k) => 2.83 * 2.83 / 8 * Math.pow(10, (95 - 3 - s + k * Math.log2(d)) / 10);
   ok(D0.tables.power.length >= 150 && D0.tables.powertop.length >= 10, "too few comparable speakers");

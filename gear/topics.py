@@ -34,12 +34,18 @@ TOPICS = {
    "more_h": "¿Cuándo ayuda comprar algo?", "more": ["Si nada gratis ha servido y te cuesta en todos los programas, lo que lleva las voces es un canal central de verdad: una barra 3.1 o superior, o un altavoz central con receptor.", "Un subwoofer más grande o más vatios no harán más claras las palabras.", "Si también te cuesta entender a la gente en persona, revisa tu oído. Ningún ajuste lo sustituye."],
    "cta": "Empezar a arreglar las voces", "card": ["Modo de voz: SÍ", "Salida de la tele: PCM", "Envolvente virtual: NO", "Misma escena. ¿Mejor?"]}},
  "sofa51": {
-  "route": "build", "q": "g=movies&so=wall", "src": [["Dolby, surround angles", DOLBY51], ["Dolby, what the numbers mean", DOLBY]],
+  "route": "build", "q": "g=movies&so=wall", "src": [["Dolby, surround angles", DOLBY51], ["Dolby, what the numbers mean", DOLBY], ["Audioholics: speaker placement angles", "https://www.audioholics.com/home-theater-connection/loudspeaker-placement-guide"]], "d": "2026-12-30",
   "en": {"slug": "5-1-with-sofa-against-the-wall", "title": "5.1 with the sofa against the wall: does it work?", "h1": "Can I use 5.1 with my sofa against the wall?",
    "meta": "Yes for 5.1, no for 7.1. Where to put surround speakers when the sofa touches the back wall, what to do with one open side, and when 3.1 is the better buy.",
    "short": "Yes. In 5.1 the surrounds belong at your sides, not behind you, so a sofa on the wall is fine if there is a place for a speaker left and right of it. 7.1 needs speakers behind you and does not fit. With only one usable side, choose 3.1.",
+   "tabs": [["Which layout fits when the sofa is on the wall", "", ["Layout", "Fits?", "What it needs", "Choose it when"], [
+     ["2.0 / 2.1", "Yes", "Space either side of the TV; 2.1 adds a place for a subwoofer", "Music comes first"],
+     ["3.1", "Yes", "A place under or over the TV, plus a subwoofer", "You want clear voices, or only one side of the sofa is usable"],
+     ["5.1", "Yes, on one condition", "A speaker left and right of the sofa, at about 90° from the centre speaker", "Films come first and both sides are free"],
+     ["5.1.2", "Yes, on one condition", "The same as 5.1, plus ceiling, high-wall or up-firing speakers", "You have 5.1 covered and the ceiling allows it"],
+     ["7.1 / 7.1.4", "No", "A metre or more behind the sofa", "Only if you move the sofa off the wall"]]]],
    "steps_h": "Where each speaker goes", "steps": [
-     ["Front left and right", "Either side of the TV, the same distance from you."],
+     ["Front left and right", "Either side of the TV, the same distance from you, 22° to 30° from the centre line."],
      ["Centre", "Under or over the TV, aimed at your ears."],
      ["Surrounds", "Beside you or slightly behind your ears. Dolby's range for a single surround pair is 90° to 120° from the centre speaker. On a back wall you land at about 90°."],
      ["Height", "A little above ear height, so the person next to you does not block the sound, and not right next to anyone's head."],
@@ -49,8 +55,14 @@ TOPICS = {
   "es": {"slug": "5-1-con-el-sofa-contra-la-pared", "title": "5.1 con el sofá contra la pared: ¿funciona?", "h1": "¿Cabe un sistema 5.1 con el sofá contra la pared?",
    "meta": "Sí para 5.1, no para 7.1. Dónde poner los altavoces envolventes si el sofá toca la pared, qué hacer con un lado abierto y cuándo compensa más un 3.1.",
    "short": "Sí. En 5.1 los envolventes van a los lados, no detrás, así que el sofá contra la pared no molesta si cabe un altavoz a izquierda y derecha. El 7.1 necesita altavoces detrás de ti y no cabe. Si solo un lado sirve, elige 3.1.",
+   "tabs": [["Qué configuración cabe con el sofá en la pared", "", ["Configuración", "¿Cabe?", "Qué necesita", "Elígela si"], [
+     ["2.0 / 2.1", "Sí", "Sitio a cada lado de la tele; el 2.1 pide además un hueco para el subwoofer", "Lo primero es la música"],
+     ["3.1", "Sí", "Un hueco debajo o encima de la tele y un subwoofer", "Quieres voces claras o solo te sirve un lado del sofá"],
+     ["5.1", "Sí, con una condición", "Un altavoz a la izquierda y otro a la derecha del sofá, a unos 90° del central", "Lo primero es el cine y los dos lados están libres"],
+     ["5.1.2", "Sí, con una condición", "Lo mismo que el 5.1 y altavoces en el techo, en lo alto de la pared o que apunten hacia arriba", "Ya tienes resuelto el 5.1 y el techo lo permite"],
+     ["7.1 / 7.1.4", "No", "Un metro o más detrás del sofá", "Solo si separas el sofá de la pared"]]]],
    "steps_h": "Dónde va cada altavoz", "steps": [
-     ["Frontales izquierdo y derecho", "A cada lado de la tele, a la misma distancia de ti."],
+     ["Frontales izquierdo y derecho", "A cada lado de la tele, a la misma distancia de ti y entre 22° y 30° del eje central."],
      ["Central", "Debajo o encima de la tele, apuntando a tus oídos."],
      ["Envolventes", "A tu lado o un poco por detrás de los oídos. Dolby indica de 90° a 120° respecto al central cuando hay una sola pareja. Con la pared detrás te quedas en unos 90°."],
      ["Altura", "Algo por encima del oído, para que quien se sienta a tu lado no tape el sonido, y sin pegarlos a la cabeza de nadie."],
@@ -100,10 +112,19 @@ TOPICS = {
    "more_h": "Conectar el estéreo a la tele", "more": ["Lo más fácil: un amplificador o altavoces activos con HDMI ARC. Un cable, y el mando de la tele controla el volumen.", "Con entrada óptica: funciona, aunque quizá necesites otro mando.", "Amplificador solo con entradas RCA: pon un DAC pequeño entre la salida óptica de la tele y el amplificador."],
    "cta": "Ver mis opciones", "card": ["Tele y un cable: barra", "Música y espacio: estéreo", "Las dos: receptor + 2 altavoces", "El central, más adelante"]}},
  "boomy": {
-  "route": "fix", "q": "x=bass", "src": [("Polk Audio: subwoofer placement and room modes", "https://www.polkaudio.com/en-us/polklore/how-to/perfect-subwoofer-placement.html"), ("Audioholics: walls, corners and your seat", "https://www.audioholics.com/subwoofer-setup/subwoofer-placement-guidelines")],
+  "route": "fix", "q": "x=bass", "src": [("Polk Audio: subwoofer placement and room modes", "https://www.polkaudio.com/en-us/polklore/how-to/perfect-subwoofer-placement.html"), ("Audioholics: walls, corners and your seat", "https://www.audioholics.com/subwoofer-setup/subwoofer-placement-guidelines"), ("Audioholics: room resonances, the formula", "https://www.audioholics.com/room-acoustics/listening-room-acoustics-1"), ("Monitor Audio: when to use port bungs", "https://monitoraudiogroup.freshdesk.com/support/solutions/articles/206000055131-when-should-i-use-port-bungs-and-what-do-they-do-"), ("KEF: ports and port plugs", "https://us.kef.com/blogs/news/ports-and-port-plugs")], "d": "2026-12-30",
   "en": {"slug": "why-does-my-bass-sound-boomy", "title": "Why does my bass sound boomy? Fix it without buying anything", "h1": "Why does my bass sound boomy?",
    "meta": "Boomy bass usually comes from the room: corners, walls and your seat. Five reversible tests in order, plus crossover and phase settings worth trying.",
    "short": "Usually the room, not the speaker. Corners and walls make some bass notes much stronger, and a seat against the wall sits in the strongest spot. Lean 40 cm forward while the bass plays: if the boom drops, position is your fix.",
+   "tabs": [["What you hear, and what to try first", "", ["What you hear", "Likely cause", "First test"], [
+     ["One or two bass notes boom, the rest are fine", "A room resonance", "Lean 40 cm forward, then move the subwoofer half a metre"],
+     ["All the bass is too strong", "Level, or a corner adding bass", "Lower the subwoofer by 3 dB, then pull it out of the corner"],
+     ["Boomy on the sofa, fine elsewhere in the room", "Your seat is in a bass peak, often at the wall", "Move the sofa 30 to 50 cm forward"],
+     ["Boomy with no subwoofer, speakers close to a wall", "The wall adds to the bass from the port", "Pull the speakers out, or fit the foam plugs if the maker supplied them"],
+     ["Male voices sound thick", "The crossover is too high", "Go one crossover step lower"],
+     ["It started when you added a subwoofer", "Speakers and subwoofer overlap, or phase", "Set 80 Hz, then flip the phase switch"]]],
+    ["Which note does your room add?", "Lowest resonance = 343 ÷ (2 × the distance between two facing walls, in metres). If the boom is close to one of these, suspect the room before the speaker.", ["Distance between walls", "First resonance", "Second"], [
+     ["2.5 m (8 ft), often the ceiling", "69 Hz", "137 Hz"], ["3 m (10 ft)", "57 Hz", "114 Hz"], ["4 m (13 ft)", "43 Hz", "86 Hz"], ["5 m (16 ft)", "34 Hz", "69 Hz"], ["6 m (20 ft)", "29 Hz", "57 Hz"]]]],
    "steps_h": "Five tests, one at a time", "steps": [
      ["Lower the sub by 3 dB", "Often it is simply too loud. Mark the old position of the knob."],
      ["Move your head", "Lean or sit 40 cm forward in the same song. Less boom means your seat is in a bass peak."],
@@ -115,6 +136,15 @@ TOPICS = {
   "es": {"slug": "por-que-retumban-los-graves", "title": "¿Por qué retumban los graves? Arréglalo sin comprar nada", "h1": "¿Por qué retumban los graves?",
    "meta": "Los graves que retumban suelen venir de la sala: esquinas, paredes y tu asiento. Cinco pruebas reversibles en orden, con ajustes de corte y fase.",
    "short": "Casi siempre es la sala, no el altavoz. Las esquinas y paredes refuerzan mucho algunas notas graves, y el asiento contra la pared cae en el punto más fuerte. Inclínate 40 cm hacia delante mientras suenan: si retumba menos, lo tuyo es de posición.",
+   "tabs": [["Qué oyes y qué probar primero", "", ["Qué oyes", "Causa probable", "Primera prueba"], [
+     ["Retumban una o dos notas y el resto suena bien", "Una resonancia de la sala", "Inclínate 40 cm hacia delante y luego mueve el subwoofer medio metro"],
+     ["Todos los graves están demasiado fuertes", "El nivel, o una esquina que los refuerza", "Baja el subwoofer 3 dB y después sácalo de la esquina"],
+     ["Retumba en el sofá, pero no en otros puntos de la sala", "Tu asiento está en un pico de graves, a menudo junto a la pared", "Adelanta el sofá de 30 a 50 cm"],
+     ["Retumba sin subwoofer y con los altavoces cerca de la pared", "La pared refuerza los graves que salen por el puerto", "Sepáralos, o pon los tapones de espuma si el fabricante los incluye"],
+     ["Las voces masculinas suenan gruesas", "El corte está demasiado alto", "Baja un paso el corte"],
+     ["Empezó al añadir un subwoofer", "Altavoces y subwoofer se solapan, o es la fase", "Pon 80 Hz y luego cambia la fase"]]],
+    ["¿Qué nota refuerza tu sala?", "Resonancia más baja = 343 ÷ (2 × la distancia entre dos paredes enfrentadas, en metros). Si lo que retumba está cerca de una de estas cifras, sospecha de la sala antes que del altavoz.", ["Distancia entre paredes", "Primera resonancia", "Segunda"], [
+     ["2,5 m, a menudo el techo", "69 Hz", "137 Hz"], ["3 m", "57 Hz", "114 Hz"], ["4 m", "43 Hz", "86 Hz"], ["5 m", "34 Hz", "69 Hz"], ["6 m", "29 Hz", "57 Hz"]]]],
    "steps_h": "Cinco pruebas, de una en una", "steps": [
      ["Baja el sub 3 dB", "A menudo está simplemente alto. Marca la posición anterior del mando."],
      ["Mueve la cabeza", "Inclínate o siéntate 40 cm más adelante con la misma canción. Si retumba menos, tu asiento está en un pico de graves."],

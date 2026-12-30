@@ -256,6 +256,12 @@ def topic_table(lang, key):
     return f'<h2>{e(v["table"])}</h2><p>{e(v["tp"])}</p><div class="gscr"><table class="gt"><thead><tr>{"".join(f"<th>{e(h)}</th>" for h in v["th"])}</tr></thead><tbody>{rows}</tbody></table></div>'
 
 
+def tabs(lang, key):
+    """Small tables written for one topic (30.12.2026): v["tabs"] = [heading, note, columns, rows]."""
+    return "".join(f'<h2>{e(h)}</h2>' + (f"<p>{e(n)}</p>" if n else "") + '<div class="gscr"><table class="gt"><thead><tr>' + "".join(f'<th scope="col">{e(c)}</th>' for c in cols) + "</tr></thead><tbody>"
+                   + "".join(f'<tr><th scope="row">{e(r[0])}</th>' + "".join(f"<td>{e(x)}</td>" for x in r[1:]) + "</tr>" for r in rows) + "</tbody></table></div>" for h, n, cols, rows in TOPICS[key][lang].get("tabs", []))
+
+
 def topic_body(lang, key):
     t, v = T[lang], TOPICS[key][lang]
     figs = "".join(f"<figure>{s}<figcaption>{e(c)}</figcaption></figure>" for s, c in pictures(lang)[key])
@@ -265,7 +271,7 @@ def topic_body(lang, key):
         ex = "".join(f'<h2>{e(t["ex"])}: {e(x["a"])} + {e(x["s"])}, 3 m</h2><p>{e(" ".join(x["l"]))}</p><p class="m">{e(t["src"])}: ' + " · ".join(f'<a href="{e(u)}" rel="noopener nofollow">{e(u.split("/")[2])}</a>' for u in x["u"]) + "</p>" for x in _examples(lang))
     src = "".join(f'<li><a href="{e(u)}" rel="noopener">{e(n)}</a></li>' for n, u in TOPICS[key]["src"])
     return (CSS + f'<article class="gp"><section class="gh"><h1>{e(v["h1"])}</h1></section><p class="ga"><b>{e(t["ans"])}:</b> {e(v["short"])}</p>'
-            f'<p><a class="gbtn" href="{tool_link(lang, key).replace("&", "&amp;")}">{e(v["cta"])}</a></p><div class="gfig">{figs}</div>'
+            f'<p><a class="gbtn" href="{tool_link(lang, key).replace("&", "&amp;")}">{e(v["cta"])}</a></p>{tabs(lang, key)}<div class="gfig">{figs}</div>'
             f'<h2>{e(v["steps_h"])}</h2><ol>{steps}</ol>{ex}<h2>{e(v["more_h"])}</h2><ul>{"".join(f"<li>{e(x)}</li>" for x in v["more"])}</ul>{topic_table(lang, key)}{video_html(lang, key) or shorts_html(lang, key)}'
             + (f'<h2>{e(t["src"])}</h2><ul>{src}</ul>' if src else "") + f'<p class="m">{e(t["upd"])}: {TOPICS[key].get("d", "2026-12-28")}. {e(t["by"])}</p></article>' + _links(lang, key))
 

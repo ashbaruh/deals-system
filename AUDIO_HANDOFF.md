@@ -134,3 +134,4 @@ Claude לא מתחיל כרגע פרויקט קידום חדש. שינוי בכ�
 
 ## 9. בקשות לפיתוח
 תקלה בכלי: הקישור המלא של התוצאה, מה הוצג, מה היה צריך להיות, שפה ומכשיר. דף נחיתה, תרגום או קישור מוכן: לרשום ב-`PROMO_AUDIO.md`, ו-Ash מחליט.
+- 30.12.2026, guides: small answer tables live in `gear/topics.py` (field `tabs`: sofa on the wall, boomy bass) and in `CMP` in `growth/topics.py` (compare page). `data/audio_lastmod.json` now has one fingerprint per page, so sitemap dates and IndexNow cover only pages that really changed.

@@ -11,6 +11,24 @@ HAR = ("Harman, Todd Welti: Subwoofers, Optimum Number and Locations (PDF)", "ht
 AH4 = ("Audioholics: 4-ohm speakers on an 8-ohm receiver", "https://www.audioholics.com/frequent-questions/connecting-4-ohm-speakers-to-an-8-ohm-receiver-or-amplifier")
 ATP = ("Audio-Technica: what the PHONO/LINE switch does", "https://blog.audio-technica.com/audio-solutions-question-of-the-week-what-does-the-phonoline-switch-mean-on-audio-technica-turntables/")
 
+# The compare page: what a difference between two data sheets is worth (30.12.2026). The decibel rows are plain arithmetic, checked in growth/test.js.
+CMP = {"en": ["How do I compare two audio models?", "Use only figures measured the same way, turn the difference into something you would hear, and then ask whether it is worth the price gap. When a fact is missing or the conditions differ, the tool says so and does not pick a winner. You can compare {cspk} speakers, {camp} amplifiers, {cavr} AV receivers, {csub} subwoofers and {cbar} soundbars.",
+              "What a difference on the data sheet is worth", ["Figure", "Difference", "What it means at home", "Fair only when"], [
+              ["Speaker sensitivity", "3 dB", "Half the amplifier power for the same level", "Both are given at 2.83 V and 1 m"],
+              ["Amplifier power", "Twice the watts", "3 dB more: a clear step, far from twice as loud", "Same impedance and similar test conditions"],
+              ["Amplifier power", "60 W or 100 W", "2.2 dB: small", "Same impedance and similar test conditions"],
+              ["Lowest frequency", "10 Hz lower", "Deeper notes, if the room allows them", "Both state the same tolerance, ±3 dB or −6 dB"],
+              ["Impedance", "4 Ω or 8 Ω", "4 Ω draws twice the current at the same setting", "Your amplifier is rated for 4 Ω"],
+              ["Receiver channels", "7 or 9", "Nothing, until you place the extra speakers", "You have room for them"]]],
+       "es": ["¿Cómo comparo dos modelos de audio?", "Usa solo cifras medidas igual, traduce la diferencia a algo que se oiga y pregúntate después si compensa el precio. Si falta un dato o las condiciones no coinciden, la herramienta lo dice y no elige ganador. Puedes comparar {cspk} altavoces, {camp} amplificadores, {cavr} receptores AV, {csub} subwoofers y {cbar} barras de sonido.",
+              "Cuánto vale una diferencia en la ficha", ["Dato", "Diferencia", "Qué significa en casa", "Solo es justo si"], [
+              ["Sensibilidad del altavoz", "3 dB", "La mitad de potencia para el mismo nivel", "Los dos se dan a 2,83 V y 1 m"],
+              ["Potencia del amplificador", "El doble de vatios", "3 dB más: se nota, pero está lejos de sonar el doble", "Misma impedancia y condiciones parecidas"],
+              ["Potencia del amplificador", "60 W o 100 W", "2,2 dB: poco", "Misma impedancia y condiciones parecidas"],
+              ["Frecuencia más baja", "10 Hz menos", "Notas más graves, si la sala lo permite", "Los dos indican la misma tolerancia, ±3 dB o −6 dB"],
+              ["Impedancia", "4 Ω u 8 Ω", "4 Ω pide el doble de corriente con el mismo ajuste", "Tu amplificador admite 4 Ω"],
+              ["Canales del receptor", "7 o 9", "Nada, hasta que coloques los altavoces de más", "Tienes sitio para ellos"]]]}
+
 HOW = {
  "en": [["How the figures are calculated", ["Watts at 8 ohm = (2.83² ÷ 8) × 10^((95 − 3 − S + L) ÷ 10). 95 dB is the peak level we aim for at the seat, 3 dB is the second speaker, S is the maker's sensitivity, and L is what the distance costs.",
           "L = 3 to 6 dB for each doubling of distance from 1 m. The low end is a closed, bare room; the high end is open air. That is why every cell is a range.",

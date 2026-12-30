@@ -12,7 +12,7 @@ from datetime import date
 from pathlib import Path
 
 from webgen.audio_shell import TOOL
-from growth.topics import D, EMB, HOW, LIB, PAGES, TAB, W
+from growth.topics import CMP, D, EMB, HOW, KEF, TVT, LIB, PAGES, TAB, W
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://dealim.net"
@@ -211,6 +211,11 @@ def shown(lang, r):
         steps = f'<ol>{"".join(f"<li><b>{e(a.rstrip('.'))}{"" if a.endswith("?") else "."}</b> {e(b)}</li>" for a, b in v["steps"])}</ol>' if r == "fix" else ""      # on the fixing page the steps are the example
         out += f'<h3>{e(v["h1"])}</h3><p>{e(v["short"])}</p>{steps}<p class="m"><a href="{GP.url(lang, "topic", k)}">{e(t[3])}</a>{" · " + src if src else ""}</p>'
     out = f"<h2>{e(t[0])}</h2>{out}" if out else ""
+    if r == "compare":
+        h, p, h2, cols, rows = CMP[lang]
+        src = " · ".join(f'<a href="{e(u)}" rel="noopener">{e(n)}</a>' for n, u in (KEF, TVT))
+        out += (f'<h2>{e(h)}</h2><p>{e(f(p))}</p><h2>{e(h2)}</h2><div class="gscr"><table class="gt"><thead><tr>{"".join(f"<th scope=col>{e(c)}</th>" for c in cols)}</tr></thead><tbody>'
+                + "".join(f'<tr><th scope="row">{e(x[0])}</th>' + "".join(f"<td>{e(c)}</td>" for c in x[1:]) + "</tr>" for x in rows) + f'</tbody></table></div><p class="m">{e(W[lang]["src"])}: {src}</p>')
     cards = [card(lang, s) for s in map(scn, ids[lang] if isinstance(ids, dict) else ids) if s]
     if cards:
         d = data()
@@ -278,12 +283,11 @@ def sitemap(out):
     from webgen import gear_pages as GP
     reg = ROOT / "data" / "audio_lastmod.json"
     old = json.loads(reg.read_text(encoding="utf-8")) if reg.exists() else {}
-    src = {k: hashlib.sha1(v.encode()).hexdigest()[:12] for k, v in sources().items()}
     now, rows = {}, ""
     for lang in LANGS:
-        for p, k in [(f"/{lang}/audio-setup", "tool"), *((GP.url(lang, "route", r), "tool") for r in GP.ROUTES), *((GP.url(lang, "topic", t), "topics") for t in GP.TOPICS), (GP.url(lang, "layouts"), "topics"), (GP.url(lang, "catalog"), "catalog"), (GP.url(lang, "embed"), "growth"), *((url(lang, x), "power" if x == "watts" else "growth" if x != "lib" else "catalog") for x in [*PAGES, "lib"])]:
-            o = old.get(p, {})
-            now[p] = o if o.get("h") == src[k] else {"h": src[k], "d": date.today().isoformat()}
+        for p, k in [(f"/{lang}/audio-setup", ("tool",)), *((GP.url(lang, "route", r), ("tool", r)) for r in GP.ROUTES), *((GP.url(lang, "topic", t), ("topic", t)) for t in GP.TOPICS), (GP.url(lang, "layouts"), ("layouts",)), (GP.url(lang, "catalog"), ("catalog",)), (GP.url(lang, "embed"), ("growth",)), *((url(lang, x), ("growth", x) if x != "lib" else ("catalog",)) for x in [*PAGES, "lib"])]:
+            h, o = hashlib.sha1(source(*k).encode()).hexdigest()[:12], old.get(p, {})
+            now[p] = o if o.get("h") == h else {"h": h, "d": date.today().isoformat()}
             rows += f'<url><loc>{BASE}{p}</loc><lastmod>{now[p]["d"]}</lastmod></url>'
     if now != old:
         reg.write_text(json.dumps(now, indent=0, sort_keys=True), encoding="utf-8")
@@ -297,10 +301,20 @@ def sitemap(out):
     return len(now)
 
 
-def sources():
+def source(kind, key=""):
+    """What one page is made of. Per page (30.12.2026): by file, a change to one guide gave all of them a new date and announced them all to IndexNow."""
+    from webgen import gear_pages as GP
     r = lambda *x: "".join((ROOT / p).read_text(encoding="utf-8") for p in x)
-    return {"tool": r("gear/app.js", "gear/engine.js", "gear/i18n.js", "gear/topics.py") + str(SHOW), "topics": r("gear/topics.py"), "catalog": r("gear/catalog.json", "growth/scenarios.js"), "growth": r("growth/topics.py", "growth/calc.js"),
-            "power": str([data()["tables"][k] for k in ("watts", "power")]) + r("growth/topics.py")}
+    if kind == "topic":
+        return str(GP.TOPICS[key])
+    if kind == "layouts":
+        return str(GP.LAY) + str([[GP.T[x][k] for k in ("l_h", "l_s", "l_n", "need", "rec")] for x in LANGS]) + str(GP.TOPICS["sofa51"]["src"])
+    if kind == "catalog":
+        return r("gear/catalog.json", "growth/scenarios.js")
+    if kind == "growth":
+        t = PAGES[key]["tables"] if key else []
+        return str(PAGES[key] if key else EMB) + str([(TAB[x].get(k), data()["tables"][k]) for x in LANGS for k in t]) + (str(HOW) if key == "watts" else "") + r("growth/calc.js")
+    return r("gear/app.js", "gear/engine.js", "gear/i18n.js") + str(SHOW.get(key)) + (str(CMP) if key == "compare" else "")
 
 
 def llms():
