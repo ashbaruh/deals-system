@@ -9,9 +9,9 @@
 - [Audio picks (Hebrew)](https://dealim.net/he/niche/audio): DACs, amplifiers and players from official brand stores
 - [Audio setup builder: which DAC or amp connects your gear](https://dealim.net/en/audio-setup), [ES](https://dealim.net/es/audio-setup), [HE](https://dealim.net/he/audio-setup)
 - [Coupon codes and cart calculator (Spain)](https://dealim.net/es/coupons), [Israel](https://dealim.net/he/coupons), [US new customers](https://dealim.net/en/coupons)
-  - Spain: Ahora mismo no tenemos ningún código activo de AliExpress España. Última comprobación: 30.12.2026. Aquí aparecen los códigos nuevos cuando se activan, con importe mínimo y fecha de fin.
-  - Israel: כרגע אין לנו קוד פעיל לאליאקספרס. בדיקה אחרונה: 30.12.2026. כאן מופיעים קודים חדשים כשהם נפתחים, עם סכום מינימום ותאריך סיום.
-  - United States: 3 active AliExpress codes for new US customers, with the minimum spend for each, valid until 31.12.2026. Checked 30.12.2026.
+  - Spain: Ahora mismo no tenemos ningún código activo de AliExpress España. Última comprobación: 31.12.2026. Aquí aparecen los códigos nuevos cuando se activan, con importe mínimo y fecha de fin.
+  - Israel: כרגע אין לנו קוד פעיל לאליאקספרס. בדיקה אחרונה: 31.12.2026. כאן מופיעים קודים חדשים כשהם נפתחים, עם סכום מינימום ותאריך סיום.
+  - United States: 3 active AliExpress codes for new US customers, with the minimum spend for each, valid until 31.12.2026. Checked 31.12.2026.
 - [Guide: DACs and amplifiers by budget](https://dealim.net/en/guide/aliexpress-dac-amplifier-guide), [ES](https://dealim.net/es/guide/aliexpress-dac-amplifier-guide)
 - [Guide: budget IEMs under $100](https://dealim.net/en/guide/best-budget-iems-under-100-aliexpress)
 - [Guía: Attack Shark R5 Ultra y ratones ligeros](https://dealim.net/es/guide/attack-shark-r5-ultra-merece-la-pena-alternativas)
@@ -44,6 +44,10 @@
 - [What crossover should I set for my speakers?](https://dealim.net/en/audio/subwoofer-crossover-by-speaker), [ES](https://dealim.net/es/audio/frecuencia-de-corte-del-subwoofer-por-altavoz)
 - [Why is my turntable so quiet?](https://dealim.net/en/audio/turntable-too-quiet-phono-preamp), [ES](https://dealim.net/es/audio/tocadiscos-se-oye-bajo-previo-de-phono)
 - [How do I add a subwoofer to a stereo amplifier?](https://dealim.net/en/audio/add-subwoofer-to-stereo-amplifier), [ES](https://dealim.net/es/audio/conectar-subwoofer-a-amplificador-estereo)
+- [Which amplifier is suitable for KEF R3 Meta?](https://dealim.net/en/audio/amplifier-for-kef-r3-meta), [ES](https://dealim.net/es/audio/amplificador-para-kef-r3-meta)
+- [Which amplifier can drive Focal Aria Evo X N2?](https://dealim.net/en/audio/amplifier-for-focal-aria-evo-x-n2), [ES](https://dealim.net/es/audio/amplificador-para-focal-aria-evo-x-n2)
+- [Which amplifier is suitable for Monitor Audio Silver 100 8G?](https://dealim.net/en/audio/amplifier-for-monitor-audio-silver-100-8g), [ES](https://dealim.net/es/audio/amplificador-para-monitor-audio-silver-100-8g)
+- [Which amplifier is suitable for Bowers & Wilkins 606 S3?](https://dealim.net/en/audio/amplifier-for-bowers-wilkins-606-s3), [ES](https://dealim.net/es/audio/amplificador-para-bowers-wilkins-606-s3)
 - [39 example sound systems and checks, with the reason](https://dealim.net/en/audio/example-sound-systems), [ES](https://dealim.net/es/audio/ejemplos-de-equipos-de-sonido)
 - [Free calculators to embed](https://dealim.net/en/audio/embed), [ES](https://dealim.net/es/audio/insertar)
 
