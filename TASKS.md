@@ -42,6 +42,15 @@
 - 139992261274501: פורסם 25.12 08:17 (fba1225f), פנויה מ-28.12.
 
 ## video
+- **סרטון יועץ האודיו, אחד ביום, בנוסף לסרטון היומי ולסרטון בעברית (Ash אישר בצ'אט 31.12.2026).** מי שמריץ את משימת הסרטון היומית עושה גם את זה, באותו מנעול. הסרטון הזה לא נספר כ"כבר פורסם היום סרטון", והסרטון היומי לא נספר במקומו.
+  - 31.12: כבר נעשה (dialogue-es, תוזמן ל-15:10). לא להוסיף עוד אחד היום.
+  - **בלי קריינות ובלי תווית AI (החלטת Ash 31.12):** לא להעלות את הקובץ המקורי, יש בו קול סינתטי. להעלות רק את הפלט של `video/audio_novoice.py`.
+  - הבא בתור: הראשון ברשימה שלא מופיע ביומן למטה וב-TikTok Studio: boomy-en, watts-es, twosubs-en, small51-es, ampfirst-en, free-es, closer-en, addsub-es, centre-en, atmos-es, lipsync-en, oneside-es, tvamp-en, neighbours-es, volts-en, keep-es, owned-en, filmsmusic-es, cheaper-en, receivers-es, budget-en, ואז אותם נושאים בשפה השנייה, וגם dialogue-en. **לא להעלות turntable-en ו-turntable-es.**
+  - קבצים: artifact 6af78360-c023-4db5-98d8-bc31aaa0b7d8. `files/manifest.json` (מזהה הסרטון ו-sha256), read_asset בחלקים (byte_offset 0, עד 4194304), חיבור ב-cat ובדיקת sha256; כתוביות ב-`files/srt/<id>.srt`.
+  - בדיקה לפני כל העלאה: `git fetch --depth 1 origin claude/audio-shorts`, `git checkout FETCH_HEAD -- audio_shorts` (לא לעשות לו commit ל-main), `python3 -m audio_shorts.verify <נושא> <שפה>` (צריך playwright ו-numpy). STALE: לדלג לבא בתור ולרשום ביומן.
+  - הפקה: `PYTHONPATH=. python3 video/audio_novoice.py <נושא> <מקור.mp4> <כתוביות.srt> <פלט.mp4>`, ולהסתכל על פריימים.
+  - העלאה: תזמון ב-TikTok Studio ל-15:10 (עבר: שעה אחרי הריצה), Everyone, Disclose post content + Your brand, AI-generated כבוי. תיאור: הטקסט `post` מ-scripts.py, עם הכתובת dealim.net/<es|en>/audio-setup?ref=gx_tt. לאמת ברשימה.
+  - יומן (תאריך, מזהה, מצב): 31.12 dialogue-es, תוזמן 15:10.
 - **להוסיף סרטון בעברית בימים א, ג, ה, ו, בנוסף לסרטון הרגיל, שעולה כרגיל** (Ash 26.12: יותר צפיות). הנתונים ב-TikTok (26.12, 39 פוסטים ציבוריים): 4 פוסטים בעברית הביאו 454, 391, 357, 136 (ממוצע 335); 35 האחרים סביב 120. מדגם קטן, וארבעת העבריים עלו סביב בלאק פריידיי, אז לבדוק שוב אחרי 5 סרטונים. שני פוסטים מהסוג "איזה מספר את לוקחת" הביאו 391 ו-357.
 - הפקה: `IDS=<8 מיקומים ב-talia_picks> HOOK="8 ..." python3 -m video.closet he`. נושא אחד לסרטון (מעילים, ג'ינסים, סטים, סריגים, מתחת ל-40 ש"ח). לא לחזור על פריט 14 יום, בלי הפריטים לילדות, ולהסתכל על התמונות לפני בחירה. מעל 3.8MB: לדחוס לפני העלאה.
 - **לפני הפרסום** להוסיף בראש `config/talia_sets.json` את הסט (כותרת בשלוש שפות + ids לפי סדר המספרים), לדחוף, להפעיל Deals run, ולוודא ש-dealim.net/he/talia מציג את אותם מספרים. הצופים מגיעים לחפש מספר.
