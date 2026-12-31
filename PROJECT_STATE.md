@@ -560,7 +560,7 @@
 - 28.11: Telegram daily cap lowered to 10 per channel (`max_posts_per_day`), and audio/event extras now count inside the cap (`_daily_left` in run.py/core.py). Measured before: 22–35 posts/day/channel.
 
 ## 28.11 — סיכום להמשך בשיחה חדשה
-- **פרסום אוטומטי (מאומת 28.11):** טלגרם עד 10 פוסטים ביום לערוץ, כולל תוספות אודיו/אירועים (`max_posts_per_day: 10`, `_daily_left`). פוסטים רק 08:00–23:00 לפי שעון הקהל (he=ירושלים, es=מדריד, en=ניו יורק). Bluesky: עד 2 בסבב, רק מהאנגלית. לפני השינוי נמדדו 22–35 פוסטים ביום לערוץ ו-7–10 ב-Bluesky.
+- **פרסום אוטומטי (מאומת 28.11):** טלגרם עד 13 פוסטים ביום לערוץ (Ash 31.12.2026, קודם 10), כולל תוספות אודיו/אירועים (`max_posts_per_day: 13`, `_daily_left`); בספרדית עד 5 בסבב (קודם 4), כדי ש-3 סבבי היום יגיעו ל-13. פוסטים רק 08:00–23:00 לפי שעון הקהל (he=ירושלים, es=מדריד, en=ניו יורק). Bluesky: עד 2 בסבב, רק מהאנגלית. לפני השינוי נמדדו 22–35 פוסטים ביום לערוץ ו-7–10 ב-Bluesky.
 - **משימות מתוזמנות של Claude פעילות:** `trig_01Q4xkr3uV5Aa48Ypty2ByYp` רענון אודיופיל (כל 3 ימים, דורש MacBook דלוק), `trig_019BWAJzA5ywcZQ7RzJKXPnL` חדר הפיקוד (20:17 יומי). `trig_01FSnNa7fzrPVCCALA7TdyKq` (בדיקת Admitad 29.11) — כבוי לבקשת Ash.
 - **לייב טליה 28.11:** יוטיוב עבד (YT_STREAM_KEY עודכן ע"י Ash ב-07:14). ב-`live.yml` יש `sleep 150` לפני ffmpeg — "No data" בדקות הראשונות זה תקין. כותרת/תיאור ביוטיוב לא מתעדכנים אוטומטית: יש לעדכן ב-Studio (תיאור לטליה נבנה מ-`data/live_links_t.json`, קישורים dealim.net/t/N).
 - **פייסבוק (סרטון טוויטי EN):** הועלה כקובץ (`promo/tweety_en_fb.mp4`) ל-Black Friday deals (675773572864856) ול-Krazy Deals (krazydealsandsteals) — שניהם ממתינים לאישור. גם ממתינים: Black Friday Steals, finds01, Savvy Shopper. לכל פוסט שאושר להוסיף תגובה `https://dealim.net/en/?ref=fb_tweety`.
