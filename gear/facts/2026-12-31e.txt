@@ -1,0 +1,7 @@
+# 31.12.2026: direct maker pages instead of a shop's search page (values unchanged, "!" only moves the source); Denon's own statement "Use speakers with an impedance of 4 - 16 ohm"
+denon-pma-600ne | https://manuals.denon.com/PMA600NE/EU/EN/DNTXSYirhopzfc.php | minload=4@maker's manual
+focal-aria-evo-x-n2 | https://www.focal.com/products/aria-evo-x-n2 | !sens=91.5@condition not stated; !zmin=2.9; !znom=8; !ampw=40-250
+focal-aria-evo-x-center | https://www.focal.com/products/aria-evo-x-center | !sens=91@condition not stated; !zmin=4.3; !znom=8; !ampw=40-200
+sonus-faber-sonetto-iii-g2 | https://www.sonusfaber.com/it/prodotti/sonetto-iii/specifiche-tecniche | !znom=4
+monitor-audio-platinum-200-3g | https://www.monitoraudio.com/en/product-ranges/platinum-series-3g/platinum-200-3g/ | !znom=4
+monitor-audio-platinum-300-3g | https://www.monitoraudio.com/en/product-ranges/platinum-series-3g/platinum-300-3g/ | !znom=4

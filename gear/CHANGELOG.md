@@ -1,4 +1,14 @@
 ## 2026-12-31
+- updated denon-pma-600ne
+- updated focal-aria-evo-x-n2
+- updated focal-aria-evo-x-center
+- updated sonus-faber-sonetto-iii-g2
+- updated monitor-audio-platinum-200-3g
+- updated monitor-audio-platinum-300-3g
+- saved the previous version as 2026-12-31bbbb
+- coverage: 1700 models, 129 brands
+
+## 2026-12-31
 - updated cambridge-audio-axa35
 - saved the previous version as 2026-12-31bbb
 - coverage: 1700 models, 129 brands

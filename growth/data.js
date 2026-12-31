@@ -15,7 +15,7 @@ const items = I.filter(p => KEEP[p.type]).map(p => {
   const o = { id: p.id, brand: p.brand, model: p.model, type: p.type, src: [{ u: p.src[0].u, d: p.src[0].d }], f: {} }; if (p.role) o.role = p.role; if (p.kind) o.kind = p.kind; if (p.one) o.one = p.one;
   KEEP[p.type].concat(PR).forEach(k => { const x = p.f[k]; if (!x) return; const y = o.f[k] = { v: x.v }; if (COND[k] && x.c) y.c = x.c; if (x.alt) y.alt = x.alt.map(a => ({ v: a.v, c: a.c })); if (/^price/.test(k)) { y.u = x.u; y.m = x.m; if (x.c) y.c = x.c; } }); return o;
 }).filter(o => Object.keys(o.f).length);
-const CODES = Object.keys(T.en.code).filter(k => /^(z_|w_|load_|level_|sens_|sub_|cmp_|needs_power)/.test(k)), cut = L => ({ code: Object.fromEntries(CODES.map(k => [k, T[L].code[k]])), why: T[L].why, gap: T[L].gap, lay: T[L].lay, lv: T[L].lv });
+const CODES = Object.keys(T.en.code).filter(k => /^(z_|w_|pow4|load_|level_|sens_|sub_|cmp_|needs_power)/.test(k)), cut = L => ({ code: Object.fromEntries(CODES.map(k => [k, T[L].code[k]])), why: T[L].why, gap: T[L].gap, lay: T[L].lay, lv: T[L].lv });
 const fx = JSON.parse(fs.readFileSync(path.join(__dirname, "../data/fx.json"), "utf8"));
 
 /* Amplifier power per speaker at 2, 3 and 4 m (30.12.2026). Only rows that can be compared: the maker's own page, sensitivity at 2.83 V / 1 m, no conflicting or in-room figure, nominal impedance published. The engine's own formula, both ends of its room range. */
