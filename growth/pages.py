@@ -12,6 +12,7 @@ from datetime import date
 from pathlib import Path
 
 from webgen.audio_shell import TOOL
+from growth.models import MODELS, T as MT
 from growth.topics import AMP, CMP, D, EMB, HOW, KEF, TVT, LIB, PAGES, TAB, W
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -141,6 +142,24 @@ def table(lang, key):
     return f'<h2>{e(f(h))}</h2>' + (f"<p>{e(f(note))}</p>" if note else "") + t
 
 
+def model(lang, key):
+    """The two tables of a speaker page: cases, and the amplifiers in them side by side. All from the engine."""
+    from webgen import gear_pages as GP
+    t, rows, num = MT[lang], data()["tables"]["models"][MODELS[key]["model"]][lang], (lambda x: str(x).replace(".", ",") if lang == "es" else str(x))
+    big = lambda b: f"{b:,}" if lang == "en" else (f"{b:,}".replace(",", ".") if b > 9999 else str(b))
+    pr = lambda y: ("≈ " if y["est"] else "") + (f"${big(y['price'])}" if lang == "en" else f"{big(y['price'])} €")
+    a, seen = "", {}
+    for r in rows:
+        c = t["case"].format(b=big(r["b"]), d=r["d"], ft=round(r["d"] / .3048), v=t["v"][r["loud"]])
+        li = "".join(f'<li><b>{e(y["name"])}</b>, {e(pr(y))}: ' + e(t["row"].format(t=y["fit"], c=t["conf"][y["conf"]], w="" if y["ok"] else t["cond"], lo=y["lo"], hi=y["hi"], need=y["need"], l=t["l"][y["level"]])) + "</li>" for y in r["picks"])
+        a += f'<tr><th scope="row">{e(c)}<br><a href="{GP.url(lang, "route", "amp")}?{e(r["link"])}&amp;slot=art_{key}">{e(t["open"])}</a></th><td>{f"<ol>{li}</ol>" if li else e(t["none"])}</td></tr>'
+        seen.update({y["id"]: y for y in r["picks"] if y["id"] not in seen})
+    b = "".join(f'<tr><th scope="row">{e(y["name"])}</th><td>{num(y["w8"])} W</td><td>{num(y["w4"]) + " W" if y["w4"] else e(W[lang]["ns"])}</td><td>{e(t["load"][y["load"]])}</td><td>{host(*y["src"])}</td></tr>' for y in seen.values())
+    th = lambda c: "".join(f"<th scope=col>{e(x)}</th>" for x in c)
+    return (f'<h2>{e(t["h"])}</h2><p>{e(t["note"].format(day=min(y["day"] for r in rows for y in r["picks"])))}</p><div class="gscr"><table class="gt"><thead><tr>{th(t["cols"])}</tr></thead><tbody>{a}</tbody></table></div>'
+            f'<h2>{e(t["h2"])}</h2><div class="gscr"><table class="gt"><thead><tr>{th(t["cols2"])}</tr></thead><tbody>{b}</tbody></table></div><p class="m">{e(t["hold"])}</p>')
+
+
 def scn(i):
     return next((s for s in data()["scenarios"] if s["id"] == i), None)
 
@@ -159,6 +178,8 @@ def page_body(lang, key):
     secs = "".join(f'<h2>{e(h)}</h2><ul>{"".join(f"<li>{e(f(x))}</li>" for x in xs)}</ul>' for h, xs in v["body"])
     rel = "".join(f'<li><a href="{url(lang, "lib")}#{i}">{e(scn(i)["out"][lang]["title"])}</a>: {e(scn(i)["out"][lang]["head"])}</li>' for i in p["scn"] if scn(i))
     tabs = [table(lang, t) for t in p["tables"]]
+    if key in MODELS:                         # the table of cases answers the question, the checks explain it
+        secs, tabs = model(lang, key) + secs, []
     if key == "watts":                        # the short table answers the question by itself, so it comes before the text
         how = "".join(f'<h2>{e(h)}</h2><ul>{"".join(f"<li>{e(f(x))}</li>" for x in xs)}</ul>' for h, xs in HOW[lang])
         secs, tabs = tabs[0] + tabs[1] + tabs[2] + how + secs, []
@@ -217,7 +238,7 @@ def shown(lang, r):
         a, dec = AMP[lang], (lambda x: str(x).replace(".", ",") if lang == "es" else str(x))
         rows = "".join(f'<tr><th scope="row"><a href="{GP.url(lang, "route", "amp")}?sp={x[1]}">{e(x[0])}</a> <a href="{e(x[4])}" rel="noopener">↗</a></th><td>{e(", ".join(z for z in (a[8].format(z=x[2]["z"]), a[9].format(m=dec(x[2]["zm"])) if x[2].get("zm") else "", a[10].format(a=x[2]["w"], b=x[2]["wm"]) if x[2].get("w") else "") if z))}</td><td>'
                        + "<br>".join(e(f"{y[0]}: {a[6]} {y[1]}/100, {a[7]} {CONF[lang][y[2]]}{', ' + a[11] if y[5] != 'ok' else ''}") for y in x[3]) + "</td></tr>" for x in data()["tables"]["match"][lang] if x[3])
-        out += f'<h2>{e(a[0])}</h2><p class="ga">{e(a[1])}</p><p>{e(a[2])}</p><h2>{e(a[3])}</h2><p>{e(a[4])}</p><div class="gscr"><table class="gt"><thead><tr>{"".join(f"<th scope=col>{e(c)}</th>" for c in a[5])}</tr></thead><tbody>{rows}</tbody></table></div>'
+        out += f'<h2>{e(a[0])}</h2><p class="ga">{e(a[1])}</p><p>{e(a[2])}</p><h2>{e(a[3])}</h2><p>{e(a[4])}</p><div class="gscr"><table class="gt"><thead><tr>{"".join(f"<th scope=col>{e(c)}</th>" for c in a[5])}</tr></thead><tbody>{rows}</tbody></table></div><p><b>{e(MT[lang]["others"])}:</b> {" · ".join(f'<a href="{url(lang, k)}">{e(v[lang]["h1"])}</a>' for k, v in MODELS.items())}</p>'
     if r == "compare":
         h, p, h2, cols, rows = CMP[lang]
         src = " · ".join(f'<a href="{e(u)}" rel="noopener">{e(n)}</a>' for n, u in (KEF, TVT))
@@ -282,7 +303,7 @@ def schema(lang, key):
     if key == "lib":
         return [{"@context": "https://schema.org", "@type": "CollectionPage", "name": title(lang, key), "description": LIB[lang]["meta"], "inLanguage": lang, "url": u, "dateModified": D}, crumb]
     v = PAGES[key][lang]
-    return [{"@context": "https://schema.org", "@type": "Article", "headline": v["h1"], "description": f(v["meta"]), "datePublished": D, "dateModified": PAGES[key].get("d", D), "inLanguage": lang, "author": {"@type": "Organization", "name": "dealim.net", "url": BASE}, "mainEntityOfPage": u, "image": f"{BASE}/{lang}/audio-setup.png", "citation": [x for _, x in PAGES[key]["src"]]}, crumb]
+    return [{"@context": "https://schema.org", "@type": "Article", "headline": v["h1"], "description": f(v["meta"]), "datePublished": PAGES[key].get("pub", D), "dateModified": PAGES[key].get("d", D), "inLanguage": lang, "author": {"@type": "Organization", "name": "dealim.net", "url": BASE}, "mainEntityOfPage": u, "image": f"{BASE}/{lang}/audio-setup.png", "citation": [x for _, x in PAGES[key]["src"]]}, crumb]
 
 
 def sitemap(out):
@@ -320,7 +341,7 @@ def source(kind, key=""):
         return r("gear/catalog.json", "growth/scenarios.js")
     if kind == "growth":
         t = PAGES[key]["tables"] if key else []
-        return str(PAGES[key] if key else EMB) + str([(TAB[x].get(k), data()["tables"][k]) for x in LANGS for k in t]) + (str(HOW) if key == "watts" else "") + r("growth/calc.js")
+        return str(PAGES[key] if key else EMB) + str([(TAB[x].get(k), data()["tables"][k]) for x in LANGS for k in t]) + (str(HOW) if key == "watts" else "") + (str(MT) + str(data()["tables"]["models"][MODELS[key]["model"]]) if key in MODELS else r("growth/calc.js"))
     return r("gear/app.js", "gear/engine.js", "gear/i18n.js") + str(SHOW.get(key)) + (str(CMP) if key == "compare" else str(AMP) if key == "amp" else "")
 
 

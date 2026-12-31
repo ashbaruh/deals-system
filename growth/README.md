@@ -18,6 +18,6 @@ Question pages, scenario library, small calculators to embed, audio sitemap. Eng
 - A letter changed in `KEYS` of `gear/app.js`: change it in `KEYS` of `growth/scenarios.js` and in `toolLink` of `growth/calc.js`. The test compares them.
 - A new text code in the engine is picked up by prefix (`CODES` in `data.js`).
 - `HOLD` in `scenarios.js`: records with a known error, kept out of cases and calculators until the catalogue is corrected. A socket is "no" only where the catalogue says the source counts that side (`full`, see gear/README.md); otherwise "not verified". An empty output list without `full` counts as not verified.
-- New page: a real question, own data, a source for each fact. No page per model, brand or number.
+- New page: a real question, own data, a source for each fact. No page per model, brand or number, except the GEO pilot of 31.12.2026: four speakers in `growth/models.py` (Ash). No fifth one before the pilot is measured.
 - Tags: `ref=aud_embed_<calculator>` from other sites, `slot=scn_<case>`, `slot=art_<page>`, `slot=calc_<calculator>` inside ours. Count: `/ev/<lang>-calc-<calculator>`, once per page view and only after a change by the visitor. Nothing is counted inside a frame on another site (`no-transform` in `_headers`).
 - Off switch: remove the two lines in `webgen/build.py`.

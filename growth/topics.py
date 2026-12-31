@@ -150,6 +150,9 @@ PAGES = {
             ["Ajústalo", ["Pon el filtro de graves del subwoofer en la frecuencia más baja de tus altavoces.", "Sube el nivel hasta que lo eches de menos al apagarlo, pero no lo notes cuando está encendido.", "Cambia la fase y quédate con la posición que dé más graves en tu asiento."]]]}},
 }
 
+from growth.models import MODELS      # noqa: E402  four speakers, GEO pilot 31.12.2026
+PAGES.update(MODELS)
+
 LIB = {"en": {"slug": "example-sound-systems", "title": "{n} example sound systems and checks, with the reason", "h1": "{n} real situations, worked out",
         "meta": "Budgets from $300 to $5,000, open rooms, thin walls, 4-ohm speakers, turntables, second subs: each case is worked out by our tool and opens ready to change.",
         "lead": "Find the case closest to yours, then open it and change the budget, the room or a part. Every result below was calculated by the audio advisor from published data, and prices follow the catalogue. Nobody paid to be here and there are no buy links.",
