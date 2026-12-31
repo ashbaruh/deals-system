@@ -94,8 +94,12 @@ Gracias, Ash
 | 28.12 | Hispasonic | [hilo 572855](https://www.hispasonic.com/foros/voces-ganancia-mano-comprimir-haga-compresor/572855#post4960610) (#2): איזון ווליום בשירה לפני קומפרסור | פורסם. הפסקה הראשונה נבלעה בהקלדה והושלמה בעריכה |
 | 28.12 (נוסף) | AVPasión | [שרשור 8889](https://foro.avpasion.com/t/duda-43t69c-43-salida-dual-de-audio.8889/#post-143638) (#4): אוזניות Bluetooth יחד עם רמקולי הטלוויזיה, ומה לבדוק לפני קנייה | פורסם |
 | 28.12 (נוסף) | Hispasonic | [hilo 572784](https://www.hispasonic.com/foros/auriculares-estudio-pedalera-multiefectose/572784#post4960614) (#3): אוזניות סגורות לפדל אפקטים, CAB SIM ועכבת היציאה | פורסם |
-| 28.12 (נוסף) | HiFiVision | [thread 105928](https://www.hifivision.com/threads/diy-or-locally-built-speakers-for-left-right-center-and-subwoofers.105928/) (#10): שני סאבוופרים זהים או שונים | מחכה לאישור מנהל |
+| 28.12 (נוסף) | HiFiVision | [thread 105928](https://www.hifivision.com/threads/diy-or-locally-built-speakers-for-left-right-center-and-subwoofers.105928/) (#10): שני סאבוופרים זהים או שונים | אושר ופורסם (נבדק 31.12). 2 לייקים, והשואל ציטט וביקש עוד פרטים |
 | 28.12 (נוסף) | HiFiGuides | לא פורסם | התנאים אוסרים גישה אוטומטית; החשבון גם לא מחובר ב-Chrome של Windows |
+| 30.12 | AVPasión | לא פורסם | דולג: לא נמצאה שאלה מתאימה (לפי summary) |
+| 31.12 | Hispasonic | [hilo 572864](https://www.hispasonic.com/foros/puesta-punto-equipo-clases-online-canto/572864#post4960721) (#2): מיקרופון רווי בשיעורי שירה ב-Zoom | פורסם. אין תגובות חדשות על 572855 ו-572784 |
+| 31.12 | HiFiVision | [thread 106013](https://www.hifivision.com/threads/moved-from-boston-acoustics-a26-to-mission-qx-2-mkii-too-forward-for-me-break-in-setup-or-mismatch.106013/) (#7): רמקולים קדמיים מדי, השוואת מקורות באותה עוצמה | פורסם, מוצג בלי הודעת המתנה לאישור |
+| 31.12 | HiFiVision | [thread 105928](https://www.hifivision.com/threads/diy-or-locally-built-speakers-for-left-right-center-and-subwoofers.105928/) (#16): תשובת המשך לשואל, מה לבקש מבונה הסאבוופר (לא במכסה) | פורסם, מוצג בלי הודעת המתנה לאישור |
 
 ## בדיקת כללים: טקסט AI וכלים אוטומטיים
 | נבדק | פורום | מה כתוב | מסקנה |
