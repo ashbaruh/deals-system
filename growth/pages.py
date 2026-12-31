@@ -12,7 +12,7 @@ from datetime import date
 from pathlib import Path
 
 from webgen.audio_shell import TOOL
-from growth.topics import CMP, D, EMB, HOW, KEF, TVT, LIB, PAGES, TAB, W
+from growth.topics import AMP, CMP, D, EMB, HOW, KEF, TVT, LIB, PAGES, TAB, W
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://dealim.net"
@@ -193,6 +193,7 @@ def card(lang, s):
 # (topics whose short answer is shown, scenarios of the library). Texts: gear/topics.py. Results: the engine, on every build. "" = /audio-setup.
 SHOW = {"": (("ampmatch", "dialogue", "barstereo"), {"en": ("us-1000-both", "four-ohm-receiver", "more-watts"), "es": ("es-1000-films-open", "four-ohm-receiver", "more-watts")}),
         "build": (("barstereo", "sofa51"), {"en": ("us-1000-both", "us-1500-music", "us-2000-films"), "es": ("es-1000-films-open", "es-800-music-flat", "es-2000-films")}),
+        "amp": ((), ("four-ohm-receiver", "more-watts")),
         "upgrade": (("boomy", "dialogue"), ("more-watts", "second-sub-sofa", "atmos-before-surround")),
         "check": (("ampmatch", "mains"), ("four-ohm-receiver", "turntable-no-phono", "active-on-amp")),
         "fix": (("dialogue", "boomy"), ()),
@@ -211,6 +212,12 @@ def shown(lang, r):
         steps = f'<ol>{"".join(f"<li><b>{e(a.rstrip('.'))}{"" if a.endswith("?") else "."}</b> {e(b)}</li>" for a, b in v["steps"])}</ol>' if r == "fix" else ""      # on the fixing page the steps are the example
         out += f'<h3>{e(v["h1"])}</h3><p>{e(v["short"])}</p>{steps}<p class="m"><a href="{GP.url(lang, "topic", k)}">{e(t[3])}</a>{" · " + src if src else ""}</p>'
     out = f"<h2>{e(t[0])}</h2>{out}" if out else ""
+    if r == "amp":
+        CONF = {"en": {"high": "high", "mid": "medium", "low": "low"}, "es": {"high": "alta", "mid": "media", "low": "baja"}}
+        a, dec = AMP[lang], (lambda x: str(x).replace(".", ",") if lang == "es" else str(x))
+        rows = "".join(f'<tr><th scope="row"><a href="{GP.url(lang, "route", "amp")}?sp={x[1]}">{e(x[0])}</a> <a href="{e(x[4])}" rel="noopener">↗</a></th><td>{e(", ".join(z for z in (a[8].format(z=x[2]["z"]), a[9].format(m=dec(x[2]["zm"])) if x[2].get("zm") else "", a[10].format(a=x[2]["w"], b=x[2]["wm"]) if x[2].get("w") else "") if z))}</td><td>'
+                       + "<br>".join(e(f"{y[0]}: {a[6]} {y[1]}/100, {a[7]} {CONF[lang][y[2]]}{', ' + a[11] if y[5] != 'ok' else ''}") for y in x[3]) + "</td></tr>" for x in data()["tables"]["match"][lang] if x[3])
+        out += f'<h2>{e(a[0])}</h2><p class="ga">{e(a[1])}</p><p>{e(a[2])}</p><h2>{e(a[3])}</h2><p>{e(a[4])}</p><div class="gscr"><table class="gt"><thead><tr>{"".join(f"<th scope=col>{e(c)}</th>" for c in a[5])}</tr></thead><tbody>{rows}</tbody></table></div>'
     if r == "compare":
         h, p, h2, cols, rows = CMP[lang]
         src = " · ".join(f'<a href="{e(u)}" rel="noopener">{e(n)}</a>' for n, u in (KEF, TVT))
@@ -314,7 +321,7 @@ def source(kind, key=""):
     if kind == "growth":
         t = PAGES[key]["tables"] if key else []
         return str(PAGES[key] if key else EMB) + str([(TAB[x].get(k), data()["tables"][k]) for x in LANGS for k in t]) + (str(HOW) if key == "watts" else "") + r("growth/calc.js")
-    return r("gear/app.js", "gear/engine.js", "gear/i18n.js") + str(SHOW.get(key)) + (str(CMP) if key == "compare" else "")
+    return r("gear/app.js", "gear/engine.js", "gear/i18n.js") + str(SHOW.get(key)) + (str(CMP) if key == "compare" else str(AMP) if key == "amp" else "")
 
 
 def llms():

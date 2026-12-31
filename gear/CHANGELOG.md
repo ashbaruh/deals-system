@@ -1,3 +1,59 @@
+## 2026-12-31
+- updated cambridge-audio-axa35
+- saved the previous version as 2026-12-31bbb
+- coverage: 1700 models, 129 brands
+
+## 2026-12-31
+- updated monitor-audio-silver-50-8g
+- updated monitor-audio-silver-100-8g
+- updated monitor-audio-silver-300-8g
+- updated monitor-audio-silver-500-8g
+- updated monitor-audio-silver-centre-8g
+- updated monitor-audio-silver-ams-8g
+- updated monitor-audio-bronze-50-7g
+- updated monitor-audio-bronze-300-7g
+- updated monitor-audio-bronze-centre-7g
+- updated monitor-audio-bronze-ams-7g
+- updated monitor-audio-bronze-on-wall-7g
+- updated monitor-audio-gold-100-6g
+- saved the previous version as 2026-12-31bb
+- coverage: 1700 models, 129 brands
+
+## 2026-12-31
+- updated denon-pma-600ne
+- updated denon-pma-900hne
+- updated denon-pma-1700ne
+- updated denon-dra-900h
+- updated marantz-pm6007
+- updated marantz-model-50
+- updated marantz-model-60n
+- updated marantz-stereo-70s
+- saved the previous version as 2026-12-31b
+- coverage: 1700 models, 129 brands
+
+## 2026-12-31
+- updated cambridge-audio-axa25
+- updated denon-avr-s570bt
+- updated denon-avr-s670h
+- updated denon-avr-s770h
+- updated denon-avr-s970h
+- updated denon-avr-x1800h
+- updated denon-avr-x2800h
+- updated denon-avr-x3800h
+- updated denon-avr-x4800h
+- updated denon-avr-x6800h
+- updated marantz-cinema-40
+- updated marantz-cinema-50
+- updated marantz-cinema-60
+- updated marantz-cinema-70s
+- updated focal-aria-evo-x-n2
+- updated focal-aria-evo-x-center
+- updated dynaudio-emit-20
+- updated svs-pb-2000-pro
+- updated svs-sb-1000-pro
+- saved the previous version as 2026-12-31
+- coverage: 1700 models, 129 brands
+
 ## 2026-12-29
 - updated mcintosh-mc152
 - updated mcintosh-mc303

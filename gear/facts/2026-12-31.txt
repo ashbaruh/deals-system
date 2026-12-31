@@ -1,0 +1,21 @@
+# 31.12.2026: the lowest speaker load each maker allows, and the missing facts of the regression models. Pages read one at a time.
+cambridge-audio-axa25 | https://www.cambridgeaudio.com/eur/en/manuals/axa25 | minload=8@maker's manual
+denon-avr-s570bt | https://manuals.denon.com/avrs570bt/NA/EN/GFNFSYgobaybmw.php | minload=6@maker's manual
+denon-avr-s670h | https://manuals.denon.com/avrs670h/na/en/DRDZSYrhoargxb.php | minload=4@maker's manual, with the impedance setting
+denon-avr-s770h | https://manuals.denon.com/avrs770h/na/en/DRDZSYrhoargxb.php | minload=4@maker's manual, with the impedance setting
+denon-avr-s970h | https://manuals.denon.com/avrs970h/na/en/DRDZSYrhoargxb.php | minload=4@maker's manual, with the impedance setting
+denon-avr-x1800h | https://manuals.denon.com/avrx1800h/na/en/DRDZSYrhoargxb.php | minload=4@maker's manual, with the impedance setting
+denon-avr-x2800h | https://manuals.denon.com/avrx2800h/na/en/DRDZSYrhoargxb.php | minload=4@maker's manual, with the impedance setting
+denon-avr-x3800h | https://manuals.denon.com/avrx3800h/na/en/DRDZSYrhoargxb.php | minload=4@maker's manual, with the impedance setting
+denon-avr-x4800h | https://manuals.denon.com/avrx4800h/na/en/DRDZSYrhoargxb.php | minload=4@maker's manual, with the impedance setting
+denon-avr-x6800h | https://manuals.denon.com/avrx6800h/na/en/DRDZSYrhoargxb.php | minload=4@maker's manual, with the impedance setting
+marantz-cinema-40 | https://manuals.marantz.com/CINEMA40/NA/EN/DRDZSYrhoargxb.php | minload=4@maker's manual, with the impedance setting
+marantz-cinema-50 | https://manuals.marantz.com/CINEMA50/NA/EN/DRDZSYrhoargxb.php | minload=4@maker's manual, with the impedance setting
+marantz-cinema-60 | https://manuals.marantz.com/CINEMA60/NA/EN/DRDZSYrhoargxb.php | minload=4@maker's manual, with the impedance setting
+marantz-cinema-70s | https://manuals.marantz.com/CINEMA70s/NA/EN/DRDZSYrhoargxb.php | minload=4@maker's manual, with the impedance setting
+# Focal's own data sheets. The sheet gives no measuring condition for the sensitivity, so that stays "not stated".
+focal-aria-evo-x-n2 | https://cdn.shopify.com/s/files/1/0561/6081/3092/files/FP_Aria_Evo_X_N_2_FR.pdf | znom=8; ampw=40-250; fr=45-30000@±3 dB; f6=37@-6 dB; box=ported; dim=294,1035,371; kg=25
+focal-aria-evo-x-center | https://cdn.shopify.com/s/files/1/0561/6081/3092/files/FP_Aria_Evo_X_Center_FR.pdf | znom=8; ampw=20-120; fr=57-30000@±3 dB; f6=50@-6 dB; box=ported; dim=533,200,245; kg=10.5
+dynaudio-emit-20 | https://dynaudio.com/home-audio/emit/emit-20 | f6=42@-6 dB; box=ported; port=rear; dim=205,370,312; kg=10.3
+svs-pb-2000-pro | https://www.svsound.com/products/pb-2000-pro | !fr=16-290@±3 dB; peak=1500; drv=12; box=ported; dim=440,532,600; kg=29.4; dsp=crossover, phase, polarity, 3-band EQ in an app
+svs-sb-1000-pro | https://www.svsound.com/products/sb-1000-pro-subwoofer | peak=820; drv=12; box=sealed; dim=330,342,375; kg=11.9; in=lS; dsp=crossover, phase, polarity, 3-band EQ in an app

@@ -196,11 +196,11 @@ class Visit:
         self.ok("Testland" in q and "http" not in q and "undefined" not in q, "the forum question is wrong")
 
     def advisor(self, lang):
-        """Audio advisor (28.12.2026): five routes from a share link, a visitor without models, a missing model, the counting pages."""
+        """Audio advisor (28.12.2026; six routes since 31.12): every route from a share link, a visitor without models, a missing model, the counting pages."""
         import webgen.gear_pages as G
         r = lambda k, q="": G.url(lang, "route", k) + q
         done = lambda: self.g.wait_for_selector("#ga[data-ready]", timeout=15000)
-        cases = {"build": "?g=both&b=1500&c=USD&m=3&so=wall&si=one", "upgrade": "?w=bass&i=denon-avr-x4700h~svs-pb-2000", "fix": "?x=speech",
+        cases = {"build": "?g=both&b=1500&c=USD&m=3&so=wall&si=one", "upgrade": "?w=bass&i=denon-avr-x4700h~svs-pb-2000", "fix": "?x=speech", "amp": "?sp=focal-aria-evo-x-n2&b=1000&c=EUR&m=3&co=ES",
                  "check": "?s=tv&bx=denon-avr-x4700h&sp=neat-acoustics-momentum-sx3i&sb=svs-pb-2000&a2=vincent-sv-237mk&m=3", "compare": "?ma=svs-pb-2000&mb=svs-pb-2000-pro"}
         for k, q in cases.items():
             self.ok(self.open(r(k, q)) == 200, f"{k} does not open")

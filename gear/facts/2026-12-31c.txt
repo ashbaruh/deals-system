@@ -1,0 +1,13 @@
+# 31.12.2026: a misreading, corrected on the maker's pages. Monitor Audio prints two ranges, into 4 and into 8 ohm; the 4 ohm range had been stored without its load, so every ordinary amplifier looked too weak.
+monitor-audio-silver-50-8g | https://www.monitoraudio.com/en/product-ranges/silver-series-8g/silver-50-8g/ | !ampw=25-100@8 ohm (into 4 ohm: 50-200 W)
+monitor-audio-silver-100-8g | https://www.monitoraudio.com/en/product-ranges/silver-series-8g/silver-100-8g/ | !ampw=50-200@8 ohm (into 4 ohm: 100-400 W)
+monitor-audio-silver-300-8g | https://www.monitoraudio.com/en/product-ranges/silver-series-8g/silver-300-8g/ | !ampw=50-200@8 ohm (into 4 ohm: 100-400 W)
+monitor-audio-silver-500-8g | https://www.monitoraudio.com/en/product-ranges/silver-series-8g/silver-500-8g/ | !ampw=60-250@8 ohm (into 4 ohm: 125-500 W)
+monitor-audio-silver-centre-8g | https://www.monitoraudio.com/en/product-ranges/silver-series-8g/silver-centre-8g/ | !ampw=50-200@8 ohm (into 4 ohm: 100-400 W)
+monitor-audio-silver-ams-8g | https://www.monitoraudio.com/en/product-ranges/silver-series-8g/silver-ams-8g/ | !ampw=15-60@8 ohm (into 4 ohm: 30-120 W)
+monitor-audio-bronze-50-7g | https://www.monitoraudio.com/en/product-ranges/bronze-series-7g/bronze-50-7g/ | !ampw=30-100@8 ohm (into 4 ohm: 50-200 W)
+monitor-audio-bronze-300-7g | https://www.monitoraudio.com/en/product-ranges/bronze-series-7g/bronze-300-7g/ | !ampw=40-150@8 ohm (into 4 ohm: 75-300 W)
+monitor-audio-bronze-centre-7g | https://www.monitoraudio.com/en/product-ranges/bronze-series-7g/bronze-centre-7g/ | !ampw=30-120@8 ohm (into 4 ohm: 60-140 W)
+monitor-audio-bronze-ams-7g | https://www.monitoraudio.com/en/product-ranges/bronze-series-7g/bronze-ams-7g/ | !ampw=10-60@8 ohm (into 4 ohm: 30-120 W)
+monitor-audio-bronze-on-wall-7g | https://www.monitoraudio.com/en/product-ranges/bronze-series-7g/bronze-on-wall-7g/ | !ampw=30-100@8 ohm (into 4 ohm: 50-200 W)
+monitor-audio-gold-100-6g | https://www.monitoraudio.com/en/product-ranges/gold-series-6g/gold-100-6g/ | !ampw=130-500@4 ohm

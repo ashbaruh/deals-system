@@ -1,0 +1,9 @@
+# 31.12.2026: 4 ohm ratings that the maker's own page gives and our records lacked. w8 is written again because the page states its condition.
+denon-pma-600ne | https://www.denon.com/en-us/product/amplifiers/pma-600ne/137281.html | !w8=45@8 ohm, 20 Hz-20 kHz, 0.07% THD; w4=70@4 ohm, 1 kHz, 0.7% THD
+denon-pma-900hne | https://www.denon.com/en-us/product/amplifiers/pma-900hne/300513.html | !w8=50@8 ohm, 20 Hz-20 kHz, 0.07% THD; w4=85@4 ohm, 1 kHz, 0.7% THD
+denon-pma-1700ne | https://www.denon.com/en-us/product/amplifiers/pma-1700ne/300597.html | !w8=70@8 ohm, 20 Hz-20 kHz, 0.07% THD; w4=140@4 ohm, 1 kHz, 0.7% THD; minload=4@maker's specification
+denon-dra-900h | https://www.denon.com/en-us/product/av-receivers/dra-900h/300788.html | w6=120@6 ohm, 1 kHz, 0.7% THD, 2 channels driven; minload=4@maker's specification
+marantz-pm6007 | https://www.marantz.com/en-us/product/amplifiers/pm6007/300022.html | w4=60@4 ohm, RMS
+marantz-model-50 | https://www.marantz.com/en-us/product/amplifiers/model50/300855.html | w4=100@4 ohm, RMS
+marantz-model-60n | https://www.marantz.com/en-us/product/amplifiers/model-60n/301009.html | w4=80@4 ohm, RMS
+marantz-stereo-70s | https://www.marantz.com/en-us/product/amplifiers/stereo-70s/300789.html | !w8=75@8 ohm, 20 Hz-20 kHz, 0.08% THD, 2 channels driven; w6=100@6 ohm, 1 kHz, 0.7% THD, 2 channels driven

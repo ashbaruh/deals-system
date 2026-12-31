@@ -29,6 +29,14 @@ CMP = {"en": ["How do I compare two audio models?", "Use only figures measured t
               ["Impedancia", "4 Ω u 8 Ω", "4 Ω pide el doble de corriente con el mismo ajuste", "Tu amplificador admite 4 Ω"],
               ["Canales del receptor", "7 o 9", "Nada, hasta que coloques los altavoces de más", "Tienes sitio para ellos"]]]}
 
+# The amplifier page (31.12.2026). The table under it is worked out by gear/engine.js on every build.
+AMP = {"en": ["Which amplifier suits my speakers?", "Check four things in this order: the amplifier must be allowed to drive the speakers' lowest impedance, its power must lie in the range the speakers' maker recommends, it must reach your volume at your distance with some reserve, and it must have the sockets you need. Price comes last: a cheap amplifier that fails the first check is not a match.",
+              "Speakers printed as “8 ohm” often fall to 3 or 4 ohm at some frequencies. An amplifier rated for 4 ohm speakers covers dips to about 3.2 ohm. One made only for 8 ohm speakers does not.",
+              "Six popular speakers and the amplifiers that fit", "Worked out by the tool for a budget of £1,500, 3 m distance and lively volume in the UK. “Technical match” is about load, reserve and recommended power, not about sound.", ["Speakers", "What they ask for", "Amplifiers that fit"], "technical match", "confidence", "rated for {z} ohm or lower", "falls to {m} ohm", "{a}–{b} W", "with a condition"],
+       "es": ["¿Qué amplificador va bien con mis altavoces?", "Comprueba cuatro cosas en este orden: el amplificador debe admitir la impedancia más baja de los altavoces, su potencia debe estar en el margen que recomienda el fabricante de los altavoces, debe llegar a tu volumen y a tu distancia con algo de reserva y debe tener las tomas que necesitas. El precio va al final: un amplificador barato que falla en lo primero no encaja.",
+              "Muchos altavoces «de 8 ohmios» bajan a 3 o 4 en algunas frecuencias. Un amplificador con datos para altavoces de 4 ohmios cubre bajadas hasta unos 3,2. Uno hecho solo para 8 ohmios, no.",
+              "Seis altavoces conocidos y los amplificadores que encajan", "Calculado por la herramienta para 1.500 €, 3 m de distancia y volumen animado en España. El «encaje técnico» habla de carga, reserva y potencia recomendada, no del sonido.", ["Altavoces", "Qué piden", "Amplificadores que encajan"], "encaje técnico", "seguridad", "datos para {z} ohmios o menos", "bajan a {m} ohmios", "{a}–{b} W", "con una condición"]}
+
 HOW = {
  "en": [["How the figures are calculated", ["Watts at 8 ohm = (2.83² ÷ 8) × 10^((95 − 3 − S + L) ÷ 10). 95 dB is the peak level we aim for at the seat, 3 dB is the second speaker, S is the maker's sensitivity, and L is what the distance costs.",
           "L = 3 to 6 dB for each doubling of distance from 1 m. The low end is a closed, bare room; the high end is open air. That is why every cell is a range.",

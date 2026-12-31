@@ -10,12 +10,12 @@ const inBox = p => p.type === "avr" || p.type === "amp" && !/^(pre|proc|power)$/
 const sock = (p, k, x) => has(p, k, x) ? "yes" : full(p, k) ? "no" : "nv";
 
 /* slim list: only what E.drive, E.crossover, E.subTo, E.subFit and E.compare read */
-const KEEP = { speaker: ["sens", "znom", "zmin", "fr", "ampw", "compat"], amp: ["w8", "w6", "w4", "minload", "outputs", "full"], avr: ["w8", "w6", "w4", "minload", "amps", "subs"], sub: ["fr", "rms", "drv", "inputs"] }, PR = ["price", "price_eu", "price_uk"], COND = { sens: 1, fr: 1, w8: 1, w6: 1 };
+const KEEP = { speaker: ["sens", "znom", "zmin", "fr", "ampw", "compat", "epdr", "phase", "dim"], amp: ["w8", "w6", "w4", "w2", "minload", "outputs", "full"], avr: ["w8", "w6", "w4", "minload", "amps", "subs"], sub: ["fr", "rms", "drv", "inputs", "box", "dim"] }, PR = ["price", "price_eu", "price_uk"], COND = { sens: 1, fr: 1, w8: 1, w6: 1, w4: 1, minload: 1 };
 const items = I.filter(p => KEEP[p.type]).map(p => {
   const o = { id: p.id, brand: p.brand, model: p.model, type: p.type, src: [{ u: p.src[0].u, d: p.src[0].d }], f: {} }; if (p.role) o.role = p.role; if (p.kind) o.kind = p.kind; if (p.one) o.one = p.one;
   KEEP[p.type].concat(PR).forEach(k => { const x = p.f[k]; if (!x) return; const y = o.f[k] = { v: x.v }; if (COND[k] && x.c) y.c = x.c; if (x.alt) y.alt = x.alt.map(a => ({ v: a.v, c: a.c })); if (/^price/.test(k)) { y.u = x.u; y.m = x.m; if (x.c) y.c = x.c; } }); return o;
 }).filter(o => Object.keys(o.f).length);
-const CODES = Object.keys(T.en.code).filter(k => /^(z_|w_|level_|sens_|sub_|cmp_|needs_power)/.test(k)), cut = L => ({ code: Object.fromEntries(CODES.map(k => [k, T[L].code[k]])), why: T[L].why, gap: T[L].gap, lay: T[L].lay, lv: T[L].lv });
+const CODES = Object.keys(T.en.code).filter(k => /^(z_|w_|load_|level_|sens_|sub_|cmp_|needs_power)/.test(k)), cut = L => ({ code: Object.fromEntries(CODES.map(k => [k, T[L].code[k]])), why: T[L].why, gap: T[L].gap, lay: T[L].lay, lv: T[L].lv });
 const fx = JSON.parse(fs.readFileSync(path.join(__dirname, "../data/fx.json"), "utf8"));
 
 /* Amplifier power per speaker at 2, 3 and 4 m (30.12.2026). Only rows that can be compared: the maker's own page, sensitivity at 2.83 V / 1 m, no conflicting or in-room figure, nominal impedance published. The engine's own formula, both ends of its room range. */
@@ -40,6 +40,10 @@ const tables = {
   subhigh: I.filter(p => p.type === "sub" && has(p, "inputs", "speaker")).sort(by).map(p => [nm(p), ...src(p, "inputs")]),
   twosubs: I.filter(p => p.type === "avr" && v(p, "subs") >= 2).sort(by).map(p => [nm(p), v(p, "subs"), v(p, "subout") || "", ...src(p, "subs")]),
 };
+/* Worked matches for the amplifier page (31.12.2026), by the same function as the tool: [speaker, id, {z, zm, w, wm}, [[amplifier, technical match, confidence, price, id]...], source, day] */
+const MATCH = ["kef-ls50-meta", "kef-r3-meta", "dynaudio-emit-20", "bowers-wilkins-606-s3", "monitor-audio-silver-100-8g", "focal-aria-evo-x-n2"], byId = i => I.find(p => p.id === i);
+const match = (cur, country) => MATCH.map(byId).filter(Boolean).map(p => { const r = E.ampFor({ items: I }, { spk: p, cur, country, fx: { EUR: fx.EUR, GBP: fx.GBP }, own: {}, budget: 1500, dist: 3, loud: "mid" }); return [nm(p), p.id, r.spec, r.picks.map(y => [nm(y.p), Math.round(y.fit), y.conf.level, Math.round(y.x.v), y.p.id, y.verdict]), ...src(p, v(p, "zmin") ? "zmin" : "znom")]; });
+tables.match = { en: match("GBP", "GB"), es: match("EUR", "ES") };
 const cnt = t => I.filter(p => p.type === t).length;
 const n = { cspk: cnt("speaker"), camp: cnt("amp"), cavr: cnt("avr"), csub: cnt("sub"), cbar: cnt("soundbar"), spk: spk.length, s10: q(.1), s50: q(.5), s90: q(.9), pw: power.length, pwb: new Set(POWER.map(p => p.brand)).size, sx: Math.round(Math.pow(10, (q(.9) - q(.1)) / 10)), ohm4: tables.ohm4.length, ohm4avr: tables.ohm4.filter(x => x[1] === "avr").length, avr: I.filter(p => p.type === "avr").length, z: z.length, z4: z.filter(p => v(p, "znom") <= 4).length, dip: dip.length, dipn: dip.filter(p => v(p, "zmin") < 3.6).length,
   cross: tables.cross.length, phono: tables.phono.length, phonoall: boxes.filter(p => v(p, "inputs")).length, mc: tables.phono.filter(x => x[3] === "yes").length, ttline: tables.ttline.length, ttall: I.filter(p => p.type === "turntable" && v(p, "outputs")).length,

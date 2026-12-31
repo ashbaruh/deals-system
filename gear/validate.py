@@ -47,6 +47,41 @@ def problems(i: dict) -> list:
     z, m = i["f"].get("znom", {}).get("v"), i["f"].get("zmin", {}).get("v")
     if z and m and m > z + 0.5:      # makers do print 4 ohm nominal with a 4.3 ohm minimum
         out.append("minimum impedance above nominal")
+    v = lambda k: (i["f"].get(k) or {}).get("v")
+    if v("ampw") and not v("ampw")[0] < v("ampw")[1]:
+        out.append("recommended power: lower figure is not lower")
+    if v("rms") and v("peak") and v("peak") < v("rms"):
+        out.append("peak power under continuous power")
+    if v("minload") and not 1 <= v("minload") <= 8:
+        out.append(f"minload {v('minload')} outside 1-8")
+    if v("minload") and v("w4") and v("minload") > 4:
+        out.append("a 4 ohm rating and a load limit above 4 ohm contradict each other")
+    if v("w2") and not v("w4"):
+        out.append("a 2 ohm rating without a 4 ohm rating")
+    return out
+
+
+def audit(items: list) -> list:
+    """Not errors, but worth a second look at the source (31.12.2026: Monitor Audio's range into 4 ohm had been read as the range into 8). python -m gear.validate audit"""
+    out = []
+    for i in items:
+        f = i["f"]
+        v = lambda k: (f.get(k) or {}).get("v")
+        c = lambda k: (f.get(k) or {}).get("c") or ""
+        n = []
+        if i["type"] == "speaker" and v("ampw") and v("ampw")[0] >= 75 and (v("znom") or 8) >= 6 and "ohm" not in c("ampw"):
+            n.append(f"recommended power starts at {v('ampw')[0]} W for a {v('znom')} ohm speaker: into which load?")
+        if v("w8") and v("w4") and not .95 <= v("w4") / v("w8") <= 2.2:
+            n.append(f"{v('w8')} W at 8 ohm, {v('w4')} W at 4 ohm")
+        if v("w8") and v("minload") and v("minload") >= 6:
+            n.append(f"load limit {v('minload')} ohm")
+        p = [(f[k]["v"] * (2 if f[k].get("c") == "each" and i["type"] == "speaker" and i.get("role") != "center" else 1)) for k in MARKET if k in f]
+        if len(p) > 1 and max(p) > 1.9 * min(p):
+            n.append(f"prices {p}")
+        if i["type"] == "sub" and v("fr") and not v("box"):
+            n.append("cabinet type missing")
+        if n:
+            out.append(f"{i['id']}: {'; '.join(n)}")
     return out
 
 
@@ -104,6 +139,9 @@ def coverage(items: list) -> dict:
 
 def main() -> int:
     c = load()
+    if "audit" in sys.argv:
+        print("\n".join(audit(c["items"])))
+        return 0
     ids = [i["id"] for i in c["items"]]
     bad = {i["id"]: p for i in c["items"] if i.get("status") != "quarantine" and (p := problems(i))}
     for k in {x for x in ids if ids.count(x) > 1}:

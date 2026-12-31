@@ -4,7 +4,7 @@ let bad = 0, n = 0; const ok = (c, m) => { n++; if (!c) { bad++; console.log("FA
 const texts = l => l.forEach(x => ["en", "es"].forEach(L => { const t = T.fill(T[L].code[x.code] || "", x.data); ok(t && !/\{|undefined|NaN/.test(t), `${L} text ${x.code}`); }));
 // 1 beginner without models, both currencies, every goal
 for (const cur of ["USD", "EUR"]) for (const goal of ["speech", "movies", "music", "both", "simple"]) for (const budget of [300, 600, 1200, 2500]) for (const sides of [undefined, "both", "one", "none"]) {
-  const r = E.build(C, { goal, budget, cur, dist: 3, sides, sofa: "wall", fx });
+  const fx = { EUR: .937, GBP: .7875 }, r = E.build(C, { goal, budget, cur, dist: 3, sides, sofa: "wall", fx });
   ok(r.picks.length <= 3, "more than three"); if (budget >= 600) ok(r.picks.length >= 1, `nothing for ${goal} ${budget} ${cur}`);
   r.picks.forEach(p => { ok(p.total <= budget, `over budget ${names(p)}`); ok(p.parts.every(x => E.price(x, cur, {}, fx).v > 0), "missing price"); ok(!p.notes.some(x => x.level === "no"), "mismatch in a pick"); if (sides === "none" || sides === "one") ok(!/^[5-9]/.test(p.layout || "") || p.kind === "bar", "surrounds without a place"); texts(p.notes.filter(x => x.code)); });
 }
@@ -34,7 +34,7 @@ for (const a of [...by("amp"), ...by("avr"), ...by("soundbar"), ...by("active")]
 for (const so of ["wall", "free", undefined]) for (const si of ["both", "one", "none", undefined]) for (const ce of ["yes", "no", undefined]) for (const nb of ["yes", "no"]) E.place({ sofa: so, sides: si, ceil: ce, nb }).forEach(x => x.why.forEach(w => ok(T.en.why[w] && T.es.why[w], "why " + w)));
 ok(E.place({ sofa: "wall", sides: "both" }).find(x => x.id === "7.1").level !== "ok", "7.1 with the sofa on the wall");
 for (const a of by("avr")) for (const l of Object.keys(T.en.lay)) texts(E.avrLayout(a, l).findings);
-for (const k of ["speech", "bass", "place", "lr", "sync", "tired"]) { const h = {}; let x = E.fix(k, h), i = 0; while (x.step && i++ < 20) { ok(T.en.fix[x.step] && T.es.fix[x.step], "fix " + x.step); h[x.step] = "same"; x = E.fix(k, h); } ok(!x.step, "fix never ends " + k); x = E.fix(k, { [E.fix(k, {}).step]: "better" }); ok(x.solved, "solved " + k); }
+for (const k of ["speech", "bass", "place", "lr", "sync", "tired", "hum", "distort", "drops", "protect"]) { const h = {}; let x = E.fix(k, h), i = 0; while (x.step && i++ < 20) { ok(T.en.fix[x.step] && T.es.fix[x.step], "fix " + x.step); h[x.step] = "same"; x = E.fix(k, h); } ok(!x.step, "fix never ends " + k); x = E.fix(k, { [E.fix(k, {}).step]: "better" }); ok(x.solved, "solved " + k); }
 for (const t of ["speaker", "amp", "avr", "sub", "soundbar"]) { const v = by(t); for (let i = 0; i + 1 < v.length; i++) { const x = E.compare([v[i], v[i + 1]], { cur: "USD", own: {}, fx }); texts(x.notes); if (x.gap) ok(T.en.gap[x.gap.code] && T.es.gap[x.gap.code], x.gap.code); x.rows.forEach(z => ok(T.en.f[z.k] && T.es.f[z.k], "field " + z.k)); } }
 // 11 the wider catalogue of 28.12.2026: the scenarios Ash asked for
 const FX = { EUR: 0.937, GBP: 0.7824 }, has = i => ok(g(i), "missing record " + i), code = (x, c) => x.steps.some(s => s.r.findings.some(f => f.code === c)), say = x => x.steps.forEach(s => texts(s.r.findings));
@@ -92,7 +92,7 @@ for (const b of C.items.filter(x => ["amp", "avr", "soundbar", "active", "stream
   { const L = (w4, sp) => { const a = JSON.parse(JSON.stringify(mc)); if (w4) a.f.w4.v = w4; else delete a.f.w4; return E.drive(a, sp, 3, "mid").level.lo; }, near = (x, y, m) => ok(Math.abs(x - y) < .02, m + ": " + x), at = z => { const x = JSON.parse(JSON.stringify(lo)); x.f.znom.v = z; return x; };
     near(L(150, lo) - L(75, lo), 3.01, "4 ohm level"); near(L(150, at(6)) - L(75, at(6)), 1.25, "6 ohm level"); near(L(150, at(8)) - L(75, at(8)), 0, "8 ohm level"); near(L(200, lo) - L(150, lo), 0, "more than double adds nothing"); near(L(0, lo) - L(150, lo), 0, "no 4 ohm figure: unchanged"); }
   const bare = JSON.parse(JSON.stringify(mc)); delete bare.f.w4; ok(one(bare, "z_low_unk"), "a missing 4 ohm rating is no longer said");
-  for (const a of [...by("amp"), ...by("avr")].filter(x => !E.noPower || !E.noPower(x))) if (a.kind !== "pre" && a.kind !== "proc") { const c = a.f.w4 || a.f.minload && a.f.minload.v <= 4; ok(!!one(a, "z_low_unk") === !c, "4 ohm warning does not follow the data: " + a.id); }
+  for (const a of [...by("amp"), ...by("avr")].filter(x => !E.noPower || !E.noPower(x))) if (a.kind !== "pre" && a.kind !== "proc") { const m = a.f.minload && a.f.minload.v, c = a.f.w4 || a.f.w2 || m && m <= 4; ok(m > 4 ? !!(one(a, "load_no") || one(a, "load_no_nom")) : !!one(a, "z_low_unk") === !c, "4 ohm warning does not follow the data: " + a.id); }
 }
 const fields = new Set(C.items.flatMap(x => ["inputs", "outputs"].flatMap(k => x.f[k] ? x.f[k].v : []))); fields.forEach(x => ok(T.en.io[x] && T.es.io[x], "socket " + x));
 const eq = new Set(C.items.flatMap(x => x.f.eq ? x.f.eq.v : [])); eq.forEach(x => ok(T.en.eq[x] && T.es.eq[x], "eq " + x));

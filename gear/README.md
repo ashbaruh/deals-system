@@ -4,7 +4,7 @@ Neutral audio tool in English and Spanish, its catalogue, its videos and its dis
 
 | Part | File |
 |---|---|
-| Rules (verdicts, no AI, no commission) | `engine.js`, tests in `tests/engine.test.js`, visitors in `tests/acceptance.js` (97 scenarios, `... table` prints the answers) |
+| Rules (verdicts, no AI, no commission) | `engine.js`, tests in `tests/engine.test.js`, visitors in `tests/acceptance.js` (112 scenarios, `... table` prints the answers) |
 | Texts EN/ES | `i18n.js`, `topics.py` (help pages), `scripts.py` (videos) |
 | Screens | `app.js`; pages and routes in `webgen/gear_pages.py` |
 | Catalogue | `catalog.json` (value, unit, condition, source, date per field), `validate.py` |
@@ -26,17 +26,17 @@ Kept outside `data/` because the Deals run rewrites that folder.
 - **Price kinds.** typed by the visitor / shop in the visitor's country / shop elsewhere in the same currency / converted estimate / launch price / none. A conversion is never called a local price and never "within budget" without a warning.
 - **Match and priorities (second brief of 29.12.2026).** Hard limits first (mains, sockets, load, hard budget, locks, filters): what fails gets no score. Then eight components, each 0–1 from stored facts and answers: need, tech, room, value, taste, reviews, grow, easy. `TRACKS` in `engine.js` holds the weights; a second priority mixes 70/30; Pro sliders (`wt`) replace them.
 
-| Priority | need | tech | room | value | taste | reviews | grow | easy |
-|---|---|---|---|---|---|---|---|---|
-| balanced (default) | 30 | 25 | 15 | 15 | 10 | 5 | 0 | 0 |
-| value | 25 | 20 | 10 | 35 | 5 | 5 | 0 | 0 |
-| sound | 20 | 40 | 15 | 5 | 15 | 5 | 0 | 0 |
-| cinema | 35 | 25 | 20 | 10 | 5 | 5 | 0 | 0 |
-| future | 25 | 20 | 10 | 10 | 5 | 5 | 25 | 0 |
-| simple | 20 | 10 | 10 | 10 | 5 | 5 | 0 | 40 |
-| personal | 20 | 20 | 15 | 10 | 30 | 5 | 0 | 0 |
+| Priority | tech | need | taste | room | value | grow | easy |
+|---|---|---|---|---|---|---|---|
+| balanced (default) | 55 | 14 | 6 | 15 | 10 | 0 | 0 |
+| value | 45 | 15 | 4 | 11 | 25 | 0 | 0 |
+| sound | 65 | 10 | 8 | 14 | 3 | 0 | 0 |
+| cinema | 45 | 28 | 4 | 16 | 7 | 0 | 0 |
+| future | 45 | 14 | 3 | 10 | 6 | 22 | 0 |
+| simple | 35 | 15 | 3 | 10 | 7 | 0 | 30 |
+| personal | 42 | 12 | 27 | 12 | 7 | 0 | 0 |
 
-  - A component without data (reviews always, taste and room when not answered) is `null`: its weight goes to the others. Inside `tech`, an unpublished bass, loudness or calibration figure counts as middling (.45): leaving it out made the least documented product win.
+  - A component without data (reviews always, taste and room when not answered) is `null`: the weight of taste goes to the needs (`shares()`), any other to the rest. Inside `tech`, an unpublished bass, loudness or calibration figure counts as middling (.45): leaving it out made the least documented product win.
   - Price counts only in `value`, and only downwards. A 10% difference moves the match by about two points. Never add a bonus for price, brand or income. An amplifier dearer than twice the speakers loses in `value` (rule of thumb).
   - No tone data exists. "Warm", "bright", "detail", "natural", "separation" never pick a brand or model: they lead to adjustable tone, to free advice, or to a sentence that we could not use the wish. Genres are not asked for the same reason.
   - `thin()` drops products that at least five others beat on every known point, for speed. `tweak()` = the one-press changes; it keeps locks, limits and as many parts as it can, and `diff()` says what improves and what is given up, only from figures on file.
@@ -50,6 +50,16 @@ Kept outside `data/` because the Deals run rewrites that folder.
   - `advise()`: one question, one answer (yes / one condition / no / one missing fact), then keep, free, add, replace, cost of the addition only, expected gain and confidence. A high satisfaction score or a loved trait stops a purchase.
   - `subsCheck()`: `subs` = sockets, `subout` = `own` or `same` signal (from the manual; missing = said so). Louder, deeper and evener are three different answers. `rear` on a soundbar = speakers that must stand behind the seat.
   - Counting: also `rig` on every route, `fork` and `trade` on build.
+- **The technical match (31.12.2026, Ash: accuracy before price and before the number of answers).** `drive(amp, speakers, distance, loudness, room, n)` is the ONLY judge of an amplifier with a group of speakers. Every route, `matchBox()`, `fitRig()` and the embedded calculators call it; a second rule anywhere else is a fault. It returns `fit: {score, block, fail, short, codes, why}`.
+  - Order: load (`loadCheck`), power window, loudness with reserve. `fit.block` = no recommendation, whatever the price. `fail` = proven by a maker's limit or clearly (under 80%) below the speaker maker's advised power; otherwise "not proven".
+  - Load: `lowestLoad()` = the maker's stated limit (`minload`), else the lowest published rating (`w2`, `w4`, `w6`, `w8`). A rating for N ohm covers dips to .8 N (IEC 60268-5). Down to .68 N = `load_dip`, a condition that is always said. Below = no match. Unknown minimum with an 8 ohm rating = `load_min_unk`.
+  - `epdr` (ohm) and `phase` (degrees) are read when a source gives them. No record has them yet; never estimate them.
+  - A receiver: every group of speakers alone (a centre counts as one speaker), then all together (`multi`). Two-channel watts are never multiplied; without an all-channel figure we test half the power and say so. Pre-outs decide between "add a power amplifier" and "replace the receiver".
+  - Score and confidence are apart: `fit.why` / `sure()` never change the score, and a missing figure never raises it. Within 3 points (10 when the leader has low confidence) the better documented model comes first.
+  - `matchBox()` weights `FW`: technical match 55, sources and wishes 20, room 15, price 10. It returns only the box, never extra gear, and counts why others were left out.
+  - `advise()` answers a mismatch first for first / worth / limit / power / stereo, also when the owner is happy; for other questions it adds `aw_fix_first` and never says a plain yes.
+  - `compare()` has no "gap not justified": `gap_open` = our facts neither explain nor refute it.
+  - Facts: `minload` needs the maker's manual or specification; write "with the impedance setting" when the unit has to be switched. `ampw` must be the range into the speaker's nominal load. `python -m gear.validate audit` lists what deserves a second look.
 - **Outside review, 29.12.2026.** An answer that recommends always names the part and a cost (exact models, or the lowest dated price of its kind plus the one fact still missing); "no" never carries a purchase. `answered()` = the 3.1 and 5.1 cards are the systems the next screen shows. `asm` (flag d) = 2.0 is our starting point, not a fact; `rel` (flags s, v, k) = two subs alike, different, not sure; without it they are never called identical. A high overall score only stops us from looking for something; a named question or area is always answered. `th_sides_*`, `th_ceil_*` = places nobody confirmed are conditions.
 - **Room.** open side, furnishing, size and distance only widen or move an estimate. No text may say the room was measured.
 - **Confidence** = how many of the facts the rules want are on file and from where. It is not a promise about the sound.

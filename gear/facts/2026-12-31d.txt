@@ -1,0 +1,2 @@
+# 31.12.2026: the manual and its FAQ say "only rated to be used with 8 Ohm speakers"
+cambridge-audio-axa35 | https://www.cambridgeaudio.com/eur/en/manuals/axa35 | minload=8@maker's manual
