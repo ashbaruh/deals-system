@@ -360,7 +360,8 @@ def chifi_banner(lang: str) -> str:
     from webgen import audio_setup as AS
     from webgen import gear_pages as GP
     from webgen import phono_guide as PG
-    return GP.slot_link(lang, "niche_audio") + (AS.strip(lang, "niche_audio") if AS.ready(SETTINGS) else "") + (PG.banner(SETTINGS) if lang == "es" else "") + (f'<a href="/{lang}/guide/{CG.SLUG}.html?slot=niche_audio" style="display:block;margin:16px 0;padding:14px 18px;border-radius:14px;'
+    from webgen import dongle_guide as DGL
+    return GP.slot_link(lang, "niche_audio") + (AS.strip(lang, "niche_audio") if AS.ready(SETTINGS) else "") + (PG.banner(SETTINGS) if lang == "es" else "") + (DGL.banner(SETTINGS) if lang == "es" else "") + (f'<a href="/{lang}/guide/{CG.SLUG}.html?slot=niche_audio" style="display:block;margin:16px 0;padding:14px 18px;border-radius:14px;'
             f'background:linear-gradient(90deg,#0d1b2a,#1b998b);color:#fff;font-weight:700;text-decoration:none">🎧 {esc(t)} → {esc(c)}</a>')
 
 
@@ -1083,6 +1084,17 @@ def build():
                     schema=PG.schema(SETTINGS, money), og_image=PG.items(SETTINGS)[0]["img"], hreflang_self=True,
                     alt_paths={"es": pp, "en": "/en/", "he": "/he/"}), encoding="utf-8")
                 urls.append(pp)
+        if lang == "es":   # USB-C DAC dongle guide (31.12.2026), Spanish only
+            from webgen import dongle_guide as DGL
+            if DGL.ready(SETTINGS):
+                gp = f"/es/guide/{DGL.SLUG}.html"
+                (root / "guide").mkdir(exist_ok=True)
+                _, gt, gm = DGL.titles(SETTINGS, money)
+                (root / "guide" / f"{DGL.SLUG}.html").write_text(page(
+                    lang, gp, f"{gt} | dealim.net", gm, DGL.body(SETTINGS, money), active="audio", focus=("audio",),
+                    schema=DGL.schema(SETTINGS, money), og_image=DGL.items(SETTINGS)[0]["img"], hreflang_self=True,
+                    alt_paths={"es": gp, "en": "/en/", "he": "/he/"}), encoding="utf-8")
+                urls.append(gp)
         if lang in ("es", "en"):   # Mirabox N4 Pro / Ajazz AKP05 guide (28.12.2026)
             from webgen import deck_guide as DG
             if DG.ready(SETTINGS):
