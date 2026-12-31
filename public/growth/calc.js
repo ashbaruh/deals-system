@@ -17,11 +17,11 @@ function say(x, t, L, who, ft) {                    // t = the engine's texts of
   if (L === "es" && METHOD[x.code]) return METHOD[x.code];
   if (d.values) d.values = d.values.join(" / ");
   if (d.z || d.zm) { d.z = d.z ? d.z + " Ω" : ""; d.zm = d.zm ? (d.z ? ", " : "") + (L === "es" ? "mínimo " : "minimum ") + d.zm + " Ω" : ""; }
-  if (d.who != null && who) d.who = who[d.who];
+  if (d.who != null && who) d.who = who[d.who]; if (d.hard != null && who) d.hard = who[d.hard];
   if (x.code === "tv_check") { d.arc = d.arc ? "HDMI " + d.arc : ""; d.opt = d.opt ? (d.arc ? (L === "es" ? "y óptico" : "and optical") : L === "es" ? "cable óptico" : "optical") : ""; }
   if (x.code === "dig_ok" && t.io) d.k = t.io[d.k] || d.k;
   if (ft && typeof d.dist === "number") { d.dist = Math.round(d.dist / FT); s = s.replace("{dist} m", "{dist} ft"); }
-  if (L === "es") ["d", "db", "x", "dist", "slo", "shi"].forEach(function (k) { if (typeof d[k] === "number") d[k] = String(d[k]).replace(".", ","); });
+  if (L === "es") ["d", "db", "x", "dist", "slo", "shi", "dp", "e", "a"].forEach(function (k) { if (typeof d[k] === "number") d[k] = String(d[k]).replace(".", ","); });
   return fill(s, d);
 }
 
@@ -54,7 +54,7 @@ var U = {
     sofa: "Sofa", sofas: { wall: "Against the wall", free: "Space behind it" }, sides: "Room for speakers at the sides", sidess: { both: "Both sides", one: "One side", none: "None" }, ceil: "Speakers in or on the ceiling", yn: { yes: "Yes", no: "No" }, nb: "Neighbours through the wall or floor", best: "{id} fits your room without conditions.", nobest: "Every layout needs a compromise here.",
     hz: "Lowest frequency on the data sheet (Hz)", crossh: "Start the crossover at about {hz} Hz", crossp: "Based on {from} Hz from the data sheet. Set the speakers to Small, play one song, then compare one step lower and one step higher.", crossn: "We have no lowest frequency on file for this speaker. Type it if you know it, or start at 80 Hz.", conn: "How the subwoofer connects", big: "Large or open room", big2: "Yes",
     x: "First model", y: "Second model", kind: "Compare", kinds: { speaker: "Speakers", amp: "Amplifiers", avr: "AV receivers", sub: "Subwoofers" }, miss: "not in our source", rows: { sens: "Sensitivity (dB)", znom: "Impedance (Ω)", fr: "Frequency range (Hz)", ampw: "Amplifier power, maker's advice (W)", w8: "Power at 8 Ω (W)", w4: "Power at 4 Ω (W)", amps: "Amplifier channels", subs: "Subwoofer outputs", rms: "Power (W)", drv: "Driver (inch)", price: "Shop price on file" },
-    src: "Sources", more: "Check the whole system", copy: "Copy a link to this result", copied: "Copied", wait: "Loading models…", fail: "The model list did not load. You can still type the numbers.", ask: "Choose or fill in both to see the answer." },
+    src: "Sources", nomatch: "Not a proven match", find: "Find an amplifier that suits these speakers", more: "Check the whole system", copy: "Copy a link to this result", copied: "Copied", wait: "Loading models…", fail: "The model list did not load. You can still type the numbers.", ask: "Choose or fill in both to see the answer." },
   es: { pick: "Escribe una marca o un modelo", typed: "¿No está? Escribe sus datos", listed: "Elegir de la lista", none: "Sin resultados. Escribe sus datos.", amp: "Amplificador o receptor", spk: "Altavoces", sub: "Subwoofer", w: "Potencia por canal a 8 Ω (W)", w4: "Potencia publicada a 4 Ω (W), si la hay", s: "Sensibilidad (dB, 2,83 V / 1 m)", z: "Impedancia (Ω)", d: "Distancia a tu asiento", m: "m", ft: "pies",
     v: "Volumen", vs: { low: "Noche tranquila", mid: "Animado", high: "Como en el cine" }, room: "Sala", rooms: { bare: "Cerrada, paredes desnudas", mid: "Normal", soft: "Abierta o con muchos muebles" },
     lv: { ok: "Funciona", cond: "Funciona, con un punto a vigilar", need: "Falta una pieza más", unk: "Falta un dato", no: "No lo conectes así" }, splv: { ok: "Potencia suficiente y con reserva", edge: "Probablemente suficiente, con poca reserva", short: "Se queda corto para ese volumen" },
@@ -62,13 +62,14 @@ var U = {
     sofa: "Sofá", sofas: { wall: "Contra la pared", free: "Con espacio detrás" }, sides: "Sitio para altavoces a los lados", sidess: { both: "Los dos lados", one: "Un lado", none: "Ninguno" }, ceil: "Altavoces en el techo", yn: { yes: "Sí", no: "No" }, nb: "Vecinos tras la pared o el suelo", best: "{id} encaja en tu sala sin condiciones.", nobest: "Aquí todas las configuraciones piden ceder en algo.",
     hz: "Frecuencia más baja de la ficha (Hz)", crossh: "Empieza con el corte en unos {hz} Hz", crossp: "Sale de los {from} Hz de la ficha. Pon los altavoces en Small, escucha una canción y compara un paso más abajo y uno más arriba.", crossn: "No tenemos la frecuencia más baja de este altavoz. Escríbela si la sabes, o empieza en 80 Hz.", conn: "Cómo se conecta el subwoofer", big: "Sala grande o abierta", big2: "Sí",
     x: "Primer modelo", y: "Segundo modelo", kind: "Comparar", kinds: { speaker: "Altavoces", amp: "Amplificadores", avr: "Receptores AV", sub: "Subwoofers" }, miss: "no consta en nuestra fuente", rows: { sens: "Sensibilidad (dB)", znom: "Impedancia (Ω)", fr: "Respuesta en frecuencia (Hz)", ampw: "Potencia que aconseja el fabricante (W)", w8: "Potencia a 8 Ω (W)", w4: "Potencia a 4 Ω (W)", amps: "Canales de amplificación", subs: "Salidas de subwoofer", rms: "Potencia (W)", drv: "Altavoz (pulgadas)", price: "Precio de tienda guardado" },
-    src: "Fuentes", more: "Comprobar todo el equipo", copy: "Copiar enlace a este resultado", copied: "Copiado", wait: "Cargando modelos…", fail: "No se ha cargado la lista. Aún puedes escribir los datos.", ask: "Elige o rellena los dos para ver la respuesta." } };
+    src: "Fuentes", nomatch: "No está demostrado que encajen", find: "Buscar un amplificador adecuado para estos altavoces", more: "Comprobar todo el equipo", copy: "Copiar enlace a este resultado", copied: "Copiado", wait: "Cargando modelos…", fail: "No se ha cargado la lista. Aún puedes escribir los datos.", ask: "Elige o rellena los dos para ver la respuesta." } };
 var ROWS = { speaker: ["sens", "znom", "fr", "ampw"], amp: ["w8", "w4"], avr: ["amps", "w8", "w4", "subs"], sub: ["fr", "rms", "drv"] };
-var ROUTE = { en: { check: "check-compatibility", build: "build-a-system", compare: "compare" }, es: { check: "comprobar-compatibilidad", build: "montar-un-sistema", compare: "comparar" } };
+var ROUTE = { en: { check: "check-compatibility", build: "build-a-system", compare: "compare", find: "amplifier-for-my-speakers" }, es: { check: "comprobar-compatibilidad", build: "montar-un-sistema", compare: "comparar", find: "amplificador-para-mis-altavoces" } };
 
 /* Address of the full tool with the same answers. Letters as in gear/app.js KEYS. */
-function toolLink(kind, L, s, tag) {
-  var r = kind === "layout" ? "build" : kind === "compare" ? "compare" : "check", q = [], put = function (k, v) { if (v) q.push(k + "=" + encodeURIComponent(v)); };
+function toolLink(kind, L, s, tag, clash) {
+  var r = clash ? "find" : kind === "layout" ? "build" : kind === "compare" ? "compare" : "check", q = [], put = function (k, v) { if (v) q.push(k + "=" + encodeURIComponent(v)); };
+  if (clash) { put("sp", s.sp); put("m", s.d); put("v", s.v); return "/" + L + "/audio/" + ROUTE[L].find + "?" + q.join("&") + (tag ? "&" + tag : ""); }
   if (kind === "amp" || kind === "sub") { put("s", "line"); put("bx", s.a); put("sp", s.sp); if (kind === "sub") put("sb", s.sb); else { put("m", s.d); put("v", s.v); } }
   if (kind === "layout") { put("g", "movies"); put("so", s.sofa); put("si", s.sides); put("ce", s.ceil); put("nb", s.nb); }
   if (kind === "spl") { put("s", "line"); put("m", s.d); put("v", s.v); }
@@ -131,14 +132,15 @@ function mount(box) {
   function table(h, rows) { var w = el("div", null, "gcw"), b = el("table"), r = add(el("thead"), el("tr")); h.forEach(function (x) { var c = el("th", x); c.scope = "col"; r.firstChild.appendChild(c); }); var tb = el("tbody"); rows.forEach(function (x) { var tr = el("tr"); x.forEach(function (c, i) { var n = el(i ? "td" : "th", c); if (!i) n.scope = "row"; tr.appendChild(n); }); tb.appendChild(tr); }); out.appendChild(add(w, add(b, r, tb))); }
   function srcs(ps) { var p = el("p", u.src + ": ", "gcn"), n = 0; ps.forEach(function (x) { if (x && x.src && x.src[0]) { if (n++) p.appendChild(document.createTextNode(" · ")); var a = el("a", nm(x) + " (" + x.src[0].d + ")"); a.href = x.src[0].u; a.target = "_blank"; a.rel = "noopener nofollow"; p.appendChild(a); } }); if (n) out.appendChild(p); }
   function foot() {
-    var p = el("p", null, "gca"), a = el("a", u.more + " →"); a.href = toolLink(kind, L, S, emb ? "ref=aud_embed_" + kind : "slot=calc_" + kind); if (emb) { a.target = "_blank"; a.rel = "noopener"; } p.appendChild(a);
+    var p = el("p", null, "gca"), a = el("a", (bad ? u.find : u.more) + " →"); a.href = toolLink(kind, L, S, emb ? "ref=aud_embed_" + kind : "slot=calc_" + kind, bad); if (emb) { a.target = "_blank"; a.rel = "noopener"; } p.appendChild(a);
     if (!emb && navigator.clipboard) { var b = el("button", u.copy); b.type = "button"; b.addEventListener("click", function () { var keep = { amp: "a sp w w4 s z d v", spl: "w s d v room", layout: "sofa sides ceil nb", sub: "sp hz a sb big", compare: "kind x y" }[kind].split(" "), z = new URLSearchParams(); keep.forEach(function (k) { if (S[k]) z.set(k, S[k]); }); var c = document.querySelector('link[rel="canonical"]'); navigator.clipboard.writeText((c ? c.href : location.origin + location.pathname) + "?" + z + "&ref=aud_share").then(function () { b.textContent = u.copied; }); }); p.appendChild(b); }
     out.appendChild(p);
   }
   function mt(d) { return S.ft ? Math.round(d / FT) + " " + u.ft : String(d) + " " + u.m; }
   function show() { paint(); if (emb && window.parent !== window) window.parent.postMessage({ gcH: Math.ceil(document.body.getBoundingClientRect().height) + 2 }, "*"); }      // only the frame's own height, for pages that chose the automatic height
+  var bad = false;
   function paint() {
-    out.textContent = ""; var r, a, sp;
+    out.textContent = ""; bad = false; var r, a, sp;
     if (kind === "spl") {
       if (!S.w || !S.s) return out.appendChild(el("p", u.ask, "gcn"));
       r = spl({ w: +S.w, s: +S.s, d: +S.d, v: S.v, room: S.room }); head({ ok: "ok", edge: "cond", short: "no" }[r.verdict], u.splv[r.verdict]); lines([fill(u.splt, { lo: Math.round(r.lo), hi: Math.round(r.hi), need: r.need }), fill(u.splw, { a: watt(r.wsafe), b: watt(r.wmin) })]);
@@ -146,7 +148,7 @@ function mount(box) {
     } else if (!t) return out.appendChild(el("p", u.wait, "gcn"));
     else if (kind === "amp") {
       a = by[S.a] || (S.w ? own4(+S.w, +S.w4 || 0) : null); sp = by[S.sp] || (S.s || S.z ? E.custom("speaker", { sens: +S.s, z: +S.z }) : null); if (!a || !sp) return out.appendChild(el("p", u.ask, "gcn"));
-      r = amp({ a: a, sp: sp, d: +S.d, v: S.v }); head(r.verdict, u.lv[r.verdict]); lines(r.findings.map(function (x) { return say(x, t, L, null, S.ft); })); srcs([by[S.a], by[S.sp]]);
+      r = amp({ a: a, sp: sp, d: +S.d, v: S.v }); bad = !!(r.fit && r.fit.block) && !E.noPower(a); head(bad && r.verdict !== "no" ? "unk" : r.verdict, bad && r.verdict !== "no" ? u.nomatch : u.lv[r.verdict]); lines(r.findings.map(function (x) { return say(x, t, L, null, S.ft); })); srcs([by[S.a], by[S.sp]]);
     } else if (kind === "layout") {
       r = layout({ sofa: S.sofa, sides: S.sides, ceil: S.ceil, nb: S.nb }); head(r.best ? "ok" : "cond", r.best ? fill(u.best, { id: r.best }) : u.nobest); var hard = { no_sides: 1, sofa_wall_7: 1 }, l = out.appendChild(el("ul", null, "gcy"));
       r.list.forEach(function (x) { var w = x.level === "no" ? x.why.filter(function (k) { return hard[k]; }) : x.why; l.appendChild(add(el("li", null, x.level), el("b", x.id), document.createTextNode(" " + t.lv[x.level] + (w.length ? ": " + w.map(function (k) { return t.why[k]; }).join("; ") + "." : ". " + t.lay[x.id])))); });
