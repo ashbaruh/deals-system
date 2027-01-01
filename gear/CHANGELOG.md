@@ -1,3 +1,19 @@
+## 2027-01-01
+- updated klipsch-r-50pm
+- saved the previous version as 2027-01-01bb
+- coverage: 1700 models, 129 brands
+
+## 2027-01-01
+- updated klipsch-r-40pm
+- updated goldenear-brx
+- saved the previous version as 2027-01-01b
+- coverage: 1700 models, 129 brands
+
+## 2027-01-01
+- updated sonos-arc-ultra
+- saved the previous version as 2027-01-01
+- coverage: 1700 models, 129 brands
+
 ## 2026-12-31
 - updated denon-pma-600ne
 - updated focal-aria-evo-x-n2

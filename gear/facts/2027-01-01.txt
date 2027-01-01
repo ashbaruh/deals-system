@@ -1,0 +1,5 @@
+# 1.1.2027: errors found in a check of 40 cases (Ash) and in 20 real forum questions. klipsch.com is not read (terms), so the Klipsch output comes from the shop page already used
+# sonos-arc-ultra: "arc" replaced by "earc" by hand (the optical adapter has no letter here), source https://www.sonos.com/en-us/shop/arc-ultra
+klipsch-r-40pm | https://petertyson.co.uk/klipsch-r-40pm-powered-speakers | out=s
+goldenear-brx | https://www.goldenear.com/bookshelf-speakers/brx-bookshelf-reference-x | ampw=20-250
+klipsch-r-50pm | https://petertyson.co.uk/klipsch-r-50pm-powered-speakers | out=s

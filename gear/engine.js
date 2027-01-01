@@ -738,6 +738,7 @@ function matchBox(c, q, groups, lay) {              // q {types: 'amp'|'avr'|'an
     var why = [].concat.apply([], ds.map(function (d) { return d.fit.why; })); if (mc && mc.code !== "mc_ok") why.push("cf_multi"); if (wish.some(function (z) { return z.s === "unk"; })) why.push("cf_sock"); if (x.kind === "est") why.push("cf_price"); if (m && !/^mains_(ok|uni|sel|home)$/.test(m.code)) why.push("cf_mains"); y.conf = sure(why); if (y.verdict !== "ok" && y.conf.level === "high") y.conf.level = "mid";
     if (x.v == null) { nopr.push(y); return void out.price++; } if (q.budget && x.v > q.budget) { out.over++; if (!dear || x.v < dear.x.v) dear = y; return; } hit.push(y);
   });
+  if (!q.budget) { var cap = Math.max(3000 * (rate(q.fx, q.cur) || 1), 2 * Math.max.apply(null, groups.map(function (g) { return price(g.p, q.cur, q.own, q.fx, q.country).v || 0; }))), near = hit.filter(function (y) { return y.x.v <= cap; }); if (near.length) hit = near; }      // no budget given: a 15,000 amplifier is no answer for 150 speakers (1.1.2027). Typing a budget lifts the cap
   var ord = function (a, b) { return b.score - a.score || a.x.v - b.x.v || (a.p.id < b.p.id ? -1 : 1); }; hit.sort(ord); nopr.sort(ord); var picks = [], CR = { high: 2, mid: 1, low: 0 }, LV = function (y) { return Math.min.apply(null, y.notes.map(function (z) { return { level_top: 1, level_edge: 2 }[z.code] || 3; })); };      // LV: reserve at the seat. Better papers never lift an amplifier over one with more proven reserve
   while (picks.length < 3) {                        // the best left; between scores within three points, which our figures cannot really tell apart, the better documented one
     var left = hit.filter(function (y) { return picks.indexOf(y) < 0 && y.score > hit[0].score - 20; }), other = left.filter(function (y) { return picks.every(function (z) { return z.p.brand !== y.p.brand; }); }); if (!left.length) break;
@@ -973,7 +974,7 @@ function fix(kind, results, rig) {                       // results: {step: 'bet
 function custom(type, d) {
   var p = { id: "x-" + type, brand: "", model: d.name || "", type: type, custom: true, src: [], f: {} };
   if (type === "speaker") p.role = d.role || "bookshelf";
-  if (d.sens > 0) p.f.sens = { v: +d.sens, c: "typed by you" }; if (d.z > 0) p.f.znom = { v: +d.z, c: "typed by you" };
+  if (d.sens > 0) p.f.sens = { v: +d.sens, c: "typed by you" }; if (d.z > 0) p.f.znom = { v: +d.z, c: "typed by you" }; if (d.zm > 0 && !(d.z > 0 && +d.zm > +d.z)) p.f.zmin = { v: +d.zm, c: "typed by you" };      // the lowest point: the printed value hides it (1.1.2027)
   if (d.w > 0) p.f[type === "avr" || type === "amp" ? "w8" : "rms"] = { v: +d.w, c: "typed by you" };
   if (d.inputs && d.inputs.length) p.f.inputs = { v: d.inputs }; return p;
 }
