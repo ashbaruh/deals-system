@@ -58,5 +58,25 @@
   "off": "-19%",
   "slug": "en-1005010139557180",
   "day": "2026-12-30"
+ },
+ {
+  "n": 7,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fwww.aliexpress.com%2Fitem%2F1005005605031795.html&subid=es_tt_video&subid1=tt",
+  "name": "Fosi Audio V3 TPA3255 Stereo Amplifier",
+  "img": "https://ae-pic-a1.aliexpress-media.com/kf/Sff60d24584c0498a891e3c6b737fd159G.jpg",
+  "price": "€43.45",
+  "off": "-41%",
+  "slug": "es-1005005605031795",
+  "day": "2027-01-01"
+ },
+ {
+  "n": 8,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fwww.aliexpress.com%2Fitem%2F1005005605031795.html&subid=es_yt_video&subid1=yt",
+  "name": "Fosi Audio V3 TPA3255 Stereo Amplifier",
+  "img": "https://ae-pic-a1.aliexpress-media.com/kf/Sff60d24584c0498a891e3c6b737fd159G.jpg",
+  "price": "€43.45",
+  "off": "-41%",
+  "slug": "es-1005005605031795",
+  "day": "2027-01-01"
  }
 ]
