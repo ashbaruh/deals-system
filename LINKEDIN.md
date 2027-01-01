@@ -58,3 +58,4 @@
 |---|---|---|---|
 | 25.12 | 3 things a discount doesn't tell you | li1225 | 6 (אחרי יום) |
 | 26.12 | היומן של המערכת התמלא: 3 בדיקות לאוטומציה | li1226 | |
+| 01.01 | מאמר (Article): Which amplifier suits my speakers? 27 מ-77 רמקולי 8 אוהם יורדים מתחת ל-4. פורסם ידנית ע"י Ash: https://www.linkedin.com/pulse/which-amplifier-suits-my-speakers-check-lowest-impedance-ash-baruh-w2jvf | gx_li0101 | |
