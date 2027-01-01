@@ -50,7 +50,7 @@ Claude לא מתחיל כרגע פרויקט קידום חדש. שינוי בכ�
 - תשובה ראשונה אחרי 2–3 שאלות, הכול ניתן לדילוג, בלי שמות דגמים ובלי הרשמה. ההרחבות מקופלות.
 - "My current system": תיאור אחד של המערכת, נשמר רק במכשיר, משמש את כל המסלולים. כמה סאבים, מגבר חיצוני, תצורות עד 9.2.4.
 - מתח חשמל לפי מדינה, מחירים מתוארכים ב-USD/EUR/GBP (המרה מסומנת "estimate"), רמת ביטחון לכל תשובה ומקור לכל נתון.
-- 1,700 דגמים, 129 מותגים. לא כל דגם מוכן להתאמה או מתומחר.
+- 1,755 דגמים, 134 מותגים. לא כל דגם מוכן להתאמה או מתומחר.
 - כללים כתובים, בלי בינה בזמן השימוש. ביועץ אין קישורי קנייה ואין השפעה של עמלות.
 
 ### מה מותר ומה אסור לטעון בפרסום
@@ -137,5 +137,5 @@ Claude לא מתחיל כרגע פרויקט קידום חדש. שינוי בכ�
 תקלה בכלי: הקישור המלא של התוצאה, מה הוצג, מה היה צריך להיות, שפה ומכשיר. דף נחיתה, תרגום או קישור מוכן: לרשום ב-`PROMO_AUDIO.md`, ו-Ash מחליט.
 - 30.12.2026, guides: small answer tables live in `gear/topics.py` (field `tabs`: sofa on the wall, boomy bass) and in `CMP` in `growth/topics.py` (compare page). `data/audio_lastmod.json` now has one fingerprint per page, so sitemap dates and IndexNow cover only pages that really changed.
 - 31.12.2026: new page and tool "I have speakers: find me an amplifier": `/en/audio/amplifier-for-my-speakers`, `/es/audio/amplificador-para-mis-altavoces`. Ready link: `?sp=<speaker id>&b=<budget for the amplifier>&c=<EUR|USD|GBP>&m=<metres>&co=<country>&ref=…` (more: `sr=tv~tt~pc~phone~streamer` sources, `ft=sub~stream~cal~phones` wishes, `bk=avr|any`). Counting name of the route: `amp`. All older links still work; some answers changed because an unproven amplifier is no longer recommended.
-- 1.1.2027: new page with our own count, published minimum impedance of 77 speakers rated 8 ohm: `/en/audio/8-ohm-speakers-minimum-impedance`, `/es/audio/altavoces-8-ohmios-impedancia-minima`. Approved by Ash. No other address changed.
+- 1.1.2027: new page with our own count, published minimum impedance of 95 speakers (77 until the top-100 round of 1.1.2027) rated 8 ohm: `/en/audio/8-ohm-speakers-minimum-impedance`, `/es/audio/altavoces-8-ohmios-impedancia-minima`. Approved by Ash. No other address changed.
 - 1.1.2027: typed-in speakers can now carry their lowest impedance. Without a budget, amplifiers above about 3,000 $ (or twice the price of the speakers) are left out when something else fits; a typed budget lifts that. No address or link key changed.
