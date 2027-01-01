@@ -11,6 +11,10 @@
 "d": "2026-12-30",
 "h": "283abab2f36d"
 },
+"/en/audio/8-ohm-speakers-minimum-impedance": {
+"d": "2027-01-01",
+"h": "ae1dfc4f3494"
+},
 "/en/audio/add-subwoofer-to-stereo-amplifier": {
 "d": "2026-12-31",
 "h": "fdb8466c474a"
@@ -126,6 +130,10 @@
 "/es/audio/altavoces-4-ohmios-que-amplificador": {
 "d": "2026-12-31",
 "h": "436917fd79cf"
+},
+"/es/audio/altavoces-8-ohmios-impedancia-minima": {
+"d": "2027-01-01",
+"h": "ae1dfc4f3494"
 },
 "/es/audio/amplificador-para-bowers-wilkins-606-s3": {
 "d": "2026-12-31",
