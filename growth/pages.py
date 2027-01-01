@@ -127,6 +127,10 @@ def table(lang, key):
         cells = [[r[0], f"{num(r[2])} W" if r[2] else "–", f"{num(r[3])} W" if r[3] else "–", f"{num(r[4])} Ω" if r[4] else "–", (r[5], r[6])] for r in rows]
     elif key == "cross":
         cells = [[r[0], f"{num(r[2])} Hz", {"3": "±3 dB", "6": "−6 dB", "": w["ns"]}[r[3]], f"{r[4]} Hz", (r[5], r[6])] for r in rows]
+    elif key == "min8":
+        cells = [[r[0], f"{num(r[1])} Ω", f"{r[2]}\u00a0%" if lang == "es" else f"{r[2]}%", w["maker"] if r[3] else w["shop"], (r[4], r[5])] for r in rows]
+    elif key == "min8bins":
+        cells = [[w["under"].format(x=num(b)) if not a else w["over"].format(x=num(a)) if b > 9 else w["range"].format(a=num(a), b=num(b)), str(n)] for a, b, n in rows]
     elif key == "phono":
         cells = [[r[0], yn(r[2]), yn(r[3]), (r[4], r[5])] for r in rows]
     elif key == "subout":
@@ -183,7 +187,9 @@ def page_body(lang, key):
     if key == "watts":                        # the short table answers the question by itself, so it comes before the text
         how = "".join(f'<h2>{e(h)}</h2><ul>{"".join(f"<li>{e(f(x))}</li>" for x in xs)}</ul>' for h, xs in HOW[lang])
         secs, tabs = tabs[0] + tabs[1] + tabs[2] + how + secs, []
-    return (GP.CSS + CSS + f'<article class="gp"><section class="gh"><h1>{e(v["h1"])}</h1></section><p class="ga"><b>{e(w["ans"])}:</b> {e(f(v["short"]))}</p>{top}{secs}{"".join(tabs)}'
+    if key == "min8":                         # the count is the answer: before the text. The list of models stays at the end
+        secs, tabs = tabs[0] + secs, tabs[1:]
+    return (GP.CSS + CSS + f'<article class="gp"><section class="gh"><h1>{e(f(v["h1"]))}</h1></section><p class="ga"><b>{e(w["ans"])}:</b> {e(f(v["short"]))}</p>{top}{secs}{"".join(tabs)}'
             f'<h2>{e(w["rel"])}</h2><ul>{rel}</ul><h2>{e(w["src"])}</h2><ul>{"".join(f"<li><a href={chr(34)}{e(u)}{chr(34)} rel=noopener>{e(n)}</a></li>" for n, u in p["src"])}</ul>'
             f'<p class="m">{e(w["upd"])}: {p.get("d", D)}. {e(GP.T[lang]["by"])}</p></article>' + GP._links(lang, key) + (scripts() if p["calc"] else "") + (FIND if tabs or key == "watts" else ""))
 
@@ -303,7 +309,8 @@ def schema(lang, key):
     if key == "lib":
         return [{"@context": "https://schema.org", "@type": "CollectionPage", "name": title(lang, key), "description": LIB[lang]["meta"], "inLanguage": lang, "url": u, "dateModified": D}, crumb]
     v = PAGES[key][lang]
-    return [{"@context": "https://schema.org", "@type": "Article", "headline": v["h1"], "description": f(v["meta"]), "datePublished": PAGES[key].get("pub", D), "dateModified": PAGES[key].get("d", D), "inLanguage": lang, "author": {"@type": "Organization", "name": "dealim.net", "url": BASE}, "mainEntityOfPage": u, "image": f"{BASE}/{lang}/audio-setup.png", "citation": [x for _, x in PAGES[key]["src"]]}, crumb]
+    more = [{"@context": "https://schema.org", "@type": "Dataset", "name": f(v["data"]), "description": f(v["meta"]), "url": u, "inLanguage": lang, "isAccessibleForFree": True, "dateModified": PAGES[key].get("d", D), "creator": {"@type": "Organization", "name": "dealim.net", "url": BASE}, "variableMeasured": v["vars"]}] if "data" in v else []
+    return more + [{"@context": "https://schema.org", "@type": "Article", "headline": v["h1"], "description": f(v["meta"]), "datePublished": PAGES[key].get("pub", D), "dateModified": PAGES[key].get("d", D), "inLanguage": lang, "author": {"@type": "Organization", "name": "dealim.net", "url": BASE}, "mainEntityOfPage": u, "image": f"{BASE}/{lang}/audio-setup.png", "citation": [x for _, x in PAGES[key]["src"]]}, crumb]
 
 
 def sitemap(out):
