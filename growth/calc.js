@@ -159,7 +159,7 @@ function mount(box) {
     } else {
       var x = by[S.x], y = by[S.y]; if (!x || !y || x === y || x.type !== y.type) return out.appendChild(el("p", u.ask, "gcn"));
       var cur = L === "es" ? "EUR" : "USD", who = [nm(x), nm(y)]; r = compare({ x: x, y: y, cur: cur, fx: fx }); lines(r.notes.map(function (n) { return say(n, t, L, who); }).concat(r.gap ? [fill(t.gap[r.gap.code], { pct: r.gap.pct, v: money(r.gap.v, cur, L), gains: r.gap.gains })] : []));
-      var cell = function (p, k) { var z = p.f[k]; return !z ? u.miss : Array.isArray(z.v) ? z.v.join("–") : String(z.v).replace(".", L === "es" ? "," : "."); };
+      var cell = function (p, k) { var z = p.f[k]; return !z ? u.miss : Array.isArray(z.v) ? z.v[1] == null && z.v.length === 2 ? "≥ " + z.v[0] : z.v.join("–") : String(z.v).replace(".", L === "es" ? "," : "."); };
       table([""].concat(who), ROWS[x.type].map(function (k) { return [u.rows[k], cell(x, k), cell(y, k)]; }).concat([[u.rows.price].concat(r.prices.map(function (p) { return p.v == null ? u.miss : (p.kind === "est" ? "≈ " : "") + money(p.v, cur, L); }))])); srcs([x, y]);
     }
     foot();

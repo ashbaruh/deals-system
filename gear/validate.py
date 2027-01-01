@@ -48,7 +48,7 @@ def problems(i: dict) -> list:
     if z and m and m > z + 0.5:      # makers do print 4 ohm nominal with a 4.3 ohm minimum
         out.append("minimum impedance above nominal")
     v = lambda k: (i["f"].get(k) or {}).get("v")
-    if v("ampw") and not v("ampw")[0] < v("ampw")[1]:
+    if v("ampw") and v("ampw")[1] and not v("ampw")[0] < v("ampw")[1]:      # [35, None]: the maker only says "from 35 W"
         out.append("recommended power: lower figure is not lower")
     if v("rms") and v("peak") and v("peak") < v("rms"):
         out.append("peak power under continuous power")

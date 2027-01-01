@@ -87,8 +87,11 @@ function ampPower(a) {                              // 8 ohm watts and how good 
   var w6 = val(a, "w6"); if (w6) return { w: w6 * 6 / 8, c: cond(a, "w6"), k: "w6", est: true };
   return null;
 }
+function lowGap(a, z, low) {                       // dB by which the 8 ohm voltage may sag into this load when no figure for a low load is published: no more watts than into 8 ohm. It widens the range downwards; the upper end stays, so nobody is refused for it
+  var h = low && !(z >= 4) ? 4 : z; if (!h || h >= 8 || val(a, "w4") || val(a, "w6") && h >= 6) return 0; return 10 * log10(8 / Math.max(h, 4));
+}
 function intoLoad(a, w, z, low) {                  // w = 8 ohm watts. An amplifier with a published 4 ohm rating that does not double cannot hold its 8 ohm voltage into a low load (output transformers, limited supplies).
-  var w4 = val(a, "w4"), h = low && !(z >= 4) ? 4 : z; if (!w4 || !h || h >= 8 || w4 >= 2 * w) return w;
+  var w4 = val(a, "w4"), w6 = val(a, "w6"), h = low && !(z >= 4) ? 4 : z; if (!w4 && w6 && h >= 6 && h < 8) return Math.min(w, w6 * 6 / 8); if (!w4 || !h || h >= 8 || w4 >= 2 * w) return w;
   return w * Math.pow(w4 / (2 * w), h <= 4 ? 1 : Math.log(8 / h) / Math.LN2);      // 8 ohm watts with the same voltage; between 4 and 8 ohm in proportion
 }
 function noPower(a) { return a && (a.kind === "pre" || a.kind === "proc"); }
@@ -101,8 +104,8 @@ function lowestLoad(a) {                            // the lowest nominal load t
   if (val(a, "w2")) return { z: 2, how: "rated", k: "w2" }; if (val(a, "w4")) return { z: 4, how: "rated", k: "w4" }; if (val(a, "w6")) return { z: 6, how: "rated", k: "w6" };
   return val(a, "w8") && !/load not stated/.test(cond(a, "w8")) ? { z: 8, how: "rated", k: "w8" } : null;
 }
-function grip(a) {                                  // 0..1: how close the published 4 ohm power comes to double the 8 ohm power, the usual sign of current reserve. Unknown or without test conditions counts as low, never as good
-  var w8 = val(a, "w8"), w4 = val(a, "w4"); return !w8 || !w4 ? .2 : clamp((w4 / w8 - 1.2) / .7) * (/not stated/.test(cond(a, "w4")) ? .6 : 1);
+function grip(a) {                                  // 0..1: how close the published 4 ohm power comes to double the 8 ohm power, the usual sign of current reserve. Unknown counts as the least published one, so a missing figure is never an advantage (1.1.2027)
+  var w8 = val(a, "w8"), w4 = val(a, "w4"); return !w8 || !w4 ? 0 : clamp((w4 / w8 - 1.2) / .7) * (/not stated/.test(cond(a, "w4")) ? .6 : 1);
 }
 function loadCheck(a, sp) {                         // {f: findings, s: 0..1}
   var z = val(sp, "znom"), m = val(sp, "zmin"), l = lowestLoad(a), low = z && z <= 4 || m && m < 4.8, d = { z: z, zm: m }, out = [], s = 1, sr = src(sp, m ? "zmin" : "znom");
@@ -118,6 +121,7 @@ function loadCheck(a, sp) {                         // {f: findings, s: 0..1}
     if (m && m >= l.z) { out.push(f("z_low_cov", "ok", d, as)); s = .85 + .15 * grip(a); }
     else { out.push(man ? f("z_low_min", "ok", { z: z, zm: m, m: l.z }, as) : f("z_low_ok", "ok", { z: z, zm: m, w4: val(a, "w4") || val(a, "w2") }, as)); s = .7 + .3 * grip(a); }      // a nominal match; what happens in the dips is not documented
   }
+  else if (!m && z < 8) s = .7 + .3 * grip(a);           // a 6 ohm label without a published minimum: the amplifier's 4 ohm figure counts here too, as for a 4 ohm label (Harbeth case, 1.1.2027)
   if (man && (low || m && m < 4.8)) out.push(val(a, "w4") ? f("pow4", "ok", { w4: val(a, "w4") }, src(a, "w4")) : f("pow4_unk", "cond", {}));      // allowed and powerful are two facts
   if (l.set && (low || z && z < 8)) { out.push(f("load_set", "cond", d, as)); s *= .9; }
   var e = val(sp, "epdr"), ph = val(sp, "phase"); if (e || ph) { var hard = e && e < l.z * .4; out.push(f(hard ? "load_phase" : "load_phase_ok", hard ? "cond" : "ok", { e: e || "–", ph: ph || "–" }, src(sp, e ? "epdr" : "phase"))); if (hard) s *= .7; }      // current demand from impedance curve and phase angle, only when a source gives it
@@ -132,17 +136,17 @@ function drive(a, sp, dist, loud, room, n) {        // n = speakers in this grou
   if (!p) out.push(f("w_unk", "unk", {}));
   else if (!known(sp, "sens")) out.push(f("sens_unk", "unk", { w: p.w }));
   else {
-    L = level(sp, intoLoad(a, p.w, z, low), d, room, n); L.low = !!low; if (low && !val(a, "w4")) L.lo -= 20 * log10(Math.SQRT2);      // no 4 ohm figure: the low end assumes no more watts than into 8 ohm
+    L = level(sp, intoLoad(a, p.w, z, low), d, room, n); L.low = !!low; var sag = lowGap(a, z, low), hiS = L.hi - sag; L.lo -= sag;      // hiS: for the score only. Without a figure for the load the match counts as the cautious case
     if (!dist) L.assumed = true;
     var data = { lo: round(L.lo), hi: round(L.hi), need: need, w: round(p.w), dist: d, assumed: !dist, usual: !loud, slo: round(L.sens.lo * 10) / 10, shi: round(L.sens.hi * 10) / 10, est: !!p.est };
     if (weak) data.weak = true;
     out.push(f(L.lo >= need ? "level_ok" : L.hi >= need + 1 ? "level_edge" : L.hi >= need ? "level_top" : "level_short", L.lo >= need ? "ok" : "cond", data, src(sp, "sens")));
     if (L.sens.conflict) out.push(f("sens_conflict", L.lo >= need === L.hi >= need ? "ok" : "cond", { values: L.sens.values.map(function (x) { return x.v; }), notes: L.sens.values.map(function (x) { return x.c; }) }, src(sp, "sens")));
-    sR = L.lo >= need ? .75 + .25 * clamp((L.lo - need) / 6) : L.hi >= need + 1 ? .25 + .35 * (L.hi - need) / Math.max(1, L.hi - L.lo) : L.hi >= need ? .15 : .1; if (weak) sR = Math.max(.1, sR - .1);      // reserve counts up to 6 dB: more is not a better match
+    sR = L.lo >= need ? .75 + .25 * clamp((L.lo - need) / 6) : hiS >= need + 1 ? .25 + .35 * (hiS - need) / Math.max(1, hiS - L.lo) : hiS >= need ? .15 : .1; if (weak) sR = Math.max(.1, sR - .1);      // reserve counts up to 6 dB: more is not a better match
   }
   var r = val(sp, "ampw"); if (r && p) {
     var into = z && z <= 4 && val(a, "w4") ? Math.max(p.w, val(a, "w4")) : p.w;                       // a 4 ohm speaker's advice is met by the 4 ohm figure
-    if (p.w > r[1]) { out.push(f("w_over", "cond", { w: round(p.w), max: r[1] }, src(sp, "ampw"))); sW = p.w > 2 * r[1] ? .5 : .75; }
+    if (r[1] && p.w > r[1]) { out.push(f("w_over", "cond", { w: round(p.w), max: r[1] }, src(sp, "ampw"))); sW = p.w > 2 * r[1] ? .5 : .75; }
     else if (into < r[0] * .8) { out.push(f("w_low", "cond", { w: round(into), min: r[0] }, src(sp, "ampw"))); sW = 0; }      // clearly under what the maker asks for: not a match we may recommend
     else if (into < r[0]) { out.push(f("w_under", "cond", { w: round(into), min: r[0] }, src(sp, "ampw"))); sW = .45; } else sW = 1;
   }
@@ -151,9 +155,9 @@ function drive(a, sp, dist, loud, room, n) {        // n = speakers in this grou
 }
 /* What the evidence behind a match lacks. It never touches the score of the match: a poorly documented pair is not a worse pair, only a less certain one. */
 function proof(a, sp, dist, L, weak, low) {
-  var o = [], ld = lowestLoad(a), m = val(sp, "zmin"); if (ld && m && m < ld.z) o.push("cf_dip"); if (low && !val(a, "w4")) o.push("cf_w4"); if (!known(sp, "zmin") && !known(sp, "compat")) o.push("cf_zmin"); if (L && (L.sens.vague || L.sens.conflict)) o.push("cf_sens"); if (weak) o.push("cf_power"); if (val(a, "minload") == null) o.push("cf_rated"); if (!known(sp, "ampw")) o.push("cf_ampw"); if (!dist) o.push("cf_dist"); return o;
+  var o = [], ld = lowestLoad(a), m = val(sp, "zmin"); if (ld && m && m < ld.z) o.push("cf_dip"); if (low && !val(a, "w4")) o.push("cf_w4"); if (!known(sp, "zmin") && !known(sp, "compat")) o.push("cf_zmin"); if (L && (L.sens.vague || L.sens.conflict)) o.push("cf_sens"); if (weak) o.push("cf_power"); else if (!a.custom && ampPower(a) && !/THD|distortion|\d ?%/i.test(ampPower(a).c)) o.push("cf_cond"); if (val(a, "minload") == null) o.push("cf_rated"); if (!known(sp, "ampw")) o.push("cf_ampw"); if (!dist) o.push("cf_dist"); return o;
 }
-var PW = { cf_zmin: 1, cf_dip: 1, cf_w4: .5, cf_sens: 1, cf_power: 1, cf_rated: .5, cf_ampw: .25, cf_dist: .5, cf_price: .5, cf_mains: .5, cf_unk: 2.5, cf_multi: .5, cf_sock: .5 };
+var PW = { cf_zmin: 1, cf_dip: 1, cf_w4: .5, cf_sens: 1, cf_power: 1, cf_cond: .5, cf_rated: .5, cf_ampw: .25, cf_dist: .5, cf_price: .5, cf_mains: .5, cf_unk: 2.5, cf_multi: .5, cf_sock: .5 };
 function sure(why) { var u = why.filter(function (k, i) { return why.indexOf(k) === i; }), s = u.reduce(function (t, k) { return t + (PW[k] || 0); }, 0); return { level: s >= 2.5 ? "low" : s >= 1 ? "mid" : "high", why: u }; }
 /* Many channels at once. Two-channel power is never multiplied by the number of channels. Without a figure for all channels we only test whether the speakers would still get enough with half the power. */
 function multi(a, n, ds) {
@@ -548,6 +552,7 @@ function build(c, q) {                              // q {goal,use,budget,flex,c
   out.forEach(function (x) { finish(x, q); }); if (over && bare(over, w) > bare(main, w) + 1.5) { finish(over, q); over.diff = diff(main, over); } else over = null;
   var fork = null; if (!q.sides && film(q) && main.kind === "th") { var f3 = answered(set, q, "none", w, locks), f5 = answered(set, q, "both", w, locks); if (f3 && f5) fork = { a: f3, b: f5, d: diff(f3, f5) }; }
   var next = main.kind === "th" && film(q) && !main.m.heights && main.m.subs < 2 ? q.ceil === "yes" && g.filter(function (x) { return x.kind === "th" && x.parts[0] === main.parts[0] && x.m.heights && x.m.subs < 2; })[0] || q.ceil === "yes" && g.filter(function (x) { return x.kind === "th" && x.m.heights && x.m.subs < 2; })[0] || g.filter(function (x) { return x.kind === "th" && x.parts[0] === main.parts[0] && (x.m.heights || x.m.subs > 1); })[0] || g.filter(function (x) { return x.kind === "th" && (x.m.heights || x.m.subs > 1); })[0] || null : null; if (next) { finish(next, q); next.diff = diff(main, next); }      // a larger layout is shown as a step you may take, never as the answer because the budget allows it
+  var tie = ties(out.map(function (x) { return x.score; })); out.forEach(function (x, i) { x.tie = tie[i]; });
   return { step: next, fork: fork, picks: out, tried: tried, cheapest: cheapest(all, q), place: place(q), over: over, w: w, taste: tasteUsed(q), spare: !!q.budget && main.total < q.budget * .6 };
 }
 /* Nothing fits: which limit is in the way? Tried one at a time, so the answer is something the visitor can change. */
@@ -717,8 +722,10 @@ function featOf(p, k) {
   if (k === "cal") return calRank(p) > 0 ? "yes" : "unk"; var h = headOut(p); return h ? "yes" : h === false ? "no" : "unk";
 }
 function specOf(groups) {                           // what to look for on any data sheet, also when nothing of ours fits
-  var o = { z: 8, zm: null, w: null, wm: null }; groups.forEach(function (g) { var z = val(g.p, "znom"), m = val(g.p, "zmin"), r = val(g.p, "ampw"), e = Math.min(m ? m / DIP : 99, z || 99); if (e < 99) o.z = Math.min(o.z, e >= 7.5 ? 8 : e >= 5.5 ? 6 : 4); if (m) o.zm = o.zm ? Math.min(o.zm, m) : m; if (r) { o.w = Math.max(o.w || 0, r[0]); o.wm = o.wm ? Math.min(o.wm, r[1]) : r[1]; } }); return o;
+  var o = { z: 8, zm: null, w: null, wm: null }; groups.forEach(function (g) { var z = val(g.p, "znom"), m = val(g.p, "zmin"), r = val(g.p, "ampw"), e = Math.min(m ? m / DIP : 99, z || 99); if (e < 99) o.z = Math.min(o.z, e >= 7.5 ? 8 : e >= 5.5 ? 6 : 4); if (m) o.zm = o.zm ? Math.min(o.zm, m) : m; if (r) { o.w = Math.max(o.w || 0, r[0]); if (r[1]) o.wm = o.wm ? Math.min(o.wm, r[1]) : r[1]; } }); return o;
 }
+var TIE = 3;                                        // scores closer than this are equal for our figures, and are shown as equal (Ash, 1.1.2027)
+function ties(s) { var t = s.map(function (x) { return Math.abs(s[0] - x) < TIE; }); return t.filter(Boolean).length > 1 ? t : s.map(function () { return false; }); }
 function matchBox(c, q, groups, lay) {              // q {types: 'amp'|'avr'|'any'|'power', budget (for the box only), cur, own, fx, country, dist, loud, open, size, soft, srcs[], feat[], brands[], ban[], skip[]}
   var t = q.types || "amp", out = { load: 0, power: 0, data: 0, level: 0, layout: 0, sock: 0, mains: 0, price: 0, over: 0 }, hit = [], nopr = [], dear = null, tried = 0, srcs = (q.srcs || []).filter(function (k) { return SOCKS[k]; }), need5 = lay && layout(lay), bigR = q.open === "yes" || q.size === "l" || q.dist > 4;
   if (!groups.length) return { picks: [], out: out, tried: 0, nopr: [], over: null, spec: specOf([]) };
@@ -742,8 +749,10 @@ function matchBox(c, q, groups, lay) {              // q {types: 'amp'|'avr'|'an
   var ord = function (a, b) { return b.score - a.score || a.x.v - b.x.v || (a.p.id < b.p.id ? -1 : 1); }; hit.sort(ord); nopr.sort(ord); var picks = [], CR = { high: 2, mid: 1, low: 0 }, LV = function (y) { return Math.min.apply(null, y.notes.map(function (z) { return { level_top: 1, level_edge: 2 }[z.code] || 3; })); };      // LV: reserve at the seat. Better papers never lift an amplifier over one with more proven reserve
   while (picks.length < 3) {                        // the best left; between scores within three points, which our figures cannot really tell apart, the better documented one
     var left = hit.filter(function (y) { return picks.indexOf(y) < 0 && y.score > hit[0].score - 20; }), other = left.filter(function (y) { return picks.every(function (z) { return z.p.brand !== y.p.brand; }); }); if (!left.length) break;
-    if (other.length && other[0].score > left[0].score - 12) left = other; picks.push(left.reduce(function (m, y) { return y.score > left[0].score - (m.conf.level === "low" ? 10 : 3) && CR[y.conf.level] > CR[m.conf.level] && LV(y) >= LV(m) ? y : m; }, left[0]));      // low confidence never leads while a better documented model fits nearly as well
-  } return { picks: picks, fits: hit.length, tried: tried, out: out, nopr: nopr.slice(0, 3), over: picks.length ? null : dear, spec: specOf(groups), w: FW };
+    if (other.length && other[0].score > left[0].score - 12) left = other; var ev = picks.length ? other.filter(function (y) { return Math.abs(y.score - picks[0].score) < TIE; }) : []; if (ev.length) left = ev; picks.push(left.reduce(function (m, y) { return y.score > left[0].score - (m.conf.level === "low" ? 10 : 3) && CR[y.conf.level] > CR[m.conf.level] && LV(y) >= LV(m) ? y : m; }, left[0]));      // low confidence never leads while a better documented model fits nearly as well
+  }
+  var tie = ties(picks.map(function (y) { return y.score; })); picks.forEach(function (y, i) { y.tie = tie[i]; }); picks = picks.filter(function (y) { return y.tie; }).concat(picks.filter(function (y) { return !y.tie; }));      // the ties stand together
+  return { even: tie.some(Boolean) ? hit.filter(function (y) { return Math.abs(y.score - picks[0].score) < TIE; }).length : 0, picks: picks, fits: hit.length, tried: tried, out: out, nopr: nopr.slice(0, 3), over: picks.length ? null : dear, spec: specOf(groups), w: FW };
 }
 /* "I have speakers, find me a matching amplifier." Only the amplifier: nothing else is added. */
 function ampFor(c, q) { var s = q.spk; if (!s) return { ask: "spk", picks: [] }; if (s.type === "active") return { active: true, picks: [] }; var r = matchBox(c, q, [{ p: s, n: 2 }], ""); r.missing = ["znom", "zmin", "sens", "ampw"].filter(function (k) { return !known(s, k); }); r.closed = (!known(s, "znom") && !known(s, "zmin") && !known(s, "compat")) || !known(s, "sens"); return r; }

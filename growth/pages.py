@@ -156,7 +156,7 @@ def model(lang, key):
     for r in rows:
         c = t["case"].format(b=big(r["b"]), d=r["d"], ft=round(r["d"] / .3048), v=t["v"][r["loud"]])
         li = "".join(f'<li><b>{e(y["name"])}</b>, {e(pr(y))}: ' + e(t["row"].format(t=y["fit"], c=t["conf"][y["conf"]], w="" if y["ok"] else t["cond"], lo=y["lo"], hi=y["hi"], need=y["need"], l=t["l"][y["level"]])) + "</li>" for y in r["picks"])
-        a += f'<tr><th scope="row">{e(c)}<br><a href="{GP.url(lang, "route", "amp")}?{e(r["link"])}&amp;slot=art_{key}">{e(t["open"])}</a></th><td>{f"<ol>{li}</ol>" if li else e(t["none"])}</td></tr>'
+        a += f'<tr><th scope="row">{e(c)}<br><a href="{GP.url(lang, "route", "amp")}?{e(r["link"])}&amp;slot=art_{key}">{e(t["open"])}</a></th><td>{f"<ul>{li}</ul>" if li else e(t["none"])}</td></tr>'
         seen.update({y["id"]: y for y in r["picks"] if y["id"] not in seen})
     b = "".join(f'<tr><th scope="row">{e(y["name"])}</th><td>{num(y["w8"])} W</td><td>{num(y["w4"]) + " W" if y["w4"] else e(W[lang]["ns"])}</td><td>{e(t["load"][y["load"]])}</td><td>{host(*y["src"])}</td></tr>' for y in seen.values())
     th = lambda c: "".join(f"<th scope=col>{e(x)}</th>" for x in c)

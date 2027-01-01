@@ -1,4 +1,9 @@
 ## 2027-01-01
+- updated harbeth-monitor-40-5-xd2
+- saved the previous version as 2027-01-01bbbb
+- coverage: 1755 models, 134 brands
+
+## 2027-01-01
 - new dali-oberon-1
 - new dali-oberon-3
 - new dali-oberon-5
