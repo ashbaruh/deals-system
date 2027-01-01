@@ -51,9 +51,12 @@ def site_checks() -> int:
             problems.append(f"missing pages answer {e.code} instead of 404")
     except Exception as e:  # noqa: BLE001
         problems.append(f"404 check: {e}")
-    urls = get("/sitemap.xml").count("<loc>")
-    if urls < 500:
+    sm = get("/sitemap.xml")
+    urls = sm.count("<loc>")
+    if urls < 80:      # no deal pages since 1.1.2027
         problems.append(f"sitemap has only {urls} urls")
+    if "/deal/" in sm:
+        problems.append(f"sitemap lists {sm.count('/deal/')} deal pages (they are noindex)")
     return urls
 
 

@@ -122,9 +122,12 @@ def site_only(pub) -> list:
             if n < 1000:
                 out.append(f"{lang}: only {n} deal pages were built")
             out += page_problems(lang, date.today().isoformat())
-        urls = (PUB / "sitemap.xml").read_text(encoding="utf-8").count("<loc>") if (PUB / "sitemap.xml").exists() else 0
-        if urls < 500:
+        sm = (PUB / "sitemap.xml").read_text(encoding="utf-8") if (PUB / "sitemap.xml").exists() else ""
+        urls = sm.count("<loc>")
+        if urls < 80:      # no deal pages since 1.1.2027
             out.append(f"sitemap has only {urls} urls")
+        if "/deal/" in sm:
+            out.append(f"sitemap lists {sm.count('/deal/')} deal pages (they are noindex)")
         return out + broken_links()
     finally:
         PUB = keep

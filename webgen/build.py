@@ -773,21 +773,14 @@ def load_archive(lang: str) -> list[dict]:
     return json.loads(f.read_text(encoding="utf-8")) if f.exists() else []
 
 
-def _long_ended(d: dict) -> bool:
-    """Ended more than 3 days ago (by "ended"; older records have only the day they were posted). 14 days until 30.12.2026: Search Console showed 3,000 pages waiting for a crawl
-    or left out, and not one search visit to an ended deal, while the advisor and coupon pages were still waiting."""
-    when = d.get("ended") or d.get("day")
-    return bool(d.get("expired") and when and when < (date.today() - timedelta(days=3)).isoformat())
-
-
 def load_retired(lang: str) -> list[dict]:
-    """Ended deals trimmed from the archive: page kept (as ended), not listed, not in the sitemap."""
+    """Ended deals trimmed from the archive: page kept (as ended), not listed."""
     f = DATA / f"retired_{lang}.json"
     return [dict(d, expired=True) for d in json.loads(f.read_text(encoding="utf-8"))] if f.exists() else []
 
 
 def static_days(urls: list, lastmod: dict, built: str) -> None:
-    """lastmod of pages that are not deals: the day their own content (<main>) changed, by fingerprint in data/page_lastmod.json. Until 30.12.2026 they all claimed the build day."""
+    """lastmod of the pages in the sitemap (no deals): the day their own content (<main>) changed, by fingerprint in data/page_lastmod.json. Until 30.12.2026 they all claimed the build day."""
     reg = DATA / "page_lastmod.json"
     old = json.loads(reg.read_text(encoding="utf-8")) if reg.exists() else {}
     now = {}
@@ -817,7 +810,7 @@ def build():
     if OUT.exists():
         shutil.rmtree(OUT)
     urls = []
-    lastmod = {}          # deal page -> day its content last changed; other pages use the build day
+    lastmod = {}          # page -> day its content last changed (static_days)
     archives = {l: load_archive(l) for l in LANGS}
 
     for lang, c in LANGS.items():
@@ -992,13 +985,8 @@ def build():
             alts = {l: (p_path if l == lang else f"/{l}/") for l in LANGS}
             (root / "deal" / f"{d['slug']}.html").write_text(
                 page(lang, p_path, title, desc, b, alt_paths=alts, schema=schema, og_image=d.get("image") or "",
-                     hreflang_self=True, robots="noindex,follow" if _long_ended(d) else "max-image-preview:large"),
+                     hreflang_self=True, robots="noindex,follow"),      # deals change every few days: out of Google and the sitemap, tools and guides stay (Ash, 1.1.2027)
                 encoding="utf-8")
-            if not d.get("expired"):
-                urls.append(p_path)
-                changed = d.get("mod") or d.get("day")
-                if changed:
-                    lastmod[p_path] = changed
 
         if len(SETTINGS.get("talia_picks", [])) >= 4:
             T = TALIA[lang]
