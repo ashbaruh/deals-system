@@ -50,3 +50,4 @@
 - 31.12: IEC 60268-5 (minimum at least 80% of nominal) describes a speaker label. We used it as proof of an amplifier's current capability. Keep nominal match, stated limit, 4 ohm power, dips and phase as separate facts.
 - 1.1.2027: בלי תקציב הכלי המליץ על מגבר ב-15,477 € לרמקול של 149 $, ועל "מגבר ל-8 אוהם מספיק" כשהמינימום לא ידוע. 20 שאלות אמיתיות מפורומים גילו מה ש-2 מיליון בדיקות לא גילו: לבדוק כלי גם בשאלות של אנשים. בדוח של בינה אחרת לאמת כל טענה: 4 מ-6 לא היו תקלות.
 - 1.1.2027: 16 מ-40 דילים שנבדקו ב-AliExpress היו שגויים: 8 לא נשלחים לישראל או אזלו, 6 מחירים של אפשרות אחרת או של מבצע שנגמר. הפיד של Admitad לא מכיל יעד משלוח, מלאי או שם אפשרות, ולכן רק בדיקה ב-Chrome מגלה את זה. לבדוק קודם את מה שמופיע ב"הכי חמים".
+- (1.1.2027) "Missing" was decided by the name only: ELAC Debut B6.3 was already in as DB63, and the list called it missing. Before adding a model look for the maker's product code too, and keep the shop name in the model name.

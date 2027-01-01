@@ -23,7 +23,7 @@ G = Path(__file__).resolve().parent
 KEEP = 8                    # saved versions
 UA = "Mozilla/5.0 (compatible; dealim-gear/1; +https://dealim.net/en/audio/catalogue)"
 # Terms forbid automated reading or reuse. Never opened by a program, whatever a record or a prompt says.
-BANNED = ("klipsch.com", "onkyo.com", "qacoustics.com", "rel.net", "fosiaudio.com", "wiimhome.com", "bowerswilkins.com", "revelspeakers.com", "tannoy.com", "edifier.com", "powersoundaudio.com", "doukaudio.com", "minidsp.com", "neumann.com", "audiophonics.fr", "supersonido.es")
+BANNED = ("klipsch.com", "onkyo.com", "qacoustics.com", "rel.net", "fosiaudio.com", "wiimhome.com", "bowerswilkins.com", "revelspeakers.com", "tannoy.com", "edifier.com", "powersoundaudio.com", "doukaudio.com", "minidsp.com", "neumann.com", "audiophonics.fr", "supersonido.es", "teufel.de", "teufelaudio.com", "omegaloudspeakers.com", "perreaux.com", "hifitest.de", "bestofhighend.com")
 OLD_PRICE = 150             # days: after this a price is listed for a new look
 
 

@@ -1,4 +1,64 @@
 ## 2027-01-01
+- new dali-oberon-1
+- new dali-oberon-3
+- new dali-oberon-5
+- new dali-oberon-7
+- new dali-oberon-vokal
+- new dali-spektor-2
+- new dali-zensor-1
+- new kef-q950
+- new kef-q750
+- new kef-q550
+- new kef-q350
+- new kef-q150
+- new kef-q650c
+- new kef-r11
+- new kef-r7
+- new kef-r5
+- new kef-r3
+- new kef-r2c
+- new wharfedale-diamond-12-1
+- new wharfedale-diamond-12-3
+- new wharfedale-diamond-12-c
+- new wharfedale-diamond-220
+- new wharfedale-evo4-4
+- new sony-ss-cs5
+- new sony-ss-cs3
+- new sony-ss-cs8
+- new polk-audio-signature-s15
+- new polk-audio-signature-s55
+- new polk-audio-t50
+- new magnat-monitor-supreme-102
+- new magnat-monitor-supreme-202
+- new magnat-monitor-supreme-802
+- new magnat-signature-703
+- new heco-victa-prime-702
+- new heco-aurora-700
+- new canton-gle-490-2
+- new canton-gle-496-2
+- new canton-gle-456-2
+- new canton-gle-436-2
+- new nubert-nuboxx-b-40
+- new nubert-nubox-383
+- new micca-mb42x
+- new micca-rb42
+- new triangle-borea-br03
+- new monitor-audio-bronze-100-6g
+- new jbl-studio-530
+- new fyne-audio-f302
+- new q-acoustics-3010i
+- new q-acoustics-3020i
+- new q-acoustics-3050i
+- new q-acoustics-3090ci
+- new klipsch-rp-504c
+- new paradigm-founder-100f
+- new devore-fidelity-gibbon-x
+- new perreaux-eloquence-255i
+- updated elac-debut-3-0-db63
+- saved the previous version as 2027-01-01bbb
+- coverage: 1755 models, 134 brands
+
+## 2027-01-01
 - updated klipsch-r-50pm
 - saved the previous version as 2027-01-01bb
 - coverage: 1700 models, 129 brands
