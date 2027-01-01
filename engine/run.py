@@ -14,7 +14,7 @@ import os
 import sys
 import traceback
 
-from .core import out_of_season, site_floor, DATA, LANGS, ROOT, SETTINGS, History, select_deals, stream_products, today_iso
+from .core import out_of_season, site_floor, DATA, LANGS, ROOT, SETTINGS, History, select_deals, stream_products, today_iso, too_low
 from .telegram import notify_owner, post_deal
 from .translate import localize
 from . import bot
@@ -192,6 +192,22 @@ def cap_was(d: dict, shop_old=None):
         d["discount"] = round(max(0.0, 1 - d["price_usd"] / d["median_30d"]), 3)
 
 
+def drop_too_low(archive: list, today: str, keep: int = 4) -> int:
+    """End deals whose price is probably not the product's (core.too_low), the most extreme first. A category keeps
+    `keep` deals, so the visitor check never finds it empty; the rest go on a later run, once it has been refilled."""
+    live, n = {}, 0
+    for d in archive:
+        if not d.get("expired"):
+            live[d["niche"]] = live.get(d["niche"], 0) + 1
+    bad = [d for d in archive if not d.get("expired") and not is_manual(d) and too_low(d.get("store"), d["price_usd"], d.get("old_price_usd"))]
+    for d in sorted(bad, key=lambda d: d["price_usd"] / d["old_price_usd"]):
+        if live[d["niche"]] > keep:
+            d["expired"], d["ended"] = True, today
+            live[d["niche"]] -= 1
+            n += 1
+    return n
+
+
 def update_archive(lang: str, new_deals, products, today: str):
     from webgen.build import slug  # local import keeps engine importable without site/
     path = DATA / f"deals_{lang}.json"
@@ -259,6 +275,7 @@ def update_archive(lang: str, new_deals, products, today: str):
         for d in archive:                      # the "was" price follows the shop's current one, never above it (22.12)
             if not d.get("expired") and d.get("store") == "aliexpress":
                 cap_was(d, shop_old.get(d["pid"]))
+        drop_too_low(archive, today)
         if aged:
             print(f"[{lang}] expired {aged} deals absent {absent}+ days", flush=True)
     def same(x):   # same listing under another pid: identical title and price

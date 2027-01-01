@@ -569,6 +569,12 @@ def _rej(p: Product, why: str):
     return None
 
 
+def too_low(store: str, price, old) -> bool:
+    """A feed price at 32% or less of the shop's own list price. In the check of 1.1.2027 (23 hot deals opened on
+    AliExpress) 7 of 9 such prices were wrong: a cheaper option, or about half of what the page asks."""
+    return store == "aliexpress" and bool(old) and bool(price) and 1 - price / old >= SETTINGS.get("max_shop_discount", 1)
+
+
 def evaluate(p: Product, lang: str, hist: History, today: str,
              trend: dict[str, float]) -> Deal | None:
     """Return a Deal if the product passes every hard filter, else None."""
@@ -590,6 +596,8 @@ def evaluate(p: Product, lang: str, hist: History, today: str,
         return _rej(p, "rating")
     if p.orders is not None and p.orders < s["min_orders"]:
         return _rej(p, "orders")
+    if too_low(p.store, p.price_usd, p.old_price_usd):
+        return _rej(p, "toolow")
     if hist.posted_recently(p.pid, lang, s["repost_block_days"], today):
         return _rej(p, "reposted")
 
