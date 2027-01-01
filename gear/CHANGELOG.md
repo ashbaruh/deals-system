@@ -1,4 +1,22 @@
 ## 2027-01-01
+- updated anthem-str-integrated
+- updated arcam-radia-sa35
+- updated arcam-radia-sa45
+- updated denon-pma-3000ne
+- updated musical-fidelity-m8xi
+- updated musical-fidelity-nu-vista-600-2
+- updated musical-fidelity-nu-vista-800-2
+- updated naim-uniti-nova-pe
+- updated primare-i25
+- updated primare-i35
+- updated roksan-caspian-4g-streaming-amplifier
+- updated technics-su-gx70
+- updated technics-su-r1000
+- updated yamaha-r-n2000a
+- saved the previous version as 2027-01-01bbbbb
+- coverage: 1755 models, 134 brands
+
+## 2027-01-01
 - updated harbeth-monitor-40-5-xd2
 - saved the previous version as 2027-01-01bbbb
 - coverage: 1755 models, 134 brands
