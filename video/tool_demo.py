@@ -55,8 +55,8 @@ with P() as p:
     card=lambda h:js("h=>{vk.style.opacity=1;vk.innerHTML=h}",h)
     js("vp.style.transform='translate(700px,420px)'")
     # hook
-    card('<div class=a>KEF LS50 Meta. I said I had</div><div class=b>£800 for<br>an amp.</div>');hold(1.9,'hook1'); PRE and snap('p00a.jpg')
-    card('<div class=a>KEF LS50 Meta. I said I had £800.</div><div class=b>Its answer<br>starts at <i>£379.</i></div>');hold(2.3,'hook2'); PRE and snap('p00b.jpg')
+    card('<div class=a>What is the</div><div class=b>best amp for<br><i>KEF LS50 Meta?</i></div>');hold(2.2,'hook1'); PRE and snap('p00a.jpg')
+    card('<div class=a>Budget: £800</div><div class=b>I ran 156 amps<br>through <i>one tool.</i></div>');hold(2.3,'hook2'); PRE and snap('p00b.jpg')
     cap('Step 1: <b>your speakers</b>')
     c.evaluate('scrollTo(0,130)')
     run(.35,lambda t:js('o=>vk.style.opacity=o',1-t),'form')
@@ -89,9 +89,9 @@ with P() as p:
     cap('156 checked. 56 had <b>no proven rating</b> for this load.')
     scroll(top(e)-190,1.2,'156');box(e,8);hold(4.4);PRE and snap('q156.jpg');nobox()
     e2="[...document.querySelectorAll('main p')].filter(x=>/^The match covers safety/.test(x.innerText||'')).pop()"
-    cap('It matches power and load, <b>not sound</b>. Listen first.')
+    cap('Best by power and load, <b>not by sound</b>. Listen first.')
     scroll(top(e2)-190,.6,'limits');box(e2,8);hold(3.6);PRE and snap('qlim.jpg');nobox()
-    card('<div class=a>Which amp fits</div><div class=b>your<br>speakers?</div><div class=b style="font-size:46px;letter-spacing:-.5px;margin-top:14px"><i>dealim.net/en/audio-setup</i></div><div class=c>Free. No sign-up. No buy links.</div>')
+    card('<div class=a>What is the best amp for</div><div class=b>your<br>speakers?</div><div class=b style="font-size:46px;letter-spacing:-.5px;margin-top:14px"><i>dealim.net/en/audio-setup</i></div><div class=c>Free. No sign-up. No buy links.</div>')
     run(.3,lambda t:js('o=>vk.style.opacity=o',t),'end');hold(5)
 if enc:
     enc.stdin.close();assert enc.wait()==0;subprocess.run(['mv','pic.tmp.mp4','pic.mp4'])
