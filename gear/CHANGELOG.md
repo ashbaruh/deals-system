@@ -1,3 +1,33 @@
+## 2027-01-02
+- updated denon-pma-600ne
+- updated denon-pma-900hne
+- updated denon-pma-1700ne
+- updated denon-dra-900h
+- updated marantz-pm6007
+- updated marantz-model-10
+- updated marantz-model-30
+- updated marantz-model-40n
+- updated marantz-model-50
+- updated marantz-model-60n
+- updated marantz-stereo-70s
+- updated arcam-a50-signature
+- updated denon-avr-x1800h
+- updated denon-avr-x3800h
+- updated denon-avr-x4800h
+- updated denon-avr-x6800h
+- updated marantz-cinema-40
+- updated arcam-ava15
+- updated arcam-ava25
+- saved the previous version as 2027-01-02b
+- coverage: 1755 models, 134 brands
+
+## 2027-01-02
+- updated bowers-wilkins-603-s3
+- updated bowers-wilkins-607-s3
+- updated bowers-wilkins-htm6-s3
+- saved the previous version as 2027-01-02
+- coverage: 1755 models, 134 brands
+
 ## 2027-01-01
 - updated anthem-str-integrated
 - updated arcam-radia-sa35
