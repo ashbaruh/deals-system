@@ -35,3 +35,4 @@
 #ga .duel dd small{display:block;color:var(--muted);font-size:.84rem;line-height:1.35}
 #ga .pts .row:first-child{border-top:0}
 #ga .lay{margin:4px 0 10px;font-size:.96rem;color:var(--muted)}#ga .lay b{display:inline;font-size:inherit;color:var(--ink)}#ga .volt{padding:14px 18px}#ga .volt>p{margin:0 0 8px}#ga .volt .q{margin:0}
+#ga .dls{margin:22px 0 4px;padding:14px 0 0;border-top:1px solid var(--line)}#ga .dls a{font-weight:700}#ga .dls small{display:block;margin-top:4px;color:var(--muted);font-size:.9rem}

@@ -413,7 +413,7 @@ def build(out, lang, page, rate, css):
     ev = out / "ev"
     ev.mkdir(exist_ok=True)
     for r in ROUTES:
-        for x in ("start", "done", "better", "share", "shared", "rig", *(("fork", "trade", "rec", "tweak", "lock", "save", "cmp", *(f"tw-{a}" for a in ACTS)) if r == "build" else ("rec",) if r == "amp" else ())):   # one page view = one event, no cookie, no id
+        for x in ("start", "done", "better", "share", "shared", "rig", "deals", *(("fork", "trade", "rec", "tweak", "lock", "save", "cmp", *(f"tw-{a}" for a in ACTS)) if r == "build" else ("rec",) if r == "amp" else ())):   # one page view = one event, no cookie, no id
             (ev / f"{lang}-{r}-{x}.html").write_text(f'<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>{lang} {r} {x}</title>', encoding="utf-8")
     (ev / "src").mkdir(exist_ok=True)     # steps by channel, apart from the events above: filter "path starts with /ev/src/"
     for r in ("hub", *ROUTES):

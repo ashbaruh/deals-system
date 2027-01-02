@@ -14,7 +14,7 @@ Every product on dealim.net must earn commission. Every product Ash adds by hand
 
 ## AUDIO ADVISOR (Ash, 28.12.2026): the one exception to the commission rule
 `gear/` + `webgen/gear_pages.py` (pages /en|es/audio-setup and /en|es/audio/*). Read gear/README.md first.
-- Reliability before commission: gear without income is eligible, there are no buy links and no commission data there, and none may be added until Ash decides. The commission rule above stays absolute for deals and hand-picked products.
+- Reliability before commission: gear without income is eligible, there are no buy links and no commission data there, and none may be added until Ash decides. Exception he approved on 2.1.2027: one separate line below a result that leads to the audio deals page (`deals()` in gear/app.js); no product links. The commission rule above stays absolute for deals and hand-picked products.
 - Another AI works on promotion in parallel (Ash, 29.12.2026). Read `PROMO_AUDIO.md` if it exists before working on the tool, and keep `AUDIO_HANDOFF.md` true: addresses, share link keys, counting names and running promotion. Do not change those without need.
 - Catalogue sources: only sites whose terms allow it (list in gear/README.md). Prices keep country, currency, unit and date; a package with an unpriced part is never shown as within budget (Ash, 28.12.2026).
 - The 22.12 cable finder stays complete below the advisor; old links (`?de=&a=&p=&ref=`) open it first.

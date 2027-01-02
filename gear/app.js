@@ -291,7 +291,13 @@ var out;
 function result(keep) {
   if (!shown && !keep) return; out.textContent = ""; sync(); if (X.shared && route === "build") { var sh = card(U.sharedh, U.sharedp); sh.appendChild(btn(U.sharedb, function () { X.shared = 0; H = []; LAST = PREV = SHOW = null; S = lists({ cur: S.cur, country: S.country }); shown = false; view(); sync(); root.scrollIntoView({ block: "start" }); }, "sec")); out.appendChild(sh); } var r = { build: rBuild, amp: rAmp, upgrade: rUpgrade, check: rCheck, fix: rFix, compare: rCompare }[route]();
   if (r) { var top = out.querySelector(".sys") || out.querySelector(".res"), bar = tools(r.title, r.lines, r.sys), sv = out.querySelector(".savb"), lv = top && top.querySelector(".bdg.ok,.bdg.cond,.bdg.need,.bdg.no,.bdg.unk"); if (top) { top.classList.add("hd1"); if (lv && route !== "build") top.dataset.v = lv.className.replace("bdg ", ""); }
-    if (sv) bar.insertBefore(btn(sv.textContent.replace(/^☆ /, "").replace(U.sav, Z.save), function () { sv.click(); }, "sv"), bar.firstChild); if (route === "build" && top && top.querySelector(".pc")) top.insertBefore(bar, top.querySelector(".pts")); else if (top && route !== "fix") top.parentNode.insertBefore(bar, top.nextSibling); else out.appendChild(bar); count("done"); track("done"); }
+    if (sv) bar.insertBefore(btn(sv.textContent.replace(/^☆ /, "").replace(U.sav, Z.save), function () { sv.click(); }, "sv"), bar.firstChild); if (route === "build" && top && top.querySelector(".pc")) top.insertBefore(bar, top.querySelector(".pts")); else if (top && route !== "fix") top.parentNode.insertBefore(bar, top.nextSibling); else out.appendChild(bar); count("done"); track("done"); deals(); }
+}
+/* One line below the answer, outside every recommendation (Ash, 2.1.2027): our audio deals page, marked as affiliate. The engine knows nothing about it. Not in frames on other sites, and not where the answer may be "buy nothing". */
+function deals() {
+  if (window.top !== window || !/^(build|amp|check|compare)$/.test(route)) return; var es = L === "es", p = el("p", null, "dls"), a = el("a", es ? "Ver ofertas de audio en AliExpress" : "See audio deals on AliExpress");
+  a.href = "/" + L + "/niche/audio.html?slot=advisor"; a.target = "_blank"; a.rel = "noopener"; a.onclick = function () { count("deals"); };
+  add(p, el("span", es ? "Aparte de este resultado: " : "Separate from this result: "), a, el("small", es ? "Página de ofertas con enlaces de afiliado. No influye en lo recomendado arriba." : "A deals page with affiliate links. It plays no part in the recommendation above.")); out.appendChild(p);
 }
 function parts(ps) { var m = [], c = {}; ps.forEach(function (p) { if (c[p.id]) c[p.id].n++; else m.push(c[p.id] = { p: p, n: 1 }); }); return m; }
 /* ---- build: one system on screen, changed with one press ---- */
