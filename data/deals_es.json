@@ -1,86 +1,43 @@
 [
  {
-  "pid": "chicme:10342144114745",
-  "store": "chicme",
-  "title": "Women's V-Neck Sleeveless Ruched Front Slit Maxi Evening Dress",
-  "price_usd": 29.88,
-  "old_price_usd": null,
-  "url": "https://rzekl.com/g/gf807z8tar13a2dc498e312b8f391a/?f_id=25178&ulp=https%3A%2F%2Fwww.chicme.com%2Fproducts%2Fwomens-v-neck-sleeveless-ruched-front-slit-maxi-evening-dress%3Futm_source%3Dadmitad%26utm_currency%3DEUR",
-  "image": "https://cdn.shopify.com/s/files/1/0748/9457/3625/files/117R9E0k5z7j7P9v4l4m9r823z.jpg?v=1793450062",
+  "pid": "aliexpress:1005013879141284",
+  "store": "aliexpress",
+  "title": "MIJIA Screwdriver 3.6V 5N.m Electric Power Driver 2000mAh Battery 12 Bits S2 Steel LED Light Rechargeable Home Repair *CN*MI",
+  "price_usd": 41.46,
+  "old_price_usd": 109.1,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013879141284.html%253Fpdp_npi%253D6%252540dis%252521USD%252521109.10%25252141.46%252521%252521%252521723.50%252521274.93%252521%252540210152bd17988583643294813e0d5c%25252112000062441631303%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S02fbba6123eb40f2a9fe77d5e805fe291.jpg",
   "rating": null,
   "orders": null,
-  "category": "Midi Dresses",
-  "niche": "fashion",
-  "ships_to": [
-   "ES",
-   "US"
-  ],
-  "title_local": "Vestido largo de noche con cuello en V",
-  "commission": null,
-  "why": "Diseño sin mangas con fruncido frontal y abertura",
+  "category": "Smart Electronics",
+  "niche": "power",
+  "ships_to": [],
+  "title_local": "Destornillador eléctrico MIJIA 3.6V 5N.m con batería",
+  "commission": 0.0538,
+  "why": "Luz LED y 12 puntas de acero S2 recargables",
   "lang": "es",
-  "median_30d": 29.88,
-  "discount": 0.0,
-  "heat": 40.0,
-  "history": [],
-  "showcase": true,
-  "slug": "women-s-v-neck-sleeveless-ruched-front-slit-maxi-evening-dre-2144114745",
-  "day": "2027-01-02"
- },
- {
-  "pid": "chicme:10602780590137",
-  "store": "chicme",
-  "title": "Women's Bohemian Geometric Print Two Piece Set Skew Neck Lantern Sleeve Top & Shorts",
-  "price_usd": 32.02,
-  "old_price_usd": null,
-  "url": "https://rzekl.com/g/gf807z8tar13a2dc498e312b8f391a/?f_id=25178&ulp=https%3A%2F%2Fwww.chicme.com%2Fproducts%2Fwomens-bohemian-geometric-print-two-piece-set-skew-neck-lantern-sleeve-top-shorts%3Futm_source%3Dadmitad%26utm_currency%3DEUR",
-  "image": "https://cdn.shopify.com/s/files/1/0748/9457/3625/files/1D7k96779A2d4C8m2Y6o0W1823.jpg?v=1798017307",
-  "rating": null,
-  "orders": null,
-  "category": "Two-piece Sets",
-  "niche": "fashion",
-  "ships_to": [
-   "ES",
-   "US"
+  "median_30d": 109.1,
+  "discount": 0.62,
+  "heat": 77.7,
+  "history": [
+   [
+    "2026-12-30",
+    41.46
+   ],
+   [
+    "2026-12-31",
+    41.46
+   ],
+   [
+    "2027-01-01",
+    41.46
+   ],
+   [
+    "2027-01-02",
+    41.46
+   ]
   ],
-  "title_local": "Conjunto bohemio de dos piezas con estampado",
-  "commission": null,
-  "why": "Top de manga larga abullonada y pantalones cortos",
-  "lang": "es",
-  "median_30d": 32.02,
-  "discount": 0.0,
-  "heat": 40.0,
-  "history": [],
-  "showcase": true,
-  "slug": "women-s-bohemian-geometric-print-two-piece-set-skew-neck-lan-2780590137",
-  "day": "2027-01-02"
- },
- {
-  "pid": "chicme:8390210093113",
-  "store": "chicme",
-  "title": "Women's Mock Neck Sheer Lace Bodysuit Flare Long Sleeve See Through Bodysuit",
-  "price_usd": 23.48,
-  "old_price_usd": null,
-  "url": "https://rzekl.com/g/gf807z8tar13a2dc498e312b8f391a/?f_id=25178&ulp=https%3A%2F%2Fwww.chicme.com%2Fproducts%2Fwomens-mock-neck-sheer-lace-bodysuit-flare-long-sleeve-see-through-bodysuit%3Futm_source%3Dadmitad%26utm_currency%3DEUR",
-  "image": "https://cdn.shopify.com/s/files/1/0748/9457/3625/files/187V8X7y0T221L1v3J7X918079.jpg?v=1787282691",
-  "rating": null,
-  "orders": null,
-  "category": "Bodysuit",
-  "niche": "fashion",
-  "ships_to": [
-   "ES",
-   "US"
-  ],
-  "title_local": "Body de encaje transparente con cuello alto",
-  "commission": null,
-  "why": "Mangas largas acampanadas y diseño transparente",
-  "lang": "es",
-  "median_30d": 23.48,
-  "discount": 0.0,
-  "heat": 40.0,
-  "history": [],
-  "showcase": true,
-  "slug": "women-s-mock-neck-sheer-lace-bodysuit-flare-long-sleeve-see--0210093113",
+  "slug": "mijia-screwdriver-3-6v-5n-m-electric-power-driver-2000mah-ba-3879141284",
   "day": "2027-01-02"
  },
  {
@@ -133,32 +90,214 @@
   "day": "2027-01-02"
  },
  {
-  "pid": "aliexpress:1005013780249120",
+  "pid": "aliexpress:1005013907684468",
   "store": "aliexpress",
-  "title": "Intelligent Remote Control Robot One-Click Demo Recording Science Knowledge English Singing and Dancing Voice Control Robot Toys",
-  "price_usd": 42.88,
-  "old_price_usd": 134.0,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013780249120.html%253Fpdp_npi%253D6%252540dis%252521USD%252521134.00%25252142.88%252521%252521%252521134.00%25252142.88%252521%2525402140f88817988495805454886e1090%25252112000062157487242%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S7194287250dc43b68eee6af1b078d308O.jpg",
+  "title": "For Football Boots, For Ski Boots, Boots And Gloves Electric Shoe Dryer With Timer For Families Eu Plug Shoe Dryer",
+  "price_usd": 36.27,
+  "old_price_usd": 109.91,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013907684468.html%253Fpdp_npi%253D6%252540dis%252521USD%252521109.91%25252136.27%252521%252521%252521109.91%25252136.27%252521%2525402151fd3a17988666928793269e0f5c%25252112000062478173135%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S1026028d2a2341f28b143e66e143154cE.jpg",
   "rating": null,
   "orders": null,
-  "category": "Remote Control Toys",
-  "niche": "kids",
+  "category": "Household Appliances",
+  "niche": "appliances",
   "ships_to": [],
-  "title_local": "Robot con control remoto inteligente y baile",
+  "title_local": "Secador eléctrico de botas y guantes con temporizador",
   "commission": 0.0538,
-  "why": "Control por voz, canciones y demostracion",
+  "why": "Ideal para botas de esquí, fútbol y guantes con temporizador",
   "lang": "es",
-  "median_30d": 134.0,
-  "discount": 0.68,
-  "heat": 83.5,
+  "median_30d": 109.91,
+  "discount": 0.67,
+  "heat": 81.7,
   "history": [
    [
+    "2027-01-01",
+    36.27
+   ],
+   [
     "2027-01-02",
-    42.88
+    36.27
    ]
   ],
-  "slug": "intelligent-remote-control-robot-one-click-demo-recording-sc-3780249120",
+  "slug": "for-football-boots-for-ski-boots-boots-and-gloves-electric-s-3907684468",
+  "day": "2027-01-02"
+ },
+ {
+  "pid": "aliexpress:1005013894410594",
+  "store": "aliexpress",
+  "title": "Cute UV LED Nail Lamp for Girls, Portable Quick Dry Light for Gel Polish Kit",
+  "price_usd": 42.64,
+  "old_price_usd": 130.65,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013894410594.html%253Fpdp_npi%253D6%252540dis%252521USD%252521130.65%25252142.64%252521%252521%252521866.36%252521282.75%252521%2525402141315917988480079475722e1038%25252112000062514894080%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S61b63f2fdff546acaf97f4eb0272c771U.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Nail Art & Tools",
+  "niche": "nails",
+  "ships_to": [],
+  "title_local": "Lámpara de uñas UV LED portátil para esmalte de gel",
+  "commission": 0.0538,
+  "why": "Secado rápido y formato portátil para esmalte en gel",
+  "lang": "es",
+  "median_30d": 130.65,
+  "discount": 0.6736,
+  "heat": 82.9,
+  "history": [
+   [
+    "2026-12-28",
+    52.12
+   ],
+   [
+    "2026-12-29",
+    52.12
+   ],
+   [
+    "2026-12-30",
+    52.19
+   ],
+   [
+    "2026-12-31",
+    52.19
+   ],
+   [
+    "2027-01-01",
+    42.64
+   ],
+   [
+    "2027-01-02",
+    42.64
+   ]
+  ],
+  "slug": "cute-uv-led-nail-lamp-for-girls-portable-quick-dry-light-for-3894410594",
+  "day": "2027-01-02"
+ },
+ {
+  "pid": "aliexpress:1005013321476569",
+  "store": "aliexpress",
+  "title": "UGREEN 60649 HDMI Audio Extractor CM531 4K 30Hz Optical SPDIF 5.1CH 3.5mm Audio USB-C Powered with 1m Power Cable",
+  "price_usd": 23.59,
+  "old_price_usd": 35.74,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013321476569.html%253Fpdp_npi%253D6%252540dis%252521USD%25252135.74%25252123.59%252521%252521%252521236.98%252521156.41%252521%2525402151fca717988474584964473e0f2a%25252112000060794379876%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S3f8b4627e4344d6b8fc50da0cf9a80cdP.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Laptop Parts & Accessories",
+  "niche": "brands",
+  "ships_to": [],
+  "title_local": "Extractor de audio HDMI UGREEN 60649 CM531 4K 30Hz",
+  "commission": 0.0538,
+  "why": "Soporta audio 5.1CH SPDIF óptico y conector de 3,5 mm",
+  "lang": "es",
+  "median_30d": 32.51,
+  "discount": 0.2744,
+  "heat": 65.5,
+  "history": [
+   [
+    "2026-12-03",
+    32.63
+   ],
+   [
+    "2026-12-04",
+    32.61
+   ],
+   [
+    "2026-12-05",
+    32.61
+   ],
+   [
+    "2026-12-06",
+    32.56
+   ],
+   [
+    "2026-12-07",
+    32.56
+   ],
+   [
+    "2026-12-08",
+    32.56
+   ],
+   [
+    "2026-12-09",
+    32.56
+   ],
+   [
+    "2026-12-10",
+    32.51
+   ],
+   [
+    "2026-12-11",
+    32.51
+   ],
+   [
+    "2026-12-12",
+    32.51
+   ],
+   [
+    "2026-12-13",
+    32.51
+   ],
+   [
+    "2026-12-14",
+    32.51
+   ],
+   [
+    "2026-12-15",
+    32.51
+   ],
+   [
+    "2026-12-18",
+    32.33
+   ],
+   [
+    "2026-12-19",
+    32.33
+   ],
+   [
+    "2026-12-22",
+    32.35
+   ],
+   [
+    "2026-12-23",
+    32.35
+   ],
+   [
+    "2026-12-24",
+    32.35
+   ],
+   [
+    "2026-12-25",
+    32.35
+   ],
+   [
+    "2026-12-26",
+    32.48
+   ],
+   [
+    "2026-12-27",
+    32.48
+   ],
+   [
+    "2026-12-28",
+    23.52
+   ],
+   [
+    "2026-12-29",
+    23.52
+   ],
+   [
+    "2026-12-30",
+    23.56
+   ],
+   [
+    "2026-12-31",
+    23.56
+   ],
+   [
+    "2027-01-02",
+    23.59
+   ]
+  ],
+  "slug": "ugreen-60649-hdmi-audio-extractor-cm531-4k-30hz-optical-spdi-3321476569",
   "day": "2027-01-02"
  },
  {
@@ -2822,36 +2961,89 @@
   "day": "2027-01-02"
  },
  {
-  "pid": "aliexpress:1005013892039116",
+  "pid": "aliexpress:1005013240988168",
   "store": "aliexpress",
-  "title": "AJAZZ NK104 Mechanical Keyboard Wired Dual-Injection Keycaps 104 Hot-Swapping LED Hybrid Backlight Gamer Keyboard for Laptop PC",
-  "price_usd": 34.46,
-  "old_price_usd": 91.78,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013892039116.html%253Fpdp_npi%253D6%252540dis%252521USD%25252191.78%25252134.46%252521%252521%252521608.65%252521228.55%252521%2525402151fce817988463333811924e0dc6%25252112000062543572400%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/Sf70f78fed1344d7a9dff5c9bcd8be7900.jpg",
+  "title": "Christmas Style Knitting Sweaters Women Autumn Winter New Fashion LED Light Knitted Snowflake Christmas Pullover Sweater Female",
+  "price_usd": 29.65,
+  "old_price_usd": 63.09,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013240988168.html%253Fpdp_npi%253D6%252540dis%252521USD%25252163.09%25252129.65%252521%252521%252521418.36%252521196.63%252521%2525402140f89017988715014506839e0de0%25252112000060638526590%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S1cac29a7600e4a6d95882338f5bacf76w.jpg",
   "rating": null,
   "orders": null,
-  "category": "Computer Peripherals",
-  "niche": "brands",
+  "category": "Sweaters&Jumpers",
+  "niche": "christmas",
   "ships_to": [],
-  "title_local": "AJAZZ NK104 Teclado mecánico con cable",
-  "commission": 0.023,
-  "why": "Dispone de retroiluminación LED híbrida.",
+  "title_local": "Jersey de punto navideño para mujer con luces LED",
+  "commission": 0.0692,
+  "why": "Estilo navideño con copos de nieve y luz LED",
   "lang": "es",
-  "median_30d": 91.78,
-  "discount": 0.6245,
-  "heat": 72.5,
+  "median_30d": 63.09,
+  "discount": 0.53,
+  "heat": 72.7,
   "history": [
    [
+    "2026-12-08",
+    29.64
+   ],
+   [
+    "2026-12-09",
+    29.64
+   ],
+   [
+    "2026-12-28",
+    31.46
+   ],
+   [
+    "2026-12-29",
+    31.46
+   ],
+   [
+    "2026-12-30",
+    31.46
+   ],
+   [
     "2027-01-01",
-    35.79
+    29.65
    ],
    [
     "2027-01-02",
-    34.46
+    29.65
    ]
   ],
-  "slug": "ajazz-nk104-mechanical-keyboard-wired-dual-injection-keycaps-3892039116",
+  "slug": "christmas-style-knitting-sweaters-women-autumn-winter-new-fa-3240988168",
+  "day": "2027-01-02"
+ },
+ {
+  "pid": "aliexpress:1005013924748175",
+  "store": "aliexpress",
+  "title": "Chinese Style Miniature Resin Fruit Orange Figurine Collectible Ornament Car Decor New Year Desk Decor Home Decor Gift",
+  "price_usd": 12.14,
+  "old_price_usd": 24.27,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013924748175.html%253Fpdp_npi%253D6%252540dis%252521USD%25252124.27%25252112.14%252521%252521%252521160.94%25252180.47%252521%2525402151fce817988415879335582e0f53%25252112000062531363023%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D1&i=5&f_id=50003",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/Se0ba285e63734757a58e00feec14a35cJ.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Home Decor",
+  "niche": "christmas",
+  "ships_to": [],
+  "title_local": "Miniatura de fruta naranja de resina de estilo chino",
+  "commission": 0.15380000000000002,
+  "why": "Es un adorno coleccionable para el coche.",
+  "lang": "es",
+  "median_30d": 24.27,
+  "discount": 0.4998,
+  "heat": 72.8,
+  "history": [
+   [
+    "2027-01-01",
+    12.14
+   ],
+   [
+    "2027-01-02",
+    12.14
+   ]
+  ],
+  "slug": "chinese-style-miniature-resin-fruit-orange-figurine-collecti-3924748175",
   "day": "2027-01-02"
  },
  {
@@ -5263,55 +5455,6 @@
   "day": "2027-01-02"
  },
  {
-  "pid": "aliexpress:1005013886823826",
-  "store": "aliexpress",
-  "title": "White Bulldog Neon Sign Dimmable USB LED Wall Decor for Bedroom Living Room Bar Shop Window Christmas Gift for Dog Lovers",
-  "price_usd": 43.9,
-  "old_price_usd": 109.75,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013886823826.html%253Fpdp_npi%253D6%252540dis%252521USD%252521109.75%25252143.90%252521%252521%252521727.80%252521291.12%252521%2525402140d36117988636341412739e0f8d%25252112000062530366987%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S2a29effc9c7b42e8a80a613238b2da9d2.png",
-  "rating": null,
-  "orders": null,
-  "category": "Novelty Lighting（new）",
-  "niche": "christmas",
-  "ships_to": [],
-  "title_local": "Letrero LED Neón Bulldog Blanco USB",
-  "commission": 0.0538,
-  "why": "Iluminación regulable para decorar la pared",
-  "lang": "es",
-  "median_30d": 109.75,
-  "discount": 0.6,
-  "heat": 75.7,
-  "history": [
-   [
-    "2026-12-28",
-    43.78
-   ],
-   [
-    "2026-12-29",
-    43.78
-   ],
-   [
-    "2026-12-30",
-    43.9
-   ],
-   [
-    "2026-12-31",
-    43.9
-   ],
-   [
-    "2027-01-01",
-    43.9
-   ],
-   [
-    "2027-01-02",
-    43.9
-   ]
-  ],
-  "slug": "white-bulldog-neon-sign-dimmable-usb-led-wall-decor-for-bedr-3886823826",
-  "day": "2027-01-02"
- },
- {
   "pid": "aliexpress:1005013849401468",
   "store": "aliexpress",
   "title": "Hot Toys  Snow Holiday Cottage Building Blocks 1354pcs Detailed Winter Village House Kit Indoor Home Decor For Christmas Gifts",
@@ -5346,55 +5489,6 @@
    ]
   ],
   "slug": "hot-toys-snow-holiday-cottage-building-blocks-1354pcs-detail-3849401468",
-  "day": "2027-01-02"
- },
- {
-  "pid": "aliexpress:1005013883686003",
-  "store": "aliexpress",
-  "title": "Shark Neon Sign Dimmable LED Light Animal Wall Decor Christmas Gift for Bedroom Man Cave Home Decoration With USB Powered",
-  "price_usd": 50.47,
-  "old_price_usd": 126.18,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013883686003.html%253Fpdp_npi%253D6%252540dis%252521USD%252521126.18%25252150.47%252521%252521%252521836.74%252521334.70%252521%2525402141149b17988636575334573e0deb%25252112000062484114665%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/Sdc3b156af6f84a679e11bae2d08a9f73R.jpg",
-  "rating": null,
-  "orders": null,
-  "category": "Novelty Lighting（new）",
-  "niche": "christmas",
-  "ships_to": [],
-  "title_local": "Letrero LED regulable de tiburón",
-  "commission": 0.0538,
-  "why": "Iluminación decorativa por USB para pared",
-  "lang": "es",
-  "median_30d": 126.18,
-  "discount": 0.6,
-  "heat": 75.7,
-  "history": [
-   [
-    "2026-12-28",
-    40.67
-   ],
-   [
-    "2026-12-29",
-    40.67
-   ],
-   [
-    "2026-12-30",
-    40.78
-   ],
-   [
-    "2026-12-31",
-    40.78
-   ],
-   [
-    "2027-01-01",
-    41.79
-   ],
-   [
-    "2027-01-02",
-    50.47
-   ]
-  ],
-  "slug": "shark-neon-sign-dimmable-led-light-animal-wall-decor-christm-3883686003",
   "day": "2027-01-02"
  },
  {
@@ -6172,55 +6266,6 @@
   "day": "2027-01-02"
  },
  {
-  "pid": "aliexpress:1005013885258400",
-  "store": "aliexpress",
-  "title": "2 in 1 Dual Lens Disco Ball Gobo Stage Light RGBYP 8 LED Sound Active Party Projector USB DC 5V Plug in 24 Key Remote KTV Stage",
-  "price_usd": 40.88,
-  "old_price_usd": 104.83,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013885258400.html%253Fpdp_npi%253D6%252540dis%252521USD%252521104.83%25252140.88%252521%252521%252521695.16%252521271.11%252521%2525402140d36117988636259798953e0f8d%25252112000062421595566%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S2b96d2b4a45248edb4848de6d41d74686.png",
-  "rating": null,
-  "orders": null,
-  "category": "Novelty Lighting（new）",
-  "niche": "christmas",
-  "ships_to": [],
-  "title_local": "Luz de Disco Gobo 8 LED RGBYP",
-  "commission": 0.0538,
-  "why": "Control remoto y proyección activa por sonido",
-  "lang": "es",
-  "median_30d": 104.83,
-  "discount": 0.61,
-  "heat": 76.7,
-  "history": [
-   [
-    "2026-12-28",
-    40.77
-   ],
-   [
-    "2026-12-29",
-    40.77
-   ],
-   [
-    "2026-12-30",
-    40.88
-   ],
-   [
-    "2026-12-31",
-    40.88
-   ],
-   [
-    "2027-01-01",
-    40.88
-   ],
-   [
-    "2027-01-02",
-    40.88
-   ]
-  ],
-  "slug": "2-in-1-dual-lens-disco-ball-gobo-stage-light-rgbyp-8-led-sou-3885258400",
-  "day": "2027-01-02"
- },
- {
   "pid": "aliexpress:1005013901682353",
   "store": "aliexpress",
   "title": "964pcs 2027 New Vintage Comic Character Small Red Kennel Assemble Puzzle Model Christmas Gifts for Cartoon Hobbyists",
@@ -6677,6 +6722,47 @@
    ]
   ],
   "slug": "christmas-gifts-for-adults-toy-1083pcs-display-model-creativ-3907374339",
+  "day": "2027-01-02"
+ },
+ {
+  "pid": "aliexpress:1005013899705840",
+  "store": "aliexpress",
+  "title": "418 Colors Acrylic Paint Pens Markers Brush Tip Paint Markers for Rock Painting Wood Canvas Stone Christmas Gift DIY Crafts",
+  "price_usd": 116.5,
+  "old_price_usd": 306.58,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013899705840.html%253Fpdp_npi%253D6%252540dis%252521USD%252521306.58%252521116.50%252521%252521%2525212033.00%252521772.54%252521%2525402151fd3a17988520572263469e0e96%25252112000062495577461%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S3e41849a75314d28bb73563f7b3aa0faz.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Pens, Pencils & Writing Supplies",
+  "niche": "christmas",
+  "ships_to": [],
+  "title_local": "418 Colores Rotuladores Pintura Acrílica",
+  "commission": 0.0538,
+  "why": "Rotuladores con punta de pincel",
+  "lang": "es",
+  "median_30d": 306.58,
+  "discount": 0.62,
+  "heat": 77.7,
+  "history": [
+   [
+    "2026-12-30",
+    116.34
+   ],
+   [
+    "2026-12-31",
+    116.34
+   ],
+   [
+    "2027-01-01",
+    116.5
+   ],
+   [
+    "2027-01-02",
+    116.5
+   ]
+  ],
+  "slug": "418-colors-acrylic-paint-pens-markers-brush-tip-paint-marker-3899705840",
   "day": "2027-01-02"
  },
  {
@@ -8282,6 +8368,129 @@
   "day": "2027-01-02"
  },
  {
+  "pid": "aliexpress:1005013892617295",
+  "store": "aliexpress",
+  "title": "Women's Hooded Long Faux Fur Coat, Autumn/Winter Christmas New Year Night Festive Dark Brown Elegant",
+  "price_usd": 125.31,
+  "old_price_usd": 321.3,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013892617295.html%253Fpdp_npi%253D6%252540dis%252521USD%252521321.30%252521125.31%252521%252521%2525212130.63%252521830.95%252521%252540214114e317988534332728157e10a4%25252112000062543732116%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S6e4eddf099804c4da1aaab2959d4a3bc8.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Fur & Faux Fur",
+  "niche": "christmas",
+  "ships_to": [],
+  "title_local": "Abrigo largo con capucha de piel sintética",
+  "commission": 0.0692,
+  "why": "Prenda festiva elegante para invierno",
+  "lang": "es",
+  "median_30d": 321.3,
+  "discount": 0.61,
+  "heat": 80.5,
+  "history": [
+   [
+    "2026-12-28",
+    124.98
+   ],
+   [
+    "2026-12-29",
+    124.98
+   ],
+   [
+    "2026-12-30",
+    125.14
+   ],
+   [
+    "2026-12-31",
+    125.14
+   ],
+   [
+    "2027-01-01",
+    125.31
+   ],
+   [
+    "2027-01-02",
+    125.31
+   ]
+  ],
+  "slug": "women-s-hooded-long-faux-fur-coat-autumn-winter-christmas-ne-3892617295",
+  "day": "2027-01-02"
+ },
+ {
+  "pid": "aliexpress:1005013905992823",
+  "store": "aliexpress",
+  "title": "Giolshon Women's Christmas PU Jacket With Faux Fur Lining, Hood And Belt, Minimalist Fashion, Suitable For Autumn/Winter",
+  "price_usd": 123.88,
+  "old_price_usd": 317.64,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013905992823.html%253Fpdp_npi%253D6%252540dis%252521USD%252521317.64%252521123.88%252521%252521%2525212106.37%252521821.48%252521%2525402151fd2c17988535362061854e10af%25252112000062473397877%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S5850e0fa90314e0283171a33369932952.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Fur & Faux Fur",
+  "niche": "christmas",
+  "ships_to": [],
+  "title_local": "Chaqueta Giolshon de PU con forro de pelo y capucha",
+  "commission": 0.0692,
+  "why": "Forro de pelo sintético, capucha y cinturón para invierno",
+  "lang": "es",
+  "median_30d": 317.64,
+  "discount": 0.61,
+  "heat": 80.5,
+  "history": [
+   [
+    "2026-12-30",
+    123.72
+   ],
+   [
+    "2026-12-31",
+    123.72
+   ],
+   [
+    "2027-01-02",
+    123.88
+   ]
+  ],
+  "slug": "giolshon-women-s-christmas-pu-jacket-with-faux-fur-lining-ho-3905992823",
+  "day": "2027-01-02"
+ },
+ {
+  "pid": "aliexpress:1005013906088472",
+  "store": "aliexpress",
+  "title": "2026 New Year Winter Christmas Party New Style Elegant Faux Fur Collar Leather Fur Coat, Vintage Loose Long Sleeve Women's Faux",
+  "price_usd": 127.87,
+  "old_price_usd": 327.88,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013906088472.html%253Fpdp_npi%253D6%252540dis%252521USD%252521327.88%252521127.87%252521%252521%2525212174.26%252521847.96%252521%2525402151fd2c17988535362061854e10af%25252112000062542634534%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S25aa7b44f65747439cd84795154c332bv.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Fur & Faux Fur",
+  "niche": "christmas",
+  "ships_to": [],
+  "title_local": "Abrigo de cuero con cuello de pelo sintético mujer",
+  "commission": 0.0692,
+  "why": "Diseño elegante y holgado de estilo vintage",
+  "lang": "es",
+  "median_30d": 327.88,
+  "discount": 0.61,
+  "heat": 80.5,
+  "history": [
+   [
+    "2026-12-30",
+    127.7
+   ],
+   [
+    "2026-12-31",
+    127.7
+   ],
+   [
+    "2027-01-02",
+    127.87
+   ]
+  ],
+  "slug": "2026-new-year-winter-christmas-party-new-style-elegant-faux--3906088472",
+  "day": "2027-01-02"
+ },
+ {
   "pid": "aliexpress:1005013892143565",
   "store": "aliexpress",
   "title": "Muchica Women's Long Sleeve Faux Fur Long Overcoat Black Fuzzy Jacket Cardigan Cropped Fur Coat Crop Top Christmas New Year",
@@ -8353,55 +8562,6 @@
    ]
   ],
   "slug": "30-60-piece-set-transparent-plastic-plates-thick-durable-des-3891881061",
-  "day": "2027-01-02"
- },
- {
-  "pid": "aliexpress:1005013042067824",
-  "store": "aliexpress",
-  "title": "New Arrival Womens Eau De Toilette EDT 50ml 1.7oz Round Green Glass Bottle Citron Jasmine Teak Wood Fresh Sparkling Floral Woody Long Lasting Perfume Spray Ladies New Year Valentines Day Mothers Day Christmas Gift Idea Best Seller Fast US Stock",
-  "price_usd": 42.52,
-  "old_price_usd": 121.48,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013042067824.html%253Fpdp_npi%253D6%252540dis%252521USD%252521121.48%25252142.52%252521%252521%252521121.48%25252142.52%252521%2525402102f1cd17988655560687819e102c%25252112000060152252515%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S59b1e39a962d4f538613b26087cd21908.png",
-  "rating": null,
-  "orders": null,
-  "category": "Perfume",
-  "niche": "christmas",
-  "ships_to": [],
-  "title_local": "Eau De Toilette mujer 50ml en botella de vidrio",
-  "commission": 0.0538,
-  "why": "Perfume floral amaderado con notas de cítricos y jazmín.",
-  "lang": "es",
-  "median_30d": 121.48,
-  "discount": 0.65,
-  "heat": 80.6,
-  "history": [
-   [
-    "2026-12-28",
-    32.8
-   ],
-   [
-    "2026-12-29",
-    32.8
-   ],
-   [
-    "2026-12-30",
-    32.8
-   ],
-   [
-    "2026-12-31",
-    32.8
-   ],
-   [
-    "2027-01-01",
-    42.52
-   ],
-   [
-    "2027-01-02",
-    42.52
-   ]
-  ],
-  "slug": "new-arrival-womens-eau-de-toilette-edt-50ml-1-7oz-round-gree-3042067824",
   "day": "2027-01-02"
  },
  {
@@ -8689,55 +8849,6 @@
   "day": "2027-01-02"
  },
  {
-  "pid": "aliexpress:1005013876555158",
-  "store": "aliexpress",
-  "title": "Follow The Call of The Disco Ball Neon Sign Disco Powered LEd Dimmable Neon Light for Disco Party Decor Dancing Club Wall Decor",
-  "price_usd": 48.21,
-  "old_price_usd": 141.14,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013876555158.html%253Fpdp_npi%253D6%252540dis%252521USD%252521141.14%25252148.21%252521%252521%252521935.92%252521319.67%252521%2525402151fce817988636410468909e0fb6%25252112000062433597583%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S326d4852ab144a0eb3ba6d688ee1d9d7E.jpg",
-  "rating": null,
-  "orders": null,
-  "category": "Novelty Lighting（new）",
-  "niche": "christmas",
-  "ships_to": [],
-  "title_local": "Letrero LED regulable de bola de discoteca",
-  "commission": 0.0538,
-  "why": "Luz de neón para decoración de fiestas",
-  "lang": "es",
-  "median_30d": 141.14,
-  "discount": 0.6584,
-  "heat": 81.4,
-  "history": [
-   [
-    "2026-12-28",
-    48.07
-   ],
-   [
-    "2026-12-29",
-    48.07
-   ],
-   [
-    "2026-12-30",
-    48.21
-   ],
-   [
-    "2026-12-31",
-    48.21
-   ],
-   [
-    "2027-01-01",
-    48.21
-   ],
-   [
-    "2027-01-02",
-    48.21
-   ]
-  ],
-  "slug": "follow-the-call-of-the-disco-ball-neon-sign-disco-powered-le-3876555158",
-  "day": "2027-01-02"
- },
- {
   "pid": "aliexpress:1005013901182358",
   "store": "aliexpress",
   "title": "6-In-1 High-Power 160PSI Car Tire Inflator, Power Bank Charging, Quick Inflation, Charging Phones, Tablets And Other Electronic Devices, LED Lighting SOS, Easy to Carry, Digital Display, Suitable for Cars, Motorcycles, Bikes, Balls, Gift, Christmas",
@@ -8980,6 +9091,546 @@
   "day": "2027-01-02"
  },
  {
+  "pid": "aliexpress:1005013898596850",
+  "store": "aliexpress",
+  "title": "2026 In stock space rocket launch station building Block toy model Christmas Gift",
+  "price_usd": 39.05,
+  "old_price_usd": 121.72,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013898596850.html%253Fpdp_npi%253D6%252540dis%252521USD%252521121.72%25252139.05%252521%252521%252521807.14%252521258.94%252521%252540212a7b8d17988629055755252e0fd5%25252112000062573224207%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S5aaab2f910e14918b3673a6cc54a2600k.png",
+  "rating": null,
+  "orders": null,
+  "category": "ACG Goods",
+  "niche": "christmas",
+  "ships_to": [],
+  "title_local": "",
+  "commission": 0.0538,
+  "why": "",
+  "lang": "es",
+  "median_30d": 121.72,
+  "discount": 0.6792,
+  "heat": 83.4,
+  "history": [
+   [
+    "2027-01-01",
+    42.4
+   ],
+   [
+    "2027-01-02",
+    39.05
+   ]
+  ],
+  "slug": "2026-in-stock-space-rocket-launch-station-building-block-toy-3898596850",
+  "day": "2027-01-02"
+ },
+ {
+  "pid": "aliexpress:1005012832668702",
+  "store": "aliexpress",
+  "title": "Retro court simple round carpet plant non-slip wear-resistant floor protective mat computer chair bedroom foot mat",
+  "price_usd": 58.85,
+  "old_price_usd": 163.47,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005012832668702.html%253Fpdp_npi%253D6%252540dis%252521USD%252521163.47%25252158.85%252521%252521%2525211084.05%252521390.26%252521%25254021013cc017988434196901554e0f84%25252112000059439695779%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D1&i=5&f_id=50003",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S9705745ecb234148960e8a9fcbcfeaa4I.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Home Textile",
+  "niche": "home",
+  "ships_to": [],
+  "title_local": "",
+  "commission": 0.07690000000000001,
+  "why": "",
+  "lang": "es",
+  "median_30d": 163.47,
+  "discount": 0.64,
+  "heat": 85.4,
+  "history": [
+   [
+    "2026-12-30",
+    62.04
+   ],
+   [
+    "2026-12-31",
+    62.04
+   ],
+   [
+    "2027-01-01",
+    58.85
+   ],
+   [
+    "2027-01-02",
+    58.85
+   ]
+  ],
+  "slug": "retro-court-simple-round-carpet-plant-non-slip-wear-resistan-2832668702",
+  "day": "2027-01-02"
+ },
+ {
+  "pid": "aliexpress:1005013786020201",
+  "store": "aliexpress",
+  "title": "For 2025-2027 Accord Custom TPE Floor Mats Full Set All Weather Waterproof Anti-Slip Car Floor Liners Custom Fit 10th Gen Sedan",
+  "price_usd": 80.34,
+  "old_price_usd": 248.28,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013786020201.html%253Fpdp_npi%253D6%252540dis%252521USD%252521248.28%25252180.34%252521%252521%2525211646.40%252521532.74%252521%25254021013cc017988553150897462e0d55%25252112000062203162995%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S35f70f5bf5184873a009814b847dca92h.png",
+  "rating": null,
+  "orders": null,
+  "category": "Interior Accessories",
+  "niche": "car",
+  "ships_to": [],
+  "title_local": "Juego de alfombrillas TPE a medida para Accord 2025-2027",
+  "commission": 0.0692,
+  "why": "Impermeables, antideslizantes y aptas para todo clima",
+  "lang": "es",
+  "median_30d": 248.28,
+  "discount": 0.6764,
+  "heat": 87.0,
+  "history": [
+   [
+    "2027-01-01",
+    80.34
+   ],
+   [
+    "2027-01-02",
+    80.34
+   ]
+  ],
+  "slug": "for-2025-2027-accord-custom-tpe-floor-mats-full-set-all-weat-3786020201",
+  "day": "2027-01-02"
+ },
+ {
+  "pid": "aliexpress:1005013929716103",
+  "store": "aliexpress",
+  "title": "2027 New High Quality Men Washed Black Paint Splatter Print Slim Fit Stretch Denim Jeans, Fashion Streetwear Skinny Trousers",
+  "price_usd": 40.33,
+  "old_price_usd": 125.74,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013929716103.html%253Fpdp_npi%253D6%252540dis%252521USD%252521125.74%25252140.33%252521%252521%252521833.84%252521267.49%252521%2525402141149b17988615373026169e0eaf%25252112000062612182455%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S9c798b56a1f94b7d9de01e8837f1a3ffn.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Denim（New）",
+  "niche": "fashion",
+  "ships_to": [],
+  "title_local": "",
+  "commission": 0.0692,
+  "why": "",
+  "lang": "es",
+  "median_30d": 125.74,
+  "discount": 0.6793,
+  "heat": 87.3,
+  "history": [
+   [
+    "2027-01-01",
+    50.29
+   ],
+   [
+    "2027-01-02",
+    40.33
+   ]
+  ],
+  "slug": "2027-new-high-quality-men-washed-black-paint-splatter-print--3929716103",
+  "day": "2027-01-02"
+ },
+ {
+  "pid": "aliexpress:1005013892039116",
+  "store": "aliexpress",
+  "title": "AJAZZ NK104 Mechanical Keyboard Wired Dual-Injection Keycaps 104 Hot-Swapping LED Hybrid Backlight Gamer Keyboard for Laptop PC",
+  "price_usd": 34.46,
+  "old_price_usd": 91.78,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013892039116.html%253Fpdp_npi%253D6%252540dis%252521USD%25252191.78%25252134.46%252521%252521%252521608.65%252521228.55%252521%2525402151fce817988463333811924e0dc6%25252112000062543572400%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/Sf70f78fed1344d7a9dff5c9bcd8be7900.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Computer Peripherals",
+  "niche": "brands",
+  "ships_to": [],
+  "title_local": "AJAZZ NK104 Teclado mecánico con cable",
+  "commission": 0.023,
+  "why": "Dispone de retroiluminación LED híbrida.",
+  "lang": "es",
+  "median_30d": 91.78,
+  "discount": 0.6245,
+  "heat": 72.5,
+  "history": [
+   [
+    "2027-01-01",
+    35.79
+   ],
+   [
+    "2027-01-02",
+    34.46
+   ]
+  ],
+  "slug": "ajazz-nk104-mechanical-keyboard-wired-dual-injection-keycaps-3892039116",
+  "day": "2027-01-02"
+ },
+ {
+  "pid": "chicme:10342144114745",
+  "store": "chicme",
+  "title": "Women's V-Neck Sleeveless Ruched Front Slit Maxi Evening Dress",
+  "price_usd": 29.88,
+  "old_price_usd": null,
+  "url": "https://rzekl.com/g/gf807z8tar13a2dc498e312b8f391a/?f_id=25178&ulp=https%3A%2F%2Fwww.chicme.com%2Fproducts%2Fwomens-v-neck-sleeveless-ruched-front-slit-maxi-evening-dress%3Futm_source%3Dadmitad%26utm_currency%3DEUR",
+  "image": "https://cdn.shopify.com/s/files/1/0748/9457/3625/files/117R9E0k5z7j7P9v4l4m9r823z.jpg?v=1793450062",
+  "rating": null,
+  "orders": null,
+  "category": "Midi Dresses",
+  "niche": "fashion",
+  "ships_to": [
+   "ES",
+   "US"
+  ],
+  "title_local": "Vestido largo de noche con cuello en V",
+  "commission": null,
+  "why": "Diseño sin mangas con fruncido frontal y abertura",
+  "lang": "es",
+  "median_30d": 29.88,
+  "discount": 0.0,
+  "heat": 40.0,
+  "history": [],
+  "showcase": true,
+  "slug": "women-s-v-neck-sleeveless-ruched-front-slit-maxi-evening-dre-2144114745",
+  "day": "2027-01-02",
+  "seen": "2027-01-02"
+ },
+ {
+  "pid": "chicme:10602780590137",
+  "store": "chicme",
+  "title": "Women's Bohemian Geometric Print Two Piece Set Skew Neck Lantern Sleeve Top & Shorts",
+  "price_usd": 32.02,
+  "old_price_usd": null,
+  "url": "https://rzekl.com/g/gf807z8tar13a2dc498e312b8f391a/?f_id=25178&ulp=https%3A%2F%2Fwww.chicme.com%2Fproducts%2Fwomens-bohemian-geometric-print-two-piece-set-skew-neck-lantern-sleeve-top-shorts%3Futm_source%3Dadmitad%26utm_currency%3DEUR",
+  "image": "https://cdn.shopify.com/s/files/1/0748/9457/3625/files/1D7k96779A2d4C8m2Y6o0W1823.jpg?v=1798017307",
+  "rating": null,
+  "orders": null,
+  "category": "Two-piece Sets",
+  "niche": "fashion",
+  "ships_to": [
+   "ES",
+   "US"
+  ],
+  "title_local": "Conjunto bohemio de dos piezas con estampado",
+  "commission": null,
+  "why": "Top de manga larga abullonada y pantalones cortos",
+  "lang": "es",
+  "median_30d": 32.02,
+  "discount": 0.0,
+  "heat": 40.0,
+  "history": [],
+  "showcase": true,
+  "slug": "women-s-bohemian-geometric-print-two-piece-set-skew-neck-lan-2780590137",
+  "day": "2027-01-02",
+  "seen": "2027-01-02"
+ },
+ {
+  "pid": "chicme:8390210093113",
+  "store": "chicme",
+  "title": "Women's Mock Neck Sheer Lace Bodysuit Flare Long Sleeve See Through Bodysuit",
+  "price_usd": 23.48,
+  "old_price_usd": null,
+  "url": "https://rzekl.com/g/gf807z8tar13a2dc498e312b8f391a/?f_id=25178&ulp=https%3A%2F%2Fwww.chicme.com%2Fproducts%2Fwomens-mock-neck-sheer-lace-bodysuit-flare-long-sleeve-see-through-bodysuit%3Futm_source%3Dadmitad%26utm_currency%3DEUR",
+  "image": "https://cdn.shopify.com/s/files/1/0748/9457/3625/files/187V8X7y0T221L1v3J7X918079.jpg?v=1787282691",
+  "rating": null,
+  "orders": null,
+  "category": "Bodysuit",
+  "niche": "fashion",
+  "ships_to": [
+   "ES",
+   "US"
+  ],
+  "title_local": "Body de encaje transparente con cuello alto",
+  "commission": null,
+  "why": "Mangas largas acampanadas y diseño transparente",
+  "lang": "es",
+  "median_30d": 23.48,
+  "discount": 0.0,
+  "heat": 40.0,
+  "history": [],
+  "showcase": true,
+  "slug": "women-s-mock-neck-sheer-lace-bodysuit-flare-long-sleeve-see--0210093113",
+  "day": "2027-01-02",
+  "seen": "2027-01-02"
+ },
+ {
+  "pid": "aliexpress:1005013780249120",
+  "store": "aliexpress",
+  "title": "Intelligent Remote Control Robot One-Click Demo Recording Science Knowledge English Singing and Dancing Voice Control Robot Toys",
+  "price_usd": 42.88,
+  "old_price_usd": 134.0,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013780249120.html%253Fpdp_npi%253D6%252540dis%252521USD%252521134.00%25252142.88%252521%252521%252521134.00%25252142.88%252521%2525402140f88817988495805454886e1090%25252112000062157487242%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S7194287250dc43b68eee6af1b078d308O.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Remote Control Toys",
+  "niche": "kids",
+  "ships_to": [],
+  "title_local": "Robot con control remoto inteligente y baile",
+  "commission": 0.0538,
+  "why": "Control por voz, canciones y demostracion",
+  "lang": "es",
+  "median_30d": 134.0,
+  "discount": 0.68,
+  "heat": 83.5,
+  "history": [
+   [
+    "2027-01-02",
+    42.88
+   ]
+  ],
+  "slug": "intelligent-remote-control-robot-one-click-demo-recording-sc-3780249120",
+  "day": "2027-01-02",
+  "seen": "2027-01-02"
+ },
+ {
+  "pid": "aliexpress:1005013886823826",
+  "store": "aliexpress",
+  "title": "White Bulldog Neon Sign Dimmable USB LED Wall Decor for Bedroom Living Room Bar Shop Window Christmas Gift for Dog Lovers",
+  "price_usd": 43.9,
+  "old_price_usd": 109.75,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013886823826.html%253Fpdp_npi%253D6%252540dis%252521USD%252521109.75%25252143.90%252521%252521%252521727.80%252521291.12%252521%2525402140d36117988636341412739e0f8d%25252112000062530366987%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S2a29effc9c7b42e8a80a613238b2da9d2.png",
+  "rating": null,
+  "orders": null,
+  "category": "Novelty Lighting（new）",
+  "niche": "christmas",
+  "ships_to": [],
+  "title_local": "Letrero LED Neón Bulldog Blanco USB",
+  "commission": 0.0538,
+  "why": "Iluminación regulable para decorar la pared",
+  "lang": "es",
+  "median_30d": 109.75,
+  "discount": 0.6,
+  "heat": 75.7,
+  "history": [
+   [
+    "2026-12-28",
+    43.78
+   ],
+   [
+    "2026-12-29",
+    43.78
+   ],
+   [
+    "2026-12-30",
+    43.9
+   ],
+   [
+    "2026-12-31",
+    43.9
+   ],
+   [
+    "2027-01-01",
+    43.9
+   ],
+   [
+    "2027-01-02",
+    43.9
+   ]
+  ],
+  "slug": "white-bulldog-neon-sign-dimmable-usb-led-wall-decor-for-bedr-3886823826",
+  "day": "2027-01-02",
+  "seen": "2027-01-02"
+ },
+ {
+  "pid": "aliexpress:1005013883686003",
+  "store": "aliexpress",
+  "title": "Shark Neon Sign Dimmable LED Light Animal Wall Decor Christmas Gift for Bedroom Man Cave Home Decoration With USB Powered",
+  "price_usd": 50.47,
+  "old_price_usd": 126.18,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013883686003.html%253Fpdp_npi%253D6%252540dis%252521USD%252521126.18%25252150.47%252521%252521%252521836.74%252521334.70%252521%2525402141149b17988636575334573e0deb%25252112000062484114665%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/Sdc3b156af6f84a679e11bae2d08a9f73R.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Novelty Lighting（new）",
+  "niche": "christmas",
+  "ships_to": [],
+  "title_local": "Letrero LED regulable de tiburón",
+  "commission": 0.0538,
+  "why": "Iluminación decorativa por USB para pared",
+  "lang": "es",
+  "median_30d": 126.18,
+  "discount": 0.6,
+  "heat": 75.7,
+  "history": [
+   [
+    "2026-12-28",
+    40.67
+   ],
+   [
+    "2026-12-29",
+    40.67
+   ],
+   [
+    "2026-12-30",
+    40.78
+   ],
+   [
+    "2026-12-31",
+    40.78
+   ],
+   [
+    "2027-01-01",
+    41.79
+   ],
+   [
+    "2027-01-02",
+    50.47
+   ]
+  ],
+  "slug": "shark-neon-sign-dimmable-led-light-animal-wall-decor-christm-3883686003",
+  "day": "2027-01-02",
+  "seen": "2027-01-02"
+ },
+ {
+  "pid": "aliexpress:1005013885258400",
+  "store": "aliexpress",
+  "title": "2 in 1 Dual Lens Disco Ball Gobo Stage Light RGBYP 8 LED Sound Active Party Projector USB DC 5V Plug in 24 Key Remote KTV Stage",
+  "price_usd": 40.88,
+  "old_price_usd": 104.83,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013885258400.html%253Fpdp_npi%253D6%252540dis%252521USD%252521104.83%25252140.88%252521%252521%252521695.16%252521271.11%252521%2525402140d36117988636259798953e0f8d%25252112000062421595566%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S2b96d2b4a45248edb4848de6d41d74686.png",
+  "rating": null,
+  "orders": null,
+  "category": "Novelty Lighting（new）",
+  "niche": "christmas",
+  "ships_to": [],
+  "title_local": "Luz de Disco Gobo 8 LED RGBYP",
+  "commission": 0.0538,
+  "why": "Control remoto y proyección activa por sonido",
+  "lang": "es",
+  "median_30d": 104.83,
+  "discount": 0.61,
+  "heat": 76.7,
+  "history": [
+   [
+    "2026-12-28",
+    40.77
+   ],
+   [
+    "2026-12-29",
+    40.77
+   ],
+   [
+    "2026-12-30",
+    40.88
+   ],
+   [
+    "2026-12-31",
+    40.88
+   ],
+   [
+    "2027-01-01",
+    40.88
+   ],
+   [
+    "2027-01-02",
+    40.88
+   ]
+  ],
+  "slug": "2-in-1-dual-lens-disco-ball-gobo-stage-light-rgbyp-8-led-sou-3885258400",
+  "day": "2027-01-02",
+  "seen": "2027-01-02"
+ },
+ {
+  "pid": "aliexpress:1005013042067824",
+  "store": "aliexpress",
+  "title": "New Arrival Womens Eau De Toilette EDT 50ml 1.7oz Round Green Glass Bottle Citron Jasmine Teak Wood Fresh Sparkling Floral Woody Long Lasting Perfume Spray Ladies New Year Valentines Day Mothers Day Christmas Gift Idea Best Seller Fast US Stock",
+  "price_usd": 42.52,
+  "old_price_usd": 121.48,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013042067824.html%253Fpdp_npi%253D6%252540dis%252521USD%252521121.48%25252142.52%252521%252521%252521121.48%25252142.52%252521%2525402102f1cd17988655560687819e102c%25252112000060152252515%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S59b1e39a962d4f538613b26087cd21908.png",
+  "rating": null,
+  "orders": null,
+  "category": "Perfume",
+  "niche": "christmas",
+  "ships_to": [],
+  "title_local": "Eau De Toilette mujer 50ml en botella de vidrio",
+  "commission": 0.0538,
+  "why": "Perfume floral amaderado con notas de cítricos y jazmín.",
+  "lang": "es",
+  "median_30d": 121.48,
+  "discount": 0.65,
+  "heat": 80.6,
+  "history": [
+   [
+    "2026-12-28",
+    32.8
+   ],
+   [
+    "2026-12-29",
+    32.8
+   ],
+   [
+    "2026-12-30",
+    32.8
+   ],
+   [
+    "2026-12-31",
+    32.8
+   ],
+   [
+    "2027-01-01",
+    42.52
+   ],
+   [
+    "2027-01-02",
+    42.52
+   ]
+  ],
+  "slug": "new-arrival-womens-eau-de-toilette-edt-50ml-1-7oz-round-gree-3042067824",
+  "day": "2027-01-02",
+  "seen": "2027-01-02"
+ },
+ {
+  "pid": "aliexpress:1005013876555158",
+  "store": "aliexpress",
+  "title": "Follow The Call of The Disco Ball Neon Sign Disco Powered LEd Dimmable Neon Light for Disco Party Decor Dancing Club Wall Decor",
+  "price_usd": 48.21,
+  "old_price_usd": 141.14,
+  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013876555158.html%253Fpdp_npi%253D6%252540dis%252521USD%252521141.14%25252148.21%252521%252521%252521935.92%252521319.67%252521%2525402151fce817988636410468909e0fb6%25252112000062433597583%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
+  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S326d4852ab144a0eb3ba6d688ee1d9d7E.jpg",
+  "rating": null,
+  "orders": null,
+  "category": "Novelty Lighting（new）",
+  "niche": "christmas",
+  "ships_to": [],
+  "title_local": "Letrero LED regulable de bola de discoteca",
+  "commission": 0.0538,
+  "why": "Luz de neón para decoración de fiestas",
+  "lang": "es",
+  "median_30d": 141.14,
+  "discount": 0.6584,
+  "heat": 81.4,
+  "history": [
+   [
+    "2026-12-28",
+    48.07
+   ],
+   [
+    "2026-12-29",
+    48.07
+   ],
+   [
+    "2026-12-30",
+    48.21
+   ],
+   [
+    "2026-12-31",
+    48.21
+   ],
+   [
+    "2027-01-01",
+    48.21
+   ],
+   [
+    "2027-01-02",
+    48.21
+   ]
+  ],
+  "slug": "follow-the-call-of-the-disco-ball-neon-sign-disco-powered-le-3876555158",
+  "day": "2027-01-02",
+  "seen": "2027-01-02"
+ },
+ {
   "pid": "aliexpress:1005013873365261",
   "store": "aliexpress",
   "title": "Hot 1639PCS Technical 1:8 RB20 Performance Racing Car Building Blocks MOC Formula Race Car Model Assembly Toy Christmas Gifts",
@@ -9010,7 +9661,8 @@
    ]
   ],
   "slug": "hot-1639pcs-technical-1-8-rb20-performance-racing-car-buildi-3873365261",
-  "day": "2027-01-02"
+  "day": "2027-01-02",
+  "seen": "2027-01-02"
  },
  {
   "pid": "aliexpress:1005013800360166",
@@ -9059,7 +9711,8 @@
    ]
   ],
   "slug": "cailab-pla-3d-printing-filament-5kg-net-weight-1-75mm-high-p-3800360166",
-  "day": "2027-01-02"
+  "day": "2027-01-02",
+  "seen": "2027-01-02"
  },
  {
   "pid": "aliexpress:1005013857288133",
@@ -9108,7 +9761,8 @@
    ]
   ],
   "slug": "custom-3d-tpe-floor-mats-for-autocorp-navigator-2023-2025-al-3857288133",
-  "day": "2027-01-02"
+  "day": "2027-01-02",
+  "seen": "2027-01-02"
  },
  {
   "pid": "aliexpress:1005013787776466",
@@ -9137,7 +9791,8 @@
    ]
   ],
   "slug": "wes-150-waterfree-urinal-composite-cartridge-waterfree-urina-3787776466",
-  "day": "2027-01-02"
+  "day": "2027-01-02",
+  "seen": "2027-01-02"
  },
  {
   "pid": "aliexpress:1005013915432845",
@@ -9178,7 +9833,8 @@
    ]
   ],
   "slug": "fashion-men-s-polo-collar-pullover-autumn-winter-100-merino--3915432845",
-  "day": "2027-01-02"
+  "day": "2027-01-02",
+  "seen": "2027-01-02"
  },
  {
   "pid": "aliexpress:1005011858833185",
@@ -9231,7 +9887,8 @@
    ]
   ],
   "slug": "royal-kludge-rk-n99-wireless-mechanical-keyboard-96-rgb-back-1858833185",
-  "day": "2027-01-02"
+  "day": "2027-01-02",
+  "seen": "2027-01-02"
  },
  {
   "pid": "chicme:10638608564281",
@@ -9321,44 +9978,6 @@
   "seen": "2027-01-02"
  },
  {
-  "pid": "aliexpress:1005013879141284",
-  "store": "aliexpress",
-  "title": "MIJIA Screwdriver 3.6V 5N.m Electric Power Driver 2000mAh Battery 12 Bits S2 Steel LED Light Rechargeable Home Repair *CN*MI",
-  "price_usd": 41.46,
-  "old_price_usd": 109.1,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013879141284.html%253Fpdp_npi%253D6%252540dis%252521USD%252521109.10%25252141.46%252521%252521%252521723.50%252521274.93%252521%252540210152bd17988583643294813e0d5c%25252112000062441631303%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S02fbba6123eb40f2a9fe77d5e805fe291.jpg",
-  "rating": null,
-  "orders": null,
-  "category": "Smart Electronics",
-  "niche": "power",
-  "ships_to": [],
-  "title_local": "Destornillador eléctrico MIJIA 3.6V 5N.m con batería",
-  "commission": 0.0538,
-  "why": "Luz LED y 12 puntas de acero S2 recargables",
-  "lang": "es",
-  "median_30d": 109.1,
-  "discount": 0.62,
-  "heat": 77.7,
-  "history": [
-   [
-    "2026-12-30",
-    41.46
-   ],
-   [
-    "2026-12-31",
-    41.46
-   ],
-   [
-    "2027-01-01",
-    41.46
-   ]
-  ],
-  "slug": "mijia-screwdriver-3-6v-5n-m-electric-power-driver-2000mah-ba-3879141284",
-  "day": "2027-01-01",
-  "seen": "2027-01-02"
- },
- {
   "pid": "aliexpress:1005013888495654",
   "store": "aliexpress",
   "title": "873PCS MOC Military Helicopter Air Warfare Model Building Blocks DIY Assembly Gifts for Adults Collection Desktop",
@@ -9443,36 +10062,6 @@
   "seen": "2027-01-02",
   "entry_price": 30.39,
   "mod": "2027-01-02"
- },
- {
-  "pid": "aliexpress:1005013786020201",
-  "store": "aliexpress",
-  "title": "For 2025-2027 Accord Custom TPE Floor Mats Full Set All Weather Waterproof Anti-Slip Car Floor Liners Custom Fit 10th Gen Sedan",
-  "price_usd": 80.34,
-  "old_price_usd": 248.28,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013786020201.html%253Fpdp_npi%253D6%252540dis%252521USD%252521248.28%25252180.34%252521%252521%2525211646.40%252521532.74%252521%25254021013cc017988553150897462e0d55%25252112000062203162995%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S35f70f5bf5184873a009814b847dca92h.png",
-  "rating": null,
-  "orders": null,
-  "category": "Interior Accessories",
-  "niche": "car",
-  "ships_to": [],
-  "title_local": "Juego de alfombrillas TPE a medida para Accord 2025-2027",
-  "commission": 0.0692,
-  "why": "Impermeables, antideslizantes y aptas para todo clima",
-  "lang": "es",
-  "median_30d": 248.28,
-  "discount": 0.6764,
-  "heat": 87.0,
-  "history": [
-   [
-    "2027-01-01",
-    80.34
-   ]
-  ],
-  "slug": "for-2025-2027-accord-custom-tpe-floor-mats-full-set-all-weat-3786020201",
-  "day": "2027-01-01",
-  "seen": "2027-01-02"
  },
  {
   "pid": "aliexpress:1005013193457565",
@@ -13364,44 +13953,6 @@
   "seen": "2027-01-02"
  },
  {
-  "pid": "aliexpress:1005013899705840",
-  "store": "aliexpress",
-  "title": "418 Colors Acrylic Paint Pens Markers Brush Tip Paint Markers for Rock Painting Wood Canvas Stone Christmas Gift DIY Crafts",
-  "price_usd": 116.5,
-  "old_price_usd": 306.58,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013899705840.html%253Fpdp_npi%253D6%252540dis%252521USD%252521306.58%252521116.50%252521%252521%2525212033.00%252521772.54%252521%2525402140f89017987661519015663e0d1b%25252112000062495577461%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S3e41849a75314d28bb73563f7b3aa0faz.jpg",
-  "rating": null,
-  "orders": null,
-  "category": "Pens, Pencils & Writing Supplies",
-  "niche": "christmas",
-  "ships_to": [],
-  "title_local": "418 Colores Rotuladores Pintura Acrílica",
-  "commission": 0.0538,
-  "why": "Rotuladores con punta de pincel",
-  "lang": "es",
-  "median_30d": 306.58,
-  "discount": 0.62,
-  "heat": 77.7,
-  "history": [
-   [
-    "2026-12-30",
-    116.34
-   ],
-   [
-    "2026-12-31",
-    116.34
-   ],
-   [
-    "2027-01-01",
-    116.5
-   ]
-  ],
-  "slug": "418-colors-acrylic-paint-pens-markers-brush-tip-paint-marker-3899705840",
-  "day": "2027-01-01",
-  "seen": "2027-01-02"
- },
- {
   "pid": "aliexpress:1005013744868628",
   "store": "aliexpress",
   "title": "2027 New 782Pcs Mysterious Shadow Creature Fantasy Monster Chest Ghost Battle Spooky Showdown Build Block Model Christmas Gift",
@@ -14442,52 +14993,6 @@
   "seen": "2027-01-02",
   "entry_price": 51.96,
   "mod": "2027-01-02"
- },
- {
-  "pid": "aliexpress:1005013892617295",
-  "store": "aliexpress",
-  "title": "Women's Hooded Long Faux Fur Coat, Autumn/Winter Christmas New Year Night Festive Dark Brown Elegant",
-  "price_usd": 125.31,
-  "old_price_usd": 321.3,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013892617295.html%253Fpdp_npi%253D6%252540dis%252521USD%252521321.30%252521125.31%252521%252521%2525212130.63%252521830.95%252521%25254021013cc617987674416997889e0e77%25252112000062543732116%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S6e4eddf099804c4da1aaab2959d4a3bc8.jpg",
-  "rating": null,
-  "orders": null,
-  "category": "Fur & Faux Fur",
-  "niche": "christmas",
-  "ships_to": [],
-  "title_local": "Abrigo largo con capucha de piel sintética",
-  "commission": 0.0692,
-  "why": "Prenda festiva elegante para invierno",
-  "lang": "es",
-  "median_30d": 321.3,
-  "discount": 0.61,
-  "heat": 80.5,
-  "history": [
-   [
-    "2026-12-28",
-    124.98
-   ],
-   [
-    "2026-12-29",
-    124.98
-   ],
-   [
-    "2026-12-30",
-    125.14
-   ],
-   [
-    "2026-12-31",
-    125.14
-   ],
-   [
-    "2027-01-01",
-    125.31
-   ]
-  ],
-  "slug": "women-s-hooded-long-faux-fur-coat-autumn-winter-christmas-ne-3892617295",
-  "day": "2027-01-01",
-  "seen": "2027-01-02"
  },
  {
   "pid": "aliexpress:1005013842018792",
@@ -17725,7 +18230,7 @@
   "title": "Bata de Mujer de Felpa con Capucha y Bolsillos S gray",
   "price_usd": 54.43,
   "old_price_usd": null,
-  "url": "https://xnmik.com/g/k1grq9wd9g13a2dc498ebe0d510ed1/?f_id=24374&ulp=https%3A%2F%2Fwww.joom.com%2Fes%2Fproducts%2F6a1e36dea37dc201f4803649%3Fcurrency%3DEUR%26utm_productid%3D6a1e36dea37dc201f4803649%26utm_freeze_token%3DeyJraWQiOiJ2MSIsInR5cCI6IkpXVCIsImFsZyI6IkVTMjU2In0.eyJleHAiOjE3OTk5NzczNjUsInIiOiJFUyIsImMiOiJFVVIiLCJ2Ijp0cnVlLCJwcyI6W3sicCI6IjZhMWUzNmRlYTM3ZGMyMDFmNDgwMzY0OSIsInYiOiI2YTFlMzZkZWEzN2RjMjgxZjQ4MDM2NGIiLCJjIjo1MS4wfV19.p0bCZedvhIQJTalOqGXLAGIGXVOQIlliMqbSlyDrrGPVw3V5E7P62pj33CHaZYTAl8xQTreBfB5KIzp4FxXPmg%26variant_id%3D6a1e36dea37dc281f480364b%26gsAttrs%3DeyJyZWdpb24iOiJFUyJ9%26country%3DES%26utm_audienceid%3Dadvertising_web_admitad_premium_2d%26utm_feed_id%3D935622805573705349%26utm_feed_date%3D2027-01-01",
+  "url": "https://xnmik.com/g/k1grq9wd9g13a2dc498ebe0d510ed1/?f_id=24374&ulp=https%3A%2F%2Fwww.joom.com%2Fes%2Fproducts%2F6a1e36dea37dc201f4803649%3Fcurrency%3DEUR%26utm_productid%3D6a1e36dea37dc201f4803649%26utm_freeze_token%3DeyJraWQiOiJ2MSIsInR5cCI6IkpXVCIsImFsZyI6IkVTMjU2In0.eyJleHAiOjE4MDAwNjM4MjgsInIiOiJFUyIsImMiOiJFVVIiLCJ2Ijp0cnVlLCJwcyI6W3sicCI6IjZhMWUzNmRlYTM3ZGMyMDFmNDgwMzY0OSIsInYiOiI2YTFlMzZkZWEzN2RjMjgxZjQ4MDM2NGIiLCJjIjo1MS4wfV19.m9Pxn3u_aFsUriiDkpqQEfZeISjq8B0b-3r2qv0zLVMi02U3r8dp086nbJG0xzOiikD1zhZ1p1Y-NzOoECULBQ%26variant_id%3D6a1e36dea37dc281f480364b%26gsAttrs%3DeyJyZWdpb24iOiJFUyJ9%26country%3DES%26utm_audienceid%3Dadvertising_web_admitad_premium_2d%26utm_feed_id%3D935622805573705349%26utm_feed_date%3D2027-01-02",
   "image": "https://img.joomcdn.net/99dedd2f1ca11684408ac2255932106511027554_original.jpeg",
   "rating": null,
   "orders": null,
@@ -17809,7 +18314,7 @@
   "title": "Elegante Bolso de Hombro Kelly con Patrón de Lichi y Hebilla de Cierre With charm gray",
   "price_usd": 24.58,
   "old_price_usd": null,
-  "url": "https://xnmik.com/g/k1grq9wd9g13a2dc498ebe0d510ed1/?f_id=24374&ulp=https%3A%2F%2Fwww.joom.com%2Fes%2Fproducts%2F6b2517d3965355019c8bdbc9%3Fcurrency%3DEUR%26utm_productid%3D6b2517d3965355019c8bdbc9%26utm_freeze_token%3DeyJraWQiOiJ2MSIsInR5cCI6IkpXVCIsImFsZyI6IkVTMjU2In0.eyJleHAiOjE3OTk5NzczNjUsInIiOiJFUyIsImMiOiJFVVIiLCJ2Ijp0cnVlLCJwcyI6W3sicCI6IjZiMjUxN2QzOTY1MzU1MDE5YzhiZGJjOSIsInYiOiI2YjI1MTdkMzk2NTM1NWI5OWM4YmRiY2MiLCJjIjoyMy4wM31dfQ.t8fU0U9qcqPo2UlHQhJ9tO-2f69PG-QK8QlEu2krMZaJoKEvrOUikFAKPXIFCqBR0i8kQLURr-8YmTPAVQD_CQ%26variant_id%3D6b2517d3965355b99c8bdbcc%26gsAttrs%3DeyJyZWdpb24iOiJFUyJ9%26country%3DES%26utm_audienceid%3Dadvertising_web_admitad_2d%26utm_feed_id%3D935622805573705349%26utm_feed_date%3D2027-01-01",
+  "url": "https://xnmik.com/g/k1grq9wd9g13a2dc498ebe0d510ed1/?f_id=24374&ulp=https%3A%2F%2Fwww.joom.com%2Fes%2Fproducts%2F6b2517d3965355019c8bdbc9%3Fcurrency%3DEUR%26utm_productid%3D6b2517d3965355019c8bdbc9%26utm_freeze_token%3DeyJraWQiOiJ2MSIsInR5cCI6IkpXVCIsImFsZyI6IkVTMjU2In0.eyJleHAiOjE4MDAwNjM4MjgsInIiOiJFUyIsImMiOiJFVVIiLCJ2Ijp0cnVlLCJwcyI6W3sicCI6IjZiMjUxN2QzOTY1MzU1MDE5YzhiZGJjOSIsInYiOiI2YjI1MTdkMzk2NTM1NWI5OWM4YmRiY2MiLCJjIjoyMy4wMywibyI6MjMuMzR9XX0.TJbcJrZiedM1Jd2Z6SzhF9nwfx2_O6AJasPeFalm2TjyhgYthGDAxH5gkkSAlqDyoxzWhtZFu1tFzyh9rBXR4w%26variant_id%3D6b2517d3965355b99c8bdbcc%26gsAttrs%3DeyJyZWdpb24iOiJFUyJ9%26country%3DES%26utm_audienceid%3Dadvertising_web_admitad_2d%26utm_feed_id%3D935622805573705349%26utm_feed_date%3D2027-01-02",
   "image": "https://img.joomcdn.net/086789b248c53278d46145686d9622d0860d0249_original.jpeg",
   "rating": null,
   "orders": null,
@@ -19121,36 +19626,6 @@
    ]
   ],
   "slug": "guobioziy-women-s-set-2026-winter-new-christmas-outfit-heart-3870230532",
-  "day": "2027-01-01",
-  "seen": "2027-01-02"
- },
- {
-  "pid": "aliexpress:1005013924748175",
-  "store": "aliexpress",
-  "title": "Chinese Style Miniature Resin Fruit Orange Figurine Collectible Ornament Car Decor New Year Desk Decor Home Decor Gift",
-  "price_usd": 12.14,
-  "old_price_usd": 24.27,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013924748175.html%253Fpdp_npi%253D6%252540dis%252521USD%25252124.27%25252112.14%252521%252521%252521160.94%25252180.47%252521%2525402151fce817988415879335582e0f53%25252112000062531363023%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D1&i=5&f_id=50003",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/Se0ba285e63734757a58e00feec14a35cJ.jpg",
-  "rating": null,
-  "orders": null,
-  "category": "Home Decor",
-  "niche": "christmas",
-  "ships_to": [],
-  "title_local": "Miniatura de fruta naranja de resina de estilo chino",
-  "commission": 0.15380000000000002,
-  "why": "Es un adorno coleccionable para el coche.",
-  "lang": "es",
-  "median_30d": 24.27,
-  "discount": 0.4998,
-  "heat": 72.8,
-  "history": [
-   [
-    "2027-01-01",
-    12.14
-   ]
-  ],
-  "slug": "chinese-style-miniature-resin-fruit-orange-figurine-collecti-3924748175",
   "day": "2027-01-01",
   "seen": "2027-01-02"
  },
@@ -31394,216 +31869,12 @@
   "seen": "2026-12-31"
  },
  {
-  "pid": "aliexpress:1005010065056274",
-  "store": "aliexpress",
-  "title": "7 FT Pre-lit Half-Shape Christmas Tree, Seasonal Holiday Decoration tree w/ Metal Base for Home, Office, Party",
-  "price_usd": 62.84,
-  "old_price_usd": 186.71,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005010065056274.html%253Fpdp_npi%253D6%252540dis%252521USD%252521186.71%25252162.84%252521%252521%252521186.71%25252162.84%252521%2525402140f88817986118147357939e0f04%25252112000051009632477%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/Sabbb1b8f3951404aa86759d20314684dW.jpg",
-  "rating": null,
-  "orders": null,
-  "category": "Festive & Party Supplies",
-  "niche": "christmas",
-  "ships_to": [],
-  "title_local": "Árbol de navidad de media forma 7 FT",
-  "commission": 0.0538,
-  "why": "Incluye base metálica para hogar u oficina",
-  "lang": "es",
-  "median_30d": 186.71,
-  "discount": 0.6634,
-  "heat": 81.9,
-  "history": [
-   [
-    "2026-12-30",
-    62.84
-   ],
-   [
-    "2026-12-31",
-    62.84
-   ]
-  ],
-  "slug": "7-ft-pre-lit-half-shape-christmas-tree-seasonal-holiday-deco-0065056274",
-  "day": "2026-12-31",
-  "seen": "2026-12-31"
- },
- {
-  "pid": "aliexpress:1005010070146943",
-  "store": "aliexpress",
-  "title": "4. 5ft Artificial Christmas Tree, Premium Spruce Hinged Tree with Auto-Spread & Close-up Design, UL-Certified Transformer",
-  "price_usd": 62.84,
-  "old_price_usd": 186.71,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005010070146943.html%253Fpdp_npi%253D6%252540dis%252521USD%252521186.71%25252162.84%252521%252521%252521186.71%25252162.84%252521%2525402140f88817986117895656987e0f04%25252112000051028621329%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/Sd8f5fdee3de94dc385f7484fad07133eU.jpg",
-  "rating": null,
-  "orders": null,
-  "category": "Festive & Party Supplies",
-  "niche": "christmas",
-  "ships_to": [],
-  "title_local": "Árbol de navidad artificial 4. 5ft Spruce",
-  "commission": 0.0538,
-  "why": "Diseño abatible de apertura y cierre automático",
-  "lang": "es",
-  "median_30d": 186.71,
-  "discount": 0.6634,
-  "heat": 81.9,
-  "history": [
-   [
-    "2026-12-30",
-    62.84
-   ],
-   [
-    "2026-12-31",
-    62.84
-   ]
-  ],
-  "slug": "4-5ft-artificial-christmas-tree-premium-spruce-hinged-tree-w-0070146943",
-  "day": "2026-12-31",
-  "seen": "2026-12-31"
- },
- {
-  "pid": "aliexpress:1005010153119629",
-  "store": "aliexpress",
-  "title": "5/ 6 FT Pink Artificial Christmas Tree, Slim Pencil Xmas Tree with 328/ 460 Snow Flocked Branch Tips",
-  "price_usd": 62.84,
-  "old_price_usd": 186.71,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005010153119629.html%253Fpdp_npi%253D6%252540dis%252521USD%252521186.71%25252162.84%252521%252521%252521186.71%25252162.84%252521%2525402101611117986117716741697e0d26%25252112000051334933724%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S27ecc113bea84d71bf6b1896bacf15c0z.jpg",
-  "rating": null,
-  "orders": null,
-  "category": "Festive & Party Supplies",
-  "niche": "christmas",
-  "ships_to": [],
-  "title_local": "Árbol de navidad rosa 5/ 6 FT",
-  "commission": 0.0538,
-  "why": "Diseño delgado con puntas nevadas",
-  "lang": "es",
-  "median_30d": 186.71,
-  "discount": 0.6634,
-  "heat": 81.9,
-  "history": [
-   [
-    "2026-12-30",
-    62.84
-   ],
-   [
-    "2026-12-31",
-    62.84
-   ]
-  ],
-  "slug": "5-6-ft-pink-artificial-christmas-tree-slim-pencil-xmas-tree--0153119629",
-  "day": "2026-12-31",
-  "seen": "2026-12-31"
- },
- {
-  "pid": "aliexpress:1005013469090389",
-  "store": "aliexpress",
-  "title": "Pre-Lit 4 FT Christmas Star Wreaths for Front Door, Large 48 Inch Holiday Wreath with 120L Warm White LED Lights",
-  "price_usd": 77.8,
-  "old_price_usd": 231.16,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013469090389.html%253Fpdp_npi%253D6%252540dis%252521USD%252521231.16%25252177.80%252521%252521%252521231.16%25252177.80%252521%252540212a7b8d17986118861398801e10bc%25252112000061226418105%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/Seca31ac127f84b5f94dbf56994442efa4.jpg",
-  "rating": null,
-  "orders": null,
-  "category": "Festive & Party Supplies",
-  "niche": "christmas",
-  "ships_to": [],
-  "title_local": "Corona de estrella navideña 4 FT",
-  "commission": 0.0538,
-  "why": "Gran tamaño de 48 pulgadas con 120 luces LED",
-  "lang": "es",
-  "median_30d": 231.16,
-  "discount": 0.6634,
-  "heat": 81.9,
-  "history": [
-   [
-    "2026-12-30",
-    77.8
-   ],
-   [
-    "2026-12-31",
-    77.8
-   ]
-  ],
-  "slug": "pre-lit-4-ft-christmas-star-wreaths-for-front-door-large-48--3469090389",
-  "day": "2026-12-31",
-  "seen": "2026-12-31"
- },
- {
-  "pid": "aliexpress:1005013455751286",
-  "store": "aliexpress",
-  "title": "Lighted 24-Inch Christmas Wreath in Red and White for Front Door Display",
-  "price_usd": 77.8,
-  "old_price_usd": 231.16,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013455751286.html%253Fpdp_npi%253D6%252540dis%252521USD%252521231.16%25252177.80%252521%252521%252521231.16%25252177.80%252521%2525402151fce817986118719764406e0de5%25252112000061226446208%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S06bfc571d2f646abb9df2a428370f4f3F.jpg",
-  "rating": null,
-  "orders": null,
-  "category": "Festive & Party Supplies",
-  "niche": "christmas",
-  "ships_to": [],
-  "title_local": "Corona navideña luminosa 24-Inch",
-  "commission": 0.0538,
-  "why": "Combinación en colores rojo y blanco",
-  "lang": "es",
-  "median_30d": 231.16,
-  "discount": 0.6634,
-  "heat": 81.9,
-  "history": [
-   [
-    "2026-12-30",
-    77.8
-   ],
-   [
-    "2026-12-31",
-    77.8
-   ]
-  ],
-  "slug": "lighted-24-inch-christmas-wreath-in-red-and-white-for-front--3455751286",
-  "day": "2026-12-31",
-  "seen": "2026-12-31"
- },
- {
-  "pid": "aliexpress:1005013877511368",
-  "store": "aliexpress",
-  "title": "Front Door Wreath 24in Spring Summer Hydrangea Wreath, Large White Wreath For Farmhouse Porch Outdoor Home Decor",
-  "price_usd": 77.8,
-  "old_price_usd": 231.16,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013877511368.html%253Fpdp_npi%253D6%252540dis%252521USD%252521231.16%25252177.80%252521%252521%252521231.16%25252177.80%252521%2525402140f88817986118334884115e0f04%25252112000062436367965%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D0&i=5&f_id=50002",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S5af502ae35a547be88f0a86741aea937a.jpg",
-  "rating": null,
-  "orders": null,
-  "category": "Festive & Party Supplies",
-  "niche": "christmas",
-  "ships_to": [],
-  "title_local": "Corona de hortensias blancas 24in",
-  "commission": 0.0538,
-  "why": "Ideal para decoración rústica de exteriores",
-  "lang": "es",
-  "median_30d": 231.16,
-  "discount": 0.6634,
-  "heat": 81.9,
-  "history": [
-   [
-    "2026-12-30",
-    77.8
-   ],
-   [
-    "2026-12-31",
-    77.8
-   ]
-  ],
-  "slug": "front-door-wreath-24in-spring-summer-hydrangea-wreath-large--3877511368",
-  "day": "2026-12-31",
-  "seen": "2026-12-31"
- },
- {
   "pid": "joom:6b190778e8aad6012918dbbe",
   "store": "joom",
   "title": "Transpirable para Caminar de Niños Pequeños para Estar de Pie y Caminar, Correa para Bebé One Size negro",
   "price_usd": 51.23,
   "old_price_usd": null,
-  "url": "https://xnmik.com/g/k1grq9wd9g13a2dc498ebe0d510ed1/?f_id=24374&ulp=https%3A%2F%2Fwww.joom.com%2Fes%2Fproducts%2F6b190778e8aad6012918dbbe%3Fcurrency%3DEUR%26utm_productid%3D6b190778e8aad6012918dbbe%26utm_freeze_token%3DeyJraWQiOiJ2MSIsInR5cCI6IkpXVCIsImFsZyI6IkVTMjU2In0.eyJleHAiOjE3OTk5NzczNjUsInIiOiJFUyIsImMiOiJFVVIiLCJ2Ijp0cnVlLCJwcyI6W3sicCI6IjZiMTkwNzc4ZThhYWQ2MDEyOTE4ZGJiZSIsInYiOiI2YjE5MDc3OGU4YWFkNmU3MjkxOGRiYzAiLCJjIjo0OC4wfV19.ZcJZcxPiT0DXu86nUEyZQGFR2GPgqob7PfaLonj0afsQWU6f3Fw1dE4fA-r6zix7TYLNYdcFlWoQK4LkkPhRmQ%26variant_id%3D6b190778e8aad6e72918dbc0%26gsAttrs%3DeyJyZWdpb24iOiJFUyJ9%26country%3DES%26utm_audienceid%3Dadvertising_web_admitad_2d%26utm_feed_id%3D935622805573705349%26utm_feed_date%3D2027-01-01",
+  "url": "https://xnmik.com/g/k1grq9wd9g13a2dc498ebe0d510ed1/?f_id=24374&ulp=https%3A%2F%2Fwww.joom.com%2Fes%2Fproducts%2F6b190778e8aad6012918dbbe%3Fcurrency%3DEUR%26utm_productid%3D6b190778e8aad6012918dbbe%26utm_freeze_token%3DeyJraWQiOiJ2MSIsInR5cCI6IkpXVCIsImFsZyI6IkVTMjU2In0.eyJleHAiOjE4MDAwNjM4MjgsInIiOiJFUyIsImMiOiJFVVIiLCJ2Ijp0cnVlLCJwcyI6W3sicCI6IjZiMTkwNzc4ZThhYWQ2MDEyOTE4ZGJiZSIsInYiOiI2YjE5MDc3OGU4YWFkNmU3MjkxOGRiYzAiLCJjIjo0OC4wfV19.LOKw-CsWT3RUaiHSkhPvOgCAUlYaBeFi6MyWMMTS0NMAvFASTwbfqO8JgiHKeAmGDgVZ6ceOLgk3yPX97Dcnfw%26variant_id%3D6b190778e8aad6e72918dbc0%26gsAttrs%3DeyJyZWdpb24iOiJFUyJ9%26country%3DES%26utm_audienceid%3Dadvertising_web_admitad_2d%26utm_feed_id%3D935622805573705349%26utm_feed_date%3D2027-01-02",
   "image": "https://img.joomcdn.net/e512d4cb8d65abccb2edc7378fa1abdc5e58532c_original.jpeg",
   "rating": null,
   "orders": null,
@@ -31631,7 +31902,7 @@
   "title": "Botines de Mujer para Otoño con Suela Gruesa, Punta Redonda, Elásticos a Media Pantorrilla, con Plataforma, Modernos 39 black",
   "price_usd": 36.29,
   "old_price_usd": null,
-  "url": "https://xnmik.com/g/k1grq9wd9g13a2dc498ebe0d510ed1/?f_id=24374&ulp=https%3A%2F%2Fwww.joom.com%2Fes%2Fproducts%2F6aa1505c9c323201b36143b3%3Fcurrency%3DEUR%26utm_productid%3D6aa1505c9c323201b36143b3%26utm_freeze_token%3DeyJraWQiOiJ2MSIsInR5cCI6IkpXVCIsImFsZyI6IkVTMjU2In0.eyJleHAiOjE3OTk5NzczNjUsInIiOiJFUyIsImMiOiJFVVIiLCJ2Ijp0cnVlLCJwcyI6W3sicCI6IjZhYTE1MDVjOWMzMjMyMDFiMzYxNDNiMyIsInYiOiI2YWExNTA1YzljMzIzMmYwYjM2MTQzYmYiLCJjIjozNC4wfV19.H205i02wHnzLmU8CCxRzWjYX0PWZCAxrppp1CPHS4WdGqJ9YEMNNrz0AsXOS62KJsD7JWIecJaaSEQu6Cv3mbA%26variant_id%3D6aa1505c9c3232f0b36143bf%26gsAttrs%3DeyJyZWdpb24iOiJFUyJ9%26country%3DES%26utm_audienceid%3Dadvertising_web_admitad_2d%26utm_feed_id%3D935622805573705349%26utm_feed_date%3D2027-01-01",
+  "url": "https://xnmik.com/g/k1grq9wd9g13a2dc498ebe0d510ed1/?f_id=24374&ulp=https%3A%2F%2Fwww.joom.com%2Fes%2Fproducts%2F6aa1505c9c323201b36143b3%3Fcurrency%3DEUR%26utm_productid%3D6aa1505c9c323201b36143b3%26utm_freeze_token%3DeyJraWQiOiJ2MSIsInR5cCI6IkpXVCIsImFsZyI6IkVTMjU2In0.eyJleHAiOjE4MDAwNjM4MjgsInIiOiJFUyIsImMiOiJFVVIiLCJ2Ijp0cnVlLCJwcyI6W3sicCI6IjZhYTE1MDVjOWMzMjMyMDFiMzYxNDNiMyIsInYiOiI2YWExNTA1YzljMzIzMmYwYjM2MTQzYmYiLCJjIjozNC4wLCJvIjozNS4wfV19.hH2KJ2R7khOAhcKn9fNSufDRKGPhshO5sJ_AYI25vz2AENj8Rid2bdGp_67g3LRm3gdINZXaAypw28LtQ78GTQ%26variant_id%3D6aa1505c9c3232f0b36143bf%26gsAttrs%3DeyJyZWdpb24iOiJFUyJ9%26country%3DES%26utm_audienceid%3Dadvertising_web_admitad_2d%26utm_feed_id%3D935622805573705349%26utm_feed_date%3D2027-01-02",
   "image": "https://img.joomcdn.net/e89cb7ea7570bec0a5588a028860c37c79878a94_original.jpeg",
   "rating": null,
   "orders": null,
@@ -31687,9 +31958,9 @@
   "pid": "joom:67e66d16eb9f9301412be970",
   "store": "joom",
   "title": "Mopa Eléctrica Inalámbrica Manos Libres Mopa Eléctrica Totalmente Automática con Pulverizador de Agua Faro LED para white",
-  "price_usd": 89.65,
+  "price_usd": 93.92,
   "old_price_usd": null,
-  "url": "https://xnmik.com/g/k1grq9wd9g13a2dc498ebe0d510ed1/?f_id=24374&ulp=https%3A%2F%2Fwww.joom.com%2Fes%2Fproducts%2F67e66d16eb9f9301412be970%3Fcurrency%3DEUR%26utm_productid%3D67e66d16eb9f9301412be970%26utm_freeze_token%3DeyJraWQiOiJ2MSIsInR5cCI6IkpXVCIsImFsZyI6IkVTMjU2In0.eyJleHAiOjE3OTk5NzczNjUsInIiOiJFUyIsImMiOiJFVVIiLCJ2Ijp0cnVlLCJwcyI6W3sicCI6IjY3ZTY2ZDE2ZWI5ZjkzMDE0MTJiZTk3MCIsInYiOiI2N2U2NmQxNmViOWY5Mzk4NDEyYmU5NzIiLCJjIjo4NC4wfV19.O_Xfxy1A96nC9-C1eup6_kurfFmf7gI2VVxg0R59eVBMq2VbSWlb9YBSTLMj1vYFB8qKTuXGY4HwhT-cEio11w%26variant_id%3D67e66d16eb9f9398412be972%26gsAttrs%3DeyJyZWdpb24iOiJFUyJ9%26country%3DES%26utm_audienceid%3Dadvertising_web_admitad_2d%26utm_feed_id%3D935622805573705349%26utm_feed_date%3D2027-01-01",
+  "url": "https://xnmik.com/g/k1grq9wd9g13a2dc498ebe0d510ed1/?f_id=24374&ulp=https%3A%2F%2Fwww.joom.com%2Fes%2Fproducts%2F67e66d16eb9f9301412be970%3Fcurrency%3DEUR%26utm_productid%3D67e66d16eb9f9301412be970%26utm_freeze_token%3DeyJraWQiOiJ2MSIsInR5cCI6IkpXVCIsImFsZyI6IkVTMjU2In0.eyJleHAiOjE4MDAwNjM4MjgsInIiOiJFUyIsImMiOiJFVVIiLCJ2Ijp0cnVlLCJwcyI6W3sicCI6IjY3ZTY2ZDE2ZWI5ZjkzMDE0MTJiZTk3MCIsInYiOiI2N2U2NmQxNmViOWY5Mzk4NDEyYmU5NzIiLCJjIjo4OC4wfV19.Jsw_AZtGb0IgVOrVX9XYXJIhHkKLtB0NoeopEVPYyZ34a7liMSDjt2LqnOnNILidql5In28PdDq4ens-WaCAjg%26variant_id%3D67e66d16eb9f9398412be972%26gsAttrs%3DeyJyZWdpb24iOiJFUyJ9%26country%3DES%26utm_audienceid%3Dadvertising_web_admitad_2d%26utm_feed_id%3D935622805573705349%26utm_feed_date%3D2027-01-02",
   "image": "https://img.joomcdn.net/cab0a6e6e4c97a296d126f4ec219520bd17d09d9_original.jpeg",
   "rating": null,
   "orders": null,
@@ -31702,14 +31973,16 @@
   "commission": null,
   "why": "Funcionamiento automático con pulverizador y faro LED",
   "lang": "es",
-  "median_30d": 89.65,
+  "median_30d": 93.92,
   "discount": 0.0,
   "heat": 40.0,
   "history": [],
   "showcase": true,
   "slug": "mopa-el-ctrica-inal-mbrica-manos-libres-mopa-el-ctrica-total-01412be970",
   "day": "2026-12-30",
-  "seen": "2027-01-02"
+  "seen": "2027-01-02",
+  "entry_price": 89.65,
+  "mod": "2027-01-02"
  },
  {
   "pid": "joom:69ce08a6d9ec7c01f2e43247",
@@ -31717,7 +31990,7 @@
   "title": "Cortador de Botellas de Plástico Portátil Herramienta para Cuerda Kit DIY para Hogar Jardín Exterior Corte Ambiental Decoración blanco",
   "price_usd": 11.53,
   "old_price_usd": null,
-  "url": "https://xnmik.com/g/k1grq9wd9g13a2dc498ebe0d510ed1/?f_id=24374&ulp=https%3A%2F%2Fwww.joom.com%2Fes%2Fproducts%2F69ce08a6d9ec7c01f2e43247%3Fcurrency%3DEUR%26utm_productid%3D69ce08a6d9ec7c01f2e43247%26utm_freeze_token%3DeyJraWQiOiJ2MSIsInR5cCI6IkpXVCIsImFsZyI6IkVTMjU2In0.eyJleHAiOjE3OTk5NzczNjUsInIiOiJFUyIsImMiOiJFVVIiLCJ2Ijp0cnVlLCJwcyI6W3sicCI6IjY5Y2UwOGE2ZDllYzdjMDFmMmU0MzI0NyIsInYiOiI2OWNlMDhhNmQ5ZWM3Y2NmZjJlNDMyNDkiLCJjIjoxMC44fV19.wq6w3ozMWcxOySGJTz5BhnQQv-TCChmY7Tc5H5FmQuO_AW98b9_ZO_CWqNzPmVIK2Ja8ZYP-cuRURT_EdKgvHA%26variant_id%3D69ce08a6d9ec7ccff2e43249%26gsAttrs%3DeyJyZWdpb24iOiJFUyJ9%26country%3DES%26utm_audienceid%3Dadvertising_web_admitad_2d%26utm_feed_id%3D935622805573705349%26utm_feed_date%3D2027-01-01",
+  "url": "https://xnmik.com/g/k1grq9wd9g13a2dc498ebe0d510ed1/?f_id=24374&ulp=https%3A%2F%2Fwww.joom.com%2Fes%2Fproducts%2F69ce08a6d9ec7c01f2e43247%3Fcurrency%3DEUR%26utm_productid%3D69ce08a6d9ec7c01f2e43247%26utm_freeze_token%3DeyJraWQiOiJ2MSIsInR5cCI6IkpXVCIsImFsZyI6IkVTMjU2In0.eyJleHAiOjE4MDAwNjM4MjgsInIiOiJFUyIsImMiOiJFVVIiLCJ2Ijp0cnVlLCJwcyI6W3sicCI6IjY5Y2UwOGE2ZDllYzdjMDFmMmU0MzI0NyIsInYiOiI2OWNlMDhhNmQ5ZWM3Y2NmZjJlNDMyNDkiLCJjIjoxMC44fV19.XzPtCUinlJ4z6iAWxYFtOtwAmMbhk8Eoi4blpvCFTh8xKh7V3KN-mlayqxnKpbtx0gI0aq8OiprVLgXB6VdIUQ%26variant_id%3D69ce08a6d9ec7ccff2e43249%26gsAttrs%3DeyJyZWdpb24iOiJFUyJ9%26country%3DES%26utm_audienceid%3Dadvertising_web_admitad_2d%26utm_feed_id%3D935622805573705349%26utm_feed_date%3D2027-01-02",
   "image": "https://img.joomcdn.net/506ccec182cd20d4d62f2f7b312217f1a7437c54_original.jpeg",
   "rating": null,
   "orders": null,
@@ -31745,7 +32018,7 @@
   "title": "Gustav arte K-klimt O-óleo Toalla Playa Secado Rápido Suave Toallas Piscina Regalo para Viaje Gimnasio Ducha Camping deportes STJ70x140CM",
   "price_usd": 16.54,
   "old_price_usd": null,
-  "url": "https://xnmik.com/g/k1grq9wd9g13a2dc498ebe0d510ed1/?f_id=24374&ulp=https%3A%2F%2Fwww.joom.com%2Fes%2Fproducts%2F6b2a343c5215d801225d69eb%3Fcurrency%3DEUR%26utm_productid%3D6b2a343c5215d801225d69eb%26utm_freeze_token%3DeyJraWQiOiJ2MSIsInR5cCI6IkpXVCIsImFsZyI6IkVTMjU2In0.eyJleHAiOjE3OTk5NzczNjUsInIiOiJFUyIsImMiOiJFVVIiLCJ2Ijp0cnVlLCJwcyI6W3sicCI6IjZiMmEzNDNjNTIxNWQ4MDEyMjVkNjllYiIsInYiOiI2YjJhMzQzYzUyMTVkOGYzMjI1ZDZhMGEiLCJjIjoxNS41LCJvIjoxNi4yNH1dfQ.5bcgsMaVoUr82_BNrJhvj1ztVL5h6r1xMXRWXwQxtc9AYBUx0sQl-rVyAD6j9kVq_Xcg94p7Q96n9vXcRHMYqg%26variant_id%3D6b2a343c5215d8f3225d6a0a%26gsAttrs%3DeyJyZWdpb24iOiJFUyJ9%26country%3DES%26utm_audienceid%3Dadvertising_web_admitad_2d%26utm_feed_id%3D935622805573705349%26utm_feed_date%3D2027-01-01",
+  "url": "https://xnmik.com/g/k1grq9wd9g13a2dc498ebe0d510ed1/?f_id=24374&ulp=https%3A%2F%2Fwww.joom.com%2Fes%2Fproducts%2F6b2a343c5215d801225d69eb%3Fcurrency%3DEUR%26utm_productid%3D6b2a343c5215d801225d69eb%26utm_freeze_token%3DeyJraWQiOiJ2MSIsInR5cCI6IkpXVCIsImFsZyI6IkVTMjU2In0.eyJleHAiOjE4MDAwNjM4MjgsInIiOiJFUyIsImMiOiJFVVIiLCJ2Ijp0cnVlLCJwcyI6W3sicCI6IjZiMmEzNDNjNTIxNWQ4MDEyMjVkNjllYiIsInYiOiI2YjJhMzQzYzUyMTVkOGYzMjI1ZDZhMGEiLCJjIjoxNS41LCJvIjoxNi4yNH1dfQ.PN7BiS_tVhjna_kCoApjJSfjLMJOBiUhOM54v-wKhiwsPLeS7uCsLLoaZN49Qw0WwN17T6nJzTSJ8jeecIcH6Q%26variant_id%3D6b2a343c5215d8f3225d6a0a%26gsAttrs%3DeyJyZWdpb24iOiJFUyJ9%26country%3DES%26utm_audienceid%3Dadvertising_web_admitad_2d%26utm_feed_id%3D935622805573705349%26utm_feed_date%3D2027-01-02",
   "image": "https://img.joomcdn.net/bfdb7695d86adfc793237784509022b59bd5edbc_original.jpeg",
   "rating": null,
   "orders": null,
@@ -31912,142 +32185,6 @@
   "seen": "2026-12-31"
  },
  {
-  "pid": "aliexpress:1005013742618392",
-  "store": "aliexpress",
-  "title": "30 Set Write‑In Christmas Scratch Off Cards Self-Scratchable Opaque Coating Xmas Interactive Game Cards DIY‑Handcraft",
-  "price_usd": 1.61,
-  "old_price_usd": 4.66,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013742618392.html%253Fpdp_npi%253D6%252540dis%252521USD%2525214.66%2525211.61%252521%252521%25252130.93%25252110.72%252521%2525402140d36117985889523311669e0ceb%25252112000062008497852%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D1&i=5&f_id=50003",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S60fc42bccf1f482ba18fbeedf81ec170E.jpg",
-  "rating": null,
-  "orders": null,
-  "category": "Festive & Party Supplies",
-  "niche": "dollar",
-  "ships_to": [],
-  "title_local": "30 tarjetas rasca navideñas interactivas",
-  "commission": 0.061500000000000006,
-  "why": "Juego manual para manualidades",
-  "lang": "es",
-  "median_30d": 4.66,
-  "discount": 0.6545,
-  "heat": 74.4,
-  "history": [
-   [
-    "2026-12-13",
-    1.6
-   ],
-   [
-    "2026-12-23",
-    1.6
-   ],
-   [
-    "2026-12-24",
-    1.6
-   ],
-   [
-    "2026-12-28",
-    1.61
-   ],
-   [
-    "2026-12-30",
-    1.61
-   ]
-  ],
-  "slug": "30-set-write-in-christmas-scratch-off-cards-self-scratchable-3742618392",
-  "day": "2026-12-30",
-  "seen": "2026-12-30"
- },
- {
-  "pid": "aliexpress:1005013810968582",
-  "store": "aliexpress",
-  "title": "Christmas Refrigerator Door Handle Covers Anti-slip Santa Claus Door Knob Protector Cute Cartoon Microwave Oven Handle Covers",
-  "price_usd": 1.46,
-  "old_price_usd": 4.24,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013810968582.html%253Fpdp_npi%253D6%252540dis%252521USD%2525214.24%2525211.46%252521%252521%25252128.11%2525219.74%252521%252540212a7b8d17986775681512955e1059%25252112000062276278979%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D1&i=5&f_id=50003",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S22e313d4c5da45259df4006e9422ee92K.jpg",
-  "rating": null,
-  "orders": null,
-  "category": "Household Merchandises",
-  "niche": "dollar",
-  "ships_to": [],
-  "title_local": "Fundas navideñas para tirador de frigorífico",
-  "commission": 0.061500000000000006,
-  "why": "Protege y decora los tiradores con un diseño navideño",
-  "lang": "es",
-  "median_30d": 4.23,
-  "discount": 0.6548,
-  "heat": 74.4,
-  "history": [
-   [
-    "2026-12-24",
-    1.46
-   ],
-   [
-    "2026-12-27",
-    1.46
-   ],
-   [
-    "2026-12-28",
-    1.46
-   ],
-   [
-    "2026-12-29",
-    1.46
-   ],
-   [
-    "2026-12-30",
-    1.46
-   ]
-  ],
-  "slug": "christmas-refrigerator-door-handle-covers-anti-slip-santa-cl-3810968582",
-  "day": "2026-12-30",
-  "seen": "2026-12-31"
- },
- {
-  "pid": "aliexpress:1005013699050422",
-  "store": "aliexpress",
-  "title": "Dog Pulling Sleigh with Christmas Tree Phone Case For iPhone 18 16 15 14 13 12 11 17 Pro Max 15 16 Plus 16 17E 17Air Funda Coque",
-  "price_usd": 0.99,
-  "old_price_usd": 2.26,
-  "url": "https://rzekl.com/g/1e8d11449413a2dc498e16525dc3e8/?ulp=https%3A%2F%2Fs.click.aliexpress.com%2Fdeep_link.htm%3Faff_short_key%3D_c3s1yQkJ%26dl_target_url%3Dhttps%253A%252F%252Fwww.aliexpress.com%252Fitem%252F1005013699050422.html%253Fpdp_npi%253D6%252540dis%252521USD%2525212.26%2525210.99%252521%252521%25252114.99%2525216.60%252521%25254021013cc017987551953454994e0e3d%25252112000061941896251%252521affd%252521%252521%252521%2525211%2525210%252521%26hot_product%3D1&i=5&f_id=50003",
-  "image": "https://ae-pic-a1.aliexpress-media.com/kf/S2ea583e17b2b4063916c58b19ef412844.jpg",
-  "rating": null,
-  "orders": null,
-  "category": "Mobile Phone Cases & Covers",
-  "niche": "dollar",
-  "ships_to": [],
-  "title_local": "Funda iPhone trineo de perros y árbol",
-  "commission": 0.1038,
-  "why": "Protege tu iPhone con este diseño navideño.",
-  "lang": "es",
-  "median_30d": 2.26,
-  "discount": 0.562,
-  "heat": 70.9,
-  "history": [
-   [
-    "2026-12-20",
-    0.99
-   ],
-   [
-    "2026-12-21",
-    0.99
-   ],
-   [
-    "2026-12-22",
-    0.99
-   ],
-   [
-    "2026-12-30",
-    1.0
-   ]
-  ],
-  "slug": "dog-pulling-sleigh-with-christmas-tree-phone-case-for-iphone-3699050422",
-  "day": "2026-12-30",
-  "seen": "2027-01-01",
-  "entry_price": 1.0,
-  "mod": "2026-12-31"
- },
- {
   "pid": "aliexpress:1005013868308354",
   "store": "aliexpress",
   "title": "For  HS Golf Putter Zero Torque Mallet Golf Club ACCRA BGT TPT Shaft Options Left or Right Hand 32-36 Inch with Headcover",
@@ -32169,7 +32306,7 @@
   "title": "Camiseta de Fútbol Infantil con Estampado de Neymar #10, Camiseta Deportiva para Entrenamiento, Tops Casuales de Manga Corta 120 yellow",
   "price_usd": 9.27,
   "old_price_usd": null,
-  "url": "https://xnmik.com/g/k1grq9wd9g13a2dc498ebe0d510ed1/?f_id=24374&ulp=https%3A%2F%2Fwww.joom.com%2Fes%2Fproducts%2F6b00f8e15397c9010d11139b%3Fcurrency%3DEUR%26utm_productid%3D6b00f8e15397c9010d11139b%26utm_freeze_token%3DeyJraWQiOiJ2MSIsInR5cCI6IkpXVCIsImFsZyI6IkVTMjU2In0.eyJleHAiOjE3OTk5NzczNjUsInIiOiJFUyIsImMiOiJFVVIiLCJ2Ijp0cnVlLCJwcyI6W3sicCI6IjZiMDBmOGUxNTM5N2M5MDEwZDExMTM5YiIsInYiOiI2YjAwZjhlMTUzOTdjOTJmMGQxMTEzYmIiLCJjIjo4LjY5fV19.S0YBn2dlxQgHskPc-he5Ljm8lxrmrfwHQZpk4WKRfPjYH6NFp5H6uS9Jry9wav7zwE4oqQmmPlospF9R1JM3lA%26variant_id%3D6b00f8e15397c92f0d1113bb%26gsAttrs%3DeyJyZWdpb24iOiJFUyJ9%26country%3DES%26utm_audienceid%3Dadvertising_web_admitad_2d%26utm_feed_id%3D935622805573705349%26utm_feed_date%3D2027-01-01",
+  "url": "https://xnmik.com/g/k1grq9wd9g13a2dc498ebe0d510ed1/?f_id=24374&ulp=https%3A%2F%2Fwww.joom.com%2Fes%2Fproducts%2F6b00f8e15397c9010d11139b%3Fcurrency%3DEUR%26utm_productid%3D6b00f8e15397c9010d11139b%26utm_freeze_token%3DeyJraWQiOiJ2MSIsInR5cCI6IkpXVCIsImFsZyI6IkVTMjU2In0.eyJleHAiOjE4MDAwNjM4MjgsInIiOiJFUyIsImMiOiJFVVIiLCJ2Ijp0cnVlLCJwcyI6W3sicCI6IjZiMDBmOGUxNTM5N2M5MDEwZDExMTM5YiIsInYiOiI2YjAwZjhlMTUzOTdjOTJmMGQxMTEzYmIiLCJjIjo4LjY5LCJvIjo4Ljc4fV19.VOHJx5pZ1v25lzToAWoxafUvtvmoQLGBYGOQoQTvHhGZZf-FiXvSraPDiKn1yqiizt5ob9xMZ9KZsD5ibGxBcg%26variant_id%3D6b00f8e15397c92f0d1113bb%26gsAttrs%3DeyJyZWdpb24iOiJFUyJ9%26country%3DES%26utm_audienceid%3Dadvertising_web_admitad_2d%26utm_feed_id%3D935622805573705349%26utm_feed_date%3D2027-01-02",
   "image": "https://img.joomcdn.net/3ea5db0b2cd203906b11fb1198fb270e416aca8a_original.jpeg",
   "rating": null,
   "orders": null,
@@ -32359,7 +32496,7 @@
   "title": "Hamaca de Ventana para Gato Rejilla de Ventilación Suspendida Fuerte Soporte de Carga Terciopelo Percha de Ventana para Gato color rosa",
   "price_usd": 26.88,
   "old_price_usd": null,
-  "url": "https://xnmik.com/g/k1grq9wd9g13a2dc498ebe0d510ed1/?f_id=24374&ulp=https%3A%2F%2Fwww.joom.com%2Fes%2Fproducts%2F6835b4f4425bb6019c74b7fd%3Fcurrency%3DEUR%26utm_productid%3D6835b4f4425bb6019c74b7fd%26utm_freeze_token%3DeyJraWQiOiJ2MSIsInR5cCI6IkpXVCIsImFsZyI6IkVTMjU2In0.eyJleHAiOjE3OTk5NzczNjUsInIiOiJFUyIsImMiOiJFVVIiLCJ2Ijp0cnVlLCJwcyI6W3sicCI6IjY4MzViNGY0NDI1YmI2MDE5Yzc0YjdmZCIsInYiOiI2ODM1YjRmNDQyNWJiNmIwOWM3NGI3ZmYiLCJjIjoyNS4xOX1dfQ.i3QDNBiz_ODrnD_Z-uQq7bbp4mR31h7RCIEV3AVSlUlOqwFcl2hPgENJvocqpZvsTMSKMVP84R1Y1uc2Wj7QiA%26variant_id%3D6835b4f4425bb6b09c74b7ff%26gsAttrs%3DeyJyZWdpb24iOiJFUyJ9%26country%3DES%26utm_audienceid%3Dadvertising_web_admitad_2d%26utm_feed_id%3D935622805573705349%26utm_feed_date%3D2027-01-01",
+  "url": "https://xnmik.com/g/k1grq9wd9g13a2dc498ebe0d510ed1/?f_id=24374&ulp=https%3A%2F%2Fwww.joom.com%2Fes%2Fproducts%2F6835b4f4425bb6019c74b7fd%3Fcurrency%3DEUR%26utm_productid%3D6835b4f4425bb6019c74b7fd%26utm_freeze_token%3DeyJraWQiOiJ2MSIsInR5cCI6IkpXVCIsImFsZyI6IkVTMjU2In0.eyJleHAiOjE4MDAwNjM4MjgsInIiOiJFUyIsImMiOiJFVVIiLCJ2Ijp0cnVlLCJwcyI6W3sicCI6IjY4MzViNGY0NDI1YmI2MDE5Yzc0YjdmZCIsInYiOiI2ODM1YjRmNDQyNWJiNmIwOWM3NGI3ZmYiLCJjIjoyNS4xOX1dfQ.RHxzDAFE2LL4XrNpilowKTDKTHM2DccTmDybkqRC1Q1By4eUYp55lQcsXx9wuNLGbFU1TAJJL1T6G7eC94wirA%26variant_id%3D6835b4f4425bb6b09c74b7ff%26gsAttrs%3DeyJyZWdpb24iOiJFUyJ9%26country%3DES%26utm_audienceid%3Dadvertising_web_admitad_2d%26utm_feed_id%3D935622805573705349%26utm_feed_date%3D2027-01-02",
   "image": "https://img.joomcdn.net/39fbaa24e1604aaeba213ba9638ff50ea37f3068_original.jpeg",
   "rating": null,
   "orders": null,
@@ -32389,7 +32526,7 @@
   "title": "Diana de Paja para Tiro de 40 CM Diana de Paja para Práctica al Aire Libre para Arcos y Flechas Accesorios Deportivos",
   "price_usd": 26.5,
   "old_price_usd": null,
-  "url": "https://xnmik.com/g/k1grq9wd9g13a2dc498ebe0d510ed1/?f_id=24374&ulp=https%3A%2F%2Fwww.joom.com%2Fes%2Fproducts%2F69d4a546301437011e68ef82%3Fcurrency%3DEUR%26utm_productid%3D69d4a546301437011e68ef82%26utm_freeze_token%3DeyJraWQiOiJ2MSIsInR5cCI6IkpXVCIsImFsZyI6IkVTMjU2In0.eyJleHAiOjE3OTk5NzczNjUsInIiOiJFUyIsImMiOiJFVVIiLCJ2Ijp0cnVlLCJwcyI6W3sicCI6IjY5ZDRhNTQ2MzAxNDM3MDExZTY4ZWY4MiIsInYiOiI2OWQ0YTU0NjMwMTQzNzgyMWU2OGVmODQiLCJjIjoyNC44MywibyI6MjUuODl9XX0.5c1YE8xiIknFANfh8ogqLmnYHVWOhnDHM82ji2ZxjPFBjlxgTVx2MejaPMSsgpR72o5P4mjz3AK-SRnK4AVurQ%26variant_id%3D69d4a546301437821e68ef84%26gsAttrs%3DeyJyZWdpb24iOiJFUyJ9%26country%3DES%26utm_audienceid%3Dadvertising_web_admitad_2d%26utm_feed_id%3D935622805573705349%26utm_feed_date%3D2027-01-01",
+  "url": "https://xnmik.com/g/k1grq9wd9g13a2dc498ebe0d510ed1/?f_id=24374&ulp=https%3A%2F%2Fwww.joom.com%2Fes%2Fproducts%2F69d4a546301437011e68ef82%3Fcurrency%3DEUR%26utm_productid%3D69d4a546301437011e68ef82%26utm_freeze_token%3DeyJraWQiOiJ2MSIsInR5cCI6IkpXVCIsImFsZyI6IkVTMjU2In0.eyJleHAiOjE4MDAwNjM4MjgsInIiOiJFUyIsImMiOiJFVVIiLCJ2Ijp0cnVlLCJwcyI6W3sicCI6IjY5ZDRhNTQ2MzAxNDM3MDExZTY4ZWY4MiIsInYiOiI2OWQ0YTU0NjMwMTQzNzgyMWU2OGVmODQiLCJjIjoyNC44MywibyI6MjUuODl9XX0.jTEfEL0dKMYJdorgKzYErT8ZuEotIQMYyR8jntkvCivAubj-KsFN95kMZCNNO9iBlDgbhnb5rkT-xf8Kowl3kA%26variant_id%3D69d4a546301437821e68ef84%26gsAttrs%3DeyJyZWdpb24iOiJFUyJ9%26country%3DES%26utm_audienceid%3Dadvertising_web_admitad_2d%26utm_feed_id%3D935622805573705349%26utm_feed_date%3D2027-01-02",
   "image": "https://img.joomcdn.net/80450e043170a21ec7d744b3cc6ccb3d4317dca9_original.jpeg",
   "rating": null,
   "orders": null,
@@ -32419,7 +32556,7 @@
   "title": "Zapatos de Lona para Mujer en Verano Nuevos Transpirables Zapatos de Tablero de Estudiante Suela Gruesa Realzantes de Altura Ocio 36 black",
   "price_usd": 24.63,
   "old_price_usd": null,
-  "url": "https://xnmik.com/g/k1grq9wd9g13a2dc498ebe0d510ed1/?f_id=24374&ulp=https%3A%2F%2Fwww.joom.com%2Fes%2Fproducts%2F68359e9b813ab2018454ca22%3Fcurrency%3DEUR%26utm_productid%3D68359e9b813ab2018454ca22%26utm_freeze_token%3DeyJraWQiOiJ2MSIsInR5cCI6IkpXVCIsImFsZyI6IkVTMjU2In0.eyJleHAiOjE3OTk5NzczNjUsInIiOiJFUyIsImMiOiJFVVIiLCJ2Ijp0cnVlLCJwcyI6W3sicCI6IjY4MzU5ZTliODEzYWIyMDE4NDU0Y2EyMiIsInYiOiI2ODM1OWU5YjgxM2FiMjYzODQ1NGNhM2EiLCJjIjoyMy4wOCwibyI6MjMuNjR9XX0.k3g-m0dYMXQqyqB_KDBpYHJJanEnUc2SSLzT2mg4fhnfA8oEbw0gsZYroNVOlVPurX2pMKcJMzx1B-f0NP40Bg%26variant_id%3D68359e9b813ab2638454ca3a%26gsAttrs%3DeyJyZWdpb24iOiJFUyJ9%26country%3DES%26utm_audienceid%3Dadvertising_web_admitad_2d%26utm_feed_id%3D935622805573705349%26utm_feed_date%3D2027-01-01",
+  "url": "https://xnmik.com/g/k1grq9wd9g13a2dc498ebe0d510ed1/?f_id=24374&ulp=https%3A%2F%2Fwww.joom.com%2Fes%2Fproducts%2F68359e9b813ab2018454ca22%3Fcurrency%3DEUR%26utm_productid%3D68359e9b813ab2018454ca22%26utm_freeze_token%3DeyJraWQiOiJ2MSIsInR5cCI6IkpXVCIsImFsZyI6IkVTMjU2In0.eyJleHAiOjE4MDAwNjM4MjgsInIiOiJFUyIsImMiOiJFVVIiLCJ2Ijp0cnVlLCJwcyI6W3sicCI6IjY4MzU5ZTliODEzYWIyMDE4NDU0Y2EyMiIsInYiOiI2ODM1OWU5YjgxM2FiMjYzODQ1NGNhM2EiLCJjIjoyMy4wOCwibyI6MjMuNjR9XX0.nr_tTEhMU0wpeXXPzGMd-6s36GdVLPvvY3nqF0waqxpJn1vXu0R1iec_eakSrNKZuRkstqeL4N6sNaV4JzXd4w%26variant_id%3D68359e9b813ab2638454ca3a%26gsAttrs%3DeyJyZWdpb24iOiJFUyJ9%26country%3DES%26utm_audienceid%3Dadvertising_web_admitad_2d%26utm_feed_id%3D935622805573705349%26utm_feed_date%3D2027-01-02",
   "image": "https://img.joomcdn.net/a5b0f7c0617db3a9214e06214c9f74db140c824f_original.jpeg",
   "rating": null,
   "orders": null,
@@ -32887,7 +33024,7 @@
   "title": "Juego de Foosketball para Niños Juego de Baloncesto para Niños Juego Interactivo Padre Hijo Doble blue",
   "price_usd": 22.38,
   "old_price_usd": null,
-  "url": "https://xnmik.com/g/k1grq9wd9g13a2dc498ebe0d510ed1/?f_id=24374&ulp=https%3A%2F%2Fwww.joom.com%2Fes%2Fproducts%2F67c005fa4bda3d01421faf13%3Fcurrency%3DEUR%26utm_productid%3D67c005fa4bda3d01421faf13%26utm_freeze_token%3DeyJraWQiOiJ2MSIsInR5cCI6IkpXVCIsImFsZyI6IkVTMjU2In0.eyJleHAiOjE3OTk5NzczNjUsInIiOiJFUyIsImMiOiJFVVIiLCJ2Ijp0cnVlLCJwcyI6W3sicCI6IjY3YzAwNWZhNGJkYTNkMDE0MjFmYWYxMyIsInYiOiI2N2MwMDVmYTRiZGEzZGZjNDIxZmFmMTUiLCJjIjoyMC45N31dfQ.I9tU5ANmzEMCEANu3jjOUuc-B4iRuaIJczzJTeZszJnS8-qPAmkN-neiX7aKsSch7G2hdYLVc1Z3zmvGHWBhHQ%26variant_id%3D67c005fa4bda3dfc421faf15%26gsAttrs%3DeyJyZWdpb24iOiJFUyJ9%26country%3DES%26utm_audienceid%3Dadvertising_web_admitad_premium_2d%26utm_feed_id%3D935622805573705349%26utm_feed_date%3D2027-01-01",
+  "url": "https://xnmik.com/g/k1grq9wd9g13a2dc498ebe0d510ed1/?f_id=24374&ulp=https%3A%2F%2Fwww.joom.com%2Fes%2Fproducts%2F67c005fa4bda3d01421faf13%3Fcurrency%3DEUR%26utm_productid%3D67c005fa4bda3d01421faf13%26utm_freeze_token%3DeyJraWQiOiJ2MSIsInR5cCI6IkpXVCIsImFsZyI6IkVTMjU2In0.eyJleHAiOjE4MDAwNjM4MjgsInIiOiJFUyIsImMiOiJFVVIiLCJ2Ijp0cnVlLCJwcyI6W3sicCI6IjY3YzAwNWZhNGJkYTNkMDE0MjFmYWYxMyIsInYiOiI2N2MwMDVmYTRiZGEzZGZjNDIxZmFmMTUiLCJjIjoyMC45NywibyI6MjEuODZ9XX0.pSGNDfe-_Njnr8MIT4epio2crSTyKBFswF0Fa2xezg9uqoCTjPA06ibTS9qwyU3HNT3PSD48EruW-m5dnZFyHQ%26variant_id%3D67c005fa4bda3dfc421faf15%26gsAttrs%3DeyJyZWdpb24iOiJFUyJ9%26country%3DES%26utm_audienceid%3Dadvertising_web_admitad_premium_2d%26utm_feed_id%3D935622805573705349%26utm_feed_date%3D2027-01-02",
   "image": "https://img.joomcdn.net/4d92dceff4c21b53cc0a4e2c6a32b61e7bbec0cc_original.jpeg",
   "rating": null,
   "orders": null,
@@ -33623,7 +33760,7 @@
   "title": "Cafetera Eléctrica de Filtro 480W 300ML Cafetera de Aluminio Cafetera Cafetera Máquina de Café white",
   "price_usd": 52.29,
   "old_price_usd": null,
-  "url": "https://xnmik.com/g/k1grq9wd9g13a2dc498ebe0d510ed1/?f_id=24374&ulp=https%3A%2F%2Fwww.joom.com%2Fes%2Fproducts%2F67e35fd09372e40139db2104%3Fcurrency%3DEUR%26utm_productid%3D67e35fd09372e40139db2104%26utm_freeze_token%3DeyJraWQiOiJ2MSIsInR5cCI6IkpXVCIsImFsZyI6IkVTMjU2In0.eyJleHAiOjE3OTk5NzczNjUsInIiOiJFUyIsImMiOiJFVVIiLCJ2Ijp0cnVlLCJwcyI6W3sicCI6IjY3ZTM1ZmQwOTM3MmU0MDEzOWRiMjEwNCIsInYiOiI2N2UzNWZkMDkzNzJlNGQ0MzlkYjIxMDYiLCJjIjo0OS4wfV19.yX7KQBx0qO6TQyGtPMhouGjVxce2HwaamHHHRtWT4iHnatr1fLdaGxXGaMItU-OJbcaO2G5lzfdnwNY9kKBH1A%26variant_id%3D67e35fd09372e4d439db2106%26gsAttrs%3DeyJyZWdpb24iOiJFUyJ9%26country%3DES%26utm_audienceid%3Dadvertising_web_admitad_2d%26utm_feed_id%3D935622805573705349%26utm_feed_date%3D2027-01-01",
+  "url": "https://xnmik.com/g/k1grq9wd9g13a2dc498ebe0d510ed1/?f_id=24374&ulp=https%3A%2F%2Fwww.joom.com%2Fes%2Fproducts%2F67e35fd09372e40139db2104%3Fcurrency%3DEUR%26utm_productid%3D67e35fd09372e40139db2104%26utm_freeze_token%3DeyJraWQiOiJ2MSIsInR5cCI6IkpXVCIsImFsZyI6IkVTMjU2In0.eyJleHAiOjE4MDAwNjM4MjgsInIiOiJFUyIsImMiOiJFVVIiLCJ2Ijp0cnVlLCJwcyI6W3sicCI6IjY3ZTM1ZmQwOTM3MmU0MDEzOWRiMjEwNCIsInYiOiI2N2UzNWZkMDkzNzJlNGQ0MzlkYjIxMDYiLCJjIjo0OS4wLCJvIjo1MC4wfV19.M7_wqcdTntFZpmRS_yea6lXCZjWtdkDCWpQTzU9apNNW7rUuII_4_1gqo8cRDZviO1nsOMi6LJbGsoqvqd8cmA%26variant_id%3D67e35fd09372e4d439db2106%26gsAttrs%3DeyJyZWdpb24iOiJFUyJ9%26country%3DES%26utm_audienceid%3Dadvertising_web_admitad_2d%26utm_feed_id%3D935622805573705349%26utm_feed_date%3D2027-01-02",
   "image": "https://img.joomcdn.net/4b23aef8578de3a9bdf950c3eb0e1882bdca3ca4_original.jpeg",
   "rating": null,
   "orders": null,
@@ -34553,7 +34690,7 @@
   "title": "Zapatos Planos Mary Jane de Charol para Niñas, Pequeños, con Velcro, Suela Suave, Zapatos Casuales de Princesa para Vestir 25 beige",
   "price_usd": 16.82,
   "old_price_usd": null,
-  "url": "https://xnmik.com/g/k1grq9wd9g13a2dc498ebe0d510ed1/?f_id=24374&ulp=https%3A%2F%2Fwww.joom.com%2Fes%2Fproducts%2F69f219ab29688201cab91c00%3Fcurrency%3DEUR%26utm_productid%3D69f219ab29688201cab91c00%26utm_freeze_token%3DeyJraWQiOiJ2MSIsInR5cCI6IkpXVCIsImFsZyI6IkVTMjU2In0.eyJleHAiOjE3OTk5NzczNjUsInIiOiJFUyIsImMiOiJFVVIiLCJ2Ijp0cnVlLCJwcyI6W3sicCI6IjY5ZjIxOWFiMjk2ODgyMDFjYWI5MWMwMCIsInYiOiI2OWYyMTlhYjI5Njg4MjllY2FiOTFjMDciLCJjIjoxNS43Nn1dfQ.8MB9rk1ZRFxA_oS1oPyqUF-7_vzmIjeD6yCsXlnTjAkTqtbJMglwmRKFIRDmkRWbNHPGrm4-cm70rOqGc7_Wbw%26variant_id%3D69f219ab2968829ecab91c07%26gsAttrs%3DeyJyZWdpb24iOiJFUyJ9%26country%3DES%26utm_audienceid%3Dadvertising_web_admitad_2d%26utm_feed_id%3D935622805573705349%26utm_feed_date%3D2027-01-01",
+  "url": "https://xnmik.com/g/k1grq9wd9g13a2dc498ebe0d510ed1/?f_id=24374&ulp=https%3A%2F%2Fwww.joom.com%2Fes%2Fproducts%2F69f219ab29688201cab91c00%3Fcurrency%3DEUR%26utm_productid%3D69f219ab29688201cab91c00%26utm_freeze_token%3DeyJraWQiOiJ2MSIsInR5cCI6IkpXVCIsImFsZyI6IkVTMjU2In0.eyJleHAiOjE4MDAwNjM4MjgsInIiOiJFUyIsImMiOiJFVVIiLCJ2Ijp0cnVlLCJwcyI6W3sicCI6IjY5ZjIxOWFiMjk2ODgyMDFjYWI5MWMwMCIsInYiOiI2OWYyMTlhYjI5Njg4MjllY2FiOTFjMDciLCJjIjoxNS43Nn1dfQ.e6OOXaX35rsoPJW1UYWKAOUd3HKhw1XIP8WjEsv-CaKIPNmjNoJ9DJUbHekVW4ZlQj5qH_cb2gtl9W6arxTnbw%26variant_id%3D69f219ab2968829ecab91c07%26gsAttrs%3DeyJyZWdpb24iOiJFUyJ9%26country%3DES%26utm_audienceid%3Dadvertising_web_admitad_2d%26utm_feed_id%3D935622805573705349%26utm_feed_date%3D2027-01-02",
   "image": "https://img.joomcdn.net/9909b311e240dbb8f86b669b5495db28de084ff5_original.jpeg",
   "rating": null,
   "orders": null,
@@ -34779,9 +34916,9 @@
   "pid": "joom:6acb17ce5efeae016926d4b1",
   "store": "joom",
   "title": "NUEVO Cinturón Para Garmin Astro 220 320 DC50/ T5/ TT15 Collar GPS para Perros Cinturón de Antena Transmisora 3 Blue 2.5cm wide China Mai",
-  "price_usd": 27.09,
+  "price_usd": 27.23,
   "old_price_usd": null,
-  "url": "https://xnmik.com/g/k1grq9wd9g13a2dc498ebe0d510ed1/?f_id=24374&ulp=https%3A%2F%2Fwww.joom.com%2Fes%2Fproducts%2F6acb17ce5efeae016926d4b1%3Fcurrency%3DEUR%26utm_productid%3D6acb17ce5efeae016926d4b1%26utm_freeze_token%3DeyJraWQiOiJ2MSIsInR5cCI6IkpXVCIsImFsZyI6IkVTMjU2In0.eyJleHAiOjE3OTk5NzczNjUsInIiOiJFUyIsImMiOiJFVVIiLCJ2Ijp0cnVlLCJwcyI6W3sicCI6IjZhY2IxN2NlNWVmZWFlMDE2OTI2ZDRiMSIsInYiOiI2YWNiMTdjZTVlZmVhZWU4NjkyNmQ0YmEiLCJjIjoyNS4zOH1dfQ.f5w3hLn4aVO90AzARdBEXDva6SCmwv9z6jt76LJPyRvtkPVDkBrxo-JGG5OR36ICd2rhC_J6H1RYTPTAg6l0hg%26variant_id%3D6acb17ce5efeaee86926d4ba%26gsAttrs%3DeyJyZWdpb24iOiJFUyJ9%26country%3DES%26utm_audienceid%3Dadvertising_web_admitad_2d%26utm_feed_id%3D935622805573705349%26utm_feed_date%3D2027-01-01",
+  "url": "https://xnmik.com/g/k1grq9wd9g13a2dc498ebe0d510ed1/?f_id=24374&ulp=https%3A%2F%2Fwww.joom.com%2Fes%2Fproducts%2F6acb17ce5efeae016926d4b1%3Fcurrency%3DEUR%26utm_productid%3D6acb17ce5efeae016926d4b1%26utm_freeze_token%3DeyJraWQiOiJ2MSIsInR5cCI6IkpXVCIsImFsZyI6IkVTMjU2In0.eyJleHAiOjE4MDAwNjM4MjgsInIiOiJFUyIsImMiOiJFVVIiLCJ2Ijp0cnVlLCJwcyI6W3sicCI6IjZhY2IxN2NlNWVmZWFlMDE2OTI2ZDRiMSIsInYiOiI2YWNiMTdjZTVlZmVhZWU4NjkyNmQ0YjUiLCJjIjoyNS41MX1dfQ.b1TDsnSKRQotHqrdRPmoG13CmsrQSZi7eEZsfdPqHGp1SXtJPkBiFUpw8Rd-fnVql4-nwC6BFUBi9p8cjkBaYg%26variant_id%3D6acb17ce5efeaee86926d4b5%26gsAttrs%3DeyJyZWdpb24iOiJFUyJ9%26country%3DES%26utm_audienceid%3Dadvertising_web_admitad_2d%26utm_feed_id%3D935622805573705349%26utm_feed_date%3D2027-01-02",
   "image": "https://img.joomcdn.net/fff221164c96fe3818a338f7e4d46862b64d7eee_original.jpeg",
   "rating": null,
   "orders": null,
@@ -34795,7 +34932,7 @@
   "why": "Correa de repuesto para collar GPS de perros",
   "lang": "es",
   "median_30d": 94.98,
-  "discount": 0.715,
+  "discount": 0.713,
   "heat": 87.9,
   "history": [
    [
@@ -34875,7 +35012,7 @@
   "day": "2026-12-12",
   "seen": "2027-01-02",
   "entry_price": 26.75,
-  "mod": "2027-01-01"
+  "mod": "2027-01-02"
  },
  {
   "pid": "aliexpress:1005013752607897",
@@ -34927,7 +35064,7 @@
   "title": "2PCS Rueda de Repuesto para Cortatubos Acero de Aleación Cuchilla para Cortatubos para Tubo de Cobre de Aire Acondicionado white",
   "price_usd": 10.88,
   "old_price_usd": null,
-  "url": "https://xnmik.com/g/k1grq9wd9g13a2dc498ebe0d510ed1/?f_id=24374&ulp=https%3A%2F%2Fwww.joom.com%2Fes%2Fproducts%2F68356f3623d0770184b3945a%3Fcurrency%3DEUR%26utm_productid%3D68356f3623d0770184b3945a%26utm_freeze_token%3DeyJraWQiOiJ2MSIsInR5cCI6IkpXVCIsImFsZyI6IkVTMjU2In0.eyJleHAiOjE3OTk5NzczNjUsInIiOiJFUyIsImMiOiJFVVIiLCJ2Ijp0cnVlLCJwcyI6W3sicCI6IjY4MzU2ZjM2MjNkMDc3MDE4NGIzOTQ1YSIsInYiOiI2ODM1NmYzNjIzZDA3Nzk1ODRiMzk0NWUiLCJjIjoxMC4xOX1dfQ.RA7xKbQuo6yOLw5Mjvwk5_qsN-BpdsEDUwNV-SJALymv2Bh6mQrl38llsgJczcK3dwzW8zdJxQxMAvlAq0NnQg%26variant_id%3D68356f3623d0779584b3945e%26gsAttrs%3DeyJyZWdpb24iOiJFUyJ9%26country%3DES%26utm_audienceid%3Dadvertising_web_admitad_2d%26utm_feed_id%3D935622805573705349%26utm_feed_date%3D2027-01-01",
+  "url": "https://xnmik.com/g/k1grq9wd9g13a2dc498ebe0d510ed1/?f_id=24374&ulp=https%3A%2F%2Fwww.joom.com%2Fes%2Fproducts%2F68356f3623d0770184b3945a%3Fcurrency%3DEUR%26utm_productid%3D68356f3623d0770184b3945a%26utm_freeze_token%3DeyJraWQiOiJ2MSIsInR5cCI6IkpXVCIsImFsZyI6IkVTMjU2In0.eyJleHAiOjE4MDAwNjM4MjgsInIiOiJFUyIsImMiOiJFVVIiLCJ2Ijp0cnVlLCJwcyI6W3sicCI6IjY4MzU2ZjM2MjNkMDc3MDE4NGIzOTQ1YSIsInYiOiI2ODM1NmYzNjIzZDA3Nzk1ODRiMzk0NWUiLCJjIjoxMC4xOX1dfQ.o0_ItQFJZopO3PXybK_9GSo3GAD2ATNmg0b650sJhIMTQXmrlQz_ck0iqQn-Pw65eyKO-UDMF3vy7lGS3ku1Mg%26variant_id%3D68356f3623d0779584b3945e%26gsAttrs%3DeyJyZWdpb24iOiJFUyJ9%26country%3DES%26utm_audienceid%3Dadvertising_web_admitad_2d%26utm_feed_id%3D935622805573705349%26utm_feed_date%3D2027-01-02",
   "image": "https://img.joomcdn.net/6397137cced87b31990b97c55a0460afe895c32c_original.jpeg",
   "rating": null,
   "orders": null,
@@ -35137,7 +35274,7 @@
   "title": "Abrazadera de Soldadura de Latón para Puesta a Tierra de 800A con Funda de Goma Gran Conductividad Eléctrica Tierra de Soldadura",
   "price_usd": 26.31,
   "old_price_usd": null,
-  "url": "https://xnmik.com/g/k1grq9wd9g13a2dc498ebe0d510ed1/?f_id=24374&ulp=https%3A%2F%2Fwww.joom.com%2Fes%2Fproducts%2F6835703223d0770184b3c209%3Fcurrency%3DEUR%26utm_productid%3D6835703223d0770184b3c209%26utm_freeze_token%3DeyJraWQiOiJ2MSIsInR5cCI6IkpXVCIsImFsZyI6IkVTMjU2In0.eyJleHAiOjE3OTk5NzczNjUsInIiOiJFUyIsImMiOiJFVVIiLCJ2Ijp0cnVlLCJwcyI6W3sicCI6IjY4MzU3MDMyMjNkMDc3MDE4NGIzYzIwOSIsInYiOiI2ODM1NzAzMjIzZDA3Nzk1ODRiM2MyMGMiLCJjIjoyNC42NX1dfQ.FagGM5Bx9BvqD049twGTEsywD_KkFUt-RLbI9-V1TBzTde0LyFUudGgR6P1dpbV7Y8Y7CgK8guEnIogn8RpRkw%26variant_id%3D6835703223d0779584b3c20c%26gsAttrs%3DeyJyZWdpb24iOiJFUyJ9%26country%3DES%26utm_audienceid%3Dadvertising_web_admitad_2d%26utm_feed_id%3D935622805573705349%26utm_feed_date%3D2027-01-01",
+  "url": "https://xnmik.com/g/k1grq9wd9g13a2dc498ebe0d510ed1/?f_id=24374&ulp=https%3A%2F%2Fwww.joom.com%2Fes%2Fproducts%2F6835703223d0770184b3c209%3Fcurrency%3DEUR%26utm_productid%3D6835703223d0770184b3c209%26utm_freeze_token%3DeyJraWQiOiJ2MSIsInR5cCI6IkpXVCIsImFsZyI6IkVTMjU2In0.eyJleHAiOjE4MDAwNjM4MjgsInIiOiJFUyIsImMiOiJFVVIiLCJ2Ijp0cnVlLCJwcyI6W3sicCI6IjY4MzU3MDMyMjNkMDc3MDE4NGIzYzIwOSIsInYiOiI2ODM1NzAzMjIzZDA3Nzk1ODRiM2MyMGMiLCJjIjoyNC42NSwibyI6MjUuMjR9XX0.bsjHAr88H5UILG6m4PFXeYM7PY2V7_lGfOmnP95xajIZW0zEZnFXvGx8Ns3DI0GKauxfJJRYcKwQM68qSyo38g%26variant_id%3D6835703223d0779584b3c20c%26gsAttrs%3DeyJyZWdpb24iOiJFUyJ9%26country%3DES%26utm_audienceid%3Dadvertising_web_admitad_2d%26utm_feed_id%3D935622805573705349%26utm_feed_date%3D2027-01-02",
   "image": "https://img.joomcdn.net/7514d99de7dbbfd6ee83f7c4659f5a9dad7c19b1_original.jpeg",
   "rating": null,
   "orders": null,
@@ -35643,9 +35780,9 @@
   "pid": "joom:694e454143806a01f65244db",
   "store": "joom",
   "title": "Control Remoto Práctico Blanco para Aire Acondicionado para LG 6711A90032L Luxury remote control blanco",
-  "price_usd": 7.87,
+  "price_usd": 8.08,
   "old_price_usd": null,
-  "url": "https://xnmik.com/g/k1grq9wd9g13a2dc498ebe0d510ed1/?f_id=24374&ulp=https%3A%2F%2Fwww.joom.com%2Fes%2Fproducts%2F694e454143806a01f65244db%3Fcurrency%3DEUR%26utm_productid%3D694e454143806a01f65244db%26utm_freeze_token%3DeyJraWQiOiJ2MSIsInR5cCI6IkpXVCIsImFsZyI6IkVTMjU2In0.eyJleHAiOjE3OTk5NzczNjUsInIiOiJFUyIsImMiOiJFVVIiLCJ2Ijp0cnVlLCJwcyI6W3sicCI6IjY5NGU0NTQxNDM4MDZhMDFmNjUyNDRkYiIsInYiOiI2OTRlNDU0MTQzODA2YWFlZjY1MjQ0ZGQiLCJjIjo3LjM3fV19.ypQir7FR-9MEthdy61rgid4lJC1xxtsG60-jmTgCX2NRztJVfTp5vOMCag-K-lU5xA0RQJPlpinhLN4fcBzCDA%26variant_id%3D694e454143806aaef65244dd%26gsAttrs%3DeyJyZWdpb24iOiJFUyJ9%26country%3DES%26utm_audienceid%3Dadvertising_web_admitad_2d%26utm_feed_id%3D935622805573705349%26utm_feed_date%3D2027-01-01",
+  "url": "https://xnmik.com/g/k1grq9wd9g13a2dc498ebe0d510ed1/?f_id=24374&ulp=https%3A%2F%2Fwww.joom.com%2Fes%2Fproducts%2F694e454143806a01f65244db%3Fcurrency%3DEUR%26utm_productid%3D694e454143806a01f65244db%26utm_freeze_token%3DeyJraWQiOiJ2MSIsInR5cCI6IkpXVCIsImFsZyI6IkVTMjU2In0.eyJleHAiOjE4MDAwNjM4MjgsInIiOiJFUyIsImMiOiJFVVIiLCJ2Ijp0cnVlLCJwcyI6W3sicCI6IjY5NGU0NTQxNDM4MDZhMDFmNjUyNDRkYiIsInYiOiI2OTRlNDU0MTQzODA2YWFlZjY1MjQ0ZGQiLCJjIjo3LjU3fV19.jjRjsGIy3jrh4Pl1S_Q3bRtz9xNs4pHNYCyQpLnqVQXyxAEl_Qxp5W3WkDiboeRseOMLngYI-FkZniDzAcq0Yg%26variant_id%3D694e454143806aaef65244dd%26gsAttrs%3DeyJyZWdpb24iOiJFUyJ9%26country%3DES%26utm_audienceid%3Dadvertising_web_admitad_2d%26utm_feed_id%3D935622805573705349%26utm_feed_date%3D2027-01-02",
   "image": "https://img.joomcdn.net/f5d13dd6f4556e1d5f810f3069e26e2b42681745_original.jpeg",
   "rating": null,
   "orders": null,
@@ -35658,7 +35795,7 @@
   "commission": null,
   "why": "Control remoto practico para tu aire acondicionado",
   "lang": "es",
-  "median_30d": 7.87,
+  "median_30d": 8.08,
   "discount": 0.0,
   "heat": 40.0,
   "history": [],
@@ -35667,7 +35804,7 @@
   "day": "2026-11-19",
   "seen": "2027-01-02",
   "entry_price": 7.89,
-  "mod": "2026-12-24"
+  "mod": "2027-01-02"
  },
  {
   "pid": "aliexpress:1005010706996176",
